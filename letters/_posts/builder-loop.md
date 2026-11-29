@@ -11,7 +11,6 @@ coverAlt: "A man walks a ring of stone slabs that loops back on itself, toward a
 keyword: product design process
 cta: builder-loop
 leadMagnet: builder-loop
-inlineCard: false
 ---
 
 Someone I coach messaged me a few weeks ago.
@@ -158,6 +157,8 @@ If you want it to be real, set it up before launch, while everyone still cares:
 <!-- figure:ship-and-learn -->
 
 Those three fix the ending. But one good readout won't save a team that skipped the beginning. You need the whole thing, start to finish, on repeat.
+
+<!-- offer:builder-loop -->
 
 ## The loop
 

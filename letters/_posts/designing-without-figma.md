@@ -83,6 +83,8 @@ Here's what I figured out. Getting Claude to make a website is easy. Getting it 
 
 And I'm not hitting it.
 
+<!-- offer:case-study -->
+
 ## Where it broke
 
 The annoying part is I know this can work.
