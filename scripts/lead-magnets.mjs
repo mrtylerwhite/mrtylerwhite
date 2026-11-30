@@ -52,6 +52,8 @@ export const LEAD_MAGNETS = {
     image: "/assets/images/lead-magnets/funnel-simulator-cover-wide.webp",
     href: "/funnel-simulator/?utm_source=site&utm_medium=letter&utm_campaign=funnel-analysis",
     link: "Get it free",
+    // Live node map instead of the cover image (funnelNodesMedia in build-letters.mjs).
+    media: "funnel-nodes",
   },
 };
 

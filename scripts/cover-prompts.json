@@ -90,6 +90,11 @@
       "idea": "building got cheap; the hard part is picking the target and checking you hit it",
       "scene": "A wide circular path of flat grey stone slabs lies on the dark, softly reflective floor, seen from slightly above, and loops back on itself into a closed ring. Parts of the ring fade into the darkness and haze. A lone figure stands on the path, walking forward along it in three-quarter view from behind. Ahead of him on the ring, a single round stone marker stands upright, a simple target of two thin concentric rings with a small glowing amber center. The amber center is the brightest thing in the scene and rim-lights the figure. A faint thin line of warm amber light runs along the stone path from the figure to the marker and onward around the loop, showing the way round.",
       "text": "No text, no words, no letters, no numbers, no logos."
+    },
+    "funnel-analysis": {
+      "idea": "most of the value leaks out at one step in the funnel that nobody is looking at; find the leak before pouring more in",
+      "scene": "A tall vertical cascade of four round stone basins stacked one above the other on the dark, softly reflective floor, each basin smaller than the one above, like a funnel built from stone. Warm amber light pours like liquid from the widest basin at the top down into each basin below. The third basin has a clean crack in its side, and most of the amber light spills out through the crack in a bright stream and pools across the dark floor, fading into the haze. Only a thin trickle of amber light reaches the smallest basin at the bottom, which glows faintly. A lone figure stands beside the cracked basin in three-quarter view, crouching slightly and holding one hand near the crack, studying where the light escapes. The leaking stream is the brightest thing in the scene and rim-lights the figure.",
+      "text": "No text, no words, no letters, no numbers, no logos."
     }
   }
 }

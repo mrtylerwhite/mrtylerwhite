@@ -6,6 +6,7 @@
  *   node scripts/generate-covers.mjs --all                    # every letter in cover-prompts.json
  *   node scripts/generate-covers.mjs --all --model gpt-image-1.5
  *   node scripts/generate-covers.mjs my-slug --ref ~/Desktop/me.jpg   # figure looks like the person in the photo
+ *   node scripts/generate-covers.mjs my-slug --ref a.jpg --ref b.jpg  # several references (e.g. the last two covers)
  *
  * Prompts live in scripts/cover-prompts.json (shared style + one scene per slug).
  * Drafts land in .covers-drafts/<slug>.jpg (gitignored) for review before they
@@ -40,7 +41,7 @@ function buildPrompt(style, c) {
 }
 
 const REF_NOTE =
-  "Use the reference image only for the person: the figure must look like the man in it (build, hair, beard, clothing). Ignore the reference image's text, numbers, background and composition.";
+  "Use the reference images only for the person: the figure must look like the man in them (build, hair, beard, clothing). Ignore the reference images' text, numbers, objects and composition.";
 
 async function generate(key, model, slug, prompt, ref) {
   let res;
@@ -48,8 +49,10 @@ async function generate(key, model, slug, prompt, ref) {
     // With a reference photo, use the edits endpoint so the figure matches the person in it.
     const form = new FormData();
     for (const [k, v] of Object.entries({ model, prompt: `${prompt}\n\n${REF_NOTE}`, size: "1536x1024", quality: "high", output_format: "jpeg", n: "1" })) form.append(k, v);
-    const type = /\.png$/i.test(ref) ? "image/png" : /\.webp$/i.test(ref) ? "image/webp" : "image/jpeg";
-    form.append("image[]", new Blob([await readFile(ref)], { type }), path.basename(ref));
+    for (const r of ref) {
+      const type = /\.png$/i.test(r) ? "image/png" : /\.webp$/i.test(r) ? "image/webp" : "image/jpeg";
+      form.append("image[]", new Blob([await readFile(r)], { type }), path.basename(r));
+    }
     res = await fetch("https://api.openai.com/v1/images/edits", { method: "POST", headers: { Authorization: `Bearer ${key}` }, body: form });
   } else {
     res = await fetch("https://api.openai.com/v1/images/generations", {
@@ -71,9 +74,11 @@ async function main() {
   const args = process.argv.slice(2);
   const mi = args.indexOf("--model");
   const model = mi >= 0 ? args.splice(mi, 2)[1] : "gpt-image-2";
-  const ri = args.indexOf("--ref");
-  const ref = ri >= 0 ? args.splice(ri, 2)[1] : null;
-  if (ref && !existsSync(ref)) throw new Error(`Reference image not found: ${ref}`);
+  // --ref can repeat (e.g. the last two covers, so the figure stays the same person).
+  const refs = [];
+  for (let ri; (ri = args.indexOf("--ref")) >= 0; ) refs.push(args.splice(ri, 2)[1]);
+  for (const r of refs) if (!existsSync(r)) throw new Error(`Reference image not found: ${r}`);
+  const ref = refs.length ? refs : null;
   const { style, covers } = JSON.parse(await readFile(path.join(ROOT, "scripts/cover-prompts.json"), "utf8"));
   const slugs = args.includes("--all") ? Object.keys(covers) : args;
   if (!slugs.length) throw new Error("Pass letter slugs or --all");

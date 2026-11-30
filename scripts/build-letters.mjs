@@ -905,6 +905,54 @@ function newsletterBlock(location, { floating = true } = {}) {
 // Lead magnet card: sticky in the right column on desktop, inline after the
 // intro (before the first H2) on smaller screens. Same markup, two placements;
 // CSS shows exactly one of them.
+// Funnel Simulator card media: the simulator's Full map nodes in light mode, live.
+// Pure SVG (scales with the card): flow dots run along each wire (SMIL animateMotion),
+// the leak's halo pulses. Reduced motion hides the dots and stops the pulse (CSS).
+function funnelNodesMedia() {
+  const W = 220, H = 112;
+  const ico = {
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    pen: '<path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/>',
+    bulb: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+    card: '<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/>',
+  };
+  const nodes = [
+    { x: 24, y: 44, t: "Visitors", v: "1,000", i: "users", lane: "mkt" },
+    { x: 356, y: 44, t: "Sign up", v: "100", i: "pen", lane: "mkt" },
+    { x: 24, y: 250, t: "Activate", v: "40", i: "bulb", lane: "prod", leak: true },
+    { x: 356, y: 250, t: "Pay", v: "6", i: "card", lane: "prod" },
+  ];
+  const node = (n) => `<g class="fn-node${n.leak ? " fn-node--leak" : ""}" transform="translate(${n.x} ${n.y})">
+    ${n.leak ? `<rect class="fn-halo" x="-7" y="-7" width="${W + 14}" height="${H + 14}" rx="24"><animate attributeName="opacity" values="0.25;0.7;0.25" dur="2.4s" repeatCount="indefinite"/></rect>` : ""}
+    <rect class="fn-card" width="${W}" height="${H}" rx="18"/>
+    <rect class="fn-lane fn-lane--${n.lane}" x="0" y="18" width="4" height="${H - 36}" rx="2"/>
+    <rect class="fn-tile" x="18" y="16" width="44" height="44" rx="11"/>
+    <g class="fn-ico" transform="translate(28 26)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ico[n.i]}</g>
+    <text class="fn-t" x="76" y="46">${n.t}</text>
+    <line class="fn-rule" x1="18" y1="72" x2="${W - 18}" y2="72"/>
+    <text class="fn-v" x="18" y="${H - 12}">${n.v}<tspan class="fn-u" dx="8">/ mo</tspan></text>
+    ${n.leak ? `<g transform="translate(${W - 128} -15)"><rect class="fn-flag" width="118" height="28" rx="14"/><text class="fn-flag__t" x="59" y="19.5" text-anchor="middle">Biggest leak</text></g>` : ""}
+  </g>`;
+  const wires = [
+    { d: "M244 100 H356", lab: "10%", lx: 300, ly: 100, n: 3 },
+    { d: "M466 156 C466 214 134 192 134 250", lab: "40%", lx: 300, ly: 203, n: 3, hot: true },
+    { d: "M244 306 H356", lab: "15%", lx: 300, ly: 306, n: 2 },
+  ];
+  const wire = (w, k) => {
+    const dur = 2.4;
+    const dots = Array.from({ length: w.n }, (_, j) => `<circle class="fn-dot" r="5"><animateMotion dur="${dur}s" begin="${(-(dur / w.n) * j - k * 0.4).toFixed(2)}s" repeatCount="indefinite" path="${w.d}"/></circle>`).join("");
+    return `<path class="fn-wire${w.hot ? " fn-wire--hot" : ""}" d="${w.d}"/>${dots}`;
+  };
+  const label = (w) => `<g class="fn-lab${w.hot ? " fn-lab--hot" : ""}"><rect x="${w.lx - 32}" y="${w.ly - 15}" width="64" height="30" rx="15"/><text x="${w.lx}" y="${w.ly + 6}" text-anchor="middle">${w.lab}</text></g>`;
+  return `<svg class="fn-map" viewBox="0 0 600 400" role="img" aria-label="Funnel Simulator map: 1,000 visitors, 100 sign up, 40 activate, 6 pay. Activation is the biggest leak.">
+  <defs><pattern id="fn-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" class="fn-gridDot"/></pattern></defs>
+  <rect class="fn-bg" width="600" height="400"/><rect width="600" height="400" fill="url(#fn-grid)"/>
+  ${wires.map(wire).join("")}
+  ${nodes.map(node).join("")}
+  ${wires.map(label).join("")}
+</svg>`;
+}
+
 function leadMagnetFor(post) {
   if (post.leadMagnet === "none") return null;
   const slug = post.leadMagnet || DEFAULT_LEAD_MAGNET;
@@ -920,7 +968,7 @@ function leadMagnetCard(lm, where, post, extraClass = "") {
     : `data-track-event="letters_lead_magnet_click" data-track-location="${where}_${lm.slug}"`;
   return `<aside class="lm-card lm-card--${where}${extraClass}" aria-label="${esc(lm.label)}: ${esc(lm.title)}">
   <p class="lm-card__label">${esc(lm.label)}</p>
-  <a class="lm-card__media" href="${lm.href}" tabindex="-1" aria-hidden="true" ${track}><img src="${lm.image}" alt="" width="1200" height="800" loading="lazy" decoding="async" /></a>
+  <a class="lm-card__media${lm.media ? ` lm-card__media--${lm.media}` : ""}" href="${lm.href}" tabindex="-1" aria-hidden="true" ${track}>${lm.media === "funnel-nodes" ? funnelNodesMedia() : `<img src="${lm.image}" alt="" width="1200" height="800" loading="lazy" decoding="async" />`}</a>
   <p class="lm-card__title">${esc(lm.title)}</p>
   <p class="lm-card__desc">${esc(lm.description)}</p>
   <a class="lm-card__link" href="${lm.href}" ${track}>${esc(lm.link || "Download free")} <span aria-hidden="true">&rarr;</span></a>

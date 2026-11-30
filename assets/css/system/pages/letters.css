@@ -2786,3 +2786,34 @@ img.letters-feature__art {
   .tk-fstep__num { font-size: 16px; }
   .tk-fstep__tag { right: -4px; }
 }
+
+/* Funnel Simulator card media: live node map (funnelNodesMedia in build-letters.mjs), light mode */
+.lm-card__media--funnel-nodes .fn-map { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; font-family: Inter, var(--ds-font-body); }
+.fn-bg { fill: #FCF7F4; }
+.fn-gridDot { fill: rgba(9, 9, 11, 0.09); }
+.fn-card { fill: #fff; stroke: rgba(9, 9, 11, 0.12); stroke-width: 1.5; filter: drop-shadow(0 10px 14px rgba(60, 40, 20, 0.12)); }
+.fn-node--leak .fn-card { stroke: #C59060; stroke-width: 2.5; }
+.fn-halo { fill: none; stroke: rgba(197, 144, 96, 0.35); stroke-width: 8; }
+.fn-lane--mkt { fill: rgba(56, 189, 248, 0.75); }
+.fn-lane--prod { fill: rgba(167, 139, 250, 0.8); }
+.fn-tile { fill: rgba(9, 9, 11, 0.04); stroke: rgba(9, 9, 11, 0.08); }
+.fn-node--leak .fn-tile { fill: rgba(197, 144, 96, 0.14); stroke: rgba(197, 144, 96, 0.3); }
+.fn-ico { color: #3f3f46; }
+.fn-node--leak .fn-ico { color: #B07D4F; }
+.fn-t { font-size: 25px; font-weight: 600; fill: #09090b; }
+.fn-rule { stroke: rgba(9, 9, 11, 0.12); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.fn-v { font-size: 30px; font-weight: 700; fill: #09090b; font-variant-numeric: tabular-nums; }
+.fn-node--leak .fn-v { fill: #B07D4F; }
+.fn-u { font-size: 18px; font-weight: 500; fill: #a1a1aa; }
+.fn-flag { fill: #C59060; }
+.fn-flag__t { font-size: 15px; font-weight: 700; fill: #fff; }
+.fn-wire { fill: none; stroke: rgba(9, 9, 11, 0.14); stroke-width: 5; stroke-linecap: round; }
+.fn-wire--hot { stroke: rgba(197, 144, 96, 0.75); }
+.fn-dot { fill: #C59060; filter: drop-shadow(0 0 3px rgba(197, 144, 96, 0.8)); }
+.fn-lab rect { fill: #fff; stroke: rgba(197, 144, 96, 0.6); stroke-width: 1.5; }
+.fn-lab text { font-size: 17px; font-weight: 600; fill: #B07D4F; font-variant-numeric: tabular-nums; }
+.fn-lab--hot rect { fill: #C59060; stroke: #C59060; }
+.fn-lab--hot text { fill: #fff; }
+.lm-card:hover .fn-map { transform: scale(1.02); }
+.fn-map { transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+@media (prefers-reduced-motion: reduce) { .fn-dot { display: none; } .fn-halo animate { display: none; } .fn-map { transition: none; } }

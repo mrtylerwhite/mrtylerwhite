@@ -9,8 +9,9 @@ answer: Funnel analysis means mapping every step from first visit to paying cust
 slug: funnel-analysis
 date: 2026-11-30
 topic: case-studies
-cover: /assets/images/letters/funnel-analysis.jpg
-coverAlt: "A funnel analysis map from the Funnel Simulator: LinkedIn and search traffic flow to the landing page, sign up, activate and pay, with activation flagged as the biggest leak"
+cover: /assets/images/lead-magnets/funnel-simulator-cover-wide.webp
+coverSize: 1200x800
+coverAlt: "A leaking funnel diagram for a funnel analysis, with visitors at the top and paying customers at the bottom"
 keyword: funnel analysis
 cta: funnel-simulator
 leadMagnet: funnel-simulator
