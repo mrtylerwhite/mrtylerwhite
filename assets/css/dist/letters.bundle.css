@@ -4836,3 +4836,20 @@ img.letters-feature__art {
 /* Letters index title: copper on the second phrase, like the other display headings */
 #page-container .letters-hero__accent { color: #c59060; }
 /* critical:end */
+
+/* Funnel (funnel analysis letter): vertical steps that narrow, rate on each connector, the leak ringed in brown */
+.tk-stage--funnel { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; width: 100%; }
+.tk-fstep { position: relative; display: flex; align-items: center; gap: 10px; width: min(var(--w), 100%); box-sizing: border-box; padding: 6px 16px 6px 6px; border-radius: 12px; }
+.tk-fstep > div:nth-child(2) { min-width: 0; }
+.tk-fstep__num { margin-left: auto; padding-left: 8px; font-size: 18px; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.tk-fstep--leak { box-shadow: 0 0 0 1.5px #C59060, 0 10px 15px -3px rgba(120, 72, 30, 0.18), 0 4px 6px -4px rgba(120, 72, 30, 0.18); }
+.tk-fstep--leak .tk-fstep__num { color: var(--ds-color-gold-deep, #9a6a3c); }
+.tk-fstep__tag { top: -11px; right: -10px; bottom: auto; font-size: 10px; line-height: 14px; }
+.tk-fconn { position: relative; display: flex; justify-content: center; width: 2px; height: 36px; }
+.tk-fconn__rate { position: absolute; left: 14px; top: 50%; translate: 0 -50%; white-space: nowrap; font-size: 11px; font-weight: 600; color: rgba(9, 9, 11, 0.5); }
+.tk-fconn__rate--leak { color: var(--ds-color-gold-deep, #9a6a3c); }
+@media (max-width: 480px) {
+  .tk-fstep { padding: 6px 12px 6px 6px; }
+  .tk-fstep__num { font-size: 16px; }
+  .tk-fstep__tag { right: -4px; }
+}

@@ -45,6 +45,14 @@ export const LEAD_MAGNETS = {
     image: "/assets/images/lead-magnets/builder-loop-cover.jpg",
     href: "/builder-loop/?utm_source=site&utm_medium=letter&utm_campaign=builder-loop",
   },
+  "funnel-simulator": {
+    label: "Free Claude Skill",
+    title: "The Funnel Simulator",
+    description: "Map every step from visitor to paid. Find the leak and rank every fix by revenue.",
+    image: "/assets/images/lead-magnets/funnel-simulator-cover-wide.webp",
+    href: "/funnel-simulator/?utm_source=site&utm_medium=letter&utm_campaign=funnel-analysis",
+    link: "Get it free",
+  },
 };
 
 export const DEFAULT_LEAD_MAGNET = "case-study";

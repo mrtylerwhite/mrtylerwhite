@@ -4,6 +4,7 @@
 
 ## Letters
 
+- [Funnel Analysis: How to Find Where You're Losing Customers](https://www.mrtylerwhite.com/letters/funnel-analysis/): How to do a funnel analysis in 10 minutes: map every step from visit to paid, find the biggest leak, and price the fix before you buy more traffic. Free Claude skill included.
 - [Hiring an "AI-native designer"? Most teams want the wrong thing.](https://www.mrtylerwhite.com/letters/builder-loop/): AI is the easy part. The loop I run from kickoff to the 60-day readout, and how to prove you can actually aim.
 - [I tried to quit Figma. Claude wasn't the problem.](https://www.mrtylerwhite.com/letters/designing-without-figma/): I spent two and a half months designing my site with Claude instead of Figma. Claude wasn't the problem. Describing good design in words was.
 - [Scope Creep in Product Design: How to Handle It (Scripts)](https://www.mrtylerwhite.com/letters/scope-creep/): How to handle scope creep in product design mid-project: the swap rule, word-for-word scripts for stakeholders, and a change log that protects the deadline.

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Funnel Analysis: How to Find Where You're Losing Customers | Tyler White</title>
+  <meta name="description" content="How to do a funnel analysis in 10 minutes: map every step from visit to paid, find the biggest leak, and price the fix before you buy more traffic. Free Claude skill included." />
+  <link rel="canonical" href="https://www.mrtylerwhite.com/letters/funnel-analysis/" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Tyler White" />
+  <meta property="og:title" content="We broke analytics. It took me 15 years to figure out why." />
+  <meta property="og:description" content="Every analytics tool gives you forty dashboards and none of them show where people actually go. Here's the funnel analysis view that does." />
+  <meta property="og:url" content="https://www.mrtylerwhite.com/letters/funnel-analysis/" />
+  <meta property="og:image" content="https://www.mrtylerwhite.com/assets/images/lead-magnets/funnel-simulator-cover-wide.webp" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="800" />
+  <meta property="og:image:alt" content="A leaking funnel diagram for a funnel analysis, with visitors at the top and paying customers at the bottom" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@mrtylerwhite" />
+  <meta name="twitter:title" content="We broke analytics. It took me 15 years to figure out why." />
+  <meta name="twitter:description" content="Every analytics tool gives you forty dashboards and none of them show where people actually go. Here's the funnel analysis view that does." />
+  <meta name="twitter:image" content="https://www.mrtylerwhite.com/assets/images/lead-magnets/funnel-simulator-cover-wide.webp" />
+  <meta name="twitter:image:alt" content="A leaking funnel diagram for a funnel analysis, with visitors at the top and paying customers at the bottom" />
+  <link rel="alternate" type="application/rss+xml" title="Letters · Tyler White" href="https://www.mrtylerwhite.com/letters/feed.xml" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Funnel analysis: how to find where you're losing customers","description":"How to do a funnel analysis in 10 minutes: map every step from visit to paid, find the biggest leak, and price the fix before you buy more traffic. Free Claude skill included.","datePublished":"2026-11-30","dateModified":"2026-11-30","image":{"@type":"ImageObject","url":"https://www.mrtylerwhite.com/assets/images/lead-magnets/funnel-simulator-cover-wide.webp","width":1200,"height":800,"caption":"A leaking funnel diagram for a funnel analysis, with visitors at the top and paying customers at the bottom"},"mainEntityOfPage":"https://www.mrtylerwhite.com/letters/funnel-analysis/","url":"https://www.mrtylerwhite.com/letters/funnel-analysis/","keywords":"funnel analysis","wordCount":1578,"abstract":"Funnel analysis means mapping every step from first visit to paying customer, counting how many people reach each step, and finding the step where you lose the most people and money. Fix that leak first, before you buy more traffic or redesign the landing page.","author":{"@type":"Person","name":"Tyler White","url":"https://www.mrtylerwhite.com/about/","jobTitle":"Director of Product Design","image":"https://www.mrtylerwhite.com/assets/images/tyler-white-headshot.jpg","sameAs":["https://www.linkedin.com/in/mrtylerwhite/","https://x.com/mrtylerwhite","https://www.instagram.com/mrtylerwhite"]},"publisher":{"@type":"Person","name":"Tyler White","url":"https://www.mrtylerwhite.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.mrtylerwhite.com/"},{"@type":"ListItem","position":2,"name":"Letters","item":"https://www.mrtylerwhite.com/letters/"},{"@type":"ListItem","position":3,"name":"Funnel analysis: how to find where you're losing customers","item":"https://www.mrtylerwhite.com/letters/funnel-analysis/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is funnel analysis?","acceptedAnswer":{"@type":"Answer","text":"Funnel analysis is mapping every step a person takes from first visit to paying customer, counting how many people reach each step, and measuring the conversion rate between steps. The step with the biggest drop is where you're losing the most people and money."}},{"@type":"Question","name":"How do you calculate funnel conversion rate?","acceptedAnswer":{"@type":"Answer","text":"Divide the number of people who reached a step by the number who reached the step before it. 40 people activated out of 100 who signed up is a 40% conversion rate for that step. Your overall conversion rate is paying customers divided by visitors."}},{"@type":"Question","name":"What steps should a funnel analysis include?","acceptedAnswer":{"@type":"Answer","text":"Five or six is plenty. For a SaaS product: visit, sign up, activate, pay, and stay. For a newsletter or creator business: visit, subscribe, open, click, buy. More steps than that and the leak gets harder to see."}},{"@type":"Question","name":"Should I fix my funnel or buy more traffic?","acceptedAnswer":{"@type":"Answer","text":"Find the biggest leak first. More traffic into a leaky funnel just means more leaking. In the example above, doubling traffic gets you 6 more customers, while fixing activation gets you 3 more without paying for a single extra visitor."}},{"@type":"Question","name":"What tools can I use for funnel analysis?","acceptedAnswer":{"@type":"Answer","text":"Google Analytics, Mixpanel, Stripe and your email tool each hold part of the numbers. The hard part is seeing them in one place. The free Funnel Simulator is a Claude skill that pulls them into one view and ranks every fix by revenue."}},{"@type":"Question","name":"How often should I run a funnel analysis?","acceptedAnswer":{"@type":"Answer","text":"Once a month, and any time someone proposes a redesign or more ad spend. It takes 10 minutes on paper and it settles the argument before the work starts."}}]}</script>
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin />
+  <link rel="preconnect" href="https://p.typekit.net" crossorigin />
+  <link rel="preload" as="style" href="https://use.typekit.net/fks5kmr.css" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://use.typekit.net/fks5kmr.css" /></noscript>
+  <link rel="stylesheet" href="/assets/css/dist/letters.critical.css?v=586f62cc" />
+  <link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=103d127f" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=103d127f" /></noscript>
+  <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=2a5d33c5" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/assets/css/system/site-footer.css?v=2a5d33c5" /></noscript>
+  <link rel="preload" as="image" href="/assets/images/lead-magnets/funnel-simulator-cover-wide.webp" fetchpriority="high" />
+  <style>
+  .letter-answer{position:relative;margin:24px 0 0}
+  .letter-answer__head{margin:0 2px 8px}
+  #page-container .letter-answer p.letter-answer__title{margin:0;font-size:14px;line-height:1.3;font-weight:500;color:#09090b}
+  .letter-answer__bubble{border-radius:11px;background:#f3f1ee;box-shadow:0 0 0 1px rgba(0,0,0,.05)}
+  #page-container .letter-answer p.letter-answer__text{margin:0;padding:11px 13px;border-radius:11px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.04);font-size:15px;line-height:1.55;color:#27272a}
+  .letter-answer__foot{padding:6px 13px 7px;font-size:12.5px;color:#71717a}
+  @media (max-width:600px){#page-container .letter-answer p.letter-answer__text{font-size:14.5px}}
+  </style>
+<!-- partial:head -->
+<style id="page-transitions">
+/* Page transitions (details.so port). Inline on purpose: Chrome decides whether
+   to run a cross-page transition as the new page first renders, and an opt-in
+   inside an external stylesheet is sometimes not applied yet, so the transition
+   was skipped at random. Text entrance (.ds-enter) lives in page-transitions.css. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+/* Nav stays in place while the page crossfades. Named on the glass pill, and the
+   group re-applies the glass blur, which a snapshot can't capture. */
+#main-header .et_menu_container,
+.fck-site-header .fck-nav {
+  view-transition-name: site-header;
+}
+::view-transition-group(site-header) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border-radius: 10px;
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  backdrop-filter: blur(20px) saturate(1.8);
+}
+</style>
+<script src="/assets/js/attribution.js?v=5a7e1710" defer></script>
+<!-- /partial:head -->
+</head>
+<body class="letters-page letter-page ds-standalone-nav et_fixed_nav et_show_nav et_header_style_left et_pb_svg_logo et_divi_100_custom_hamburger_menu et_divi_100_custom_hamburger_menu--style-2 et_divi_100_custom_hamburger_menu--type-1 et_button_no_icon et_button_custom_icon et_pb_button_helper_class">
+<div id="page-container">
+<!-- partial:header -->
+<header id="main-header" data-height-onload="30">
+
+			<div class="container clearfix et_menu_container">
+							<div class="logo_container">
+					<span class="logo_helper"></span>
+					<a href="/">
+						<img src="/wp-content/uploads/2025/12/logo-mrtylerwhite-1.svg" width="69" height="20" alt="Mr. Tyler White" id="logo" data-height-percentage="34" />
+					</a>
+				</div>
+							<div id="et-top-navigation" data-height="30" data-fixed-height="40">
+											<nav id="top-menu-nav">
+						<ul id="top-menu" class="nav"><li id="menu-item-30" class="anim-link menu-item menu-item-type-post_type menu-item-object-page menu-item-30"><a href="/about/">About Me</a></li>
+<li id="menu-item-3458" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3458"><a href="/letters/">Letters</a></li>
+<li id="menu-item-3464" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3464"><a href="https://www.designtablepodcast.com/" target="_blank" rel="noopener noreferrer">Podcast</a></li><li id="menu-item-4000" class="site-nav-workshop menu-item menu-item-type-custom menu-item-object-custom menu-item-4000"><a href="/builder-kickoff/">Builder Kickoff™</a></li>
+
+<li id="menu-item-54" class="et_pb_button menu-item menu-item-type-custom menu-item-object-custom menu-item-54"><a href="/roi-case-study-template/" data-track-event="case_study_kit_cta_click" data-track-location="nav">The 15 Minute Case Study</a></li>
+</ul>						</nav>
+
+
+
+
+					<div id="et_mobile_nav_menu">
+				<div class="mobile_nav closed">
+					<span class="select_page">Select Page</span>
+					<button type="button" class="mobile_menu_bar mobile_menu_bar_toggle" aria-label="Open menu" aria-controls="mobile_menu" aria-expanded="false"></button>
+				</div>
+			</div>				</div> <!-- #et-top-navigation -->
+			</div> <!-- .container -->
+					</header>
+<!-- /partial:header -->
+<main class="letter" id="main-content">
+  <div class="letter__layout">
+  <article class="letter__article">
+    <header class="letter__header">
+      <a class="letter__back ds-enter" href="/letters/" data-track-event="letters_back_click"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>All letters</a>
+      <h1 class="letter__title ds-enter ds-enter-d1">Funnel analysis: how to find where you're losing customers</h1>
+      <p class="letter__subtitle ds-enter ds-enter-d1">We broke analytics. It took me 15 years to figure out why.</p>
+      <div class="letter__byline ds-enter ds-enter-d2">
+        <img class="letter__avatar" src="/assets/images/tyler-white-avatar-v2.jpg" alt="" width="36" height="36" />
+        <p><a href="/about/" rel="author">Tyler White</a><time datetime="2026-11-30">Nov 30, 2026</time></p>
+      </div>
+      <div class="letter__bar ds-enter ds-enter-d2">
+        <span>7 min read · <a href="/letters/#case-studies">Case Studies</a></span>
+        <button type="button" class="letter__share" data-share-url="https://www.mrtylerwhite.com/letters/funnel-analysis/">Share</button>
+      </div>
+    </header>
+    <img src="/assets/images/lead-magnets/funnel-simulator-cover-wide.webp" class="letter__cover" alt="A leaking funnel diagram for a funnel analysis, with visitors at the top and paying customers at the bottom" width="1200" height="800" fetchpriority="high" decoding="async" />
+    <aside class="letter-answer" aria-label="The short answer"><div class="letter-answer__head"><p class="letter-answer__title">The short answer</p></div><div class="letter-answer__bubble"><p class="letter-answer__text">Funnel analysis means mapping every step from first visit to paying customer, counting how many people reach each step, and finding the step where you lose the most people and money. Fix that leak first, before you buy more traffic or redesign the landing page.</p><div class="letter-answer__foot">The full breakdown is below ↓</div></div></aside>
+    <nav class="letter-toc" aria-label="In this letter">
+        <p class="letter-toc__label">In this letter</p>
+        <ol><li><a href="#what-funnel-analysis-is-supposed-to-show-you">What funnel analysis is supposed to show you</a></li><li><a href="#the-landing-page-is-usually-the-third-best-fix">The landing page is usually the third-best fix</a></li><li><a href="#why-funnel-analysis-matters-more-now">Why funnel analysis matters more now</a></li><li><a href="#what-a-funnel-analysis-showed-me-about-my-own-business">What a funnel analysis showed me about my own business</a></li><li><a href="#how-to-do-a-funnel-analysis-in-10-minutes">How to do a funnel analysis in 10 minutes</a></li><li><a href="#funnel-analysis-example">Funnel analysis example</a></li><li><a href="#a-free-funnel-analysis-tool-for-claude">A free funnel analysis tool for Claude</a></li><li><a href="#funnel-analysis-faq">Funnel analysis FAQ</a></li></ol>
+      </nav>
+    <div class="letter__body">
+<p>I think we broke analytics. It took me 15 years to figure out why.</p>
+<p>About 15 years ago I used an email tool called Bronto. It had one view I&#39;ve been obsessed with ever since.</p>
+<p>It was a tree of nodes. Every node showed how many people reached that step, every branch they took, and the conversion rate to the next one. You could see the whole breadth of the funnel on one screen and know in five seconds where the money was leaking.</p>
+<p>Then it was gone.</p>
+<p>Every analytics tool since, Google Analytics, Mixpanel, all of them, gave me charts and tables instead. Forty dashboards, clunky as hell, and not one of them shows where people actually go.</p>
+<h2 id="what-funnel-analysis-is-supposed-to-show-you">What funnel analysis is supposed to show you</h2>
+<p>A funnel analysis answers one question: where are we losing people, and what is it costing us?</p>
+<p>You map every step from first visit to paying customer. You count how many people reach each step. Then you look at the conversion rate between each pair of steps, and the biggest drop is your leak.</p>
+<p>That&#39;s the view Bronto gave me in five seconds. Most dashboards still can&#39;t.</p>
+<p>Last Saturday one LinkedIn post sent 357 people to my site. The week before, it was 30.</p>
+<p>My dashboard loved it. Big spike, green arrow, everybody&#39;s happy.</p>
+<p>Then I asked the question that actually matters. How many of those 357 people did anything? And where did the rest go?</p>
+<p>The dashboard couldn&#39;t tell me. It could tell me which pages got views. It couldn&#39;t show me the flow: where people came in, where they went next, and where they quietly left.</p>
+<p>That flow is the most important analytics view a product person can have right now. Almost nobody has it.</p>
+<h2 id="the-landing-page-is-usually-the-third-best-fix">The landing page is usually the third-best fix</h2>
+<p>You know the meeting. Numbers are down, and somebody says it: we should redesign the landing page.</p>
+<p>It&#39;s the most visible thing, so it gets the vote. Nobody can see the rest of the funnel, so nobody can argue.</p>
+<p>So I built the view I&#39;d been missing. Traffic at the top, paying customers at the bottom, marketing and product on one screen.</p>
+<p>Here&#39;s what it showed on the demo funnel I built it with. A thousand people sign up every month. Only 375 of them ever see why the product is worth paying for. The rest are gone, and the team is arguing about buttons and colors.</p>
+<p>Then it ranks every fix by what it&#39;s worth.</p>
+<p>Number one: three onboarding emails. About $1,400 more a month in recurring revenue, and nobody touched the design.</p>
+<p>The landing page redesign everybody wanted? Third.</p>
+<p>(Those are demo numbers. Yours will be different, which is the whole point of running your own funnel analysis.)</p>
+<p>The loudest person in the room doesn&#39;t get to vote anymore. The funnel does.</p>
+<aside class="lm-card lm-card--inline" aria-label="Free Claude Skill: The Funnel Simulator">
+  <p class="lm-card__label">Free Claude Skill</p>
+  <a class="lm-card__media" href="/funnel-simulator/?utm_source=site&utm_medium=letter&utm_campaign=funnel-analysis" tabindex="-1" aria-hidden="true" data-track-event="letters_lead_magnet_click" data-track-location="inline_funnel-simulator"><img src="/assets/images/lead-magnets/funnel-simulator-cover-wide.webp" alt="" width="1200" height="800" loading="lazy" decoding="async" /></a>
+  <p class="lm-card__title">The Funnel Simulator</p>
+  <p class="lm-card__desc">Map every step from visitor to paid. Find the leak and rank every fix by revenue.</p>
+  <a class="lm-card__link" href="/funnel-simulator/?utm_source=site&utm_medium=letter&utm_campaign=funnel-analysis" data-track-event="letters_lead_magnet_click" data-track-location="inline_funnel-simulator">Get it free <span aria-hidden="true">&rarr;</span></a>
+</aside>
+
+<h2 id="why-funnel-analysis-matters-more-now">Why funnel analysis matters more now</h2>
+<p>Building got fast. You can ship a new landing page, a new onboarding flow or a new email sequence in an afternoon.</p>
+<p>So the expensive question moved. The hard part is picking which thing to build. If you can&#39;t see the flow, you guess. And most teams guess &quot;more traffic&quot; or &quot;redesign the landing page,&quot; because those are the things they can see.</p>
+<p>More traffic into a leaky funnel just means more leaking.</p>
+<p>You have to <a href="/letters/builder-loop/">aim at what you&#39;re shooting at</a>. You can&#39;t aim at a leak you can&#39;t see.</p>
+<h2 id="what-a-funnel-analysis-showed-me-about-my-own-business">What a funnel analysis showed me about my own business</h2>
+<p>When I ran it on my own business, the first thing it caught was me.</p>
+<p>A chunk of my &quot;audience&quot; was in Montreal. That&#39;s where I live. I&#39;d been testing my own site and counting myself as traffic. Embarrassing as hell.</p>
+<p>The second thing it caught was more useful. My sales weren&#39;t coming from blog traffic. They were coming from email subscribers.</p>
+<p>That changed what I work on. Less chasing views. More work on turning visitors into subscribers.</p>
+<p>This week gave me two live examples.</p>
+<p><strong>Leak one: the spike.</strong> That LinkedIn post brought in 357 visitors in a week, and almost all of them came on day one and day two. By Monday it was back to a trickle. One post can bring in more than a month of normal traffic, and it&#39;s gone in about 48 hours. If those people don&#39;t land somewhere they can subscribe, the spike is just a nice screenshot.</p>
+<p><strong>Leak two: one extra step.</strong> I sent a Black Friday email asking people to click the option that fit them. 259 people got it. 101 opened it. 4 clicked.</p>
+<p>The offer was fine. I added one step, a click to choose, and the funnel lost almost everyone between &quot;opened&quot; and &quot;did something.&quot;</p>
+<p>You don&#39;t see either of those on a page-view chart. You see them the second you draw the flow.</p>
+<aside class="letter-signup letter-signup--float" aria-label="Newsletter">
+  <div class="letter-signup__inner">
+    <p class="ds-eyebrow letter-signup__eyebrow">The ROI of Design</p>
+    <p class="letter-signup__title">Get credit for the work you <span class="letter-signup__mark">already</span> ship.</p>
+    <p class="letter-signup__body">Every Saturday: how to turn your design work into numbers execs actually fund.</p>
+    <form class="letter-signup__form" data-newsletter-form data-track-location="letters_inline" method="post" action="https://app.kit.com/forms/4969496/subscriptions" novalidate>
+      <input type="hidden" name="fields[signup_source]" value="letters_inline" data-signup-source />
+      <label class="screen-reader-text" for="nl-letters_inline">Email address</label>
+      <div class="letter-signup__field">
+        <input id="nl-letters_inline" class="letter-signup__input" name="email_address" type="email" autocomplete="email" placeholder="Enter your email address..." required />
+        <button class="letter-signup__btn" type="submit">Subscribe <span aria-hidden="true">&rarr;</span></button>
+      </div>
+      <p class="letter-signup__error" data-newsletter-error role="alert" aria-live="polite"></p>
+    </form>
+  </div>
+</aside>
+
+<h2 id="how-to-do-a-funnel-analysis-in-10-minutes">How to do a funnel analysis in 10 minutes</h2>
+<p>You don&#39;t need a tool for a first pass. Grab a notepad.</p>
+<ol>
+<li><strong>Write your steps top to bottom.</strong> Visit, sign up, activate, pay. For a newsletter: visit, subscribe, open, click, buy. Keep it to five or six steps.</li>
+<li><strong>Put a count next to each one.</strong> Last 30 days. Pull it from Google Analytics, Mixpanel, Stripe, your email tool, wherever it lives. Rough is fine.</li>
+<li><strong>Write the conversion rate between each pair.</strong> The count at one step divided by the count at the step before it.</li>
+<li><strong>Circle the biggest drop.</strong> That&#39;s your leak.</li>
+<li><strong>Do the math before you fix anything.</strong> If that one rate moved a few points, how many more people would reach &quot;pay&quot;? Multiply by what a customer is worth.</li>
+</ol>
+<p>One rule before you start: take yourself out of the numbers. Filter out your own city or your own IP. I learned that one the embarrassing way.</p>
+<h2 id="funnel-analysis-example">Funnel analysis example</h2>
+<figure class="letter-fig">
+  <div class="tk-tray"><div class="tk-stage tk-stage--funnel" role="img" aria-label="Funnel: 1,000 visitors, 100 sign up (10%), 40 activate (40%), 6 pay (15%). Activation is the leak.">
+    <div class="tk-card tk-fstep tk-rise" style="--d:0.1s;--w:320px"><div class="tk-tile tk-tile--muted"><svg class="tk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><div class="tk-pill__label">Visitors</div><div class="tk-pill__sub">Last 30 days</div></div><div class="tk-fstep__num">1,000</div></div>
+    <div class="tk-fconn tk-rise" style="--d:0.2s"><svg class="tk-lines tk-lines--static" width="2" height="36" viewBox="0 0 2 36" fill="none"><path d="M1 0V36"/><path class="tk-pulse" pathLength="1" d="M1 0V36" stroke="url(#tkfa-1)"/><defs><linearGradient id="tkfa-1" gradientUnits="userSpaceOnUse" x1="1" y1="0" x2="1" y2="36"><stop offset="0%" stop-color="#C59060" stop-opacity="0"/><stop offset="50%" stop-color="#E9B989"/><stop offset="100%" stop-color="#C59060"/></linearGradient></defs></svg><span class="tk-fconn__rate">10% sign up</span></div>
+    <div class="tk-card tk-fstep tk-rise" style="--d:0.3s;--w:290px"><div class="tk-tile tk-tile--muted"><svg class="tk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg></div><div><div class="tk-pill__label">Sign up</div><div class="tk-pill__sub">Created an account</div></div><div class="tk-fstep__num">100</div></div>
+    <div class="tk-fconn tk-rise" style="--d:0.4s"><svg class="tk-lines tk-lines--static" width="2" height="36" viewBox="0 0 2 36" fill="none"><path d="M1 0V36"/><path class="tk-pulse" pathLength="1" d="M1 0V36" stroke="url(#tkfa-2)"/><defs><linearGradient id="tkfa-2" gradientUnits="userSpaceOnUse" x1="1" y1="0" x2="1" y2="36"><stop offset="0%" stop-color="#C59060" stop-opacity="0"/><stop offset="50%" stop-color="#E9B989"/><stop offset="100%" stop-color="#C59060"/></linearGradient></defs></svg><span class="tk-fconn__rate tk-fconn__rate--leak">40% activate</span></div>
+    <div class="tk-card tk-fstep tk-rise tk-fstep--leak" style="--d:0.5s;--w:260px"><div class="tk-tile tk-tile--brown"><svg class="tk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></div><div><div class="tk-pill__label">Activate</div><div class="tk-pill__sub">Saw why it&rsquo;s worth paying for</div></div><div class="tk-fstep__num">40</div><div class="tk-tag tk-fstep__tag">THE LEAK</div></div>
+    <div class="tk-fconn tk-rise" style="--d:0.6s"><svg class="tk-lines tk-lines--static" width="2" height="36" viewBox="0 0 2 36" fill="none"><path d="M1 0V36"/><path class="tk-pulse" pathLength="1" d="M1 0V36" stroke="url(#tkfa-3)"/><defs><linearGradient id="tkfa-3" gradientUnits="userSpaceOnUse" x1="1" y1="0" x2="1" y2="36"><stop offset="0%" stop-color="#C59060" stop-opacity="0"/><stop offset="50%" stop-color="#E9B989"/><stop offset="100%" stop-color="#C59060"/></linearGradient></defs></svg><span class="tk-fconn__rate">15% pay</span></div>
+    <div class="tk-card tk-fstep tk-rise" style="--d:0.7s;--w:230px"><div class="tk-tile tk-tile--muted"><svg class="tk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg></div><div><div class="tk-pill__label">Pay</div><div class="tk-pill__sub">Paying customers</div></div><div class="tk-fstep__num">6</div></div>
+  </div></div>
+  <figcaption>Funnel analysis example with illustrative numbers. Moving activation from 40% to 60% gets you 9 customers without one extra visitor.</figcaption>
+</figure>
+
+<p>Here&#39;s an example with made-up numbers:</p>
+<ul>
+<li>1,000 visitors a month</li>
+<li>10% sign up: 100 people</li>
+<li>40% of those activate: 40 people</li>
+<li>15% of those pay: 6 customers</li>
+</ul>
+<p>Double your traffic and you get 12 customers. That&#39;s usually expensive.</p>
+<p>Or move activation from 40% to 60%, and you get 9 customers without buying a single extra visitor.</p>
+<p>Now you know which fix deserves the next week. And you can say it in one sentence to anyone who asks why you&#39;re working on onboarding instead of ads. If you want the dollar version, I walk through <a href="/letters/roi-of-design/">the math for one feature</a> here. And if you need to bring this into a planning meeting, these are the <a href="/letters/ux-metrics/">UX metrics that make it into the exec deck</a>.</p>
+<h2 id="a-free-funnel-analysis-tool-for-claude">A free funnel analysis tool for Claude</h2>
+<p>I turned the whole thing into a free Claude skill. It&#39;s called the Funnel Simulator.</p>
+<ul>
+<li><strong>It maps your entire funnel as nodes.</strong> Marketing pages, landing pages, email drip campaigns and onboarding inside the product, all on one screen.</li>
+<li><strong>It pulls your real numbers.</strong> Connect Google Analytics, Mixpanel or Stripe, or type in what you know and skip what you don&#39;t.</li>
+<li><strong>It ranks every fix by what it&#39;s worth.</strong> The insights tab suggests changes for your funnel, and you can apply one to see what it would do before anyone builds anything.</li>
+<li><strong>It shows the business at the bottom.</strong> Visitors, sign-ups, activations, LTV to CAC, and what your customers are actually worth.</li>
+</ul>
+<p>It&#39;s the Bronto view I&#39;ve been missing for 15 years, built for your funnel. Bring it to your next planning meeting and watch the landing page debate end.</p>
+<p><strong><a href="/funnel-simulator/?utm_source=site&amp;utm_medium=letter&amp;utm_campaign=funnel-analysis">Get the free Funnel Simulator →</a></strong></p>
+<p>Run it before you buy one more ad, write one more post or redesign one more page. Find the leak first. Then aim.</p>
+<h2 id="funnel-analysis-faq">Funnel analysis FAQ</h2>
+<div class="letter-faq">
+<details class="letter-faq__item" name="letter-faq" id="what-is-funnel-analysis" open><summary class="letter-faq__q"><span>What is funnel analysis?</span><svg class="letter-faq__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="letter-faq__a"><p>Funnel analysis is mapping every step a person takes from first visit to paying customer, counting how many people reach each step, and measuring the conversion rate between steps. The step with the biggest drop is where you&#39;re losing the most people and money.</p></div></details>
+<details class="letter-faq__item" name="letter-faq" id="how-do-you-calculate-funnel-conversion-rate"><summary class="letter-faq__q"><span>How do you calculate funnel conversion rate?</span><svg class="letter-faq__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="letter-faq__a"><p>Divide the number of people who reached a step by the number who reached the step before it. 40 people activated out of 100 who signed up is a 40% conversion rate for that step. Your overall conversion rate is paying customers divided by visitors.</p></div></details>
+<details class="letter-faq__item" name="letter-faq" id="what-steps-should-a-funnel-analysis-include"><summary class="letter-faq__q"><span>What steps should a funnel analysis include?</span><svg class="letter-faq__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="letter-faq__a"><p>Five or six is plenty. For a SaaS product: visit, sign up, activate, pay, and stay. For a newsletter or creator business: visit, subscribe, open, click, buy. More steps than that and the leak gets harder to see.</p></div></details>
+<details class="letter-faq__item" name="letter-faq" id="should-i-fix-my-funnel-or-buy-more-traffic"><summary class="letter-faq__q"><span>Should I fix my funnel or buy more traffic?</span><svg class="letter-faq__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="letter-faq__a"><p>Find the biggest leak first. More traffic into a leaky funnel just means more leaking. In the example above, doubling traffic gets you 6 more customers, while fixing activation gets you 3 more without paying for a single extra visitor.</p></div></details>
+<details class="letter-faq__item" name="letter-faq" id="what-tools-can-i-use-for-funnel-analysis"><summary class="letter-faq__q"><span>What tools can I use for funnel analysis?</span><svg class="letter-faq__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="letter-faq__a"><p>Google Analytics, Mixpanel, Stripe and your email tool each hold part of the numbers. The hard part is seeing them in one place. The free Funnel Simulator is a Claude skill that pulls them into one view and ranks every fix by revenue.</p></div></details>
+<details class="letter-faq__item" name="letter-faq" id="how-often-should-i-run-a-funnel-analysis"><summary class="letter-faq__q"><span>How often should I run a funnel analysis?</span><svg class="letter-faq__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="letter-faq__a"><p>Once a month, and any time someone proposes a redesign or more ad spend. It takes 10 minutes on paper and it settles the argument before the work starts.</p></div></details>
+</div>
+<aside class="letter-cta" aria-label="Get the free Funnel Simulator">
+  <div class="letter-cta__text">
+  <p class="ds-eyebrow letter-cta__eyebrow">Free Claude Skill</p>
+  <p class="letter-cta__title">Find the leak.<br />Then aim.</p>
+  <p class="letter-cta__body">The Funnel Simulator. Map every step from visitor to paid on one screen, pull in your real numbers, and rank every fix by what it's worth.</p>
+  <a class="letter-cta__btn" href="/funnel-simulator/?utm_source=site&utm_medium=letter&utm_campaign=funnel-analysis" data-track-event="letters_cta_click" data-track-location="funnel-simulator">Get the free Funnel Simulator &rarr;</a>
+  </div>
+</aside>
+
+    </div>
+    <footer class="letter__author">
+      <img class="letter__avatar letter__avatar--lg" src="/assets/images/tyler-white-avatar-v2.jpg" alt="" width="64" height="64" loading="lazy" />
+      <div>
+        <p class="letter__author-name">Tyler White</p>
+        <p class="letter__author-bio">Director of Product Design. 16 years in B2B SaaS, writing about how design decisions turn into revenue, retention and the seat at the table. Creator of Builder Kickoff™.</p>
+      </div>
+    </footer>
+  </article>
+  <div class="letter__side"><aside class="lm-card lm-card--sidebar" aria-label="Free Claude Skill: The Funnel Simulator">
+  <p class="lm-card__label">Free Claude Skill</p>
+  <a class="lm-card__media" href="/funnel-simulator/?utm_source=site&utm_medium=letter&utm_campaign=funnel-analysis" tabindex="-1" aria-hidden="true" data-track-event="letters_lead_magnet_click" data-track-location="sidebar_funnel-simulator"><img src="/assets/images/lead-magnets/funnel-simulator-cover-wide.webp" alt="" width="1200" height="800" loading="lazy" decoding="async" /></a>
+  <p class="lm-card__title">The Funnel Simulator</p>
+  <p class="lm-card__desc">Map every step from visitor to paid. Find the leak and rank every fix by revenue.</p>
+  <a class="lm-card__link" href="/funnel-simulator/?utm_source=site&utm_medium=letter&utm_campaign=funnel-analysis" data-track-event="letters_lead_magnet_click" data-track-location="sidebar_funnel-simulator">Get it free <span aria-hidden="true">&rarr;</span></a>
+</aside></div>
+  </div>
+  <section class="letters-related" aria-labelledby="related-heading">
+        <h2 id="related-heading" class="letters-label">Keep reading</h2>
+        <ul class="letters-list"><li class="letters-list__item" data-topic="case-studies">
+  <a class="letters-list__link" href="/letters/roi-of-design/">
+    <span class="letters-list__text">
+      <span class="letters-list__title">The ROI of design: how to calculate it for one feature, not the whole industry</span>
+      <span class="letters-list__sub">Every article on design ROI quotes the same industry stats. Your CFO doesn't care about 300 other companies. Here's the math for the thing you actually shipped.</span>
+      <span class="letters-list__meta"><time datetime="2026-10-26">Oct 26, 2026</time> · Case Studies</span>
+    </span>
+    <picture><source srcset="/assets/images/letters/roi-of-design-v2-800.webp 800w, /assets/images/letters/roi-of-design-v2.webp 1536w" sizes="320px" type="image/webp" /><img src="/assets/images/letters/roi-of-design-v2.jpg" class="letters-list__thumb" alt="" loading="lazy" decoding="async" width="320" height="200" /></picture>
+  </a>
+</li><li class="letters-list__item" data-topic="case-studies">
+  <a class="letters-list__link" href="/letters/design-rationale/">
+    <span class="letters-list__text">
+      <span class="letters-list__title">Design rationale: how to explain design decisions without defending them</span>
+      <span class="letters-list__sub">Engineers don't justify their linter in a design review. Some design calls deserve the same treatment. The rest need one clear line, not a slide deck.</span>
+      <span class="letters-list__meta"><time datetime="2026-09-16">Sep 16, 2026</time> · Case Studies</span>
+    </span>
+    <picture><source srcset="/assets/images/letters/design-rationale-v2-800.webp 800w, /assets/images/letters/design-rationale-v2.webp 1536w" sizes="320px" type="image/webp" /><img src="/assets/images/letters/design-rationale-v2.jpg" class="letters-list__thumb" alt="" loading="lazy" decoding="async" width="320" height="200" /></picture>
+  </a>
+</li><li class="letters-list__item" data-topic="case-studies">
+  <a class="letters-list__link" href="/letters/ux-case-study-examples/">
+    <span class="letters-list__text">
+      <span class="letters-list__title">UX case study examples that prove what the work was worth</span>
+      <span class="letters-list__sub">Most case studies describe what got built. The ones that land show what changed because of it. Here's what separates them, with before-and-after examples.</span>
+      <span class="letters-list__meta"><time datetime="2026-08-26">Aug 26, 2026</time> · Case Studies</span>
+    </span>
+    <picture><source srcset="/assets/images/letters/ux-case-study-examples-v2-800.webp 800w, /assets/images/letters/ux-case-study-examples-v2.webp 1536w" sizes="320px" type="image/webp" /><img src="/assets/images/letters/ux-case-study-examples-v2.jpg" class="letters-list__thumb" alt="" loading="lazy" decoding="async" width="320" height="200" /></picture>
+  </a>
+</li></ul>
+      </section>
+</main>
+<script>
+(function () {
+  var btn = document.querySelector("[data-share-url]");
+  if (!btn) return;
+  btn.addEventListener("click", async function () {
+    var url = btn.getAttribute("data-share-url");
+    try {
+      if (navigator.share) { await navigator.share({ title: document.title, url: url }); return; }
+      await navigator.clipboard.writeText(url);
+      btn.textContent = "Link copied";
+      setTimeout(function () { btn.textContent = "Share"; }, 2000);
+    } catch (_) {}
+  });
+})();
+</script>
+<script src="/assets/js/letter-figures.js?v=d73a4a52" defer></script>
+<script src="/assets/js/letter-faq.js?v=22e4ceb3" defer></script>
+<!-- partial:footer hide="portfolio" -->
+<footer class="site-footer" role="contentinfo">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <img class="site-footer__wordmark" src="/wp-content/uploads/2025/12/logo-mrtylerwhite-1.svg" width="69" height="20" alt="Mr. Tyler White" />
+      <p class="site-footer__tagline">Product design, growth systems, and prototypes that help teams make better decisions.</p>
+    </div>
+    <nav class="site-footer__col" aria-label="Explore">
+      <span class="site-footer__col-heading">Explore</span>
+      <a href="/about/">About Me</a>
+      <a href="/newsletter/">Newsletter</a>
+      <a href="/letters/">Letters</a>
+      <a href="https://www.designtablepodcast.com/" target="_blank" rel="noopener noreferrer">Podcast</a>
+      <a href="/builder-kickoff/">Builder Kickoff™</a>
+    </nav>
+    <nav class="site-footer__col" aria-label="Resources">
+      <span class="site-footer__col-heading">Resources</span>
+      <a href="/resume/">Resume</a>
+      <a href="https://www.linkedin.com/in/mrtylerwhite/" target="_blank" rel="noopener noreferrer">Let&#8217;s Connect</a>
+      <a href="https://www.designtablepodcast.com/" target="_blank" rel="noopener noreferrer">The Design Table</a>
+      <a href="/funnel-simulator/">The Funnel Simulator</a>
+      <a href="/roi-case-study-template/">The 15 Minute Case Study</a>
+    </nav>
+    <div class="site-footer__cta-block">
+      <span class="site-footer__col-heading">Free Strategy Call</span>
+      <p class="site-footer__cta-copy">Want help turning messy product, growth, or design problems into a clearer plan? Book a 30-minute call and we&#8217;ll figure out where the biggest leverage is.</p>
+      <a href="https://cal.com/mrtylerwhite/30min" class="site-footer__cta-btn" target="_blank" rel="noopener noreferrer">Book a free strategy call</a>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <p class="site-footer__copy">&#169; 2026 Tyler White. Made with taste, caffeine, and a suspicious number of prototypes.</p>
+    <nav class="site-footer__legal" aria-label="Legal">
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/privacy-policy/#cookies" data-cookie-settings>Cookie settings</a>
+    </nav>
+  </div>
+</footer>
+<!-- /partial:footer -->
+</div>
+<script src="/assets/js/mobile-menu-a11y.js?v=2b161847" defer></script>
+<script src="/assets/js/newsletter-form.js?v=e16432c0" defer></script>
+<script src="/assets/js/gtm-defer.js?v=ca2c75ba" defer></script>
+<script src="/assets/js/analytics.js?v=81f4ebf6" defer></script>
+<script src="/assets/js/consent.js?v=6a4de25c" defer></script>
+</body>
+</html>
