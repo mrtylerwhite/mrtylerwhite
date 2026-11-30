@@ -4852,8 +4852,8 @@ img.letters-feature__art {
 
 /* Funnel Simulator card media: live node map (funnelNodesMedia in build-letters.mjs), light mode */
 .lm-card__media--funnel-nodes .fn-map { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; font-family: Inter, var(--ds-font-body); }
-.fn-bg { fill: #FCF7F4; }
-.fn-gridDot { fill: rgba(9, 9, 11, 0.09); }
+.fn-bg { fill: #ECE0D2; } /* same beige panel as the other lead magnet covers */
+.fn-gridDot { fill: rgba(9, 9, 11, 0.07); }
 .fn-card { fill: #fff; stroke: rgba(9, 9, 11, 0.12); stroke-width: 1.5; filter: drop-shadow(0 10px 14px rgba(60, 40, 20, 0.12)); }
 .fn-node--leak .fn-card { stroke: #C59060; stroke-width: 2.5; }
 .fn-halo { fill: none; stroke: rgba(197, 144, 96, 0.35); stroke-width: 8; }

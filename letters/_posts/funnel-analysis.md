@@ -108,6 +108,26 @@ You don't need a tool for a first pass. Grab a notepad.
 4. **Circle the biggest drop.** That's your leak.
 5. **Do the math before you fix anything.** If that one rate moved a few points, how many more people would reach "pay"? Multiply by what a customer is worth.
 
+If your numbers live in Mixpanel, you don't have to click through reports for step 2. Paste this into Claude with the Mixpanel connector, or into Mixpanel's own AI, and swap the brackets for your event names.
+
+```markdown funnel-prompt.md
+Pull my funnel for the last 30 days, unique users.
+
+Steps, in order:
+1. Visit: [e.g. Page Viewed on the landing page]
+2. Sign up: [e.g. Sign Up Completed]
+3. Activate: [the first action that shows they get it]
+4. Pay: [e.g. Subscription Started]
+
+For each step, show how many people reached it and the
+conversion rate from the step before.
+
+Exclude internal traffic: [my city, IP or email domain].
+
+Then tell me which step has the biggest drop, and how many
+more people would reach "Pay" if that one rate went up 5 points.
+```
+
 One rule before you start: take yourself out of the numbers. Filter out your own city or your own IP. I learned that one the embarrassing way.
 
 ## Funnel analysis example
