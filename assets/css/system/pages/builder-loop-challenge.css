@@ -1,0 +1,452 @@
+/*
+  Builder Loop Challenge (route: /builder-loop-challenge/)
+  Scope: body.builder-loop-challenge. The page also carries body.prototype-ready, so every
+  Builder Kickoff component (pr-bar, pr-hero, pr-logos, pr-tldr, pr-two-col, pr-component-card,
+  pr-ticket, pr-cred, pr-faq, pr-final) comes from prototype-ready.css unchanged.
+  This file only adds the sections Builder Kickoff has no equivalent for, plus small modifiers.
+  Colours are existing tokens only. Background mapping used by the spec:
+    sand       = --ds-color-surface-raised (Builder Kickoff's raised sections)
+    dark brown = --ds-dusk-dark-bg (warm charcoal with the brand brown in it)
+    copper     = --ds-color-gold-deep on light, --ds-color-gold on dark
+*/
+
+body.builder-loop-challenge .screen-reader-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Jump targets clear the sticky bar */
+body.builder-loop-challenge [id] {
+  scroll-margin-top: 4.5rem;
+}
+
+/* Shared: eyebrow + heading spacing inside sections without pr-section-header */
+body.builder-loop-challenge .blc-intro .ds-eyebrow {
+  margin-bottom: var(--ds-gap-eyebrow);
+}
+
+body.builder-loop-challenge .blc-intro h2 {
+  margin-bottom: 1.5rem !important;
+  text-wrap: balance;
+}
+
+/* Eyebrows on light sections: the small-label brown token (AA on off-white and sand).
+   The site default is the lighter gold, which is under 3:1 on light backgrounds. */
+body.builder-loop-challenge #page-container :is(.blc-fix, .blc-schedule, .blc-get, .pr-cred, .blc-signoff, .pr-faq) .ds-eyebrow {
+  color: var(--ds-color-gold-ink) !important;
+}
+
+body.builder-loop-challenge .blc-cta-row {
+  margin-top: 2rem;
+}
+
+/* ── 1. Urgency bar ─────────────────────────────────────────────── */
+body.builder-loop-challenge .blc-urgency {
+  background: var(--ds-color-dark-2);
+  color: var(--ds-color-on-dark);
+  padding: 0.5rem 0;
+  text-align: center;
+  position: relative;
+  z-index: 101;
+}
+
+body.builder-loop-challenge .blc-urgency__text {
+  width: 92%;
+  margin: 0 auto;
+  font-family: var(--ds-font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ── 3. Hero: homepage photo + dark wash behind the Builder Kickoff hero ── */
+body.builder-loop-challenge .blc-hero .pr-hero__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+body.builder-loop-challenge .blc-hero .pr-hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(6, 5, 4, 0.82) 0%,
+    rgba(6, 5, 4, 0.68) 55%,
+    rgba(6, 5, 4, 0.5) 100%
+  );
+}
+
+body.builder-loop-challenge .blc-hero .pr-hero__sub {
+  color: var(--ds-color-on-dark);
+  opacity: 0.85;
+}
+
+body.builder-loop-challenge .blc-hero .pr-hero__meta {
+  color: var(--ds-color-on-dark);
+}
+
+@media screen and (max-width: 767px) {
+  body.builder-loop-challenge .blc-hero .pr-hero__media img {
+    object-position: 78% center;
+  }
+  body.builder-loop-challenge .blc-hero .pr-hero__media::after {
+    background: linear-gradient(
+      180deg,
+      rgba(6, 5, 4, 0.88) 0%,
+      rgba(6, 5, 4, 0.78) 50%,
+      rgba(6, 5, 4, 0.7) 100%
+    );
+  }
+}
+
+/* ── 5. Problem: Builder Kickoff's dark "short version" layout ───── */
+body.builder-loop-challenge .blc-problem .pr-tldr__item strong {
+  display: inline;
+  font-size: inherit;
+  margin: 0;
+}
+
+body.builder-loop-challenge .blc-problem .pr-tldr__item {
+  color: var(--ds-color-on-dark-muted);
+}
+
+body.builder-loop-challenge .blc-problem .pr-tldr__list {
+  margin-bottom: 2rem;
+}
+
+body.builder-loop-challenge .blc-problem__close {
+  font-size: var(--ds-size-body-lg);
+  line-height: var(--ds-leading-body);
+  color: var(--ds-color-on-dark);
+  max-width: 46ch;
+}
+
+/* ── 6. The fix: two-column layout on sand ──────────────────────── */
+body.builder-loop-challenge .blc-contrast {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.builder-loop-challenge .blc-contrast li {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--ds-color-border);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ds-color-text);
+}
+
+body.builder-loop-challenge .blc-contrast li:last-child {
+  border-bottom: 1px solid var(--ds-color-border);
+}
+
+body.builder-loop-challenge .blc-contrast strong {
+  color: var(--ds-color-text-strong);
+  font-weight: 600;
+}
+
+/* ── 8. Schedule ────────────────────────────────────────────────── */
+body.builder-loop-challenge .blc-schedule .pr-section-header .pr-body {
+  margin-top: 1rem;
+}
+
+body.builder-loop-challenge .blc-weeks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.builder-loop-challenge .blc-week {
+  padding: 1.75rem 2rem;
+}
+
+body.builder-loop-challenge .blc-week__label {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  color: var(--ds-color-gold-ink);
+}
+
+/* ── 9. What you get: stroke icons in copper, no tinted boxes ────── */
+body.builder-loop-challenge .blc-get__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.5rem 2rem;
+}
+
+body.builder-loop-challenge .blc-get__icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+  color: var(--ds-color-gold-deep);
+  margin-bottom: 1rem;
+}
+
+body.builder-loop-challenge .blc-get__title {
+  font-size: 1.125rem !important;
+  line-height: 1.25 !important;
+  margin: 0 0 0.5rem !important;
+  color: var(--ds-color-text-strong);
+}
+
+body.builder-loop-challenge .blc-get__body {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--ds-color-text);
+  margin: 0;
+}
+
+/* ── 10. Testimonials (hidden until challengeConfig.showTestimonials) ── */
+body.builder-loop-challenge .blc-quotes[hidden] {
+  display: none;
+}
+
+body.builder-loop-challenge .blc-quotes__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+body.builder-loop-challenge .blc-quote {
+  margin: 0;
+  padding: 1.75rem;
+  background: var(--ds-color-surface);
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-lg);
+}
+
+body.builder-loop-challenge .blc-quote blockquote {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ds-color-text-strong);
+}
+
+body.builder-loop-challenge .blc-quote figcaption {
+  font-family: var(--ds-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ds-color-muted);
+}
+
+/* ── 11. Why a challenge: short text on dark brown ──────────────── */
+body.builder-loop-challenge .blc-why {
+  background: var(--ds-dusk-dark-bg);
+}
+
+body.builder-loop-challenge .blc-why .pr-body {
+  color: var(--ds-color-on-dark-muted);
+  font-size: var(--ds-size-body-lg);
+}
+
+body.builder-loop-challenge .blc-why .ds-eyebrow {
+  margin-bottom: var(--ds-gap-eyebrow);
+}
+
+body.builder-loop-challenge .blc-why h2 {
+  margin-bottom: 1.5rem !important;
+  text-wrap: balance;
+}
+
+/* ── 12. Fit check ──────────────────────────────────────────────── */
+body.builder-loop-challenge .blc-fit__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+body.builder-loop-challenge .blc-fit__col {
+  padding: 2rem;
+  background: var(--ds-color-surface);
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-lg);
+}
+
+body.builder-loop-challenge .blc-fit__title {
+  font-size: 1.25rem !important;
+  line-height: 1.2 !important;
+  margin: 0 0 1.25rem !important;
+}
+
+body.builder-loop-challenge .blc-fit__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+body.builder-loop-challenge .blc-fit__list li {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ds-color-text);
+}
+
+body.builder-loop-challenge .blc-fit__list svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 0.2em;
+  color: var(--ds-color-gold-deep);
+}
+
+body.builder-loop-challenge .blc-fit__col--no .blc-fit__list svg {
+  color: var(--ds-color-muted);
+}
+
+/* ── 13. Pricing: Builder Kickoff ticket on sand ────────────────── */
+body.builder-loop-challenge .blc-pricing {
+  background: var(--ds-color-surface-raised);
+}
+
+body.builder-loop-challenge .blc-pricing .pr-ticket__purchase-price {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 0.4em;
+  text-align: right;
+}
+
+body.builder-loop-challenge .blc-pricing .pr-ticket__purchase-price s {
+  font-size: 0.5em;
+  font-weight: 500;
+  text-decoration-thickness: 1px;
+  color: var(--ds-color-muted);
+}
+
+body.builder-loop-challenge .blc-pricing .pr-ticket__includes-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.builder-loop-challenge .blc-pricing .pr-ticket__include-check svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+body.builder-loop-challenge .blc-guarantee {
+  margin-top: 1rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-surface-raised);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ds-color-text);
+}
+
+body.builder-loop-challenge .blc-guarantee strong {
+  color: var(--ds-color-text-strong);
+}
+
+/* ── 14. Host bio ───────────────────────────────────────────────── */
+body.builder-loop-challenge .pr-cred .pr-body strong {
+  color: var(--ds-color-text-strong);
+}
+
+/* ── 15. Sign-off ───────────────────────────────────────────────── */
+body.builder-loop-challenge .blc-signoff {
+  background: var(--ds-color-surface-raised);
+}
+
+body.builder-loop-challenge .blc-signoff .ds-eyebrow {
+  margin-bottom: var(--ds-gap-eyebrow);
+}
+
+body.builder-loop-challenge .blc-signoff__lead {
+  font-size: var(--ds-size-body-lg);
+  color: var(--ds-color-text-strong);
+  font-weight: 600;
+}
+
+body.builder-loop-challenge .blc-signoff__name {
+  font-family: var(--ds-font-display);
+  font-weight: var(--ds-font-weight-heading, 700);
+  font-size: 2.5rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--ds-color-text-strong);
+  margin: 1.5rem 0 0;
+}
+
+/* ── 17. Not ready yet: lead form on dark ───────────────────────── */
+body.builder-loop-challenge .blc-lead .pr-final__sub {
+  color: var(--ds-color-on-dark-muted);
+}
+
+body.builder-loop-challenge .blc-lead .rcst-form {
+  margin-top: 0.5rem;
+  text-align: left;
+}
+
+body.builder-loop-challenge .blc-lead .rcst-form__window {
+  background-color: var(--ds-color-surface);
+}
+
+body.builder-loop-challenge .blc-lead .rcst-form__note {
+  color: var(--ds-color-muted);
+}
+
+/* Lead form exit fade before the thank-you redirect (same as the lead magnet pages) */
+@media (prefers-reduced-motion: no-preference) {
+  body.builder-loop-challenge.rcst-page--exit {
+    opacity: 0;
+    transition: opacity 320ms ease;
+  }
+}
+
+/* ── Responsive ─────────────────────────────────────────────────── */
+@media screen and (max-width: 980px) {
+  body.builder-loop-challenge .blc-get__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.builder-loop-challenge .blc-quotes__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  body.builder-loop-challenge .blc-fit__grid {
+    grid-template-columns: 1fr;
+  }
+  body.builder-loop-challenge .blc-week,
+  body.builder-loop-challenge .blc-fit__col {
+    padding: 1.5rem;
+  }
+  body.builder-loop-challenge .blc-pricing .pr-ticket__purchase-price {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  body.builder-loop-challenge .blc-get__grid {
+    grid-template-columns: 1fr;
+  }
+  body.builder-loop-challenge .blc-urgency__text {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+}
