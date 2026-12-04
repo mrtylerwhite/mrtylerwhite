@@ -17,7 +17,7 @@
  *   KIT_BUILDER_LOOP_SEQUENCE_ID (default 2989457)
  */
 
-const { checkBot, validEmail, logBlocked } = require("../_lib/bot-guard");
+const { checkBot, validEmail, emailProblem, logBlocked } = require("../_lib/bot-guard");
 const { attributionFields } = require("../_lib/attribution");
 
 const KIT_API_BASE = "https://api.kit.com/v4";
@@ -143,6 +143,9 @@ module.exports = async function handler(req, res) {
     if (guard.silent) return res.status(200).json({ success: true });
     return res.status(guard.status).json({ success: false, error: guard.error });
   }
+
+  const emailIssue = await emailProblem(email);
+  if (emailIssue) return res.status(400).json({ success: false, error: emailIssue });
 
   const apiKey = process.env.KIT_API_KEY;
   const tagId = process.env.KIT_BUILDER_LOOP_TAG_ID || "26500213";
