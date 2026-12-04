@@ -270,7 +270,8 @@ const CTAS = {
 
 // ── Reader offers (front matter `readerOffer`) ────────────────────────────
 // What newsletter readers see in place of the free lead magnet: one featured
-// paid product per letter. `card` feeds the sidebar/inline card, `cta` the end
+// paid product per letter, always at full price (the subscriber code only goes out
+// as a thank-you in the last Foundation email). `card` feeds the sidebar/inline card, `cta` the end
 // block (same shape as CTAS). Clicks fire letters_reader_offer_click.
 const HIREABLE_COURSE_URL = "https://www.designtablepodcast.com/products/become-a-modern-in-demand-product-designer";
 const READER_OFFERS = {
@@ -289,18 +290,18 @@ const READER_OFFERS = {
   },
   "hireable-course": {
     card: {
-      label: "Reader price · $99",
+      label: "Course · $129",
       title: "Become a Hireable Product Designer",
-      description: "Thanks for reading. Code DESIGNTABLE30 takes the course Nick and I built from $129 to $99.",
+      description: "The course Nick and I built. Prototype in code, then present the work so you get the job.",
       href: `${HIREABLE_COURSE_URL}?utm_source=mrtylerwhite&utm_medium=letter&utm_campaign=reader-offer`,
       link: "Get the course",
     },
     cta: {
-      eyebrow: "Reader price · $99",
+      eyebrow: "Become a Hireable Product Designer · $129",
       title: "Ship it as a link.\nGet hired.",
-      body: "Thanks for reading every Saturday. Code DESIGNTABLE30 takes Become a Hireable Product Designer from $129 to $99. It's the course Nick and I built: prototype in code, then present the work so you get the job.",
+      body: "The course Nick and I built for designers who need the job. Prototype in code so your work ships as a link, then present it so you get hired.",
       href: `${HIREABLE_COURSE_URL}?utm_source=mrtylerwhite&utm_medium=letter&utm_campaign=reader-offer`,
-      label: "Get the course for $99",
+      label: "See the course",
     },
   },
 };
