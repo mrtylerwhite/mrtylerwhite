@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Builder Loop Challenge for Product Designers | Tyler White</title>
+  <!-- [6] below: edit by hand in these three description tags when the weeks are set (crawlers don't run JS). -->
+  <meta name="description" content="A live [6]-week challenge for product designers and product leads. Run the full loop on one real feature: kickoff, build, launch, measure. Walk out with the receipts." />
+  <link rel="canonical" href="https://www.mrtylerwhite.com/builder-loop-challenge/" />
+  <meta property="og:title" content="Builder Loop Challenge for Product Designers" />
+  <meta property="og:description" content="A live [6]-week challenge for product designers and product leads. Run the full loop on one real feature: kickoff, build, launch, measure. Walk out with the receipts." />
+  <!-- OG image placeholder: the file doesn't exist yet. Add a 1200x630 JPG at /assets/images/builder-loop/og.jpg -->
+  <meta property="og:image" content="https://www.mrtylerwhite.com/assets/images/builder-loop/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.mrtylerwhite.com/builder-loop-challenge/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@mrtylerwhite" />
+  <meta name="twitter:title" content="Builder Loop Challenge for Product Designers" />
+  <meta name="twitter:description" content="A live [6]-week challenge for product designers and product leads. Run the full loop on one real feature: kickoff, build, launch, measure. Walk out with the receipts." />
+  <meta name="twitter:image" content="https://www.mrtylerwhite.com/assets/images/builder-loop/og.jpg" />
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="msapplication-TileImage" content="/icon-192.png" />
+
+  <!-- Font preload -->
+  <link rel="preload" href="/assets/fonts/instrument-serif/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin />
+
+  <!-- Design system bundle -->
+<link rel="preconnect" href="https://use.typekit.net" crossorigin />
+<link rel="preconnect" href="https://p.typekit.net" crossorigin />
+<link rel="preload" as="style" href="https://use.typekit.net/fks5kmr.css" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" />
+<noscript><link rel="stylesheet" href="https://use.typekit.net/fks5kmr.css" /></noscript>
+<link rel="stylesheet" href="/assets/css/dist/critical.css?v=bb2cecba" />
+  <link rel="stylesheet" href="/assets/css/system/scroll-reveal.css?v=db262e9d" />
+
+  <!-- Page styles: Builder Kickoff components, the shared lead form, then this page's additions -->
+  <link rel="stylesheet" href="/assets/css/system/tokens.css?v=a09a7b05" />
+  <link rel="stylesheet" href="/assets/css/system/pages/prototype-ready.css?v=c0ece4b1" />
+  <link rel="stylesheet" href="/assets/css/system/pages/roi-case-study-template.css?v=cee49670" />
+  <link rel="stylesheet" href="/assets/css/system/pages/builder-loop-challenge.css?v=8442d358" />
+  <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=2a5d33c5" />
+  <link rel="preload" as="image" href="/wp-content/uploads/2026/07/home-hero.webp" type="image/webp" />
+<!-- partial:head -->
+<style id="page-transitions">
+/* Page transitions (details.so port). Inline on purpose: Chrome decides whether
+   to run a cross-page transition as the new page first renders, and an opt-in
+   inside an external stylesheet is sometimes not applied yet, so the transition
+   was skipped at random. Text entrance (.ds-enter) lives in page-transitions.css. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+/* Nav stays in place while the page crossfades. Named on the glass pill, and the
+   group re-applies the glass blur, which a snapshot can't capture. */
+#main-header .et_menu_container,
+.fck-site-header .fck-nav {
+  view-transition-name: site-header;
+}
+::view-transition-group(site-header) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border-radius: 10px;
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  backdrop-filter: blur(20px) saturate(1.8);
+}
+</style>
+<script src="/assets/js/attribution.js?v=5a7e1710" defer></script>
+<!-- /partial:head -->
+</head>
+<body class="page-id-prototype-ready prototype-ready builder-loop-challenge">
+
+  <!-- 1. Urgency bar (values from challenge-config.js) -->
+  <div class="blc-urgency">
+    <p class="blc-urgency__text">Founding cohort · Doors close <span data-blc="doorsCloseDate">[DOORS CLOSE DATE]</span> · <span data-blc="seats">[X]</span> seats</p>
+  </div>
+
+  <!-- 2. Nav (Builder Kickoff top bar). Not in the main site nav yet. -->
+  <div class="pr-bar pr-bar--on-dark" role="banner">
+    <div class="pr-bar__inner">
+      <a href="/" class="pr-bar__wordmark" aria-label="Back to mrtylerwhite.com">
+        <img src="/wp-content/uploads/2025/12/logo-mrtylerwhite-1.svg" width="69" height="20" alt="Mr. Tyler White" />
+      </a>
+      <a href="#pricing" class="pr-bar__cta">Join the founding cohort</a>
+    </div>
+  </div>
+
+  <main id="page-container" class="pr-main">
+
+    <!-- 3. Hero (photo hero, dark wash) + 4. press logo strip -->
+    <section class="pr-hero blc-hero" aria-labelledby="hero-heading" data-nav-theme="dark">
+      <div class="pr-hero__media" aria-hidden="true">
+        <img src="/wp-content/uploads/2026/07/home-hero.webp" srcset="/wp-content/uploads/2026/07/home-hero-1200.webp 1200w, /wp-content/uploads/2026/07/home-hero.webp 2400w" sizes="100vw" alt="" width="2400" height="1350" fetchpriority="high" decoding="async" />
+      </div>
+      <div class="pr-container">
+        <div class="pr-hero__copy ds-reveal">
+          <p class="ds-eyebrow">The Builder Loop · Live challenge</p>
+          <h1 id="hero-heading" class="pr-hero__title">Ship it. Then prove it worked.</h1>
+          <p class="pr-hero__sub">A <span data-blc="weeks">[6]</span>-week live challenge for product designers and product leads. Run the full loop on one real feature: kickoff, build, launch, measure. Walk out with the receipts.</p>
+          <a href="#pricing" class="ds-btn-primary pr-hero__cta">Join the founding cohort</a>
+          <p class="pr-hero__meta">14-day money-back guarantee</p>
+        </div>
+      </div>
+
+      <div class="pr-logos" aria-label="Featured in">
+        <div class="pr-logos__track">
+          <div class="pr-logos__slide">
+            <img class="pr-logos__item" src="/assets/newsletter/logos/6a9c97f0a1298a0a2651852e.svg" width="132" height="27" alt="Financial Post" loading="lazy" decoding="async">
+            <img class="pr-logos__item" src="/assets/newsletter/logos/e6c9dd7b5d3967efe4826bb9.svg" width="156" height="23" alt="ABC News" loading="lazy" decoding="async">
+            <img class="pr-logos__item" src="/assets/newsletter/logos/bd181a86bd9aa1ec456f9005.svg" width="83" height="23" alt="Forbes" loading="lazy" decoding="async">
+            <img class="pr-logos__item" src="/assets/newsletter/logos/81453b553fcd4cec3fadee07.svg" width="165" height="23" alt="VentureBeat" loading="lazy" decoding="async">
+            <img class="pr-logos__item" src="/assets/newsletter/logos/c7f7933e7d90899ad64c34f6.svg" width="78" height="23" alt="Crunchbase" loading="lazy" decoding="async">
+            <img class="pr-logos__item" src="/assets/newsletter/logos/69a53cf8afdb860d93424a01.svg" width="88" height="23" alt="Bloomberg" loading="lazy" decoding="async">
+            <img class="pr-logos__item" src="/assets/newsletter/logos/2f0b54251c73ec71e02e3cc0.svg" width="164" height="23" alt="CBS News" loading="lazy" decoding="async">
+            <img class="pr-logos__item" src="/assets/newsletter/logos/d3b0e78a3502138579dff374.svg" width="182" height="23" alt="TechCrunch" loading="lazy" decoding="async">
+            <img class="pr-logos__item" src="/assets/newsletter/logos/36c44f3bcc82cae4a552bc51.svg" width="182" height="23" alt="Betakit" loading="lazy" decoding="async">
+            <img class="pr-logos__item" src="/assets/newsletter/logos/751b54a2ab85705a39144385.svg" width="69" height="23" alt="Cision" loading="lazy" decoding="async">
+          </div>
+          <div class="pr-logos__slide" aria-hidden="true">
+            <img class="pr-logos__item" src="/assets/newsletter/logos/6a9c97f0a1298a0a2651852e.svg" width="132" height="27" alt="" loading="lazy" decoding="async">
+            <img class="pr-logos__item" src="/assets/newsletter/logos/e6c9dd7b5d3967efe4826bb9.svg" width="156" height="23" alt="" loading="lazy" decoding="async">
+            <img class="pr-logos__item" src="/assets/newsletter/logos/bd181a86bd9aa1ec456f9005.svg" width="83" height="23" alt="" loading="lazy" decoding="async">
+            <img class="pr-logos__item" src="/assets/newsletter/logos/81453b553fcd4cec3fadee07.svg" width="165" height="23" alt="" loading="lazy" decoding="async">
+            <img class="pr-logos__item" src="/assets/newsletter/logos/c7f7933e7d90899ad64c34f6.svg" width="78" height="23" alt="" loading="lazy" decoding="async">
+            <img class="pr-logos__item" src="/assets/newsletter/logos/69a53cf8afdb860d93424a01.svg" width="88" height="23" alt="" loading="lazy" decoding="async">
+            <img class="pr-logos__item" src="/assets/newsletter/logos/2f0b54251c73ec71e02e3cc0.svg" width="164" height="23" alt="" loading="lazy" decoding="async">
+            <img class="pr-logos__item" src="/assets/newsletter/logos/d3b0e78a3502138579dff374.svg" width="182" height="23" alt="" loading="lazy" decoding="async">
+            <img class="pr-logos__item" src="/assets/newsletter/logos/36c44f3bcc82cae4a552bc51.svg" width="182" height="23" alt="" loading="lazy" decoding="async">
+            <img class="pr-logos__item" src="/assets/newsletter/logos/751b54a2ab85705a39144385.svg" width="69" height="23" alt="" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Problem (Builder Kickoff dark layout with the same background video) -->
+    <section class="pr-section pr-section--dark pr-tldr blc-problem" aria-labelledby="problem-heading" data-nav-theme="dark">
+      <video
+        class="pr-tldr__video"
+        aria-hidden="true"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="none"
+        poster="/assets/images/prototype-ready/tyler-host.png"
+      >
+        <source src="/assets/video/prototype-ready/background-video-tyler.mp4" type="video/mp4" media="(min-width: 768px)" />
+      </video>
+      <div class="pr-container">
+        <div class="pr-tldr__copy ds-reveal">
+          <p class="ds-eyebrow pr-eyebrow-light">Sound familiar?</p>
+          <h2 id="problem-heading" class="pr-heading-light">Most design work dies after launch day.</h2>
+          <ul class="pr-tldr__list" role="list">
+            <li class="pr-tldr__item"><strong>You ship.</strong> Nobody checks if it worked.</li>
+            <li class="pr-tldr__item"><strong>Kickoffs turn into opinions.</strong> Scope creeps for weeks.</li>
+            <li class="pr-tldr__item"><strong>The PRD is stale</strong> before design even starts.</li>
+            <li class="pr-tldr__item"><strong>No number.</strong> You can't put one on your last three projects.</li>
+            <li class="pr-tldr__item"><strong>Your case study</strong> is a slideshow of screens.</li>
+            <li class="pr-tldr__item"><strong>Feedback rounds</strong> that never end because nobody agreed up front.</li>
+          </ul>
+          <p class="blc-problem__close">Each one is small. Together they make your work invisible. And invisible work doesn't get funded, staffed or promoted.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. The fix (two-column layout, sand) -->
+    <section class="pr-section pr-section--raised blc-fix" aria-labelledby="fix-heading">
+      <div class="pr-container">
+        <div class="pr-two-col ds-reveal">
+          <div class="pr-two-col__main blc-intro">
+            <p class="ds-eyebrow">The fix</p>
+            <h2 id="fix-heading">Your craft is fine. Your loop is broken.</h2>
+            <p class="pr-body">Nobody taught you to close the loop. School taught screens. Jobs taught deadlines. Nobody taught the part where you go back and check.</p>
+          </div>
+          <div class="pr-two-col__aside">
+            <ul class="blc-contrast" role="list">
+              <li>No more kickoffs that end in vibes. <strong>Just a decision record everyone signed.</strong></li>
+              <li>No more launch and pray. <strong>Just the number you predicted, and the number you got.</strong></li>
+              <li>No more slideshow case studies. <strong>Just receipts.</strong></li>
+            </ul>
+            <div class="blc-cta-row">
+              <a href="#pricing" class="ds-btn-primary">Join the founding cohort</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. The loop (Builder Kickoff numbered method, dark) -->
+    <section class="pr-section pr-section--dark pr-components blc-loop" aria-labelledby="loop-heading" data-nav-theme="dark">
+      <div class="pr-container">
+        <div class="pr-section-header ds-reveal">
+          <p class="ds-eyebrow pr-eyebrow-light">The Builder Loop</p>
+          <h2 id="loop-heading" class="pr-heading-light">Four stages. One feature.</h2>
+        </div>
+        <div class="pr-component-grid ds-reveal">
+          <div class="pr-component-card">
+            <div class="pr-component-card__num" aria-hidden="true">01</div>
+            <h3 class="pr-component-card__heading">Kickoff</h3>
+            <p class="pr-component-card__body">Everyone in one room. Agree on the appetite up front. The appetite sets the scope.</p>
+          </div>
+          <div class="pr-component-card">
+            <div class="pr-component-card__num" aria-hidden="true">02</div>
+            <h3 class="pr-component-card__heading">Build</h3>
+            <p class="pr-component-card__body">Prototype with AI and real components. Write down the edge cases and gaps before engineering finds them.</p>
+          </div>
+          <div class="pr-component-card">
+            <div class="pr-component-card__num" aria-hidden="true">03</div>
+            <h3 class="pr-component-card__heading">Launch</h3>
+            <p class="pr-component-card__body">Ship with a prediction attached. What moves, by how much, by when.</p>
+          </div>
+          <div class="pr-component-card">
+            <div class="pr-component-card__num" aria-hidden="true">04</div>
+            <h3 class="pr-component-card__heading">Measure</h3>
+            <p class="pr-component-card__body">Go back. Compare predicted to actual. Attach the ROI. That's the part nobody does.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Schedule (new; weeks come from challenge-config.js, this markup is the no-JS fallback) -->
+    <section class="pr-section blc-schedule" aria-labelledby="schedule-heading">
+      <div class="pr-container">
+        <div class="pr-section-header ds-reveal">
+          <p class="ds-eyebrow">The schedule</p>
+          <h2 id="schedule-heading"><span data-blc="weeks">[6]</span> weeks. 4 stages. 1 feature with receipts.</h2>
+          <p class="pr-body">Live sessions <span data-blc="sessionDay">[DAY]</span> at <span data-blc="sessionTime">[TIME]</span> ET, starting <span data-blc="startDate">[START DATE]</span>. Every session is recorded.</p>
+        </div>
+        <ol class="pr-component-grid blc-weeks ds-reveal" data-blc-schedule>
+          <li class="pr-component-card blc-week"><span class="pr-component-card__time blc-week__label">Week 1 · [Date]</span><h3 class="pr-component-card__heading">Run the kickoff</h3><p class="pr-component-card__body">Run the 90-minute session with your team. Leave with one agreed problem and an appetite.</p></li>
+          <li class="pr-component-card blc-week"><span class="pr-component-card__time blc-week__label">Week 2 · [Date]</span><h3 class="pr-component-card__heading">Write the decision record</h3><p class="pr-component-card__body">Turn the kickoff into a PRD and a decision record everyone signs.</p></li>
+          <li class="pr-component-card blc-week"><span class="pr-component-card__time blc-week__label">Week 3 · [Date]</span><h3 class="pr-component-card__heading">Build the prototype</h3><p class="pr-component-card__body">Prototype fast with AI. Log edge cases and gaps as you go.</p></li>
+          <li class="pr-component-card blc-week"><span class="pr-component-card__time blc-week__label">Week 4 · [Date]</span><h3 class="pr-component-card__heading">QA and hand off</h3><p class="pr-component-card__body">Check the build against the PRD. Hand off without the back-and-forth.</p></li>
+          <li class="pr-component-card blc-week"><span class="pr-component-card__time blc-week__label">Week 5 · [Date]</span><h3 class="pr-component-card__heading">Launch with a prediction</h3><p class="pr-component-card__body">Set the number you expect to move before it ships.</p></li>
+          <li class="pr-component-card blc-week"><span class="pr-component-card__time blc-week__label">Week 6 · [Date]</span><h3 class="pr-component-card__heading">Measure and tell the story</h3><p class="pr-component-card__body">Read the funnel. Write the case study with a real number in it.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 9. What you get (new four-item grid, Lucide stroke icons in copper) -->
+    <section class="pr-section pr-section--raised blc-get" aria-labelledby="get-heading">
+      <div class="pr-container">
+        <div class="pr-section-header ds-reveal">
+          <p class="ds-eyebrow">What you get</p>
+          <h2 id="get-heading">Tools, not just videos.</h2>
+        </div>
+        <ul class="blc-get__grid ds-reveal" role="list">
+          <li>
+            <svg class="blc-get__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
+            <h3 class="blc-get__title"><span data-blc="weeks">[6]</span> live sessions</h3>
+            <p class="blc-get__body">With me, every week. All recorded, with lifetime access.</p>
+          </li>
+          <li>
+            <svg class="blc-get__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+            <h3 class="blc-get__title">My Claude skills</h3>
+            <p class="blc-get__body">The kickoff skill that turns a transcript into a PRD, the 10 Minute Decision Record, and the 15 Minute Case Study.</p>
+          </li>
+          <li>
+            <svg class="blc-get__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            <h3 class="blc-get__title">The funnel analyzer</h3>
+            <p class="blc-get__body">See where your feature leaks, step by step, so the Measure stage has real numbers.</p>
+          </li>
+          <li>
+            <svg class="blc-get__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="7" x="3" y="3" rx="1"/><rect width="9" height="7" x="3" y="14" rx="1"/><rect width="5" height="7" x="16" y="14" rx="1"/></svg>
+            <h3 class="blc-get__title">Templates</h3>
+            <p class="blc-get__body">The FigJam kickoff board, the Notion PRD template and the slide deck I run it with.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 10. Testimonials: hidden until showTestimonials is true in challenge-config.js. Real quotes only. -->
+    <section class="pr-section blc-quotes" aria-label="What Builder Kickoff buyers say" data-blc-testimonials hidden>
+      <div class="pr-container">
+        <div class="blc-quotes__grid" data-blc-testimonial-list>
+          <figure class="blc-quote"><blockquote>[Real quote from a Builder Kickoff buyer]</blockquote><figcaption>[Name · Role · Company]</figcaption></figure>
+          <figure class="blc-quote"><blockquote>[Real quote from a Builder Kickoff buyer]</blockquote><figcaption>[Name · Role · Company]</figcaption></figure>
+          <figure class="blc-quote"><blockquote>[Real quote from a Builder Kickoff buyer]</blockquote><figcaption>[Name · Role · Company]</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Why a challenge (new, dark brown) -->
+    <section class="pr-section blc-why" aria-labelledby="why-heading" data-nav-theme="dark">
+      <div class="pr-container--narrow ds-reveal">
+        <p class="ds-eyebrow pr-eyebrow-light">Why a challenge</p>
+        <h2 id="why-heading" class="pr-heading-light">You already own courses you never finished.</h2>
+        <p class="pr-body">This one has a start date. A deadline. And a room full of people shipping the same week as you. That's the whole trick.</p>
+        <p class="pr-body">Self-paced is where good intentions go to die. A cohort makes you do the work.</p>
+      </div>
+    </section>
+
+    <!-- 12. Fit check (new) -->
+    <section class="pr-section blc-fit" aria-label="Is this for you?">
+      <div class="pr-container">
+        <div class="blc-fit__grid ds-reveal">
+          <div class="blc-fit__col">
+            <h2 class="blc-fit__title">This is for you if</h2>
+            <ul class="blc-fit__list" role="list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>You own a feature end to end and want to prove it moved something.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>You lead design or product and need to show your team's impact.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>You have a real feature to ship in the next <span data-blc="weeks">[6]</span> weeks.</span></li>
+            </ul>
+          </div>
+          <div class="blc-fit__col blc-fit__col--no">
+            <h2 class="blc-fit__title">This isn't for you if</h2>
+            <ul class="blc-fit__list" role="list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>You're still learning Figma basics.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>You want prettier Dribbble shots.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span>You want to watch videos without doing the work.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. Pricing (Builder Kickoff license-style ticket) -->
+    <section id="pricing" class="pr-ticket-section blc-pricing" aria-labelledby="pricing-heading">
+      <div class="pr-container--wide">
+        <div class="pr-ticket ds-reveal" role="region" aria-label="Founding cohort pricing">
+
+          <div class="pr-ticket__header">
+            <span class="pr-ticket__issued">Founding cohort</span>
+            <span class="pr-ticket__admit">Doors close <span data-blc="doorsCloseDate">[DOORS CLOSE DATE]</span></span>
+          </div>
+
+          <div class="pr-ticket__body">
+            <div class="pr-ticket__left">
+              <h2 id="pricing-heading" class="pr-ticket__title">The Builder Loop Challenge</h2>
+              <div class="pr-ticket__meta">
+                <div class="pr-ticket__row">
+                  <span class="pr-ticket__row-label">Format</span>
+                  <span class="pr-ticket__row-value">Live challenge</span>
+                </div>
+                <div class="pr-ticket__row">
+                  <span class="pr-ticket__row-label">Length</span>
+                  <span class="pr-ticket__row-value"><span data-blc="weeks">[6]</span> weeks</span>
+                </div>
+                <div class="pr-ticket__row">
+                  <span class="pr-ticket__row-label">Sessions</span>
+                  <span class="pr-ticket__row-value"><span data-blc="sessionDay">[DAY]</span> at <span data-blc="sessionTime">[TIME]</span> ET</span>
+                </div>
+                <div class="pr-ticket__row">
+                  <span class="pr-ticket__row-label">Starts</span>
+                  <span class="pr-ticket__row-value" data-blc="startDate">[START DATE]</span>
+                </div>
+                <div class="pr-ticket__row">
+                  <span class="pr-ticket__row-label">Seats</span>
+                  <span class="pr-ticket__row-value" data-blc="seats">[X]</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pr-ticket__tear" aria-hidden="true"></div>
+
+            <div class="pr-ticket__right">
+              <p class="pr-ticket__includes-label">What's included</p>
+              <ul class="pr-ticket__includes-list" role="list">
+                <li class="pr-ticket__include"><span class="pr-ticket__include-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><span data-blc="weeks">[6]</span> live sessions, recorded, lifetime access</span></li>
+                <li class="pr-ticket__include"><span class="pr-ticket__include-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>My Claude skills: kickoff, decision record, case study</span></li>
+                <li class="pr-ticket__include"><span class="pr-ticket__include-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>The funnel analyzer</span></li>
+                <li class="pr-ticket__include"><span class="pr-ticket__include-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>FigJam board, Notion PRD template, slide deck</span></li>
+                <li class="pr-ticket__include"><span class="pr-ticket__include-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>What you pay counts toward done-with-you if you upgrade within 90 days</span></li>
+              </ul>
+              <div class="pr-ticket__purchase">
+                <div class="pr-ticket__purchase-row">
+                  <span class="pr-ticket__purchase-label">Founding cohort</span>
+                  <span class="pr-ticket__purchase-price"><span data-blc="price">[PRICE]</span> <s><span class="screen-reader-text">Regular price </span><span data-blc="regularPrice">[REGULAR PRICE]</span></s></span>
+                </div>
+                <a href="[KIT CHECKOUT URL]" data-blc-href="checkoutUrl" class="ds-btn-primary pr-ticket__cta">Join the founding cohort</a>
+                <p class="blc-guarantee"><strong>14-day money-back guarantee.</strong> Come to the kickoff. Run week one. Not for you? Full refund.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. Host bio (Builder Kickoff "Your host" with its stat chips) -->
+    <section class="pr-section pr-cred" aria-labelledby="cred-heading">
+      <div class="pr-container">
+        <div class="pr-cred__layout ds-reveal">
+
+          <div class="pr-host-image">
+            <img
+              src="/assets/images/prototype-ready/tyler-host.png"
+              alt="Tyler White smiling at his desk with a microphone setup"
+              width="1024"
+              height="576"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <div>
+            <div class="pr-cred__content">
+              <p class="ds-eyebrow">Why I built this</p>
+              <h2 id="cred-heading">I got tired of designs getting hacked to pieces.</h2>
+              <p class="pr-body">I've been a product designer for 16 years. I helped take a product from zero to $1.1M ARR. Today I lead product design.</p>
+              <p class="pr-body">For two years I chased one question: how do you build a design you're proud of that survives the room? The answer was the kickoff.</p>
+              <p class="pr-body">The first time I ran the 90-minute session with my team, I designed the full feature the next day. I presented it the day after. PMs and engineering signed off. No pushback.</p>
+              <p class="pr-body">Then I added the part nobody does. Going back after launch to check if it worked. <strong>That's the Builder Loop.</strong></p>
+            </div>
+
+            <div class="pr-cred__stats" role="list" aria-label="Career highlights">
+              <div class="pr-cred__stat" role="listitem">
+                <span class="pr-cred__stat-num">15+</span>
+                <span class="pr-cred__stat-label">Years designing<br>product</span>
+              </div>
+              <div class="pr-cred__stat" role="listitem">
+                <span class="pr-cred__stat-num">Director</span>
+                <span class="pr-cred__stat-label">Product<br>Design</span>
+              </div>
+              <div class="pr-cred__stat" role="listitem">
+                <span class="pr-cred__stat-num">B2B</span>
+                <span class="pr-cred__stat-label">SaaS<br>focus</span>
+              </div>
+              <div class="pr-cred__stat" role="listitem">
+                <span class="pr-cred__stat-num">AI</span>
+                <span class="pr-cred__stat-label">In the<br>workflow</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 15. Sign-off (new, sand) -->
+    <section class="pr-section blc-signoff" aria-labelledby="signoff-heading">
+      <div class="pr-container--narrow ds-reveal">
+        <p class="ds-eyebrow" id="signoff-heading">One more thing</p>
+        <p class="pr-body blc-signoff__lead">Design moves the business. Most designers can't show the receipts.</p>
+        <p class="pr-body"><span data-blc="weeks">[6]</span> weeks from now, you could have one. A real feature, a real number, and a story your boss can repeat in a room you're not in.</p>
+        <p class="pr-body">See you in the room.</p>
+        <p class="blc-signoff__name">Tyler</p>
+        <div class="blc-cta-row">
+          <a href="[KIT CHECKOUT URL]" data-blc-href="checkoutUrl" class="ds-btn-primary">Join the founding cohort</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16. FAQ (Builder Kickoff accordion) -->
+    <section class="pr-section pr-faq" aria-labelledby="faq-heading">
+      <div class="pr-container--narrow">
+        <div class="pr-section-header ds-reveal">
+          <p class="ds-eyebrow">FAQ</p>
+          <h2 id="faq-heading">Common questions.</h2>
+        </div>
+        <div class="pr-faq__list ds-reveal">
+
+          <details class="pr-faq__card">
+            <summary>How much time does it take each week?</summary>
+            <p class="pr-faq__answer">About <span data-blc="hoursPerWeek">[3]</span> hours. One live session plus work on your own feature.</p>
+          </details>
+
+          <details class="pr-faq__card">
+            <summary>What if I miss a live session?</summary>
+            <p class="pr-faq__answer">Every session is recorded. Catch up on your own time.</p>
+          </details>
+
+          <details class="pr-faq__card">
+            <summary>Do I need a real project?</summary>
+            <p class="pr-faq__answer">Yes. The loop only works on a feature you'll actually ship.</p>
+          </details>
+
+          <details class="pr-faq__card">
+            <summary>Do I need to code?</summary>
+            <p class="pr-faq__answer">No. You'll prototype with AI tools, and we cover how in week 3.</p>
+          </details>
+
+          <details class="pr-faq__card">
+            <summary>What if my company won't let me share the results?</summary>
+            <p class="pr-faq__answer">Keep them internal. The receipts are for your boss and your next review, not for LinkedIn.</p>
+          </details>
+
+          <details class="pr-faq__card">
+            <summary>Can I get a refund?</summary>
+            <p class="pr-faq__answer">Yes. You have 14 days from the kickoff for a full refund.</p>
+          </details>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 17. Not ready yet: the lead magnet form (lead-form.js). The playbook is delivered by email only. -->
+    <section class="pr-final blc-lead" aria-labelledby="lead-heading" data-nav-theme="dark">
+      <div class="pr-container--narrow">
+        <div class="ds-reveal">
+          <p class="ds-eyebrow pr-eyebrow-light">Not ready yet?</p>
+          <h2 id="lead-heading" class="pr-heading-light">Start with the free Builder Loop playbook.</h2>
+          <p class="pr-final__sub">The text version of the whole system. Free. Plus a reminder before doors close.</p>
+
+          <form
+            class="rcst-form"
+            data-lead-form
+            data-blc-form-id
+            data-subscribe-api="/api/subscribe/builder-loop/"
+            data-success-redirect="/builder-loop/thank-you/"
+            data-track-prefix="builder_loop_challenge"
+            data-lead-magnet="builder_loop"
+            novalidate
+          >
+            <div class="rcst-form__window">
+              <div class="rcst-form__body">
+                <label class="screen-reader-text" for="blc-first-name">First name</label>
+                <input
+                  id="blc-first-name"
+                  class="rcst-form__input"
+                  type="text"
+                  name="firstName"
+                  placeholder="First name"
+                  autocomplete="given-name"
+                  maxlength="80"
+                  required
+                  data-lead-first-name
+                />
+
+                <label class="screen-reader-text" for="blc-email">Email address</label>
+                <input
+                  id="blc-email"
+                  class="rcst-form__input"
+                  type="email"
+                  name="email"
+                  placeholder="Email address"
+                  autocomplete="email"
+                  inputmode="email"
+                  required
+                  data-lead-email
+                />
+
+                <p class="rcst-form__error" data-lead-error role="alert" hidden></p>
+
+                <button type="submit" class="rcst-form__submit" data-lead-submit>Send me the playbook</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 18. Footer -->
+  <!-- partial:footer -->
+<footer class="site-footer" role="contentinfo">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <img class="site-footer__wordmark" src="/wp-content/uploads/2025/12/logo-mrtylerwhite-1.svg" width="69" height="20" alt="Mr. Tyler White" />
+      <p class="site-footer__tagline">Product design, growth systems, and prototypes that help teams make better decisions.</p>
+    </div>
+    <nav class="site-footer__col" aria-label="Explore">
+      <span class="site-footer__col-heading">Explore</span>
+      <a href="/about/">About Me</a>
+      <a href="/case-studies/">Case Studies</a>
+      <a href="/newsletter/">Newsletter</a>
+      <a href="/letters/">Letters</a>
+      <a href="https://www.designtablepodcast.com/" target="_blank" rel="noopener noreferrer">Podcast</a>
+      <a href="/builder-kickoff/">Builder Kickoff™</a>
+    </nav>
+    <nav class="site-footer__col" aria-label="Resources">
+      <span class="site-footer__col-heading">Resources</span>
+      <a href="/resume/">Resume</a>
+      <a href="https://www.linkedin.com/in/mrtylerwhite/" target="_blank" rel="noopener noreferrer">Let&#8217;s Connect</a>
+      <a href="https://www.designtablepodcast.com/" target="_blank" rel="noopener noreferrer">The Design Table</a>
+      <a href="/funnel-simulator/">The Funnel Simulator</a>
+      <a href="/roi-case-study-template/">The 15 Minute Case Study</a>
+    </nav>
+    <div class="site-footer__cta-block">
+      <span class="site-footer__col-heading">Free Strategy Call</span>
+      <p class="site-footer__cta-copy">Want help turning messy product, growth, or design problems into a clearer plan? Book a 30-minute call and we&#8217;ll figure out where the biggest leverage is.</p>
+      <a href="https://cal.com/mrtylerwhite/30min" class="site-footer__cta-btn" target="_blank" rel="noopener noreferrer">Book a free strategy call</a>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <p class="site-footer__copy">&#169; 2026 Tyler White. Made with taste, caffeine, and a suspicious number of prototypes.</p>
+    <nav class="site-footer__legal" aria-label="Legal">
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/privacy-policy/#cookies" data-cookie-settings>Cookie settings</a>
+    </nav>
+  </div>
+</footer>
+<!-- /partial:footer -->
+
+  <script src="/builder-loop-challenge/challenge-config.js?v=eb06ab41"></script>
+  <script src="/assets/js/builder-loop-challenge.js?v=ef05fdac"></script>
+  <script src="/assets/js/scroll-reveal.js?v=7f35e6c2" defer></script>
+
+  <!-- Sticky nav contrast detection (same as Builder Kickoff) -->
+  <script>
+  (function () {
+    'use strict';
+    var bar = document.querySelector('.pr-bar');
+    if (!bar) return;
+    var darkSections = document.querySelectorAll('[data-nav-theme="dark"]');
+    var pending = false;
+
+    function check() {
+      pending = false;
+      var y = bar.getBoundingClientRect().bottom - 1;
+      var dark = false;
+      for (var i = 0; i < darkSections.length; i++) {
+        var r = darkSections[i].getBoundingClientRect();
+        if (r.top <= y && r.bottom > y) { dark = true; break; }
+      }
+      bar.classList.toggle('pr-bar--on-dark', dark);
+    }
+
+    function enqueue() {
+      if (!pending) { pending = true; requestAnimationFrame(check); }
+    }
+
+    window.addEventListener('scroll', enqueue, { passive: true });
+    window.addEventListener('resize', enqueue, { passive: true });
+    window.addEventListener('load', enqueue);
+    window.addEventListener('pageshow', enqueue);
+    enqueue();
+  }());
+  </script>
+  <script src="/assets/js/gtm-defer.js?v=ca2c75ba" defer></script>
+  <script src="/assets/js/analytics.js?v=81f4ebf6" defer></script>
+<script src="/assets/js/consent.js?v=6a4de25c" defer></script>
+  <script src="/assets/js/bot-guard.js?v=d3a63a47" defer></script>
+  <script src="/assets/js/lead-form.js?v=ce62ef91" defer></script>
+</body>
+</html>

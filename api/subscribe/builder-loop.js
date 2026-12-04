@@ -7,6 +7,11 @@
  *
  * Required env (never expose to client):
  *   KIT_API_KEY: Kit API v4 key (X-Kit-Api-Key), same key the other routes use
+ * Optional: the /builder-loop-challenge/ "Not ready yet?" form also sends
+ * `formId` (digits only, from builder-loop-challenge/challenge-config.js). When
+ * present, first name is required and the subscriber is also added to that Kit
+ * form, which is how the "reminder before doors close" list is built.
+ *
  * Optional env overrides:
  *   KIT_BUILDER_LOOP_TAG_ID (default 26500213)
  *   KIT_BUILDER_LOOP_SEQUENCE_ID (default 2989457)
@@ -114,6 +119,16 @@ module.exports = async function handler(req, res) {
   const firstName =
     typeof body.firstName === "string" ? body.firstName.trim() : "";
   // First name is optional; only sent to Kit when given.
+  // The challenge form (formId) always requires it.
+  const formId =
+    typeof body.formId === "string" && /^\d{1,12}$/.test(body.formId.trim())
+      ? body.formId.trim()
+      : "";
+  if (formId && !firstName) {
+    return res
+      .status(400)
+      .json({ success: false, error: "Please enter your first name." });
+  }
 
   const email = typeof body.email === "string" ? body.email.trim() : "";
   if (!email || !validEmail(email)) {
@@ -143,15 +158,19 @@ module.exports = async function handler(req, res) {
       return res.status(502).json({ success: false, error: GENERIC_ERROR });
     }
 
-    const [tagRes, seqRes] = await Promise.all([
+    const [tagRes, seqRes, formRes] = await Promise.all([
       addKitSubscriberTo(apiKey, "tags", tagId, email),
       addKitSubscriberTo(apiKey, "sequences", sequenceId, email),
+      formId ? addKitSubscriberTo(apiKey, "forms", formId, email) : null,
     ]);
     if (!kitRequestSucceeded(seqRes.status)) {
       return res.status(502).json({ success: false, error: GENERIC_ERROR });
     }
     if (!kitRequestSucceeded(tagRes.status)) {
       console.error("builder-loop: tag failed", tagRes.status);
+    }
+    if (formRes && !kitRequestSucceeded(formRes.status)) {
+      console.error("builder-loop: form add failed", formId, formRes.status);
     }
 
     return res.status(200).json({ success: true });

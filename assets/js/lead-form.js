@@ -11,6 +11,9 @@
  * _submit_error, _redirect_thank_you, plus generate_lead (with lead_magnet).
  * Attribution (assets/js/attribution.js) rides along as `attribution` for Kit.
  * Any [data-start-chat] link scrolls to the form and focuses the first field.
+ * Opt-in: `required` on [data-lead-first-name] makes the name required too;
+ * data-kit-form-id="1234567" on the form sends `formId` (digits only) so the API
+ * can also add the subscriber to that Kit form.
  */
 (function () {
   "use strict";
@@ -57,6 +60,7 @@
     var prefix = form.getAttribute("data-track-prefix") || "roi_skill";
     var leadMagnet = form.getAttribute("data-lead-magnet") || LEAD_MAGNETS[prefix] || prefix;
     var label = submitEl.textContent;
+    var nameRequired = nameEl.hasAttribute("required");
     var started = false;
     var guard = window.MTWBotGuard ? window.MTWBotGuard.create(form) : null; // assets/js/bot-guard.js
     var busy = false;
@@ -74,6 +78,7 @@
       errorEl.hidden = true;
       errorEl.textContent = "";
       emailEl.removeAttribute("aria-invalid");
+      nameEl.removeAttribute("aria-invalid");
     }
 
     function setBusy(on) {
@@ -94,6 +99,9 @@
     emailEl.addEventListener("input", function () {
       if (!errorEl.hidden) clearError();
     });
+    nameEl.addEventListener("input", function () {
+      if (!errorEl.hidden) clearError();
+    });
 
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
@@ -102,6 +110,7 @@
 
       var firstName = nameEl.value.trim();
       var email = emailEl.value.trim();
+      if (nameRequired && !firstName) return showError("Please enter your first name.", nameEl);
       if (!email) return showError("Please enter your email address.", emailEl);
       if (!EMAIL_RE.test(email)) return showError("That email doesn't look right. Try again?", emailEl);
 
@@ -110,6 +119,8 @@
 
       try {
         var body = firstName ? { firstName: firstName, email: email } : { email: email };
+        var formId = form.getAttribute("data-kit-form-id");
+        if (formId && /^\d+$/.test(formId)) body.formId = formId;
         if (guard) Object.assign(body, await guard.payload());
         if (window.MTWAttribution) body.attribution = window.MTWAttribution.fields();
         var res = await fetch(api, {
