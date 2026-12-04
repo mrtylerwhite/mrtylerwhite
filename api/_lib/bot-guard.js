@@ -111,4 +111,83 @@ function logBlocked(route, guard) {
   console.warn(`[bot-guard] ${route} blocked: ${guard.reason}`);
 }
 
-module.exports = { checkBot, validEmail, suspiciousName, logBlocked, MIN_ELAPSED_MS };
+
+// ── Deliverability (emailProblem) ──────────────────────────────────────────
+// Bounces hurt sender reputation for the whole list, so handlers call
+// emailProblem(email) after the bot checks and before calling Kit:
+//   1. Typo domains ("gmial.com") get a "Did you mean ...?" error.
+//   2. The domain must be able to receive mail: an MX record, or, with no MX,
+//      an A/AAAA record (RFC 5321 fallback). A domain that doesn't exist, or
+//      publishes a null MX, is rejected.
+// DNS trouble (timeouts, resolver errors) fails open so real people never get
+// blocked by a flaky lookup.
+const dns = require("dns").promises;
+const DNS_TIMEOUT_MS = 1500;
+const TYPO_DOMAINS = {
+  "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gmal.com": "gmail.com", "gamil.com": "gmail.com",
+  "gnail.com": "gmail.com", "gmaill.com": "gmail.com", "gmail.co": "gmail.com", "gmail.con": "gmail.com",
+  "gmail.cm": "gmail.com", "gmail.om": "gmail.com", "gmail.comm": "gmail.com",
+  "hotmial.com": "hotmail.com", "hotmai.com": "hotmail.com", "hotmal.com": "hotmail.com",
+  "hotmail.co": "hotmail.com", "hotmail.con": "hotmail.com",
+  "yaho.com": "yahoo.com", "yahooo.com": "yahoo.com", "yahoo.co": "yahoo.com", "yahoo.con": "yahoo.com",
+  "outlok.com": "outlook.com", "outllook.com": "outlook.com", "outlook.co": "outlook.com", "outlook.con": "outlook.com",
+  "iclod.com": "icloud.com", "icoud.com": "icloud.com", "icloud.co": "icloud.com", "icloud.con": "icloud.com",
+};
+
+function withTimeout(promise, ms) {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(Object.assign(new Error("DNS timeout"), { code: "ETIMEOUT" })), ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
+// true = can receive mail, false = definitely can't, null = couldn't tell (fail open).
+async function domainAcceptsMail(domain) {
+  try {
+    const mx = await withTimeout(dns.resolveMx(domain), DNS_TIMEOUT_MS);
+    if (mx.some((r) => r.exchange && r.exchange !== ".")) return true;
+    return false; // null MX: the domain says it takes no mail
+  } catch (e) {
+    if (e.code === "ENOTFOUND") return false;
+    if (e.code !== "ENODATA") return null;
+  }
+  // No MX records: mail falls back to the domain's own address.
+  for (const lookup of [dns.resolve4, dns.resolve6]) {
+    try {
+      const addrs = await withTimeout(lookup.call(dns, domain), DNS_TIMEOUT_MS);
+      if (addrs.length) return true;
+    } catch (e) {
+      if (e.code !== "ENODATA" && e.code !== "ENOTFOUND") return null;
+    }
+  }
+  return false;
+}
+
+// Before rejecting anyone, make sure DNS itself works: if gmail.com doesn't
+// resolve either, the resolver is broken, not the person's address. Cached per
+// function instance for a minute.
+let resolverOkAt = 0;
+async function resolverHealthy() {
+  if (Date.now() - resolverOkAt < 60000) return true;
+  if ((await domainAcceptsMail("gmail.com")) === true) {
+    resolverOkAt = Date.now();
+    return true;
+  }
+  return false;
+}
+
+// Returns an error message to show the person, or null when the address looks deliverable.
+async function emailProblem(email) {
+  const at = email.lastIndexOf("@");
+  const local = email.slice(0, at);
+  const domain = email.slice(at + 1).toLowerCase();
+  const fix = TYPO_DOMAINS[domain];
+  if (fix) return `Did you mean ${local}@${fix}? Please check your email address.`;
+  if ((await domainAcceptsMail(domain)) === false && (await resolverHealthy())) {
+    return "That email address can't receive mail. Please check it and try again.";
+  }
+  return null;
+}
+
+module.exports = { checkBot, validEmail, emailProblem, TYPO_DOMAINS, suspiciousName, logBlocked, MIN_ELAPSED_MS };

@@ -9,7 +9,7 @@
  * KIT_API_KEY / KIT_BROADCAST_API_KEY are not used here (only for other /api/* routes).
  */
 
-const { checkBot, validEmail, logBlocked } = require("./_lib/bot-guard");
+const { checkBot, validEmail, emailProblem, logBlocked } = require("./_lib/bot-guard");
 
 const KIT_FORM_SUBSCRIBE_BASE = "https://app.kit.com/forms";
 
@@ -86,6 +86,9 @@ module.exports = async function handler(req, res) {
     if (guard.silent) return res.status(200).json({ success: true });
     return res.status(guard.status).json({ success: false, error: guard.error });
   }
+
+  const emailIssue = await emailProblem(email);
+  if (emailIssue) return res.status(400).json({ error: emailIssue });
 
   const formId = process.env.KIT_FORM_ID;
   if (!formId) {

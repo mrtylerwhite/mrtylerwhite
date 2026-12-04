@@ -58,6 +58,17 @@
     });
   }
 
+  var TYPO_DOMAINS = {
+    "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gmal.com": "gmail.com", "gamil.com": "gmail.com",
+    "gnail.com": "gmail.com", "gmaill.com": "gmail.com", "gmail.co": "gmail.com", "gmail.con": "gmail.com",
+    "gmail.cm": "gmail.com", "gmail.om": "gmail.com", "gmail.comm": "gmail.com",
+    "hotmial.com": "hotmail.com", "hotmai.com": "hotmail.com", "hotmal.com": "hotmail.com",
+    "hotmail.co": "hotmail.com", "hotmail.con": "hotmail.com",
+    "yaho.com": "yahoo.com", "yahooo.com": "yahoo.com", "yahoo.co": "yahoo.com", "yahoo.con": "yahoo.com",
+    "outlok.com": "outlook.com", "outllook.com": "outlook.com", "outlook.co": "outlook.com", "outlook.con": "outlook.com",
+    "iclod.com": "icloud.com", "icoud.com": "icloud.com", "icloud.co": "icloud.com", "icloud.con": "icloud.com"
+  };
+
   function wire(form) {
     var btn = form.querySelector('[type="submit"]');
     var input = form.querySelector('input[type="email"]');
@@ -80,6 +91,16 @@
       if (!email) {
         if (err) err.textContent = "Please enter your email.";
         if (input) input.focus();
+        return;
+      }
+      // Common domain typos bounce and hurt deliverability for the whole list.
+      // Same list as TYPO_DOMAINS in api/_lib/bot-guard.js (the API forms check server-side).
+      var at = email.lastIndexOf("@");
+      var fix = at > 0 ? TYPO_DOMAINS[email.slice(at + 1).toLowerCase()] : null;
+      if (fix) {
+        if (err) err.textContent = "Did you mean " + email.slice(0, at) + "@" + fix + "? Please check your email address.";
+        if (input) input.focus();
+        track("newsletter_submit_error", { location: location, reason: "email_typo" });
         return;
       }
       if (btn) btn.disabled = true;
