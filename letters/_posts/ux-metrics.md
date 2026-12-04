@@ -12,6 +12,7 @@ cover: /assets/images/letters/ux-metrics-v2.jpg
 coverAlt: "Four stone pillars labeled adoption, retention, efficiency and revenue rise like a bar chart, with the tallest, revenue, glowing as a person with a lantern looks up at it"
 keyword: ux metrics
 cta: case-study
+readerOffer: builder-kickoff
 source: 23375787, 22924501
 ---
 

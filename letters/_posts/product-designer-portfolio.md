@@ -12,6 +12,7 @@ cover: /assets/images/letters/product-designer-portfolio-v2.jpg
 coverAlt: "Many grey cards pile up on a stone sieve while only three glowing cards fall through to a person reaching up to catch them"
 keyword: product designer portfolio
 cta: case-study
+readerOffer: hireable-course
 leadMagnet: case-study
 offer: Your strongest portfolio piece is the one that shows what changed. Draft its business story in 15 minutes.
 source: 25364104, 24149534

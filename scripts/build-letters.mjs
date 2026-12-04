@@ -37,6 +37,11 @@
  *   popular      true = in the "Most popular" strip
  *   homeFeatured true = in the homepage's featured letters (newest 3; falls back to popular)
  *   source       Kit broadcast id(s) the letter was built from
+ *   readerOffer  builder-kickoff | hireable-course: the paid product newsletter readers see
+ *                instead of the free lead magnet cards and the end CTA (see READER_OFFERS).
+ *                A reader is anyone who arrives with utm_source=kit (every email link has it);
+ *                the browser remembers it, so later visits count too. Everyone else keeps the
+ *                free lead magnet. Readers never see the newsletter signup (they're on the list).
  *   inlineCard   false = no lead magnet card early in the body on phones/tablets
  *                (the sidebar card and the end CTA stay)
  *   draft        true = built (for preview) but noindex and left out of lists
@@ -263,6 +268,47 @@ const CTAS = {
   newsletter: null,
 };
 
+// ── Reader offers (front matter `readerOffer`) ────────────────────────────
+// What newsletter readers see in place of the free lead magnet: one featured
+// paid product per letter. `card` feeds the sidebar/inline card, `cta` the end
+// block (same shape as CTAS). Clicks fire letters_reader_offer_click.
+const HIREABLE_COURSE_URL = "https://www.designtablepodcast.com/products/become-a-modern-in-demand-product-designer";
+const READER_OFFERS = {
+  "builder-kickoff": {
+    card: {
+      label: "Builder Kickoff™ · $97",
+      title: "Run the kickoff. Get the PRD.",
+      description: "Seven short lessons. Leave your next kickoff with the PRD, the business case and the prototype direction.",
+      href: "/builder-kickoff/?utm_source=site&utm_medium=letter&utm_campaign=reader-offer",
+      link: "See how it works",
+    },
+    cta: {
+      ...CTAS["builder-kickoff"],
+      href: "/builder-kickoff/?utm_source=site&utm_medium=letter&utm_campaign=reader-offer",
+    },
+  },
+  "hireable-course": {
+    card: {
+      label: "Reader price · $99",
+      title: "Become a Hireable Product Designer",
+      description: "Thanks for reading. Code DESIGNTABLE30 takes the course Nick and I built from $129 to $99.",
+      href: `${HIREABLE_COURSE_URL}?utm_source=mrtylerwhite&utm_medium=letter&utm_campaign=reader-offer`,
+      link: "Get the course",
+    },
+    cta: {
+      eyebrow: "Reader price · $99",
+      title: "Ship it as a link.\nGet hired.",
+      body: "Thanks for reading every Saturday. Code DESIGNTABLE30 takes Become a Hireable Product Designer from $129 to $99. It's the course Nick and I built: prototype in code, then present the work so you get the job.",
+      href: `${HIREABLE_COURSE_URL}?utm_source=mrtylerwhite&utm_medium=letter&utm_campaign=reader-offer`,
+      label: "Get the course for $99",
+    },
+  },
+};
+// Audience wrappers: CSS hides .aud-reader unless <html> has .is-reader, and .aud-cold when it does.
+const forAudience = (html, who) => html.replace(/<aside class="/g, `<aside class="aud-${who} `);
+// Runs in <head> before paint so the right card shows without a flash.
+const READER_DETECT = `<script>try{if(new URLSearchParams(location.search).get("utm_source")==="kit")localStorage.setItem("mtw_reader","1");if(localStorage.getItem("mtw_reader")==="1")document.documentElement.classList.add("is-reader")}catch(e){}</script>`;
+
 // Small product mock beside each CTA (decorative; hidden from screen readers).
 const CHECK = `<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ctaStep = (title, meta, state) => `<div class="cta-step cta-step--${state}"><span class="cta-step__ico">${state === "done" ? CHECK : '<span class="cta-spin"></span>'}</span><span class="cta-step__text"><span class="cta-step__title">${title}</span><span class="cta-step__meta">${meta}</span></span><span class="cta-step__state">${state === "done" ? "Done" : "Running"}</span></div>`;
@@ -285,6 +331,12 @@ const CTA_ART = {
     <div class="cta-card__head"><span class="cta-card__dot"></span>The Builder Loop</div>
     ${[["Find the target", "One decision sentence"], ["Write it down", "The brief everyone builds against"], ["Prove it&rsquo;s worth hitting", "Two insights, one number"], ["Build toward it", "Prototype in five days"], ["Check your aim", "Quality pass and visual QA"], ["Did you hit it?", "60-day readout"]]
       .map(([t, m], i) => `<div class="cta-step cta-step--num"><span class="cta-step__ico cta-step__num">${i + 1}</span><span class="cta-step__text"><span class="cta-step__title">${t}</span><span class="cta-step__meta">${m}</span></span></div>`).join("\n    ")}
+  </div></div>`,
+  "hireable-course": `<div class="letter-cta__art" aria-hidden="true"><div class="cta-card">
+    <div class="cta-card__head"><span class="cta-card__dot"></span>Become a Hireable Product Designer</div>
+    ${ctaStep("Start the project right", "The kickoff questions", "done")}
+    ${ctaStep("Prototype in code", "Live link with variations", "done")}
+    ${ctaStep("Sell the work", "Portfolio and interview", "live")}
   </div></div>`,
   "case-study": `<div class="letter-cta__art" aria-hidden="true"><div class="cta-card cta-card--chat">
     <div class="cta-card__head"><span class="cta-card__dot"></span>The 15 Minute Case Study</div>
@@ -884,7 +936,7 @@ const slugifyHeading = (text) =>
 // brush underline under "already" (assets/images/brand/brush-*.webp).
 // `floating` is the roomier in-article version; the sidebar is compact.
 function newsletterBlock(location, { floating = true } = {}) {
-  return `<aside class="letter-signup${floating ? " letter-signup--float" : ""}" aria-label="Newsletter">
+  return `<aside class="aud-cold letter-signup${floating ? " letter-signup--float" : ""}" aria-label="Newsletter">
   <div class="letter-signup__inner">
     <p class="ds-eyebrow letter-signup__eyebrow">The ROI of Design</p>
     <p class="letter-signup__title">Get credit for the work you <span class="letter-signup__mark">already</span> ship.</p>
@@ -973,6 +1025,51 @@ function leadMagnetCard(lm, where, post, extraClass = "") {
   <p class="lm-card__desc">${esc(lm.description)}</p>
   <a class="lm-card__link" href="${lm.href}" ${track}>${esc(lm.link || "Download free")} <span aria-hidden="true">&rarr;</span></a>
 </aside>`;
+}
+
+// Reader offer card: the lm-card component, with the product mock as its media.
+function readerOfferFor(post) {
+  if (!post.readerOffer) return null;
+  const o = READER_OFFERS[post.readerOffer];
+  if (!o) throw new Error(`${post.slug}: unknown readerOffer "${post.readerOffer}" (see READER_OFFERS)`);
+  return o;
+}
+function readerCard(post, where) {
+  const o = readerOfferFor(post);
+  if (!o) return "";
+  const c = o.card;
+  const track = `data-track-event="letters_reader_offer_click" data-track-location="${where}_${post.readerOffer}" data-track-param-page-slug="${esc(post.slug)}" data-track-param-placement="card"`;
+  const art = (CTA_ART[post.readerOffer] || "").replace('class="letter-cta__art"', 'class="lm-card__art"');
+  return `<aside class="aud-reader lm-card lm-card--${where}" aria-label="${esc(c.label)}: ${esc(c.title)}">
+  <p class="lm-card__label">${esc(c.label)}</p>
+  <a class="lm-card__media lm-card__media--product" href="${c.href}" tabindex="-1" aria-hidden="true" ${track}>${art}</a>
+  <p class="lm-card__title">${esc(c.title)}</p>
+  <p class="lm-card__desc">${esc(c.description)}</p>
+  <a class="lm-card__link" href="${c.href}" ${track}>${esc(c.link)} <span aria-hidden="true">&rarr;</span></a>
+</aside>`;
+}
+function readerCtaBlock(post) {
+  const o = readerOfferFor(post);
+  const c = o.cta;
+  const art = CTA_ART[post.readerOffer] || "";
+  return `<aside class="aud-reader letter-cta${art ? " letter-cta--art" : ""}" aria-label="${esc(c.label)}">
+  <div class="letter-cta__text">
+  <p class="ds-eyebrow letter-cta__eyebrow">${esc(c.eyebrow)}</p>
+  <p class="letter-cta__title">${esc(c.title).replace(/\n/g, "<br />")}</p>
+  <p class="letter-cta__body">${esc(c.body)}</p>
+  <a class="letter-cta__btn" href="${c.href}" data-track-event="letters_reader_offer_click" data-track-location="end_${post.readerOffer}" data-track-param-page-slug="${esc(post.slug)}" data-track-param-placement="end">${esc(c.label)} &rarr;</a>
+  </div>${art}
+</aside>`;
+}
+// End of a letter: the usual CTA, plus the reader version when the letter has one.
+function endBlock(post) {
+  if (!post.readerOffer) return ctaBlock(post.cta);
+  return `${forAudience(ctaBlock(post.cta), "cold")}\n${readerCtaBlock(post)}`;
+}
+// Free card for everyone else, paid card for readers.
+function withReader(freeHtml, post, where) {
+  if (!post.readerOffer) return freeHtml;
+  return `${freeHtml ? forAudience(freeHtml, "cold") : ""}${readerCard(post, where)}`;
 }
 
 // The 10 Minute Decision Record card in the second-card slot (front matter `decisionRecordCard: true`).
@@ -1197,23 +1294,23 @@ function renderBody(post) {
     const m = LEAD_MAGNETS[slug];
     if (!m) throw new Error(`${post.slug}: unknown offer "${slug}" (see scripts/lead-magnets.mjs)`);
     pinned = true;
-    return leadMagnetCard({ slug, ...m }, "inline", post) + secondCard(post, "inline");
+    return withReader(leadMagnetCard({ slug, ...m }, "inline", post) + secondCard(post, "inline"), post, "inline");
   });
   const lm = leadMagnetFor(post);
   // Inline lead magnet card (phones/tablets only; desktop shows the sidebar).
   // Goes before the first H2 that isn't directly after another box, unless pinned above.
-  if (lm && !pinned && post.inlineCard !== false) {
+  if ((lm || post.readerOffer) && !pinned && post.inlineCard !== false) {
     const at = inlineCardIndex(html);
-    const roi = secondCard(post, "inline");
-    if (at >= 0) html = `${html.slice(0, at)}${leadMagnetCard(lm, "inline", post)}${roi}\n${html.slice(at)}`;
+    const free = lm ? leadMagnetCard(lm, "inline", post) + secondCard(post, "inline") : "";
+    if (at >= 0) html = `${html.slice(0, at)}${withReader(free, post, "inline")}\n${html.slice(at)}`;
   }
   // [text](/roi-case-study-template/ "roi-skill") in a post = tracked inline link to the skill.
   html = html.replace(
     new RegExp(`<a href="${ROI_SKILL.href}" title="roi-skill">`, "g"),
     `<a href="${ROI_SKILL.href}" ${roiSkillTrack(post, "inline", "body")}>`
   );
-  if (html.includes("<!-- cta -->")) html = html.replace("<!-- cta -->", ctaBlock(post.cta));
-  else html += `\n${ctaBlock(post.cta)}`;
+  if (html.includes("<!-- cta -->")) html = html.replace("<!-- cta -->", endBlock(post));
+  else html += `\n${endBlock(post)}`;
   return { html, toc, videos };
 }
 
@@ -1232,6 +1329,7 @@ function headCommon({ title, description, socialTitle, socialDescription, canoni
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${esc(title)}</title>
+  ${READER_DETECT}
   <meta name="description" content="${esc(description)}" />
   <link rel="canonical" href="${canonical}" />
 ${noindex ? '  <meta name="robots" content="noindex" />\n' : ""}
@@ -1344,9 +1442,9 @@ const ANSWER_CSS = `  <style>
 function postPage(post, related) {
   const { html, toc, videos } = renderBody(post);
   const lmPick = leadMagnetFor(post);
-  const lmSide = lmPick
+  const lmSide = withReader(lmPick
     ? leadMagnetCard(lmPick, "sidebar", post) + secondCard(post, "sidebar")
-    : "";
+    : "", post, "sidebar");
   const canonical = post.url;
   const jsonld = [
     {
