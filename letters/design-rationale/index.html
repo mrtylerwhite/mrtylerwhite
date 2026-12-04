@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Design Rationale Template (and How to Explain Decisions)</title>
+  <script>try{if(new URLSearchParams(location.search).get("utm_source")==="kit")localStorage.setItem("mtw_reader","1");if(localStorage.getItem("mtw_reader")==="1")document.documentElement.classList.add("is-reader")}catch(e){}</script>
   <meta name="description" content="A copy-paste design rationale template, plus how to explain design decisions without defending them: what isn't up for debate, and what needs one clear line." />
   <link rel="canonical" href="https://www.mrtylerwhite.com/letters/design-rationale/" />
 
@@ -37,9 +38,9 @@
   <link rel="preconnect" href="https://p.typekit.net" crossorigin />
   <link rel="preload" as="style" href="https://use.typekit.net/fks5kmr.css" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://use.typekit.net/fks5kmr.css" /></noscript>
-  <link rel="stylesheet" href="/assets/css/dist/letters.critical.css?v=6ffd24f5" />
-  <link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=bfb3d260" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=bfb3d260" /></noscript>
+  <link rel="stylesheet" href="/assets/css/dist/letters.critical.css?v=a0362029" />
+  <link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=caf665a2" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=caf665a2" /></noscript>
   <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=2a5d33c5" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="/assets/css/system/site-footer.css?v=2a5d33c5" /></noscript>
   <link rel="preload" as="image" imagesrcset="/assets/images/letters/design-rationale-v2-800.webp 800w, /assets/images/letters/design-rationale-v2.webp 1536w" imagesizes="(max-width: 760px) 100vw, 728px" type="image/webp" fetchpriority="high" />
@@ -147,12 +148,24 @@
 <p>I stopped doing that.</p>
 <p>Not because rationale doesn&#39;t matter. It matters a lot. But most designers explain the wrong decisions, at the wrong length, at the wrong time. And it slowly teaches the room that every design call is up for a vote.</p>
 <p><strong>Just want the template?</strong> <a href="#design-rationale-template">Skip to the design rationale template</a>. Six lines, one decision.</p>
-<aside class="lm-card lm-card--inline" aria-label="Free Claude Skill: The 10 Minute Decision Record">
+<aside class="aud-cold lm-card lm-card--inline" aria-label="Free Claude Skill: The 10 Minute Decision Record">
   <p class="lm-card__label">Free Claude Skill</p>
   <a class="lm-card__media" href="/decision-record/" tabindex="-1" aria-hidden="true" data-track-event="decision_record_card_click" data-track-location="inline_decision-record" data-track-param-page-slug="design-rationale" data-track-param-placement="card"><img src="/assets/images/lead-magnets/decision-record-cover.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async" /></a>
   <p class="lm-card__title">The 10 Minute Decision Record</p>
   <p class="lm-card__desc">Answer 4 questions. Know what you're building.</p>
   <a class="lm-card__link" href="/decision-record/" data-track-event="decision_record_card_click" data-track-location="inline_decision-record" data-track-param-page-slug="design-rationale" data-track-param-placement="card">Download free <span aria-hidden="true">&rarr;</span></a>
+</aside><aside class="aud-reader lm-card lm-card--inline" aria-label="Builder Kickoff™ · $97: Run the kickoff. Get the PRD.">
+  <p class="lm-card__label">Builder Kickoff™ · $97</p>
+  <a class="lm-card__media lm-card__media--product" href="/builder-kickoff/?utm_source=site&utm_medium=letter&utm_campaign=reader-offer" tabindex="-1" aria-hidden="true" data-track-event="letters_reader_offer_click" data-track-location="inline_builder-kickoff" data-track-param-page-slug="design-rationale" data-track-param-placement="card"><div class="lm-card__art" aria-hidden="true"><div class="cta-card">
+    <div class="cta-card__head"><span class="cta-card__dot"></span>Builder Kickoff&trade; workflow</div>
+    <div class="cta-step cta-step--done"><span class="cta-step__ico"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-step__text"><span class="cta-step__title">Kickoff recorded</span><span class="cta-step__meta">60 min &middot; 4 people</span></span><span class="cta-step__state">Done</span></div>
+    <div class="cta-step cta-step--done"><span class="cta-step__ico"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-step__text"><span class="cta-step__title">Problem and bet</span><span class="cta-step__meta">Recovery 35% &rarr; 60%</span></span><span class="cta-step__state">Done</span></div>
+    <div class="cta-step cta-step--done"><span class="cta-step__ico"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-step__text"><span class="cta-step__title">PRD drafted</span><span class="cta-step__meta">From the transcript</span></span><span class="cta-step__state">Done</span></div>
+    <div class="cta-step cta-step--live"><span class="cta-step__ico"><span class="cta-spin"></span></span><span class="cta-step__text"><span class="cta-step__title">Prototype prompt</span><span class="cta-step__meta">Writing&hellip;</span></span><span class="cta-step__state">Running</span></div>
+  </div></div></a>
+  <p class="lm-card__title">Run the kickoff. Get the PRD.</p>
+  <p class="lm-card__desc">Seven short lessons. Leave your next kickoff with the PRD, the business case and the prototype direction.</p>
+  <a class="lm-card__link" href="/builder-kickoff/?utm_source=site&utm_medium=letter&utm_campaign=reader-offer" data-track-event="letters_reader_offer_click" data-track-location="inline_builder-kickoff" data-track-param-page-slug="design-rationale" data-track-param-placement="card">See how it works <span aria-hidden="true">&rarr;</span></a>
 </aside>
 <h2 id="not-every-decision-is-up-for-debate">Not every decision is up for debate</h2>
 <p>Engineering doesn&#39;t explain which linter they&#39;re using. Nobody asks a backend engineer to justify a database migration in a design review. They say &quot;we&#39;re not doing that&quot; and move on.</p>
@@ -210,7 +223,7 @@
 <p>That last field is the one that ends arguments. &quot;We&#39;ll revisit if week-two usage is under 20%&quot; turns a standoff into an experiment. Nobody has to win. You just have to agree on what you&#39;re watching.</p>
 <p>If you need help picking that signal, start with <a href="/letters/ux-metrics/">the UX metrics that actually make it into the exec deck</a>. To put a dollar value on the bet, use <a href="/letters/roi-of-design/">the ROI of design math</a>.</p>
 <p>When that number comes in, the decision record is how you <a href="/roi-case-study-template/" data-track-event="letters_roi_skill_click" data-track-location="body_roi-skill" data-track-param-page-slug="design-rationale" data-track-param-placement="inline">prove what your work was actually worth</a>.</p>
-<aside class="letter-signup letter-signup--float" aria-label="Newsletter">
+<aside class="aud-cold letter-signup letter-signup--float" aria-label="Newsletter">
   <div class="letter-signup__inner">
     <p class="ds-eyebrow letter-signup__eyebrow">The ROI of Design</p>
     <p class="letter-signup__title">Get credit for the work you <span class="letter-signup__mark">already</span> ship.</p>
@@ -265,7 +278,7 @@
 <details class="letter-faq__item" name="letter-faq" id="should-designers-document-every-decision"><summary class="letter-faq__q"><span>Should designers document every decision?</span><svg class="letter-faq__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="letter-faq__a"><p>No. Document the bets, the calls where reasonable people could disagree. Standards belong in your design principles once, not in every review.</p></div></details>
 <details class="letter-faq__item" name="letter-faq" id="how-long-should-design-rationale-be"><summary class="letter-faq__q"><span>How long should design rationale be?</span><svg class="letter-faq__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="letter-faq__a"><p>A few lines per decision. If it needs a page, you&#39;ve bundled several decisions together. Split them.</p></div></details>
 </div>
-<aside class="letter-cta letter-cta--art" aria-label="Get the 10 Minute Decision Record">
+<aside class="aud-cold letter-cta letter-cta--art" aria-label="Get the 10 Minute Decision Record">
   <div class="letter-cta__text">
   <p class="ds-eyebrow letter-cta__eyebrow">Free Claude Skill</p>
   <p class="letter-cta__title">Is it worth building?</p>
@@ -279,6 +292,20 @@
     <div class="cta-step cta-step--done cta-step--result"><span class="cta-step__ico"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-step__text"><span class="cta-step__title">Decision record drafted</span><span class="cta-step__meta">Decision &middot; appetite &middot; what&rsquo;s out</span></span></div>
   </div></div>
 </aside>
+<aside class="aud-reader letter-cta letter-cta--art" aria-label="See how Builder Kickoff works">
+  <div class="letter-cta__text">
+  <p class="ds-eyebrow letter-cta__eyebrow">Builder Kickoff™ · $97</p>
+  <p class="letter-cta__title">Run the kickoff.<br />Get the PRD.</p>
+  <p class="letter-cta__body">Seven short lessons. Record your next kickoff, and get the PRD, the business case and the prototype direction the same day.</p>
+  <a class="letter-cta__btn" href="/builder-kickoff/?utm_source=site&utm_medium=letter&utm_campaign=reader-offer" data-track-event="letters_reader_offer_click" data-track-location="end_builder-kickoff" data-track-param-page-slug="design-rationale" data-track-param-placement="end">See how Builder Kickoff works &rarr;</a>
+  </div><div class="letter-cta__art" aria-hidden="true"><div class="cta-card">
+    <div class="cta-card__head"><span class="cta-card__dot"></span>Builder Kickoff&trade; workflow</div>
+    <div class="cta-step cta-step--done"><span class="cta-step__ico"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-step__text"><span class="cta-step__title">Kickoff recorded</span><span class="cta-step__meta">60 min &middot; 4 people</span></span><span class="cta-step__state">Done</span></div>
+    <div class="cta-step cta-step--done"><span class="cta-step__ico"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-step__text"><span class="cta-step__title">Problem and bet</span><span class="cta-step__meta">Recovery 35% &rarr; 60%</span></span><span class="cta-step__state">Done</span></div>
+    <div class="cta-step cta-step--done"><span class="cta-step__ico"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-step__text"><span class="cta-step__title">PRD drafted</span><span class="cta-step__meta">From the transcript</span></span><span class="cta-step__state">Done</span></div>
+    <div class="cta-step cta-step--live"><span class="cta-step__ico"><span class="cta-spin"></span></span><span class="cta-step__text"><span class="cta-step__title">Prototype prompt</span><span class="cta-step__meta">Writing&hellip;</span></span><span class="cta-step__state">Running</span></div>
+  </div></div>
+</aside>
 
     </div>
     <footer class="letter__author">
@@ -289,12 +316,24 @@
       </div>
     </footer>
   </article>
-  <div class="letter__side"><aside class="lm-card lm-card--sidebar" aria-label="Free Claude Skill: The 10 Minute Decision Record">
+  <div class="letter__side"><aside class="aud-cold lm-card lm-card--sidebar" aria-label="Free Claude Skill: The 10 Minute Decision Record">
   <p class="lm-card__label">Free Claude Skill</p>
   <a class="lm-card__media" href="/decision-record/" tabindex="-1" aria-hidden="true" data-track-event="decision_record_card_click" data-track-location="sidebar_decision-record" data-track-param-page-slug="design-rationale" data-track-param-placement="card"><img src="/assets/images/lead-magnets/decision-record-cover.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async" /></a>
   <p class="lm-card__title">The 10 Minute Decision Record</p>
   <p class="lm-card__desc">Answer 4 questions. Know what you're building.</p>
   <a class="lm-card__link" href="/decision-record/" data-track-event="decision_record_card_click" data-track-location="sidebar_decision-record" data-track-param-page-slug="design-rationale" data-track-param-placement="card">Download free <span aria-hidden="true">&rarr;</span></a>
+</aside><aside class="aud-reader lm-card lm-card--sidebar" aria-label="Builder Kickoff™ · $97: Run the kickoff. Get the PRD.">
+  <p class="lm-card__label">Builder Kickoff™ · $97</p>
+  <a class="lm-card__media lm-card__media--product" href="/builder-kickoff/?utm_source=site&utm_medium=letter&utm_campaign=reader-offer" tabindex="-1" aria-hidden="true" data-track-event="letters_reader_offer_click" data-track-location="sidebar_builder-kickoff" data-track-param-page-slug="design-rationale" data-track-param-placement="card"><div class="lm-card__art" aria-hidden="true"><div class="cta-card">
+    <div class="cta-card__head"><span class="cta-card__dot"></span>Builder Kickoff&trade; workflow</div>
+    <div class="cta-step cta-step--done"><span class="cta-step__ico"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-step__text"><span class="cta-step__title">Kickoff recorded</span><span class="cta-step__meta">60 min &middot; 4 people</span></span><span class="cta-step__state">Done</span></div>
+    <div class="cta-step cta-step--done"><span class="cta-step__ico"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-step__text"><span class="cta-step__title">Problem and bet</span><span class="cta-step__meta">Recovery 35% &rarr; 60%</span></span><span class="cta-step__state">Done</span></div>
+    <div class="cta-step cta-step--done"><span class="cta-step__ico"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-step__text"><span class="cta-step__title">PRD drafted</span><span class="cta-step__meta">From the transcript</span></span><span class="cta-step__state">Done</span></div>
+    <div class="cta-step cta-step--live"><span class="cta-step__ico"><span class="cta-spin"></span></span><span class="cta-step__text"><span class="cta-step__title">Prototype prompt</span><span class="cta-step__meta">Writing&hellip;</span></span><span class="cta-step__state">Running</span></div>
+  </div></div></a>
+  <p class="lm-card__title">Run the kickoff. Get the PRD.</p>
+  <p class="lm-card__desc">Seven short lessons. Leave your next kickoff with the PRD, the business case and the prototype direction.</p>
+  <a class="lm-card__link" href="/builder-kickoff/?utm_source=site&utm_medium=letter&utm_campaign=reader-offer" data-track-event="letters_reader_offer_click" data-track-location="sidebar_builder-kickoff" data-track-param-page-slug="design-rationale" data-track-param-placement="card">See how it works <span aria-hidden="true">&rarr;</span></a>
 </aside></div>
   </div>
   <section class="letters-related" aria-labelledby="related-heading">

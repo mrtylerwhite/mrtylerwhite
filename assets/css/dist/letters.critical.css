@@ -2239,6 +2239,10 @@ img.letters-feature__art {
 }
 /* critical:end */
 /* critical:start */
+/* Reader offers (readerOffer in build-letters.mjs): <html class="is-reader"> is set in
+   <head> for newsletter readers. They get the paid card; everyone else keeps the free one. */
+html:not(.is-reader) .aud-reader,
+html.is-reader .aud-cold { display: none !important; }
 .lm-card--sidebar,
 .letter__side { display: none; }
 @media (min-width: 1180px) {

@@ -2498,6 +2498,10 @@ img.letters-feature__art {
    Smaller screens: the same card sits inline in the body, before the first H2.
    Cover art is 800x600 (4:3) inside a light rounded panel. */
 /* critical:start */
+/* Reader offers (readerOffer in build-letters.mjs): <html class="is-reader"> is set in
+   <head> for newsletter readers. They get the paid card; everyone else keeps the free one. */
+html:not(.is-reader) .aud-reader,
+html.is-reader .aud-cold { display: none !important; }
 .lm-card--sidebar,
 .letter__side { display: none; }
 @media (min-width: 1180px) {
@@ -2813,3 +2817,21 @@ img.letters-feature__art {
 .lm-card:hover .fn-map { transform: scale(1.02); }
 .fn-map { transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
 @media (prefers-reduced-motion: reduce) { .fn-dot { display: none; } .fn-halo animate { display: none; } .fn-map { transition: none; } }
+
+/* Reader offer card media: the CTA's product mock on a dark panel, same 3:2 frame as the covers. */
+.lm-card__media--product {
+  position: relative;
+  display: grid !important;
+  place-items: center;
+  min-height: 200px;
+  padding: 26px 0;
+  background: radial-gradient(closest-side, rgba(197, 144, 96, 0.28), transparent 75%), #181717;
+}
+.lm-card__media--product .lm-card__art { width: 100%; display: flex; justify-content: center; padding: 0 16px; }
+.lm-card__media--product .cta-card { max-width: 250px; padding: 10px; font-size: 11.5px; transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.lm-card__media--product .cta-card__head { margin-bottom: 8px; font-size: 11px; }
+.lm-card__media--product .cta-step { padding: 6px 8px; gap: 8px; }
+.lm-card__media--product .cta-step__ico { width: 18px; height: 18px; }
+.lm-card__media--product .cta-step__meta { font-size: 10.5px; }
+.lm-card:hover .lm-card__media--product .cta-card { transform: rotate(-1.5deg) scale(1.03); }
+@media (prefers-reduced-motion: reduce) { .lm-card__media--product .cta-card { transition: none; } }

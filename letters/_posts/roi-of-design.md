@@ -13,6 +13,7 @@ cover: /assets/images/letters/roi-of-design-v2.jpg
 coverAlt: "A stone balance scale tips toward a glowing block labeled value, outweighing a small block labeled cost"
 keyword: roi of design
 cta: case-study
+readerOffer: builder-kickoff
 leadMagnet: case-study
 source: 24846454, 24742867, 23947769, 22627381
 ---

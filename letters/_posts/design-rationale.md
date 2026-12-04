@@ -13,6 +13,7 @@ cover: /assets/images/letters/design-rationale-v2.jpg
 coverAlt: "A person holds up a glowing tablet with a single line on it next to a toppling tower of presentation boards"
 keyword: design rationale
 cta: decision-record
+readerOffer: builder-kickoff
 leadMagnet: decision-record
 source: 25878451, 24149534
 popular: true

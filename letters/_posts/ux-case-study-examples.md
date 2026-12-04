@@ -12,6 +12,7 @@ cover: /assets/images/letters/ux-case-study-examples-v2.jpg
 coverAlt: "A person stands before the one glowing frame in a gallery of dim screenshots, showing a line rising sharply"
 keyword: ux case study examples
 cta: case-study
+readerOffer: hireable-course
 leadMagnet: case-study
 offer: Turn your last project into a case study like these, in 15 minutes.
 source: 24149534, 25364104
