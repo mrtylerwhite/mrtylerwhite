@@ -389,6 +389,68 @@ const gridCard = (year, outcome, dx, d) => `<div class="tk-gcard tk-rise" style=
 
 
 
+
+// ── Kickoff letter charts ──────────────────────────────────────────────────
+// Same idiom as day60-chart (tk-chart head, desktop + phone drawings, tk-draw / tk-fade on scroll).
+// Two-group comparisons use solid brand vs. hatched brand, like the Builder Loop course charts.
+const kcHatch = (id) => `<pattern id="${id}" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="7" height="7" fill="rgba(197,144,96,0.12)"/><path d="M0 0V7" stroke="#B07D4F" stroke-width="2.2"/></pattern>`;
+const kcAxes = (d, ticks, fmt) => ticks.map((v) => { const y = d.Y(v); return `<text x="${d.x0 - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="${d.fs}" fill="#52525b">${fmt(v)}</text><path d="M${d.x0} ${y.toFixed(1)} H${d.x1}" stroke="rgba(9,9,11,0.06)"/>`; }).join("");
+function kcScopeSvg(cls, W, H, x0, x1, fs, gid) {
+  const T = 18, B = 250, max = 20, n = 8;
+  const X = (i) => x0 + (i / n) * (x1 - x0), Y = (v) => B - (v / max) * (B - T);
+  const d = { x0, x1, fs, Y };
+  const withList = [6, 6, 7, 7, 7, 7, 7, 7, 7], without = [6, 7, 9, 11, 12, 14, 15, 17, 18];
+  const pts = (a) => a.map((v, i) => `${X(i).toFixed(1)} ${Y(v).toFixed(1)}`);
+  const xl = (cls === "tk-ring__m" ? [0, 4, 8] : [0, 2, 4, 6, 8]).map((i) => `<text x="${X(i).toFixed(1)}" y="${B + 22}" text-anchor="${i === 0 ? "start" : i === n ? "end" : "middle"}" font-size="${fs}" fill="#52525b">${i === 0 ? "Kickoff" : "Week " + i}</text>`).join("");
+  return `<svg class="${cls}" viewBox="0 0 ${W} ${H}" fill="none" font-family="Inter, var(--ds-font-body)">
+      <defs><linearGradient id="${gid}" x1="0" y1="${T}" x2="0" y2="${B}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C59060" stop-opacity="0.18"/><stop offset="1" stop-color="#C59060" stop-opacity="0.02"/></linearGradient></defs>
+      ${kcAxes(d, [0, 5, 10, 15, 20], (v) => v)}${xl}
+      <path class="tk-fade" d="M${pts(withList).join(" L")} L${X(n)} ${B} L${X(0)} ${B} Z" fill="url(#${gid})"/>
+      <path class="tk-draw" pathLength="1" d="M${pts(without).join(" L")}" stroke="#a1a1aa" stroke-width="1.75" stroke-dasharray="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="tk-draw" pathLength="1" d="M${pts(withList).join(" L")}" stroke="#9a6a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="tk-fade"><circle cx="${X(n)}" cy="${Y(18)}" r="5" fill="#fff" stroke="#a1a1aa" stroke-width="2.5"/><text x="${X(n) - 10}" y="${Y(18) - 10}" text-anchor="end" font-size="${fs}" font-weight="600" fill="#71717a">No out list &middot; 18</text>
+      <circle cx="${X(n)}" cy="${Y(7)}" r="5" fill="#fff" stroke="#9a6a3d" stroke-width="2.5"/><text x="${X(n) - 10}" y="${Y(7) - 12}" text-anchor="end" font-size="${fs}" font-weight="600" fill="#9a6a3d">Out list written &middot; 7</text></g>
+      </svg>`;
+}
+function kcCostSvg(cls, W, H, x0, x1, fs, hid) {
+  const T = 18, B = 250, max = 120;
+  const Y = (v) => B - (v / max) * (B - T), d = { x0, x1, fs, Y };
+  const bars = [["Kickoff", 1, "solid"], ["Design, week 2", 8, "hatch"], ["Build, week 4", 40, "hatch"], ["After launch", 120, "hatch"]];
+  const slot = (x1 - x0) / bars.length, bw = Math.min(64, slot * 0.56);
+  const body = bars.map(([lab, v, kind], i) => {
+    const cx = x0 + slot * (i + 0.5), top = Math.min(Y(v), B - 3), h = B - top, r = Math.min(5, h / 2), bx = cx - bw / 2;
+    const dPath = `M${bx.toFixed(1)} ${B} V${(top + r).toFixed(1)} Q${bx.toFixed(1)} ${top.toFixed(1)} ${(bx + r).toFixed(1)} ${top.toFixed(1)} H${(bx + bw - r).toFixed(1)} Q${(bx + bw).toFixed(1)} ${top.toFixed(1)} ${(bx + bw).toFixed(1)} ${(top + r).toFixed(1)} V${B} Z`;
+    const fill = kind === "solid" ? `fill="#B07D4F"` : `fill="url(#${hid})" stroke="#B07D4F" stroke-width="1.5"`;
+    const words = lab.split(", ");
+    return `<path class="tk-grow" style="--d:${(0.3 + i * 0.18).toFixed(2)}s" d="${dPath}" ${fill}/>
+      <text class="tk-fade" x="${cx.toFixed(1)}" y="${(top - 10).toFixed(1)}" text-anchor="middle" font-size="${fs + 2}" font-weight="700" fill="#09090b">${v}h</text>
+      <text x="${cx.toFixed(1)}" y="${B + 20}" text-anchor="middle" font-size="${fs}" fill="#52525b">${words[0]}</text>${words[1] ? `<text x="${cx.toFixed(1)}" y="${B + 20 + fs + 3}" text-anchor="middle" font-size="${fs}" fill="#71717a">${words[1]}</text>` : ""}`;
+  }).join("");
+  return `<svg class="${cls}" viewBox="0 0 ${W} ${H}" fill="none" font-family="Inter, var(--ds-font-body)">
+      <defs>${kcHatch(hid)}</defs>
+      ${kcAxes(d, [0, 40, 80, 120], (v) => v + "h")}${body}
+      </svg>`;
+}
+const KC_LEGEND = (a, b, bKind) => `<div class="tk-chart__legend"><span><i class="kc-sw kc-sw--solid"></i>${a}</span><span><i class="kc-sw kc-sw--${bKind}"></i>${b}</span></div>`;
+// Interactive: drag the sliders, see what skipping the hour costs. Logic in /assets/js/kickoff-cost.js.
+const kcRange = (id, label, min, max, step, val, fmt) => `<div class="kc-row"><label for="kc-${id}">${label}</label><output for="kc-${id}" data-kc-out="${id}">${fmt}</output><input id="kc-${id}" name="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${val}" /></div>`;
+const KICKOFF_CALCULATOR = `<figure class="letter-fig kc" data-kickoff-cost>
+  <div class="tk-tray"><div class="tk-ring tk-chart kc__card">
+    <div class="tk-chart__head"><div><p class="tk-chart__title">What skipping the kickoff costs</p><p class="tk-chart__sub">Drag the sliders to match your team. One hour now vs. the rework later.</p></div>
+      <div class="tk-chart__kpi"><b data-kc-out="ratio">80&times;</b><span>what the hour costs</span></div></div>
+    <div class="kc__inputs">
+      ${kcRange("people", "People on the project", 2, 12, 1, 5, "5")}
+      ${kcRange("cost", "Weekly cost per person", 1500, 6000, 250, 3000, "$3,000")}
+      ${kcRange("weeks", "Weeks lost to rework", 0, 6, 0.5, 2, "2 weeks")}
+    </div>
+    <div class="kc__bars">
+      <div class="kc__bar"><span class="kc__lab">The 60-minute kickoff</span><span class="kc__track"><i class="kc__fill kc__fill--solid" data-kc-bar="kickoff"></i></span><b data-kc-out="kickoff">$375</b></div>
+      <div class="kc__bar"><span class="kc__lab">The rework you skip it for</span><span class="kc__track"><i class="kc__fill kc__fill--hatch" data-kc-bar="rework"></i></span><b data-kc-out="rework">$30,000</b></div>
+    </div>
+  </div></div>
+  <figcaption>The math is simple on purpose: people &times; weekly cost &times; weeks of rework, against one hour of the same people.</figcaption>
+</figure>`;
+
 // Tailark "Invoice" (tailark.com/illustrations/workspace): stacked card, mono amount,
 // mini signed document, label rows fading out at the bottom. Real numbers instead of placeholders.
 const invoiceCard = (id, amount, sub, roi, rows, caption) => `<figure class="letter-fig">
@@ -824,6 +886,30 @@ const FIGURES = {
     </div>
   </div></div>
   <figcaption>One hour of talking, three documents the same day. Nobody has to remember anything.</figcaption>
+</figure>`,
+  // Kickoff letter: scope over time, with and without a written out list (example data)
+  "kickoff-scope-chart": `<figure class="letter-fig">
+  <div class="tk-tray"><div class="tk-ring tk-chart" aria-hidden="true">
+    <div class="tk-chart__head">
+      <div><p class="tk-chart__title">Scope after the kickoff</p><p class="tk-chart__sub">Items in scope, week by week. Same project, two kickoffs.</p>${KC_LEGEND("Out list written", "No out list", "muted")}</div>
+      <div class="tk-chart__kpi"><b>3&times;</b><span>the scope it started with</span></div>
+    </div>
+      ${kcScopeSvg("tk-ring__d", 600, 290, 52, 580, 12, "kcg-sd")}
+      ${kcScopeSvg("tk-ring__m", 360, 300, 40, 350, 13, "kcg-sm")}
+  </div></div>
+  <figcaption>Example data. Without an out list, every &ldquo;while we&rsquo;re in there&rdquo; gets a quiet yes. With one, the line stays flat.</figcaption>
+</figure>`,
+  // Kickoff letter: hours to change one decision, by when it gets made (example data)
+  "kickoff-cost-bars": `<figure class="letter-fig">
+  <div class="tk-tray"><div class="tk-ring tk-chart" aria-hidden="true">
+    <div class="tk-chart__head">
+      <div><p class="tk-chart__title">What one decision costs, by when you make it</p><p class="tk-chart__sub">Team hours to settle the same scope call.</p>${KC_LEGEND("Decided in the kickoff", "Deferred", "hatch")}</div>
+      <div class="tk-chart__kpi"><b>120h</b><span>vs 1h in the room</span></div>
+    </div>
+      ${kcCostSvg("tk-ring__d", 600, 300, 52, 580, 12, "kch-d")}
+      ${kcCostSvg("tk-ring__m", 360, 310, 40, 350, 12, "kch-m")}
+  </div></div>
+  <figcaption>Example data. &ldquo;We&rsquo;ll figure it out&rdquo; doesn&rsquo;t remove the decision. It just moves it to where it costs the most.</figcaption>
 </figure>`,
   // Tailark flow (same as scope-swap): where the learning comes from → the readout → a real number, or a vibe
   "ship-and-learn": `<figure class="letter-fig">
@@ -1339,6 +1425,7 @@ function renderBody(post) {
 
   html = faqAccordion(html);
   html = html.replace(/<!-- roi-calculator -->/g, ROI_CALCULATOR);
+  html = html.replace(/<!-- kickoff-calculator -->/g, KICKOFF_CALCULATOR);
   html = html.replace(/<!-- figure:([a-z0-9-]+) -->/g, (mm, name) => {
     if (!FIGURES[name]) throw new Error(`${post.slug}: unknown figure "${name}"`);
     return FIGURES[name];
@@ -1632,7 +1719,7 @@ ${html}
   });
 })();
 </script>
-${html.includes("data-code-block") ? `<script src="${asset("/assets/js/code-block.js")}" defer></script>\n` : ""}${html.includes("letter-fig") ? `<script src="${asset("/assets/js/letter-figures.js")}" defer></script>\n` : ""}${html.includes("letter-video") ? `<script src="${asset("/assets/js/letter-video.js")}" defer></script>\n` : ""}${html.includes("letter-faq__item") ? `<script src="${asset("/assets/js/letter-faq.js")}" defer></script>\n` : ""}${html.includes("data-roi-calc") ? `<script src="${asset("/assets/js/roi-calculator.js")}" defer></script>\n` : ""}${shellClose}`;
+${html.includes("data-code-block") ? `<script src="${asset("/assets/js/code-block.js")}" defer></script>\n` : ""}${html.includes("letter-fig") ? `<script src="${asset("/assets/js/letter-figures.js")}" defer></script>\n` : ""}${html.includes("letter-video") ? `<script src="${asset("/assets/js/letter-video.js")}" defer></script>\n` : ""}${html.includes("letter-faq__item") ? `<script src="${asset("/assets/js/letter-faq.js")}" defer></script>\n` : ""}${html.includes("data-roi-calc") ? `<script src="${asset("/assets/js/roi-calculator.js")}" defer></script>\n` : ""}${html.includes("data-kickoff-cost") ? `<script src="${asset("/assets/js/kickoff-cost.js")}" defer></script>\n` : ""}${shellClose}`;
 }
 
 function listItem(post) {

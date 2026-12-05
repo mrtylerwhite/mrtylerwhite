@@ -43,6 +43,8 @@ Nobody makes the hard call, because keeping options open feels safer in the mome
 
 So design moves forward. Engineering builds. And a few weeks later everyone's circling back to questions that should have been answered on day one.
 
+<!-- figure:kickoff-scope-chart -->
+
 **A kickoff that ends in "cool, we're aligned" usually means you agreed to keep talking.**
 
 Even good kickoff templates lean this way. [Atlassian's project kickoff play](<https://www.atlassian.com/team-playbook/plays/project-kickoff>) gives 60 of its 90 minutes to refining the vision, mission and what "done" means. Useful for alignment. It still doesn't force the scope and tradeoff calls.
@@ -59,6 +61,8 @@ Before anyone pitches a single solution, the room answers these:
 That's it. No frameworks. No bullshit. Just decisions.
 
 If you get those four right, everything downstream gets easier. If you don't, you spend the next three weeks paying for it in rework, confusion and slow delivery.
+
+<!-- kickoff-calculator -->
 
 Notice that every one of them is a constraint, not an idea. That's the point. Ideas multiply. Constraints are what stop them from spiraling.
 
@@ -169,6 +173,8 @@ That list is basically a [PRD](/letters/what-is-a-prd/). Which is why I stopped 
 **Pitching solutions in the first ten minutes.** The loudest idea wins, and now you're scoping a solution instead of a problem.
 
 **Treating "we'll figure it out" as an answer.** That's not an answer. That's bullshit with a calendar invite. It's a decision you've deferred to the worst possible moment, which is week three, in a Slack thread, with half the context missing.
+
+<!-- figure:kickoff-cost-bars -->
 
 **Skipping the out-of-scope list.** Every line on it is an argument you won't have later. Every line you skip is [scope creep](/letters/scope-creep/) with a head start.
 
