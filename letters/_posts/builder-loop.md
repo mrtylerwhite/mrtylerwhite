@@ -11,6 +11,7 @@ coverAlt: "A man walks a ring of stone slabs that loops back on itself, toward a
 keyword: product design process
 cta: builder-loop
 leadMagnet: builder-loop
+readerOffer: builder-kickoff
 ---
 
 Someone I coach messaged me a few weeks ago.
