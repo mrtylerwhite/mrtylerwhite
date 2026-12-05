@@ -759,6 +759,72 @@ const FIGURES = {
   </div></div>
   <figcaption>When the words run out, pick up the pen. About 70% Claude, 30% Figma.</figcaption>
 </figure>`,
+  // Tailark flow (same as scope-swap): three of the four questions → the tradeoff call → a decision, or more talking
+  "kickoff-questions": `<figure class="letter-fig">
+  <div class="tk-tray"><div class="tk-stage tk-stage--filter" aria-hidden="true">
+    <div class="tk-flow-row">
+      <div class="tk-col">${tilePill("What we&rsquo;re solving", "One sentence", "search", "brown", 0.1)}${tilePill("What we&rsquo;re not", "The out list", "x", "brown", 0.22)}${tilePill("Time we really have", "The appetite", "calendar", "brown", 0.34)}</div>
+      <svg class="tk-lines tk-lines--static" width="64" height="164" viewBox="0 0 64 164" fill="none">
+        <path d="M0 22C32 22 32 82 64 82"/><path d="M0 82H64"/><path d="M0 142C32 142 32 82 64 82"/>
+        <path class="tk-pulse" pathLength="1" d="M0 22C32 22 32 82 64 82" stroke="url(#tkk1-a)"/>
+        <path class="tk-pulse" pathLength="1" d="M0 82H64" stroke="url(#tkk1-b)"/>
+        <path class="tk-pulse" pathLength="1" d="M0 142C32 142 32 82 64 82" stroke="url(#tkk1-c)"/>
+        <defs>${beamGrad("tkk1-a", 0, 22, 64, 82)}${beamGrad("tkk1-b", 0, 82, 64, 82)}${beamGrad("tkk1-c", 0, 142, 64, 82)}</defs>
+      </svg>
+      <div class="tk-node tk-node--inline tk-rise" style="--d:0.5s">${lucideIcon("tk-node__ico", ICON.scale)}</div>
+      <svg class="tk-lines tk-lines--static" width="64" height="164" viewBox="0 0 64 164" fill="none">
+        <path d="M0 82C32 82 32 42 64 42"/><path d="M0 82C32 82 32 122 64 122"/>
+        <path class="tk-pulse tk-pulse--out" pathLength="1" d="M0 82C32 82 32 42 64 42" stroke="url(#tkk1-d)"/>
+        <defs>${beamGrad("tkk1-d", 0, 82, 64, 42)}</defs>
+      </svg>
+      <div class="tk-col tk-col--outs">${tilePill("A decision", "Written down. Owned.", "check", "brown", 0.75)}${tilePill("&ldquo;Cool, we&rsquo;re aligned&rdquo;", "Agreed to keep talking.", "x", "muted", 0.85, " tk-leave")}</div>
+    </div>
+  </div></div>
+  <figcaption>Three constraints go in, the tradeoff call happens in the middle. What comes out is a decision, or another meeting.</figcaption>
+</figure>`,
+  // Tailark flow (same as scope-swap): the three roles → the room → decisions, or opinions
+  "kickoff-room": `<figure class="letter-fig">
+  <div class="tk-tray"><div class="tk-stage tk-stage--filter" aria-hidden="true">
+    <div class="tk-flow-row">
+      <div class="tk-col">${tilePill("Product", "Owns the problem", "message", "brown", 0.1)}${tilePill("Engineering", "Owns what&rsquo;s possible", "dashboard", "brown", 0.22)}${tilePill("Design", "Owns the path", "pen", "brown", 0.34)}</div>
+      <svg class="tk-lines tk-lines--static" width="64" height="164" viewBox="0 0 64 164" fill="none">
+        <path d="M0 22C32 22 32 82 64 82"/><path d="M0 82H64"/><path d="M0 142C32 142 32 82 64 82"/>
+        <path class="tk-pulse" pathLength="1" d="M0 22C32 22 32 82 64 82" stroke="url(#tkk2-a)"/>
+        <path class="tk-pulse" pathLength="1" d="M0 82H64" stroke="url(#tkk2-b)"/>
+        <path class="tk-pulse" pathLength="1" d="M0 142C32 142 32 82 64 82" stroke="url(#tkk2-c)"/>
+        <defs>${beamGrad("tkk2-a", 0, 22, 64, 82)}${beamGrad("tkk2-b", 0, 82, 64, 82)}${beamGrad("tkk2-c", 0, 142, 64, 82)}</defs>
+      </svg>
+      <div class="tk-node tk-node--inline tk-rise" style="--d:0.5s">${lucideIcon("tk-node__ico", ICON.users)}</div>
+      <svg class="tk-lines tk-lines--static" width="64" height="164" viewBox="0 0 64 164" fill="none">
+        <path d="M0 82C32 82 32 42 64 42"/><path d="M0 82C32 82 32 122 64 122"/>
+        <path class="tk-pulse tk-pulse--out" pathLength="1" d="M0 82C32 82 32 42 64 42" stroke="url(#tkk2-d)"/>
+        <defs>${beamGrad("tkk2-d", 0, 82, 64, 42)}</defs>
+      </svg>
+      <div class="tk-col tk-col--outs">${tilePill("Decisions", "Three people, one call.", "check", "brown", 0.75)}${tilePill("Extra stakeholder", "More opinions, same hour.", "x", "muted", 0.85, " tk-leave")}</div>
+    </div>
+  </div></div>
+  <figcaption>Small room on purpose. Every extra person adds opinions faster than they add decisions.</figcaption>
+</figure>`,
+  // Tailark flow (same as scope-triage): the recording → the skill → what you walk out with
+  "kickoff-transcript": `<figure class="letter-fig">
+  <div class="tk-tray"><div class="tk-stage tk-stage--fan" aria-hidden="true">
+    <svg class="tk-lines tk-lines--fan" viewBox="0 0 400 240" fill="none">
+      <path d="M60 120 H160"/><path d="M220 120 H260"/>
+      <path d="M260 120 Q280 120 290 100 L310 50 Q320 30 340 30"/><path d="M260 120 H340"/><path d="M260 120 Q280 120 290 140 L310 190 Q320 210 340 210"/>
+      <path class="tk-pulse" pathLength="1" d="M60 120 H160" stroke="url(#tkk3-in)"/>
+      <path class="tk-pulse tk-pulse--out" pathLength="1" d="M220 120 H260 Q280 120 290 100 L310 50 Q320 30 340 30" stroke="url(#tkk3-o1)"/>
+      <path class="tk-pulse tk-pulse--out" pathLength="1" d="M220 120 H340" stroke="url(#tkk3-o2)"/>
+      <path class="tk-pulse tk-pulse--out" pathLength="1" d="M220 120 H260 Q280 120 290 140 L310 190 Q320 210 340 210" stroke="url(#tkk3-o3)"/>
+      <defs>${beamGrad("tkk3-in", 220, 120, 160, 120)}${beamGrad("tkk3-o1", 220, 120, 320, 60)}${beamGrad("tkk3-o2", 220, 120, 340, 120)}${beamGrad("tkk3-o3", 220, 120, 320, 180)}</defs>
+    </svg>
+    <div class="tk-fan">
+      ${pill("Kickoff recording", "message", "muted")}
+      <div class="tk-dark-pill">${lucideIcon("tk-ico tk-ico--brown", ICON.wand)}<span>Claude skill</span></div>
+      <div class="tk-outs">${pill("PRD draft", "pen", "brown")}${pill("Business case", "trend", "brown")}${pill("Prototype prompt", "rocket", "brown")}</div>
+    </div>
+  </div></div>
+  <figcaption>One hour of talking, three documents the same day. Nobody has to remember anything.</figcaption>
+</figure>`,
   // Tailark flow (same as scope-swap): where the learning comes from → the readout → a real number, or a vibe
   "ship-and-learn": `<figure class="letter-fig">
   <div class="tk-tray"><div class="tk-stage tk-stage--filter" aria-hidden="true">

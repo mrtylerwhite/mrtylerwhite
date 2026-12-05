@@ -62,6 +62,8 @@ If you get those four right, everything downstream gets easier. If you don't, yo
 
 Notice that every one of them is a constraint, not an idea. That's the point. Ideas multiply. Constraints are what stop them from spiraling.
 
+<!-- figure:kickoff-questions -->
+
 ## A 60-minute project kickoff meeting agenda
 
 Here's the agenda I'd run. Sixty minutes, timeboxed, with an owner for each block.
@@ -144,7 +146,9 @@ Small room. Three roles, minimum:
 - **Engineering**, who owns what's actually possible in the time you have
 - **Design**, who owns how the user gets from problem to outcome
 
-Add a stakeholder only if they hold a constraint nobody else knows about. Every extra person adds opinions faster than they add decisions.
+Add a stakeholder only if they hold a constraint nobody else knows about.
+
+<!-- figure:kickoff-room -->
 
 ## What you should walk out with
 
@@ -181,6 +185,9 @@ If you record the kickoff, the transcript already contains almost every decision
 I've been running a version of this I call [Builder Kickoff™](/builder-kickoff/) for a couple of years now. A structured facilitation session, not a brainstorm, where you bring together your PM and engineer and extract the actual problem before anyone starts building.
 
 The transcript goes into a Claude skill that drafts the PRD and the prototype prompt the same day. From there, I build the risky part in code. Here's [why I use Cursor instead of Figma Make](/letters/cursor-for-designers/) for that step.
+
+<!-- figure:kickoff-transcript -->
+
 
 You walk out with documentation. You walk out with a business case. And you walk out as the person who made the project make sense.
 
