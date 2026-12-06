@@ -120,7 +120,7 @@ The design wasn't the problem. Nobody had defined what success looked like befor
 
 That's what happens when you go looking for the "before" number after launch. You end up reverse-engineering it from memory, vibes and whatever bullshit number makes the slide look good.
 
-That's not proof. That's a vibe.
+A "before" number you reverse-engineered after launch is a vibe with a decimal point.
 
 The fix is boring and it works: agree on the metric, the baseline and the target **at kickoff**, before anyone opens Figma.
 

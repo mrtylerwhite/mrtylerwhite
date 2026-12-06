@@ -31,7 +31,7 @@ So you explain more. The research. The constraints. The stakeholder context. The
 
 All the shit that mattered, delivered in the least useful order possible.
 
-I've looked at a lot of UX case studies. The good ones aren't better designed. They're better structured. Here's what they have in common.
+I've looked at a lot of UX case studies. What separates the good ones is structure. Here's what they have in common.
 
 ## What strong UX case study examples have in common
 
@@ -122,11 +122,7 @@ The strong version has a baseline, a result, a timeframe and a business reason i
 
 ## The "what went wrong" section
 
-I always include a slide that says what went wrong.
-
-Not buried. Not apologized for. Not treated like a weird little secret you hope nobody asks about.
-
-A real slide.
+I always include a slide that says what went wrong. A real slide, not buried, not apologized for, and not treated like a weird little secret you hope nobody asks about.
 
 Here's what we launched. Here's why we thought it would work. Here's how we found out it didn't. Here's what we changed after reality punched the first version in the mouth.
 

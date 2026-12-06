@@ -26,7 +26,7 @@ The problem is already half-wrong.
 
 And the designer's job becomes: make this shit look like it wasn't a bad call.
 
-That's not a design problem. That's a first five minutes problem. The brief was written in the one window where everyone assumed they knew what "we should build X" meant, and nobody checked.
+It's a first-five-minutes problem, and design can't fix it. The brief was written in the one window where everyone assumed they knew what "we should build X" meant, and nobody checked.
 
 So yes, here's a product brief template. But the template is the easy part. The part that matters is who's in the room when it gets filled in.
 

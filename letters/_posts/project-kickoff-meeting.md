@@ -156,7 +156,7 @@ Add a stakeholder only if they hold a constraint nobody else knows about.
 
 ## What you should walk out with
 
-A kickoff isn't done when the hour is up. It's done when you have these:
+A kickoff is done when you have these, whenever the hour ends:
 
 - A one-sentence problem statement everyone agreed to out loud
 - A success metric with a baseline and a target (if you're stuck here, here's my list of [UX metrics that actually make it into the exec deck](/letters/ux-metrics/))

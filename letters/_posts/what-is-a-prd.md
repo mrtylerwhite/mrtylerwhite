@@ -25,7 +25,7 @@ So the PRD gets written after the meeting, from memory, by whoever lost the coin
 
 That's not a PRD. That's a wish list with a header.
 
-A good PRD is a record of decisions that were already made, with the people who made them in the room. Same document. Completely different outcome.
+A good PRD is a record of decisions that were already made, with the people who made them in the room. The document looks the same. What happens next doesn't.
 
 <!-- offer:prd-template -->
 
@@ -116,7 +116,7 @@ Check yours against this list:
 - [ ] Nobody outside product has read it
 - [ ] It hasn't been touched since the kickoff, but the plan has changed twice
 
-One box ticked is normal. Three or more and the PRD isn't steering anything. It's a souvenir.
+One box ticked is normal. Three or more and the PRD has become a souvenir.
 
 The out-of-scope list is the one people skip most, and it's your best defence against [scope creep](/letters/scope-creep/). When someone challenges a call later, the PRD is also where you point to [explain the decision without defending it](/letters/design-rationale/).
 
