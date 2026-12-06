@@ -9,3 +9,5 @@ PERFORMANCE_NOTES.md
 .env.example
 # Skill sources: only the packaged downloads/*.skill is served.
 skills/
+# Internal notes and reports (e.g. Search Console exports), never served.
+docs/
