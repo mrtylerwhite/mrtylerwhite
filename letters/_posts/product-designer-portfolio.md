@@ -38,9 +38,7 @@ No vague mission statement. No list of skills. No "I'm a multidisciplinary desig
 
 One line that states the outcome you create, in business language.
 
-Most people use the hero to describe themselves. That's backwards. The hero should describe the reader's problem and the fact that you solve it. It's not about you.
-
-It's about them, and what changes once they work with you.
+Most people use the hero to describe themselves. That's backwards. The hero should describe the reader's problem and the fact that you solve it. Make it about them, and what changes once they work with you.
 
 **If you can't say what you're worth in a sentence, nobody's reading past it.**
 
@@ -52,7 +50,7 @@ This is the line someone reads in the three seconds before they decide to keep s
 
 Right under the hero, three stats.
 
-Not screenshots. Numbers.
+Numbers, not screenshots.
 
 Before anyone reads a single case study, they already know the shape of your impact.
 
@@ -76,7 +74,7 @@ Chronological order tells a story about your career. Outcome order tells a story
 
 ## 4. Case study previews: the headline is the result
 
-Not a project name. Not a client name. The result it produced.
+Lead with the result it produced, not the project or client name.
 
 A project name asks for trust before you've earned it. A result earns the click first.
 
@@ -98,9 +96,7 @@ If you want that rhythm as a fill-in-the-blanks doc, use [the UX case study temp
 
 ## 6. The exit path: every case study ends the same way
 
-Not "thanks for reading."
-
-A specific next step. Reach out. Book a call. See the next case study.
+Skip "thanks for reading." End on a specific next step: reach out, book a call, see the next case study.
 
 The homepage's job doesn't end when someone finishes reading. It ends when they take the next step toward actually talking to you. Someone who just read proof that you move metrics should never have to hunt for how to contact you.
 
@@ -119,7 +115,7 @@ Make the path obvious. Make it short.
 | Case study | Prove the result with a decision |
 | Exit path | Turn interest into a conversation |
 
-That's not a portfolio. That's a machine that pre-sells you before the first interview.
+Built this way, your portfolio pre-sells you before the first interview.
 
 ## The portfolio gets you in. The story decides what happens next.
 

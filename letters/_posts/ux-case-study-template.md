@@ -129,7 +129,7 @@ It works on your portfolio homepage too: sort projects by outcome, headline them
 
 The template works on the page. In a live review, it works even better if you lead with the decision instead of the context.
 
-People will interrupt. They'll skip ahead. They'll ask about the part you were saving for later. That's fine. That's the point. It means they're judging your thinking, not your slides.
+People will interrupt. They'll skip ahead. They'll ask about the part you were saving for later. That's fine. It means they're judging your thinking, not your slides.
 
 The skill that matters there is answering a question in one clear line instead of opening a new TED Talk. I wrote about [how to explain design decisions without defending them](/letters/design-rationale/).
 

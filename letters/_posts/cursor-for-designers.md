@@ -17,21 +17,21 @@ source: 23750252, 23375470
 
 Figma Make pissed me off. Like actually pissed me off.
 
-I was trying to build something real. Not a hero section. Not a fake UI. Real product shit. Upload, processing, validation, a graph, a review step. Something with actual moving parts.
+I was trying to build something real, with actual moving parts: upload, processing, validation, a graph, a review step. Real product shit, not a hero section or a fake UI.
 
 And it felt wrong immediately. Like dragging your hand across rough paper. Every interaction had friction. You could feel the tool pushing back.
 
 Every small change cost me credits. I burned through two full rounds and needed three top-ups just to keep going. Stuff would hang mid-generation and I'd sit there, staring at it, watching it eat credits.
 
-And when it finally gave something back, it was off. Not completely wrong. Just wrong enough. Close enough to trick you. Not good enough to use.
+And when it finally gave something back, it was off. It wasn't completely wrong, just wrong enough: close enough to trick you, never good enough to use.
 
 At some point I just sat there like… what the fuck am I doing.
 
-## It wasn't a tool problem. It was a process problem.
+## The problem was my process
 
 Here's what I realized once I stopped pulling the lever.
 
-I wasn't building something simple. It was a system.
+What I was building was a system.
 
 Things connect. State moves. Users move through it.
 

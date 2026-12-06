@@ -36,7 +36,7 @@ Clicks. Time on page. "Users loved it" from five interviews. NPS with no link to
 
 And here's the gap nobody likes admitting: you can't state an outcome you never measured. Most weak case studies aren't a writing problem. They're a measurement problem that showed up late.
 
-The fix isn't more metrics. It's translating the ones you have into the four things the business runs on.
+The fix is translating the metrics you already have into the four things the business runs on.
 
 ## The four kinds of UX metrics leadership cares about
 
@@ -63,9 +63,7 @@ Usage is lighter than expected. People ask what changed. Support keeps explainin
 
 This is where a lot of good design quietly dies. Not at launch. After it.
 
-Most products don't fail because the interface was bad. They fail because the change never became part of anyone's routine. So the first metric to watch after launch isn't satisfaction.
-
-It's whether people come back to the feature in week two.
+Most products don't fail because the interface was bad. They fail because the change never became part of anyone's routine. So the first metric to watch after launch is whether people come back to the feature in week two. Satisfaction can wait.
 
 ## How to estimate impact when you don't have perfect data
 

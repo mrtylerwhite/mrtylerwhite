@@ -27,7 +27,7 @@ What people actually want is how this shows up in real work. Where it saves time
 
 So here's mine.
 
-## The real shift isn't generation. It's feedback.
+## The real shift is faster feedback
 
 AI can generate things. Fine. That's not the interesting part.
 
@@ -53,7 +53,7 @@ If you don't have a PRD yet, start with [the PRD template I use](/letters/prd-te
 
 **2. Generate 4–5 directions in separate threads.**
 
-Not to find the best UI. To see what breaks.
+The point is to see what breaks, not to find the best UI.
 
 This is where bad ideas die. Usually two of them fall apart right away. That's the point.
 

@@ -30,7 +30,7 @@ A [PRD (product requirements document)](/letters/what-is-a-prd/) is supposed to 
 
 **What are we building, why, and how will we know it worked?**
 
-That's it. Not a spec of every pixel. Not a wish list. A record of decisions.
+That's it. A PRD is a record of decisions, not a spec of every pixel or a wish list.
 
 Here's where it usually goes sideways. Teams agree on a big idea first. Then reality shows up later. Timelines. Scope. Engineering limits.
 
@@ -104,9 +104,7 @@ And now you're fucked.
 
 Decisions stop happening in the room. They happen in Slack threads and quick huddles where half the context is missing. Somebody writes the PRD after all of that, and it documents a version of the feature that never really existed.
 
-That's not a documentation problem.
-
-It's a kickoff problem.
+Better documentation won't fix that. It started at the kickoff.
 
 ## How to fill this template in one kickoff call
 
