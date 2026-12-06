@@ -2039,6 +2039,7 @@ body.home #page-container .home-about__links a:hover { border-color: #D16D54; }
 			</div> <!-- .container -->
 					</header>
 <!-- /partial:header --> <!-- #main-header -->
+<script>/* The page opens on the dark hero: start the nav in its on-dark style before first paint */document.getElementById("main-header").classList.add("main-header--on-dark");</script>
 			<div id="et-main-area">
 	
 <div id="main-content" role="main">
@@ -2523,18 +2524,17 @@ document.addEventListener("click", function (e) {
   if (!shell) return;
   var pending = false;
 
+  // Which section sits under the nav? Measured from section boxes (not hit-testing), so overlays,
+  // page transitions or a half-loaded layout can't leave the nav in the wrong style on load.
+  var sections = document.querySelectorAll('[data-nav-theme]');
   function check() {
     pending = false;
     var r = shell.getBoundingClientRect();
-    var cx = r.left + r.width / 2;
-    var cy = r.bottom - 1;
-    var els = document.elementsFromPoint(cx, cy);
+    var cy = r.top + r.height / 2;
     var dark = false;
-    for (var i = 0; i < els.length; i++) {
-      if (els[i].dataset && els[i].dataset.navTheme === 'dark') {
-        dark = true;
-        break;
-      }
+    for (var i = 0; i < sections.length; i++) {
+      var s = sections[i].getBoundingClientRect();
+      if (s.top <= cy && s.bottom > cy) { dark = sections[i].getAttribute('data-nav-theme') === 'dark'; break; }
     }
     header.classList.toggle('main-header--on-dark', dark);
   }
@@ -2546,9 +2546,12 @@ document.addEventListener("click", function (e) {
     }
   }
 
+  check(); // right away: the page opens on the dark hero, so the nav starts in its on-dark style
   window.addEventListener('scroll', enqueue, { passive: true });
   window.addEventListener('resize', enqueue, { passive: true });
-  enqueue();
+  window.addEventListener('load', enqueue);
+  window.addEventListener('pageshow', enqueue);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(enqueue);
 }());
 </script>
 <script id="home-hero-bars-js">
