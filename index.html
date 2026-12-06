@@ -904,7 +904,48 @@ body.home #page-container .home-bento__btn--white {
   border: 1px solid #fff;
 }
 
-/* ── SECTION 05: Value Proof System framework lockup ────────────── */
+
+
+/* ── Hero A (Dec 2026): reader-quote headline + inline playbook signup ── */
+body.home #page-container .hero-cntn .et_pb_text_0 .home-hero__callout { color: #E48063 !important; font-size: clamp(1rem, 1.6vw, 1.25rem) !important; font-weight: 600; margin: 0 auto 1rem !important; text-align: center; max-width: 52ch; }
+body.home #page-container #main-content .hero-cntn .et_pb_text_0 h1.home-hero__quote { font-size: max(2.25rem, min(calc(min(90vw, 1080px) / 17), 4.75rem)) !important; margin-top: 0 !important; }
+body.home #page-container .hero-cntn .home-hero__form { width: 100%; max-width: 560px; margin: 0 auto; box-sizing: border-box; }
+body.home #page-container .hero-cntn .home-hero__field-ring { display: block !important; width: 100%; }
+body.home #page-container .hero-cntn .home-hero__form-row { display: flex; align-items: center; gap: .25rem; padding: 5px 5px 5px 0; border-radius: 999px; background: #3A1626; }
+body.home #page-container .hero-cntn .home-hero__input { flex: 1; min-width: 0; height: 46px !important; min-height: 46px; box-sizing: border-box; text-align: left; border: 0 !important; background: transparent !important; box-shadow: none !important; color: #faf7f2; padding: 0 1rem 0 1.4rem !important; font-size: 16px; }
+body.home #page-container .hero-cntn .home-hero__input::placeholder { color: rgba(250,247,242,.6); }
+body.home #page-container .hero-cntn .home-hero__input:focus { outline: none; }
+body.home #page-container .hero-cntn .home-hero__form-row:focus-within { box-shadow: 0 0 0 2px #E48063; }
+body.home #page-container .hero-cntn .home-hero__submit { flex: none; cursor: pointer; white-space: nowrap; margin: 0 !important; }
+body.home #page-container .hero-cntn .home-hero__form-error { color: #F4BEB1; font-size: 14px; margin: .5rem 0 0; text-align: center; }
+body.home #page-container .hero-cntn .home-hero__proof { color: rgba(250,247,242,.72); font-size: 14px; margin: 1.25rem auto 0; text-align: center; max-width: 44ch; }
+@media screen and (max-width: 767px) {
+  body.home #page-container .hero-cntn .home-hero__input { padding-left: 1rem !important; font-size: 16px; }
+  body.home #page-container .hero-cntn #cta_case_studies.home-hero__submit { width: auto !important; min-width: 0 !important; padding: 0 1rem !important; height: 40px !important; font-size: 14px !important; }
+  body.home #page-container .hero-cntn .home-hero__field-ring { margin: 0 !important; }
+  body.home #page-container .hero-cntn .home-hero__hide-sm { display: none; }
+}
+
+/* ── Personal letter after the hero (Dec 2026) ─────────────────── */
+body.home #page-container .home-letter-section .et_pb_row { padding-top: 4.5rem !important; padding-bottom: 4.5rem !important; }
+body.home #page-container .home-letter { max-width: 620px; margin: 0 auto; text-align: left; }
+body.home #page-container .home-letter p { font-size: 1.1875rem; line-height: 1.65; color: #2F2228; margin: 0 0 1.1rem; padding: 0; }
+body.home #page-container .home-letter .home-letter__hi { font-weight: 600; }
+body.home #page-container .home-letter .home-letter__sig { margin: 1.5rem 0 1.25rem; }
+body.home #page-container .home-letter .home-letter__sig img { display: block; width: 200px; height: auto; margin-left: -6px; }
+body.home #page-container .home-letter .home-letter__cta a { color: #A9452B; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+body.home #page-container .home-letter__visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+body.home #page-container .home-start__alt { margin: 1.5rem 0 0; font-size: 1rem; color: #52525B; }
+body.home #page-container .home-start__alt a { color: #A9452B; font-weight: 600; }
+body.home #page-container .home-hero__cta-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+body.home #page-container .home-v3-band--proof .home-v3-band__inner { padding-bottom: 2rem; }
+body.home #page-container .home-v3-band--proof .home-hub__title { color: #fff !important; }
+@media screen and (max-width: 767px) {
+  body.home #page-container .home-letter p { font-size: 1.0625rem; }
+  body.home #page-container .home-letter-section .et_pb_row { padding-top: 3rem !important; padding-bottom: 3rem !important; }
+}
+
+/* ── SECTION 05: Builder Loop framework lockup (was Value Proof System) ── */
 body.home #page-container .home-vps {
   display: grid;
   grid-template-columns: 2fr 3fr;
@@ -1995,14 +2036,20 @@ body.home #page-container .home-about__links a:hover { border-color: #D16D54; }
 				
 				
 				
-				<div class="et_pb_text_inner"><p class="ds-eyebrow ds-reveal">Tyler White · Director of Product Design</p><h1><span class="home-hero__line">The ROI of design is</span> <span class="home-hero__line">products people love</span> <span class="home-hero__line">enough to <span class="home-hero__accent">keep paying for.</span></span></h1>
-<p class="home-hero__sub ds-reveal ds-reveal-d2">I built a product from zero to $1.1M ARR in year one. Now I help product designers prove what their work is worth, so it gets noticed, funded and rewarded.</p></div>
+				<div class="et_pb_text_inner"><p class="home-hero__callout ds-reveal">If you&#8217;re a product designer and you&#8217;ve ever thought this:</p><h1 class="home-hero__quote"><span class="home-hero__line">&#8220;I know my work mattered.</span> <span class="home-hero__line">I just can&#8217;t prove what it paid.&#8221;</span></h1>
+<p class="home-hero__sub ds-reveal ds-reveal-d2">The fix starts before you build. Write down the number it should move, ship, then check it 60 days later. That&#8217;s the Builder Loop.</p></div>
 			</div><div class="et_pb_module et_pb_code et_pb_code_0  et_pb_text_align_left ds-reveal ds-reveal-d4">
 				
 				
 				
 				
-				<div class="et_pb_code_inner"><span class="home-hero__cta-ring"><a id="cta_case_studies" class="et_pb_button et_pb_button_0 et_pb_bg_layout_light" href="/roi-case-study-template/" data-track-event="case_study_cta_click" data-track-location="home_hero">Get the 15 Minute Case Study</a></span><p class="home-hero__cta-note">Free Claude Skill. Your notes, 15 minutes.</p></div>
+				<div class="et_pb_code_inner"><form class="home-hero__form" data-lead-form data-subscribe-api="/api/subscribe/builder-loop/" data-success-redirect="/builder-loop/thank-you/" data-track-prefix="builder_loop" novalidate>
+<label class="screen-reader-text" for="home-lead-email">Email address</label>
+<span class="home-hero__cta-ring home-hero__field-ring"><span class="home-hero__form-row"><input id="home-lead-email" class="home-hero__input" type="email" name="email" placeholder="Your email address" autocomplete="email" inputmode="email" required data-lead-email><button id="cta_case_studies" type="submit" class="et_pb_button et_pb_button_0 et_pb_bg_layout_light home-hero__submit" data-lead-submit data-track-location="home_hero">Get the&nbsp;<span class="home-hero__hide-sm">free&nbsp;</span>playbook</button></span></span>
+<p class="home-hero__form-error" data-lead-error role="alert" hidden></p>
+<p class="home-hero__cta-note">Eight short lessons. Free. Unsubscribe anytime.</p>
+</form>
+<p class="home-hero__proof">From a Director of Product Design who built a product from zero to $1.1M ARR in year one.</p></div>
 			</div>
 			</div><div class="et_pb_column et_pb_column_1_3 et_pb_column_1  et_pb_css_mix_blend_mode_passthrough et-last-child">
 				
@@ -2109,6 +2156,24 @@ body.home #page-container .home-about__links a:hover { border-color: #D16D54; }
 			</div>
 				
 				
+			</div><div class="et_pb_section home-hub-section home-hub-section--cream home-letter-section et_section_regular">
+				<div class="et_pb_row">
+				<div class="et_pb_column et_pb_column_4_4 et_pb_css_mix_blend_mode_passthrough et-last-child">
+				<div class="et_pb_module et_pb_code">
+				<div class="et_pb_code_inner"><section class="home-hub home-letter" aria-labelledby="home-letter-heading">
+<h2 class="home-letter__visually-hidden" id="home-letter-heading">A note from Tyler</h2>
+<p class="home-letter__hi">Hey,</p>
+<p>I helped build a product from zero to $1.1M ARR in its first year. It grew to half the company&#8217;s revenue. Then I got let go. Twice. In the same year.</p>
+<p>For most of my career I obsessed over craft. Perfect dashboards. Pixel-perfect login screens. Years of getting the details right, and I never once tied any of it back to revenue, retention or how fast a customer got value. I didn&#8217;t know I was supposed to. So when the cuts came, nobody in the room could say what my work was worth. Including me.</p>
+<p>You&#8217;ve probably watched the same thing happen on your team. A feature ships, everyone moves on, and a quarter later someone asks if it worked. Silence. Then somebody digs up a number after the fact and builds the case study around it. Sales would never get away with that. No sales team forecasts a deal after it closes. Design does it every time it writes the case study after launch.</p>
+<p>So I changed one habit. Before anything gets built, write down the number it should move, and by how much. Ship the smallest version that can move it. Sixty days later, put the prediction next to what actually happened and make one call: keep it, iterate, investigate or stop. That&#8217;s the Builder Loop. It grew out of how I run kickoffs, and I&#8217;m running it on my own goals for 2027, the same way I&#8217;m asking you to run it on your next feature.</p>
+<p>The playbook is free. Eight short lessons in Notion. Pick one thing you&#8217;re about to ship and run it through the loop. Write the number down before you build, and nobody ever has to guess what your work was worth.</p>
+<p class="home-letter__sig"><img src="/wp-content/uploads/2020/04/signature.svg?v=black1" alt="Tyler White signature" width="240" height="88" loading="lazy" decoding="async"></p>
+<p class="home-letter__cta"><a href="/builder-loop/" data-track-event="builder_loop_cta_click" data-track-location="home_letter">Get the free playbook</a></p>
+</section></div>
+			</div>
+			</div>
+			</div>
 			</div><div class="et_pb_section home-v3-band home-v3-band--enemy et_section_regular" data-nav-theme="dark">
 				<div class="et_pb_row">
 				<div class="et_pb_column et_pb_column_4_4 et_pb_css_mix_blend_mode_passthrough et-last-child">
@@ -2116,23 +2181,7 @@ body.home #page-container .home-about__links a:hover { border-color: #D16D54; }
 				<div class="et_pb_code_inner"><div class="home-v3-band__inner home-hub home-hub--enemy">
 <p class="home-hub__eyebrow home-hub__eyebrow--dark">The enemy</p>
 <h2 class="home-hub__title home-hub__title--cinematic" id="home-enemy-heading">Most design work dies between <span class="home-hub__accent">&#8220;looks good&#8221;</span> and &#8220;why the hell should anyone care?&#8221;</h2>
-<p class="home-hub__enemy-copy">The feature shipped, but nobody used it. The prototype looked cool, but answered nothing. The case study looked polished, but proved nothing. I help product designers close that gap: scope the right problem, write <a href="/letters/what-is-a-prd/">the PRD</a>, and build the business case for <a href="/letters/roi-of-design/">the ROI of design</a>. Here is what designers say.</p>
-</div>
-<div class="home-v3-band__testimonials et_pb_code_1" data-senja-dark aria-label="What designers say"><script src="https://widget.senja.io/widget/0ea8a66c-4cbc-4b54-ab14-37f19e4353ee/platform.js" type="text/javascript" async></script>
-<div class="senja-embed" data-id="0ea8a66c-4cbc-4b54-ab14-37f19e4353ee" data-mode="shadow" data-lazyload="false" style="display: block; width: 100%;"></div></div></div>
-			</div>
-			</div>
-			</div>
-			</div><div class="et_pb_section home-hub-section home-hub-section--warm et_section_regular" >
-				<div class="et_pb_row">
-				<div class="et_pb_column et_pb_column_4_4 et_pb_css_mix_blend_mode_passthrough et-last-child">
-				<div class="et_pb_module et_pb_code">
-				<div class="et_pb_code_inner"><div class="home-hub home-hub--bento">
-<h2 class="home-hub__title" id="home-start-heading">Start where the pain is.</h2>
-<p class="home-hub__lead">If your case study sounds vague, your prototype proves nothing, or your team is still circling the same decision, start here.</p>
-<div class="home-bento">
-<a class="home-bento__cell home-bento__cell--kit home-bento__cell--feature" href="/roi-case-study-template/" data-track-event="case_study_kit_cta_click" data-track-location="home_start"><div class="home-bento__media"><img src="/assets/images/lead-magnets/15-minute-case-study-cover-wide.webp?v=burgundy" alt="The 15 Minute Case Study cover" width="1200" height="800" loading="lazy" decoding="async"></div><div class="home-bento__body"><p class="home-bento__eyebrow">FREE · THE 15 MINUTE CASE STUDY</p><h3 class="home-bento__title home-bento__title--sans">Turn your last project into a case study that shows what it was worth.</h3><p class="home-bento__copy">A free Claude Skill. Paste your rough notes, answer the hard questions, and walk away with the business story in 15 minutes.</p><span class="home-bento__btn home-bento__btn--ghost">Get the free kit</span></div></a>
-</div>
+<p class="home-hub__enemy-copy">The feature shipped, but nobody used it. The prototype looked cool, but answered nothing. The case study looked polished, but proved nothing. I help product designers close that gap: scope the right problem, write <a href="/letters/what-is-a-prd/">the PRD</a>, and build the business case for <a href="/letters/roi-of-design/">the ROI of design</a>. Then most teams never check if it worked. That&#8217;s the gap.</p>
 </div></div>
 			</div>
 			</div>
@@ -2145,23 +2194,38 @@ body.home #page-container .home-about__links a:hover { border-color: #D16D54; }
 <div class="home-vps">
 <div class="home-vps__intro">
 <p class="home-hub__eyebrow">The method</p>
-<h2 class="home-hub__title" id="home-method-heading">The Value Proof System: how to prove design ROI</h2>
-<p class="home-hub__lead">Before the case study, before the workshop, before the polished deck, the work has to prove something.</p>
+<h2 class="home-hub__title" id="home-method-heading">The Builder Loop: from guess to proof</h2>
+<p class="home-hub__lead">Write the number down before you build. Check it after you ship. Decide on facts, not vibes.</p>
 </div>
 <div class="home-vps__lockup">
 <div class="home-agent-workflow" aria-hidden="true">
 <div class="home-agent-workflow__stack">
 <div class="home-agent-workflow__card">
-<div class="home-agent-workflow__heading">Value Proof</div>
+<div class="home-agent-workflow__heading">Builder Loop · 60 days</div>
 <div class="home-agent-workflow__list">
 
 <div class="home-agent-workflow__row">
 <span class="home-agent-workflow__icon">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
 </span>
 <span class="home-agent-workflow__copy">
-<span class="home-agent-workflow__title">Frame the decision</span>
-<span class="home-agent-workflow__desc">Define the decision the work needs to force</span>
+<span class="home-agent-workflow__title">Find the target</span>
+<span class="home-agent-workflow__desc">Decide what the work has to change, and for whom</span>
+</span>
+<span class="home-agent-workflow__status home-agent-workflow__status--done">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+</span>
+</div>
+
+<div class="home-agent-workflow__rail"></div>
+
+<div class="home-agent-workflow__row">
+<span class="home-agent-workflow__icon">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg>
+</span>
+<span class="home-agent-workflow__copy">
+<span class="home-agent-workflow__title">Prove it&#8217;s worth hitting</span>
+<span class="home-agent-workflow__desc">Write down the number it should move, before you build</span>
 </span>
 <span class="home-agent-workflow__status home-agent-workflow__status--done">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
@@ -2172,11 +2236,11 @@ body.home #page-container .home-about__links a:hover { border-color: #D16D54; }
 
 <div class="home-agent-workflow__row">
 <span class="home-agent-workflow__icon home-agent-workflow__icon--active">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/></svg>
 </span>
 <span class="home-agent-workflow__copy">
-<span class="home-agent-workflow__title">Prototype the proof</span>
-<span class="home-agent-workflow__desc">Build the smallest thing that forces a reaction</span>
+<span class="home-agent-workflow__title">Build toward it</span>
+<span class="home-agent-workflow__desc">Ship the smallest version that can move it</span>
 </span>
 <span class="home-agent-workflow__status home-agent-workflow__status--busy">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-dasharray="4 4"/></svg>
@@ -2187,12 +2251,26 @@ body.home #page-container .home-about__links a:hover { border-color: #D16D54; }
 
 <div class="home-agent-workflow__row home-agent-workflow__row--pending">
 <span class="home-agent-workflow__icon">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
 </span>
 <span class="home-agent-workflow__copy">
-<span class="home-agent-workflow__title">Tell the business story</span>
-<span class="home-agent-workflow__desc">Turn the work into what changed, not what you made</span>
+<span class="home-agent-workflow__title">Check your aim</span>
+<span class="home-agent-workflow__desc">Look at the number while there&#8217;s still time to adjust</span>
 </span>
+
+</div>
+
+<div class="home-agent-workflow__rail"></div>
+
+<div class="home-agent-workflow__row home-agent-workflow__row--pending">
+<span class="home-agent-workflow__icon">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg>
+</span>
+<span class="home-agent-workflow__copy">
+<span class="home-agent-workflow__title">Did you hit it?</span>
+<span class="home-agent-workflow__desc">Day 60: predicted vs. actual. Keep, iterate, investigate or stop</span>
+</span>
+
 </div>
 
 </div>
@@ -2201,6 +2279,21 @@ body.home #page-container .home-about__links a:hover { border-color: #D16D54; }
 </div>
 </div>
 </div>
+</div></div>
+			</div>
+			</div>
+			</div>
+			</div><div class="et_pb_section home-hub-section home-hub-section--warm et_section_regular" >
+				<div class="et_pb_row">
+				<div class="et_pb_column et_pb_column_4_4 et_pb_css_mix_blend_mode_passthrough et-last-child">
+				<div class="et_pb_module et_pb_code">
+				<div class="et_pb_code_inner"><div class="home-hub home-hub--bento">
+<h2 class="home-hub__title" id="home-start-heading">Start with one feature.</h2>
+<p class="home-hub__lead">Pick something you&#8217;re about to ship. The playbook walks you through the loop, one step at a time.</p>
+<div class="home-bento">
+<a class="home-bento__cell home-bento__cell--kit home-bento__cell--feature" href="/builder-loop/" data-track-event="builder_loop_cta_click" data-track-location="home_start"><div class="home-bento__media"><img src="/assets/images/lead-magnets/builder-loop-cover.jpg?v=burgundy" alt="The Builder Loop playbook cover" width="1200" height="800" loading="lazy" decoding="async"></div><div class="home-bento__body"><p class="home-bento__eyebrow">FREE · THE BUILDER LOOP PLAYBOOK</p><h3 class="home-bento__title home-bento__title--sans">Run one feature through the loop and find out if it actually paid off.</h3><p class="home-bento__copy">Eight short lessons in Notion. Set the target, write the prediction, ship, and run your first 60-day readout.</p><span class="home-bento__btn home-bento__btn--ghost">Get the free playbook</span></div></a>
+</div>
+<p class="home-start__alt">Need a case study first? <a href="/roi-case-study-template/" data-track-event="case_study_kit_cta_click" data-track-location="home_start">Get the free 15 Minute Case Study</a></p>
 </div></div>
 			</div>
 			</div>
@@ -2325,7 +2418,20 @@ body.home #page-container .home-about__links a:hover { border-color: #D16D54; }
 				
 				
 			</div>
-			</div><div class="et_pb_section home-hub-section home-hub-section--warm home-letters-section et_section_regular" >
+			</div><div class="et_pb_section home-v3-band home-v3-band--proof et_section_regular" data-nav-theme="dark">
+				<div class="et_pb_row">
+				<div class="et_pb_column et_pb_column_4_4 et_pb_css_mix_blend_mode_passthrough et-last-child">
+				<div class="et_pb_module et_pb_code">
+				<div class="et_pb_code_inner"><div class="home-v3-band__inner home-v3-band__inner--center home-hub home-hub--proof-band">
+<h2 class="home-hub__title" id="home-testimonials-heading">What designers say.</h2>
+</div>
+<div class="home-v3-band__testimonials et_pb_code_1" data-senja-dark aria-label="What designers say"><script src="https://widget.senja.io/widget/0ea8a66c-4cbc-4b54-ab14-37f19e4353ee/platform.js" type="text/javascript" async></script>
+<div class="senja-embed" data-id="0ea8a66c-4cbc-4b54-ab14-37f19e4353ee" data-mode="shadow" data-lazyload="false" style="display: block; width: 100%;"></div></div>
+			</div>
+			</div>
+			</div>
+			</div>
+</div><div class="et_pb_section home-hub-section home-hub-section--warm home-letters-section et_section_regular" >
 				<div class="et_pb_row">
 				<div class="et_pb_column et_pb_column_4_4 et_pb_css_mix_blend_mode_passthrough et-last-child">
 				<div class="et_pb_module et_pb_code">
@@ -2361,9 +2467,9 @@ body.home #page-container .home-about__links a:hover { border-color: #D16D54; }
 				<div class="et_pb_module et_pb_code">
 				<div class="et_pb_code_inner"><div class="home-v3-band__inner home-v3-band__inner--center home-hub home-hub--close">
 <h2 class="home-hub__title home-hub__title--close" id="home-close-heading">Ready to make your work harder to ignore?</h2>
-<p class="home-hub__close-copy">Start with the free case study. When you're ready to run the decision meeting yourself, Builder Kickoff™ is 7 video lessons, about 20 minutes, instant access, plus the FigJam board, slide deck, Notion kit and the Claude skill that turns your kickoff transcript into a PRD.</p>
+<p class="home-hub__close-copy">Start with the free Builder Loop playbook. When you're ready to run the decision meeting yourself, Builder Kickoff™ is 7 video lessons, about 20 minutes, instant access, plus the FigJam board, slide deck, Notion kit and the Claude skill that turns your kickoff transcript into a PRD.</p>
 <div class="home-close__actions">
-<a class="home-close__btn home-close__btn--primary" href="https://www.mrtylerwhite.com/roi-case-study-template/">Get the free kit</a>
+<a class="home-close__btn home-close__btn--primary" href="/builder-loop/" data-track-event="builder_loop_cta_click" data-track-location="home_close">Get the free playbook</a>
 <a class="home-close__btn home-close__btn--ghost" href="https://mrtylerwhite.kit.com/products/builder-kickoff-course?step=checkout" target="_blank" rel="noopener noreferrer">Get Builder Kickoff™ · $97</a>
 </div>
 </div></div>
@@ -2440,6 +2546,8 @@ document.addEventListener("click", function (e) {
 </script>
 <script type="text/javascript" src="/assets/js/mobile-menu-a11y.js?v=2b161847" id="mobile-menu-a11y-js" defer></script>
 <script type="text/javascript" src="/assets/js/senja-lazy.js?v=13c14b1a" defer></script>
+<script src="/assets/js/bot-guard.js?v=d3a63a47" defer></script>
+<script src="/assets/js/lead-form.js?v=ce62ef91" defer></script>
 <script type="text/javascript" src="/assets/js/senja-dark.js?v=6e1349d8" defer></script>
 <script src="/assets/js/lazy-case-bg.js?v=c696e01d" defer></script>
 <script src="/assets/js/scroll-reveal.js?v=7f35e6c2" defer></script>
