@@ -905,6 +905,25 @@ body.home #page-container .home-bento__btn--white {
 }
 
 
+
+/* ── Hero A (Dec 2026): reader-quote headline + inline playbook signup ── */
+body.home #page-container .hero-cntn .et_pb_text_0 .home-hero__callout { color: #E48063 !important; font-size: clamp(1rem, 1.6vw, 1.25rem) !important; font-weight: 600; margin: 0 auto 1rem !important; text-align: center; max-width: 52ch; }
+body.home #page-container #main-content .hero-cntn .et_pb_text_0 h1.home-hero__quote { font-size: max(2.25rem, min(calc(min(90vw, 1080px) / 17), 4.75rem)) !important; line-height: 0.95 !important; letter-spacing: -0.02em !important; margin-top: 0 !important; }
+body.home #page-container .hero-cntn .home-hero__form { max-width: 560px; margin: 0 auto; }
+body.home #page-container .hero-cntn .home-hero__form-row { display: flex; gap: .5rem; align-items: center; }
+body.home #page-container .hero-cntn .home-hero__input { flex: 1; min-width: 0; height: 48px !important; min-height: 48px; box-sizing: border-box; text-align: left; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); color: #faf7f2; padding: 0 1.25rem; font-size: 16px; }
+body.home #page-container .hero-cntn .home-hero__input::placeholder { color: rgba(250,247,242,.6); }
+body.home #page-container .hero-cntn .home-hero__input:focus { outline: 2px solid #E48063; outline-offset: 2px; }
+body.home #page-container .hero-cntn .home-hero__form .home-hero__cta-ring { flex: none; }
+body.home #page-container .hero-cntn .home-hero__submit { cursor: pointer; white-space: nowrap; }
+body.home #page-container .hero-cntn .home-hero__form-error { color: #F4BEB1; font-size: 14px; margin: .5rem 0 0; text-align: center; }
+body.home #page-container .hero-cntn .home-hero__proof { color: rgba(250,247,242,.72); font-size: 14px; margin: 1.25rem auto 0; text-align: center; max-width: 44ch; }
+@media screen and (max-width: 767px) {
+  body.home #page-container .hero-cntn .home-hero__form-row { flex-direction: column; align-items: stretch; }
+  body.home #page-container .hero-cntn .home-hero__form .home-hero__cta-ring { display: block; width: 100%; }
+  body.home #page-container .hero-cntn .home-hero__submit { width: 100%; }
+}
+
 /* ── Personal letter after the hero (Dec 2026) ─────────────────── */
 body.home #page-container .home-letter-section .et_pb_row { padding-top: 4.5rem !important; padding-bottom: 4.5rem !important; }
 body.home #page-container .home-letter { max-width: 620px; margin: 0 auto; text-align: left; }
@@ -2014,14 +2033,20 @@ body.home #page-container .home-about__links a:hover { border-color: #D16D54; }
 				
 				
 				
-				<div class="et_pb_text_inner"><p class="ds-eyebrow ds-reveal">Tyler White · Director of Product Design</p><h1><span class="home-hero__line">Aim first.</span> <span class="home-hero__line">Then <span class="home-hero__accent">prove it paid.</span></span></h1>
-<p class="home-hero__sub ds-reveal ds-reveal-d2">The Builder Loop: predict the number, ship the work, and prove what it changed in 60 days.</p></div>
+				<div class="et_pb_text_inner"><p class="home-hero__callout ds-reveal">If you&#8217;re a product designer and you&#8217;ve ever thought this:</p><h1 class="home-hero__quote"><span class="home-hero__line">&#8220;I know my work mattered.</span> <span class="home-hero__line">I just can&#8217;t <span class="home-hero__accent">prove what it paid.&#8221;</span></span></h1>
+<p class="home-hero__sub ds-reveal ds-reveal-d2">The fix starts before you build. Write down the number it should move, ship, then check it 60 days later. That&#8217;s the Builder Loop.</p></div>
 			</div><div class="et_pb_module et_pb_code et_pb_code_0  et_pb_text_align_left ds-reveal ds-reveal-d4">
 				
 				
 				
 				
-				<div class="et_pb_code_inner"><span class="home-hero__cta-ring"><a id="cta_case_studies" class="et_pb_button et_pb_button_0 et_pb_bg_layout_light" href="/builder-loop/" data-track-event="builder_loop_cta_click" data-track-location="home_hero">Get the free playbook</a></span><p class="home-hero__cta-note">One feature. 60 days. <a href="#home-method-heading">See how it works</a></p></div>
+				<div class="et_pb_code_inner"><form class="home-hero__form" data-lead-form data-subscribe-api="/api/subscribe/builder-loop/" data-success-redirect="/builder-loop/thank-you/" data-track-prefix="builder_loop" novalidate>
+<label class="screen-reader-text" for="home-lead-email">Email address</label>
+<div class="home-hero__form-row"><input id="home-lead-email" class="home-hero__input" type="email" name="email" placeholder="Your email address" autocomplete="email" inputmode="email" required data-lead-email><span class="home-hero__cta-ring"><button id="cta_case_studies" type="submit" class="et_pb_button et_pb_button_0 et_pb_bg_layout_light home-hero__submit" data-lead-submit data-track-location="home_hero">Get the free playbook</button></span></div>
+<p class="home-hero__form-error" data-lead-error role="alert" hidden></p>
+<p class="home-hero__cta-note">Eight short lessons. Free. Unsubscribe anytime.</p>
+</form>
+<p class="home-hero__proof">From a Director of Product Design who built a product from zero to $1.1M ARR in year one.</p></div>
 			</div>
 			</div><div class="et_pb_column et_pb_column_1_3 et_pb_column_1  et_pb_css_mix_blend_mode_passthrough et-last-child">
 				
@@ -2519,6 +2544,8 @@ document.addEventListener("click", function (e) {
 </script>
 <script type="text/javascript" src="/assets/js/mobile-menu-a11y.js?v=2b161847" id="mobile-menu-a11y-js" defer></script>
 <script type="text/javascript" src="/assets/js/senja-lazy.js?v=13c14b1a" defer></script>
+<script src="/assets/js/bot-guard.js?v=d3a63a47" defer></script>
+<script src="/assets/js/lead-form.js?v=ce62ef91" defer></script>
 <script type="text/javascript" src="/assets/js/senja-dark.js?v=6e1349d8" defer></script>
 <script src="/assets/js/lazy-case-bg.js?v=c696e01d" defer></script>
 <script src="/assets/js/scroll-reveal.js?v=7f35e6c2" defer></script>
