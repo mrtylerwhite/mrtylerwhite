@@ -1,7 +1,7 @@
 ---
 title: The product designer portfolio homepage structure that sells before anyone scrolls
 seoTitle: Product Designer Portfolio Homepage That Sells
-description: How to structure a product designer portfolio homepage: a one-line hero, a proof strip, case studies sorted by outcome and result-first headlines.
+description: "From a Director of Product Design: how to structure a portfolio homepage with a one-line hero, a proof strip and case studies sorted by outcome."
 subtitle: Most portfolio homepages are a highlight reel. Yours should be a filter. Here's the structure, section by section.
 answer: A product designer portfolio homepage should work as a filter, not a highlight reel: a one-line hero, a proof strip of numbers, case studies sorted by outcome, result-first headlines, the same rhythm inside every case study, and one clear next step at the end.
 slug: product-designer-portfolio

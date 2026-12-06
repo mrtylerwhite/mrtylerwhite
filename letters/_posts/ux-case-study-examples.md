@@ -1,12 +1,12 @@
 ---
 title: UX case study examples that prove what the work was worth
-seoTitle: UX Case Study Examples That Prove Impact
-description: What strong UX case study examples have in common: a structure built around decisions, results placed where they land, and a slide about what went wrong.
+seoTitle: UX Case Study Examples (Real Ones, With Results)
+description: "From a Director of Product Design: real UX case studies with results, what the strong ones have in common, and the slide about what went wrong."
 subtitle: Most case studies describe what got built. The ones that land show what changed because of it. Here's what separates them, with before-and-after examples.
 answer: Strong UX case study examples are organized around decisions, not the timeline. The headline is the result, the screens are evidence, there's an honest section on what went wrong, and the number appears where it explains the decision.
 slug: ux-case-study-examples
 date: 2026-08-26
-updated: 2026-10-15
+updated: 2026-12-05
 topic: case-studies
 cover: /assets/images/letters/ux-case-study-examples-v2.jpg
 coverAlt: "A person stands before the one glowing frame in a gallery of dim screenshots, showing a line rising sharply"
@@ -155,6 +155,18 @@ That's enough.
 Keep the research, the extra flows and the edge cases ready as backup. Just stop putting everything in the main path like you're afraid the appendix will feel lonely.
 
 If you want this as a fill-in-the-blanks doc, here's [the UX case study template](/letters/ux-case-study-template/) built on exactly this structure.
+
+## Real UX case study examples, with results
+
+Everything above is illustrative. These are real projects of mine, written up the same way: the result first, then the decisions behind it.
+
+- **[Notch Financial customer portal](/casestudies/notch-financial/).** One access rule raised payment method capture by 30%.
+- **[Verify, AI document review](/casestudies/the-innovation-of-verify/).** Document review went from days to under 10 minutes, and GlobalVision reached $1M ARR in year one.
+- **[Kepler pipeline builder](/casestudies/kepler-pipeline-builder/).** A visual pipeline builder cut client delivery from months to weeks.
+- **[Kepler prebuilt workflows](/casestudies/keplers-prebuilt-workflows/).** Guided ML workflows cut typical project time from weeks to days, without asking analysts to write code.
+- **[Guroo dating app MVP](/casestudies/guroo-chat-app/).** An early project with no business numbers, so it leans on 30+ research interviews and the decisions they drove. A useful example of what to do when you don't have metrics.
+
+Read them with one question in mind: where does the number show up, and what decision does it explain? The rest are on [the case studies page](/case-studies/).
 
 ## Where most case studies actually die
 

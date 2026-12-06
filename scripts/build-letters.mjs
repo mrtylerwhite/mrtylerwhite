@@ -10,7 +10,8 @@
  * Front matter (one `key: value` per line):
  *   title        H1 on the page (the human headline)
  *   seoTitle     <title> tag, keyword first, ~60 chars max (defaults to title)
- *   titleSuffix  false = drop " | Tyler White" from <title> and og:/twitter: titles
+ *   titleSuffix  true = append " | Tyler White" to <title> and og:/twitter: titles (off by default:
+ *                Google already shows the site name above the result, so the suffix only uses up title space)
  *   description  meta description, ~155 chars max
  *   subtitle     one-line dek under the H1 and in lists
  *   slug         URL: /letters/<slug>/
@@ -1653,7 +1654,7 @@ function postPage(post, related) {
     : "";
 
   return `${headCommon({
-    title: post.titleSuffix === false ? post.seoTitle : `${post.seoTitle} | Tyler White`,
+    title: post.titleSuffix === true ? `${post.seoTitle} | Tyler White` : post.seoTitle,
     description: post.description,
     socialTitle: post.socialTitle,
     socialDescription: post.socialDescription,
@@ -1978,6 +1979,7 @@ registerSitemap("sitemap_index.xml");
 //   stats   "value|label ;; value|label"  (real numbers only)
 //   note    optional context callout (older projects, missing data)
 //   cta     case-study | builder-kickoff
+//   titleSuffix  true = append " | Tyler White" to <title> (off by default, same as letters)
 const STUDIES_DIR = path.join(ROOT, "casestudies", "_studies");
 
 function parseStudy(file) {
@@ -2097,7 +2099,7 @@ function studyPage(study, more) {
     : "";
 
   return `${headCommon({
-    title: `${study.seoTitle} | Tyler White`,
+    title: String(study.titleSuffix) === "true" ? `${study.seoTitle} | Tyler White` : study.seoTitle,
     description: study.description,
     canonical,
     ogImage: study.poster || study.heroImage || DEFAULT_OG,

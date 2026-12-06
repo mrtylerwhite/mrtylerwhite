@@ -164,7 +164,7 @@ One version gets you "nice work." The other gets you the next project, and the b
 
 ## Put the number where it counts
 
-Your ROI of design calculation is the strongest thing you can put in a case study, a portfolio or a promotion packet. Most designers have the raw material sitting in their project notes. They just never did the math.
+Your ROI of design calculation is the strongest thing you can put in a case study, a portfolio or a promotion packet. (Here's what that looks like in [real UX case study examples](/letters/ux-case-study-examples/).) Most designers have the raw material sitting in their project notes. They just never did the math.
 
 <!-- figure:roi-receipt -->
 

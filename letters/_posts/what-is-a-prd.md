@@ -1,8 +1,7 @@
 ---
 title: What is a PRD? The doc that decides what gets built
-seoTitle: "PRD Meaning: What Does PRD Stand For? (+ Template)"
-titleSuffix: false
-description: "PRD meaning: product requirements document, the doc that says what a team will build, why, and how you'll know it worked. Example and free template."
+seoTitle: What Is a PRD? Example, Template and How to Write One
+description: A PRD says what a team will build, why, and how you'll know it worked. See a real PRD example, what goes in each section, and copy the free template.
 answer: PRD stands for product requirements document. It says what a team is building, why, and how they'll know it worked. A good one covers six things: objective, problem and context, ROI and the bet, scope, constraints and open questions. Write it during the kickoff, as a record of decisions already made.
 subtitle: A PRD is a record of decisions. Most teams treat it as a request for decisions, which is why theirs go stale by Thursday.
 slug: what-is-a-prd
@@ -56,6 +55,8 @@ Six sections cover almost every feature:
 | **Scope** | The smallest version worth building, and what's explicitly out |
 | **Constraints** | Time, team, tech limits, dependencies |
 | **Open questions** | What we still don't know, who finds out, by when |
+
+Not sure which number belongs in the objective? Start with [the UX metrics that make it into the exec deck](/letters/ux-metrics/).
 
 Notice what's missing. Pixel specs. User flow diagrams. A wish list of nice-to-haves.
 
@@ -116,6 +117,8 @@ Check yours against this list:
 - [ ] It hasn't been touched since the kickoff, but the plan has changed twice
 
 One box ticked is normal. Three or more and the PRD isn't steering anything. It's a souvenir.
+
+The out-of-scope list is the one people skip most, and it's your best defence against [scope creep](/letters/scope-creep/). When someone challenges a call later, the PRD is also where you point to [explain the decision without defending it](/letters/design-rationale/).
 
 Shipped one with no baseline? You can still [prove what your work was actually worth](/roi-case-study-template/ "roi-skill").
 

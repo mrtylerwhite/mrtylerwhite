@@ -1,7 +1,6 @@
 ---
 title: "Design rationale: how to explain design decisions without defending them"
 seoTitle: Design Rationale Template (and How to Explain Decisions)
-titleSuffix: false
 description: A copy-paste design rationale template, plus how to explain design decisions without defending them: what isn't up for debate, and what needs one clear line.
 subtitle: Engineers don't justify their linter in a design review. Some design calls deserve the same treatment. The rest need one clear line, not a slide deck.
 answer: Design rationale is the short, written reason behind a design decision. Treat standards like accessibility as settled and don't re-argue them. For real bets, write one line on the tradeoff, the evidence and what would change your mind, and keep it in the PRD and the case study.
@@ -92,7 +91,7 @@ When that number comes in, the decision record is how you [prove what your work 
 
 **In the PRD.** Decisions made at kickoff belong in the doc everyone reads. (New to PRDs? Start with [what a PRD is](/letters/what-is-a-prd/), and [how it differs from a BRD](/letters/prd-vs-brd/).) Here's [the PRD template I use](/letters/prd-template/), which has a decision table built into the ROI section.
 
-**In the case study.** Rationale is the most interesting part of a case study, and the part most designers bury. Structure it around decisions, not the timeline. Here's [the UX case study template](/letters/ux-case-study-template/) that does exactly that.
+**In the case study.** Rationale is the most interesting part of a case study, and the part most designers bury. Structure it around decisions, not the timeline. Here's [the UX case study template](/letters/ux-case-study-template/) that does exactly that. And here are [UX case study examples](/letters/ux-case-study-examples/) built that way, with real results.
 
 **Not in Slack.** If the reasoning only exists in a thread, it doesn't fucking exist. Three weeks from now nobody will find it, and you'll have the same argument again.
 
