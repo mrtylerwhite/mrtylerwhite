@@ -29,14 +29,14 @@
   --destructive: var(--ds-color-danger);
 
   --border: var(--ds-dusk-light-border);
-  --input: rgba(9,9,11,.14);
+  --input: rgba(35,9,20,.14);
   --ring: var(--ds-color-gold-deep);         /* brown focus ring */
 
   /* Charts: validated (dataviz six checks) on the light card #FFFDFB, all pairs.
      Brown leads; slate + sage for series 2–3. Always legend + direct labels. */
-  --chart-1: #B87E49;        /* brand brown (series / "after") */
+  --chart-1: #B8482D;        /* brand copper (series / "after") */
   --chart-2: #4A76AE;        /* slate blue */
-  --chart-3: #417843;        /* sage green */
+  --chart-3: #5A9A4E;        /* sage green */
   --chart-muted: #8F8984;    /* de-emphasis: "before", baseline, other (3.4:1) */
   --chart-grid: #EBE3DC;     /* hairline gridlines */
   --chart-axis: #D9CFC6;     /* baseline / axis rule */
@@ -60,27 +60,27 @@
   --heading: var(--ds-dusk-light-fg);
   /* Brown gloss (Apple-style metal): highlight at the top, deeper brown below.
      Light stays dark enough at the bottom for large-text contrast. */
-  --brand-gloss: linear-gradient(170deg, #CD9E73 0%, #B07D4F 42%, #96683A 72%, #7E5528 100%);
-  --brand-gloss-fill: linear-gradient(180deg, #D4A77C 0%, #B9875A 50%, #9C6D40 100%);
+  --brand-gloss: linear-gradient(170deg, #D77F69 0%, #C95336 42%, #A4442C 72%, #833623 100%);
+  --brand-gloss-fill: linear-gradient(180deg, #DA8A76 0%, #CE6145 50%, #AE482E 100%);
   /* Soft, elegant drop under glossy brown (em-based so it scales with the text) */
-  --brand-gloss-shadow: drop-shadow(0 .04em .04em rgb(126 85 40 / .18)) drop-shadow(0 .18em .32em rgb(126 85 40 / .20));
-  --brand-gloss-fill-shadow: 0 1px 2px rgb(126 85 40 / .18), 0 4px 10px -2px rgb(126 85 40 / .28);
+  --brand-gloss-shadow: drop-shadow(0 .04em .04em rgba(131,54,35,.18)) drop-shadow(0 .18em .32em rgba(131,54,35,.20));
+  --brand-gloss-fill-shadow: 0 1px 2px rgba(131,54,35,.18), 0 4px 10px -2px rgba(131,54,35,.28);
 
   /* Elevation (Dusk). Rings use the foreground colour; shadows are black. */
-  --elev-ring: rgb(9 9 11 / .065);
+  --elev-ring: rgba(35,9,20,.065);
   /* Soft, long shadows: small contact shadow + a wide, low-opacity drop further away */
-  --elev-1: 0 1px 2px rgb(60 40 20 / .03), 0 15px 38px -14px rgb(60 40 20 / .10);
-  --elev-2: 0 2px 4px rgb(60 40 20 / .03), 0 32px 64px -23px rgb(60 40 20 / .14);
-  --elev-3: 0 4px 8px rgb(60 40 20 / .03), 0 56px 112px -36px rgb(60 40 20 / .22);
+  --elev-1: 0 1px 2px rgba(54,14,31,.03), 0 15px 38px -14px rgba(54,14,31,.10);
+  --elev-2: 0 2px 4px rgba(54,14,31,.03), 0 32px 64px -23px rgba(54,14,31,.14);
+  --elev-3: 0 4px 8px rgba(54,14,31,.03), 0 56px 112px -36px rgba(54,14,31,.22);
   /* Buttons: long, soft drop below the pill */
-  --elev-btn: 0 1px 2px rgb(60 40 20 / .05), 0 5px 12px -4px rgb(60 40 20 / .12);
-  --elev-btn-primary: 0 1px 2px rgb(60 40 20 / .08), 0 6px 14px -4px rgb(60 40 20 / .20);
+  --elev-btn: 0 1px 2px rgba(54,14,31,.05), 0 5px 12px -4px rgba(54,14,31,.12);
+  --elev-btn-primary: 0 1px 2px rgba(54,14,31,.08), 0 6px 14px -4px rgba(54,14,31,.20);
   --elev-glow: #D9CFC7;                 /* fade behind the hero frame */
   --elev-fade-from: var(--card);        /* .ds-elev-fade: lighter at the top */
 
   /* Tailark illustration surface: a lifted card inside bento tiles + 7.5% hairline */
   --illustration: #FFFFFF;
-  --border-illustration: rgb(9 9 11 / .075);
+  --border-illustration: rgba(35,9,20,.075);
 
   /* Secondary button: 57% of the way from Dusk's 5% tint (read as disabled) to white */
   --btn-secondary-bg: #F9F5F3;
@@ -110,13 +110,13 @@
   --input: var(--ds-dusk-dark-raised);
   --ring: var(--ds-color-gold);
 
-  /* Charts, dark: validated on #1B1919, all pairs pass */
-  --chart-1: #C48141;
+  /* Charts, dark: validated on #2D0B1A, all pairs pass */
+  --chart-1: #CB573A;
   --chart-2: #5682BB;
   --chart-3: #4EA683;
   --chart-muted: #76716D;
-  --chart-grid: #2B2827;
-  --chart-axis: #3A3634;
+  --chart-grid: #302228;
+  --chart-axis: #402E36;
   --chart-4: var(--chart-muted);
 
   --sidebar: var(--ds-dusk-dark-bg);
@@ -128,16 +128,16 @@
   --sidebar-border: var(--ds-dusk-dark-border);
   --sidebar-ring: var(--ds-color-gold);
 
-  --brand: var(--ds-color-gold);              /* the real #C59060 (7.1:1 on Dusk black) */
+  --brand: var(--ds-color-gold);              /* the real #D16D54 (7.1:1 on Dusk black) */
   --brand-text: var(--ds-color-gold);
-  --brand-soft: rgba(197,144,96,.16);
+  --brand-soft: rgba(209,109,84,.16);
   --brand-foreground: var(--ds-dusk-dark-bg);
   --heading: var(--ds-dusk-dark-fg);
-  --brand-gloss: linear-gradient(170deg, #F3D7B7 0%, #DEAF7F 28%, #C59060 58%, #A5743F 100%);
-  --brand-gloss-fill: linear-gradient(180deg, #EAC095 0%, #C59060 55%, #A5743F 100%);
+  --brand-gloss: linear-gradient(170deg, #F3C3B7 0%, #DE927F 28%, #D16D54 58%, #B44A30 100%);
+  --brand-gloss-fill: linear-gradient(180deg, #EAA695 0%, #D16D54 55%, #B44A30 100%);
   /* On black a dark shadow disappears, so the drop is a faint warm glow plus depth */
-  --brand-gloss-shadow: drop-shadow(0 .04em .04em rgb(0 0 0 / .6)) drop-shadow(0 .18em .4em rgb(197 144 96 / .22));
-  --brand-gloss-fill-shadow: 0 1px 2px rgb(0 0 0 / .5), 0 4px 12px -2px rgb(197 144 96 / .35);
+  --brand-gloss-shadow: drop-shadow(0 .04em .04em rgb(0 0 0 / .6)) drop-shadow(0 .18em .4em rgba(209,109,84,.22));
+  --brand-gloss-fill-shadow: 0 1px 2px rgb(0 0 0 / .5), 0 4px 12px -2px rgba(209,109,84,.35);
 
   --elev-ring: rgb(255 255 255 / .065);
   --elev-1: 0 1px 2px rgb(0 0 0 / 0.24), 0 15px 38px -14px rgb(0 0 0 / 0.49);
@@ -148,7 +148,7 @@
   --elev-glow: #52525B;                 /* Dusk zinc-600 */
   --elev-fade-from: rgb(255 255 255 / .05);
 
-  --illustration: #232121;   /* one step above the dark card, like Tailark's #171719 on #09090B */
+  --illustration: #271D21;   /* one step above the dark card, like Tailark's #2C0B19 on #230914 */
   --border-illustration: rgb(255 255 255 / .075);
 
   --btn-secondary-bg: rgb(255 255 255 / .05);   /* Dusk */

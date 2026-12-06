@@ -4,8 +4,8 @@
 */
 
 :root {
-  --a11y-focus: #2d1f16;
-  --a11y-focus-on-dark: #c59060;
+  --a11y-focus: #320C1D;
+  --a11y-focus-on-dark: #D16D54;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -27,7 +27,7 @@
   font-weight: 600;
   line-height: 1.25;
   text-decoration: none;
-  box-shadow: 0 4px 24px rgba(45, 31, 22, 0.12);
+  box-shadow: 0 4px 24px rgba(50,12,29,0.12);
   clip: rect(0 0 0 0);
   clip-path: inset(50%);
   width: 1px;
@@ -133,7 +133,7 @@ button.mobile_menu_bar.mobile_menu_bar_toggle:focus {
 
 #page-container #cta_newsletter:hover,
 #page-container #cta_newsletter:active {
-  color: #2d1f16 !important;
+  color: #320C1D !important;
 }
 
 #page-container #cta_newsletter:focus-visible {

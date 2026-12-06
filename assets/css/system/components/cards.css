@@ -49,8 +49,8 @@
 /* Quote: emphasize left rule; keep composable with surface/border/shadow */
 .ds-card--quote{
   padding-left: calc(var(--ds-space-5) - 2px);
-  border-left: 4px solid rgba(197,144,96,.55);
-  background: rgba(197,144,96,.06);
+  border-left: 4px solid rgba(209,109,84,.55);
+  background: rgba(209,109,84,.06);
 }
 
 /* Internals */

@@ -15,9 +15,9 @@
 #page-container .case-work a.text-button.brand-link,
 #page-container .card-kepler a.text-button.brand-link,
 #page-container .card-side-by-side a.text-button.brand-link {
-  background: #000000 !important;
+  background: #1D0710 !important;
   color: #ffffff !important;
-  border: 1px solid #000000 !important;
+  border: 1px solid #1D0710 !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
 }
 
@@ -26,9 +26,9 @@
 #page-container .case-work a.text-button.brand-link:hover,
 #page-container .card-kepler a.text-button.brand-link:hover,
 #page-container .card-side-by-side a.text-button.brand-link:hover {
-  background: #1a1a1a !important;
+  background: #2D0B1A !important;
   color: #ffffff !important;
-  border-color: #1a1a1a !important;
+  border-color: #2D0B1A !important;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16) !important;
   text-decoration: none !important;
 }
@@ -43,21 +43,21 @@
 #page-container a.cta_secondary:focus-visible,
 #page-container .case-work a.text-button.brand-link:focus-visible {
   color: #ffffff !important;
-  background: #000000 !important;
+  background: #1D0710 !important;
 }
 
 /* Join the newsletter → ElevenLabs white secondary (white bg, subtle border + shadow) */
 #page-container #cta_newsletter,
 #page-container #cta_newsletter:visited {
   background: #ffffff !important;
-  color: #000000 !important;
+  color: #1D0710 !important;
   border: 1px solid rgba(0, 0, 0, 0.08) !important;
   box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04), 0 2px 4px rgba(0,0,0,0.04) !important;
 }
 
 #page-container #cta_newsletter:hover {
   background: rgba(255, 255, 255, 0.85) !important;
-  color: #000000 !important;
+  color: #1D0710 !important;
   border-color: rgba(0, 0, 0, 0.12) !important;
   box-shadow: 0 0 0 1px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.06) !important;
   text-decoration: none !important;
@@ -65,7 +65,7 @@
 
 #page-container #cta_newsletter:focus-visible {
   background: #ffffff !important;
-  color: #000000 !important;
+  color: #1D0710 !important;
 }
 
 /* ── Live Workshop — soft pill nav treatment ─────────────────────
@@ -97,7 +97,7 @@
   padding: 3px 12px !important;
   font-size: 14px !important;
   font-weight: 500 !important;
-  color: #000000 !important;
+  color: #1D0710 !important;
   line-height: 1.7em !important;
   text-decoration: none !important;
   box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04), 0 2px 4px rgba(0,0,0,0.04) !important;
@@ -108,14 +108,14 @@
 #page-container #main-header #top-menu li.site-nav-workshop > a:hover,
 #page-container #main-header #top-menu li.site-nav-workshop > a:focus-visible {
   background-color: rgba(255, 255, 255, 0.6) !important;
-  color: #000000 !important;
+  color: #1D0710 !important;
   text-decoration: none !important;
 }
 
 /* Active: slight press */
 #page-container #main-header #top-menu li.site-nav-workshop > a:active {
   background-color: rgba(255, 255, 255, 0.5) !important;
-  color: #000000 !important;
+  color: #1D0710 !important;
 }
 
 /* ── Plain nav links — pin visited so browser never applies purple ─ */
@@ -140,7 +140,7 @@
 
 /* ── Footer shell ─────────────────────────────────────────────── */
 .site-footer {
-  background-color: #09090B !important;
+  background-color: #230914 !important;
   color: rgba(255, 255, 255, 0.75) !important;
   font-family: var(--ds-font-body, 'Inter', system-ui, sans-serif);
   font-size: 14px;
@@ -274,7 +274,7 @@
   padding: 0 28px;
   border-radius: 999px;
   background-color: #ffffff;
-  color: var(--ds-color-text-strong, #09090B) !important;
+  color: var(--ds-color-text-strong, #230914) !important;
   border: 1px solid var(--ds-color-border, #E2D6CD);
   box-shadow: none;
   font-family: var(--ds-font-body, 'Inter', system-ui, sans-serif);
@@ -293,15 +293,15 @@
   background-color: var(--ds-color-surface-raised, #F6EFEA) !important;
   border-color: var(--ds-color-border, #E2D6CD) !important;
   box-shadow: none !important;
-  color: var(--ds-color-text-strong, #09090B) !important;
+  color: var(--ds-color-text-strong, #230914) !important;
   text-decoration: none !important;
   transform: none;
 }
 
 .site-footer__cta-btn:active {
-  background-color: var(--ds-color-surface-inset, #EEE5DE) !important;
+  background-color: var(--ds-color-surface-inset, #F4DDD8) !important;
   border-color: var(--ds-color-border-strong, rgba(0,0,0,.18)) !important;
-  color: var(--ds-color-text-strong, #09090B) !important;
+  color: var(--ds-color-text-strong, #230914) !important;
   box-shadow: none !important;
 }
 
@@ -349,10 +349,10 @@
 
 /* ── Inside #page-container (Divi / case study pages) ───────────────────────
    Footer sits inside #page-container on most templates. critical.css sets
-   #page-container a { color: inherit } and a:hover { color: #09090B } with
+   #page-container a { color: inherit } and a:hover { color: #230914 } with
    higher ID specificity — beat those rules here. */
 #page-container .site-footer {
-  background-color: #09090B !important;
+  background-color: #230914 !important;
   color: rgba(255, 255, 255, 0.75) !important;
 }
 
@@ -393,7 +393,7 @@
 #page-container .site-footer__cta-btn:hover,
 #page-container .site-footer__cta-btn:focus-visible,
 #page-container .site-footer__cta-btn:active {
-  color: var(--ds-color-text-strong, #09090B) !important;
+  color: var(--ds-color-text-strong, #230914) !important;
 }
 
 /* ── Responsive ───────────────────────────────────────────────── */
@@ -449,7 +449,7 @@
   padding: 4px 12px;
   font-size: 14px;
   font-weight: 500;
-  color: #000000 !important;
+  color: #1D0710 !important;
   line-height: 1;
   text-decoration: none !important;
   box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04), 0 2px 4px rgba(0,0,0,0.04);
@@ -459,6 +459,6 @@
 .site-nav-workshop > a:hover,
 .site-nav-workshop > a:focus-visible {
   background-color: rgba(255, 255, 255, 0.6);
-  color: #000000 !important;
+  color: #1D0710 !important;
   text-decoration: none;
 }

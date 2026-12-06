@@ -7,7 +7,7 @@
 #page-container .ds-eyebrow {
   display: block;
   margin: 0 0 var(--ds-gap-eyebrow);
-  color: #c59060;
+  color: #D16D54;
   font-family: var(--ds-font-mono, "JetBrains Mono", ui-monospace, monospace);
   font-size: var(--ds-size-eyebrow);
   line-height: var(--ds-leading-eyebrow);
@@ -27,7 +27,7 @@
   background: transparent;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  color: #c59060 !important;
+  color: #D16D54 !important;
   font-family: var(--ds-font-mono, "JetBrains Mono", ui-monospace, monospace) !important;
   font-size: var(--ds-size-eyebrow) !important;
   font-weight: 500 !important;
