@@ -2032,11 +2032,28 @@ function renderStudyBody(study) {
   // A paragraph that is just one link reads as a button.
   html = html.replace(/<p>(<a href="[^"]+"(?: target="_blank" rel="noopener noreferrer")?>)([^<]+)<\/a><\/p>/g,
     (mm, open, label) => `<p class="cs-linkout">${open.replace("<a ", '<a class="cs-linkout__btn" data-track-event="case_study_link_click" ')}${label} <span aria-hidden="true">&rarr;</span></a></p>`);
+  // Builder Loop structure: <!-- loop:1 --> before an H2 adds the step label; the steps also build the strip at the top.
+  const loopLinks = {};
+  html = html.replace(/<!--\s*loop:([\d,\s]+)-->\s*<h2 id="([^"]+)"/g, (mm, nums, id) => {
+    const ns = nums.split(",").map((s) => parseInt(s, 10)).filter(Boolean);
+    ns.forEach((k) => { if (!loopLinks[k]) loopLinks[k] = id; });
+    const label = ns.map((k) => `<span>${String(k).padStart(2, "0")}</span> ${LOOP_STEPS[k - 1]}`).join(" &middot; ");
+    return `<p class="cs-loop-step">${label}</p>\n<h2 id="${id}"`;
+  });
+  // Charts: <!-- cs-chart:name --> pulls from scripts/data/case-study-charts.json (python3 scripts/build-case-study-charts.py).
+  html = html.replace(/<!--\s*cs-chart:([a-z0-9-]+)\s*-->/g, (mm, name) => CS_CHARTS[name] || "");
+  if (Object.keys(loopLinks).length) {
+    const items = [1, 2, 3, 4, 5].filter((k) => loopLinks[k]).map((k) => `<li><a href="#${loopLinks[k]}"><span>${String(k).padStart(2, "0")}</span>${LOOP_STEPS[k - 1]}</a></li>`).join("");
+    html = `<nav class="cs-loop" aria-label="How this case study runs the Builder Loop"><p class="cs-loop__label">Built with the Builder Loop</p><ol>${items}</ol></nav>\n${html}`;
+  }
   // Same mid-read offer as the letters, before the third H2.
   let n = 0;
   html = html.replace(/<h2 /g, (mm) => (++n === 3 ? `${earlyOfferBlock(study)}\n<h2 ` : mm));
   return `${html}\n${ctaBlock(study.cta)}`;
 }
+const LOOP_STEPS = ["Find the target", "Prove it&#8217;s worth hitting", "Build toward it", "Check your aim", "Did you hit it?"];
+const CS_CHARTS_FILE = path.join(ROOT, "scripts", "data", "case-study-charts.json");
+const CS_CHARTS = fs.existsSync(CS_CHARTS_FILE) ? JSON.parse(fs.readFileSync(CS_CHARTS_FILE, "utf8")) : {};
 
 function studyHero(study) {
   if (study.heroVideo) {
@@ -2063,6 +2080,7 @@ function studyCard(study) {
 }
 
 function studyPage(study, more) {
+  const studyBodyHtml = renderStudyBody(study);
   const canonical = study.url;
   const jsonld = [
     {
@@ -2124,7 +2142,7 @@ ${shellOpen("letters-page letter-page cs-page")}
     ${stats}
     ${study.note ? `<aside class="cs-note"><p><strong>Context.</strong> ${esc(study.note)}</p></aside>` : ""}
     <div class="letter__body cs__body">
-${renderStudyBody(study)}
+${studyBodyHtml}
     </div>
     <footer class="letter__author">
       <img class="letter__avatar letter__avatar--lg" src="${AUTHOR_IMG}" alt="" width="64" height="64" loading="lazy" />
@@ -2153,7 +2171,7 @@ ${renderStudyBody(study)}
   });
 })();
 </script>
-${shellClose}`;
+${studyBodyHtml.includes("cs-chart") ? `<script src="${asset("/assets/js/letter-figures.js")}" defer></script>\n` : ""}${shellClose}`;
 }
 
 if (fs.existsSync(STUDIES_DIR)) {

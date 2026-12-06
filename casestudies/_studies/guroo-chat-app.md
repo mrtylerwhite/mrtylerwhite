@@ -16,9 +16,13 @@ note: "An early-career consumer project. It's here for the research-driven conce
 cta: "case-study"
 ---
 
+<!-- loop:1 -->
+
 ## The real constraint
 
 We were asked to design an MVP for Guroo, a dating app. The question underneath: how do people actually decide to trust someone they've just met?
+
+<!-- loop:2 -->
 
 ## What we found
 
@@ -29,6 +33,8 @@ The pattern: women only felt confident in their choice of date after meeting in 
 That led to the insight the whole product hangs on. Most dating apps try to replicate meeting someone online and skip the one thing that builds trust: **face-to-face conversation.**
 
 ![Guroo research and early concepts](/wp-content/uploads/2020/10/Guroo-Copy-2.jpg)
+
+<!-- loop:3 -->
 
 ## The decision
 
@@ -52,9 +58,13 @@ To widen the pool without losing trust, we added second-degree connections to th
 
 The pitch was simple: pick a friend, match them or ask them to match you, then see what happens.
 
+<!-- loop:4,5 -->
+
 ## Results
 
 We delivered an MVP and tested it with the first user cohort. The timed dates and conversation starters got the strongest response in early testing, and the five principles became the filter for every later feature call.
+
+<!-- cs-chart:guroo-chat-app-readout -->
 
 ## What I learned
 

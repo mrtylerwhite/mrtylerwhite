@@ -15,6 +15,8 @@ stats: "Days → <10 min|Average document review time ;; $1M ARR|GlobalVision, y
 cta: "case-study"
 ---
 
+<!-- loop:1 -->
+
 ## The real constraint
 
 Pharmaceutical documents move through several review stages: Regulatory Affairs, Compliance and outside authorities.
@@ -29,6 +31,8 @@ I was the founding product designer. That meant defining how document inspection
 
 The goal was lower release risk without losing regulatory confidence.
 
+<!-- loop:2 -->
+
 ## What we found
 
 We talked directly with pharmaceutical regulatory and compliance teams. Three findings shaped the product.
@@ -38,6 +42,8 @@ We talked directly with pharmaceutical regulatory and compliance teams. Three fi
 3. **"Just make the software do it for me"** came up again and again. Reviewers didn't want to match graphics manually at all.
 
 ![Verify research and discovery overview](/wp-content/uploads/2023/11/Rectangle-36-2.png)
+
+<!-- loop:3,4 -->
 
 ## The decision we had to reverse
 
@@ -63,11 +69,17 @@ The feedback was blunt: just make the software do it. So we scrapped the shipped
 
 Behind it: double diamond to define the problem, several rounds of wireframes, Figma prototypes, small proofs of concept, and validation of every feature with end users.
 
+<!-- loop:5 -->
+
 ## Results
+
+<!-- cs-chart:the-innovation-of-verify-1 -->
 
 - **Review time cut from days to under 10 minutes** on average.
 - **Production release in 8 months.**
 - **GlobalVision reached $1M ARR in year one,** with Verify a key part of that growth.
+
+<!-- cs-chart:the-innovation-of-verify-2 -->
 
 ## What I learned
 

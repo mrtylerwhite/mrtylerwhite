@@ -16,6 +16,8 @@ note: "This project predates my B2B SaaS work. It's here for the white-label pla
 cta: "case-study"
 ---
 
+<!-- loop:1,2 -->
+
 ## The real constraint
 
 Eyelation had spent 10+ years placing prescription eyewear kiosks across the US. Eye care providers (ECPs) wanted the benefits of e-commerce. None of them wanted to build and run their own platform.
@@ -25,6 +27,8 @@ The CEO's brief was clear:
 > "I do not want to displace eye care providers. I want to help eye care providers capture sales from every one of their patients."
 
 So the product couldn't compete with the ECP. It had to work for them.
+
+<!-- loop:3 -->
 
 ## The decision
 
@@ -40,6 +44,8 @@ A white-label store per provider, with Eyelation doing the heavy lifting. Eyelat
 ## The storefront
 
 The audience: the roughly 20% of a practice's patients who want to buy glasses online.
+
+<!-- cs-chart:eyecare-provider-real -->
 
 ECP patients span every age. We branded and designed the storefront for 25 to 35 year olds, because Eyelation's own conversion data pointed to that group converting best.
 
@@ -59,6 +65,10 @@ The bar: running an online eyewear store should feel as simple as managing a con
 ![Provider login](/wp-content/uploads/2020/10/Hero-Copy-8.jpg)
 ![Provider dashboard](/wp-content/uploads/2020/10/Hero-Copy-10.jpg)
 
+<!-- loop:4,5 -->
+
 ## What I'd measure today
 
 If I ran this now, I'd set the success metrics before launch: share of invited patients who order, repeat order rate, and revenue per participating practice. Without those, the design can look finished and still tell you nothing about whether it worked.
+
+<!-- cs-chart:eyecare-provider-readout -->
