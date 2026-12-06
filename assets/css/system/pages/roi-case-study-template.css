@@ -27,10 +27,10 @@ body.roi-case-study-template {
   --rcst-primary: #4f46e5;
   --rcst-primary-hover: #4338ca;
   --rcst-claude: #d97757;
-  --rcst-foreground: #09090b;
+  --rcst-foreground: #230914;
   --rcst-muted: #71717a;
-  --rcst-border: rgba(9, 9, 11, 0.1);
-  --rcst-surface: rgba(9, 9, 11, 0.05);
+  --rcst-border: rgba(35,9,20,0.1);
+  --rcst-surface: rgba(35,9,20,0.05);
 
   margin: 0;
   padding: 0;
@@ -113,9 +113,9 @@ body.roi-case-study-template .pr-bar__cta {
   height: 36px;
   padding: 0 16px;
   border-radius: 999px;
-  background: #000000;
+  background: #1D0710;
   color: #ffffff !important;
-  border: 1px solid #000000;
+  border: 1px solid #1D0710;
   font-family: var(--ds-font-body);
   font-size: 13px;
   font-weight: 600;
@@ -136,7 +136,7 @@ body.roi-case-study-template .pr-bar__cta:hover {
 }
 
 body.roi-case-study-template .pr-bar__cta:hover {
-  background: #1a1a1a;
+  background: #2D0B1A;
 }
 
 body.roi-case-study-template .pr-bar--on-dark .pr-bar__wordmark img {
@@ -150,14 +150,14 @@ body.roi-case-study-template .pr-bar--on-dark .pr-bar__meta {
 body.roi-case-study-template .pr-bar--on-dark .pr-bar__cta,
 body.roi-case-study-template .pr-bar--on-dark .pr-bar__cta:visited {
   background: #ffffff;
-  color: #000000 !important;
+  color: #1D0710 !important;
   border-color: #ffffff;
 }
 
 body.roi-case-study-template .pr-bar--on-dark .pr-bar__cta:hover,
 body.roi-case-study-template .pr-bar--on-dark .pr-bar__cta:focus-visible {
   background: rgba(255, 255, 255, 0.88);
-  color: #000000 !important;
+  color: #1D0710 !important;
 }
 
 /* ── Hero stage (Tailark section structure) ─────────────────────── */
@@ -260,7 +260,7 @@ body.roi-case-study-template .home-hero__cta-ring {
   display: inline-block;
   border-radius: 999px;
   padding: 1.5px;
-  background: conic-gradient(from var(--border-angle), transparent 25%, #c59060, #f5d9b0 75%, transparent);
+  background: conic-gradient(from var(--border-angle), transparent 25%, #D16D54, #F4BEB1 75%, transparent);
   animation: rcst-border-spin 3s linear infinite;
   vertical-align: middle;
 }
@@ -279,7 +279,7 @@ body.roi-case-study-template .rcst-hero__cta {
   border: none;
   border-radius: 999px;
   background: #ffffff;
-  color: #000000;
+  color: #1D0710;
   font-family: var(--ds-font-body);
   font-size: 1rem;
   font-weight: 600;
@@ -293,11 +293,11 @@ body.roi-case-study-template .rcst-hero__cta {
 body.roi-case-study-template .rcst-hero__cta:hover,
 body.roi-case-study-template .rcst-hero__cta:active {
   background: #f5f5f5;
-  color: #000000;
+  color: #1D0710;
 }
 
 body.roi-case-study-template .rcst-hero__cta:focus-visible {
-  outline: 2px solid #c59060;
+  outline: 2px solid #D16D54;
   outline-offset: 4px;
 }
 
@@ -380,7 +380,7 @@ body.roi-case-study-template .rcst-chat-shell--guided .rcst-chat__window {
   box-shadow:
     rgba(0, 0, 0, 0) 0 0 0 0,
     rgba(0, 0, 0, 0) 0 0 0 0,
-    rgba(197, 144, 96, 0.28) 0 0 0 3px,
+    rgba(209,109,84,0.28) 0 0 0 3px,
     oklab(0.141 0.00136173 -0.00480696 / 0.075) 0 0 0 1px,
     oklab(0 0 0 / 0.065) 0 20px 25px -5px,
     oklab(0 0 0 / 0.08) 0 8px 10px -6px;
@@ -402,7 +402,7 @@ body.roi-case-study-template .rcst-chat__dots span {
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
-  background: rgba(9, 9, 11, 0.1);
+  background: rgba(35,9,20,0.1);
 }
 
 body.roi-case-study-template .rcst-chat__intro {
@@ -454,7 +454,7 @@ body.roi-case-study-template .rcst-chat__panel-copy {
   max-width: 10rem;
   font-size: 0.9375rem;
   line-height: 1.25;
-  color: rgba(9, 9, 11, 0.75);
+  color: rgba(35,9,20,0.75);
   text-wrap: balance;
 }
 
@@ -464,7 +464,7 @@ body.roi-case-study-template .rcst-chat__divider {
   height: 2px;
   margin-top: 0.75rem;
   border-bottom: 1px solid #ffffff;
-  background: rgba(9, 9, 11, 0.1);
+  background: rgba(35,9,20,0.1);
 }
 
 /* ── Message thread ───────────────────────────────────────────── */
@@ -531,9 +531,9 @@ body.roi-case-study-template .rcst-chat__bubble-text {
 body.roi-case-study-template .rcst-chat__msg--assistant .rcst-chat__bubble-text {
   background: #ffffff;
   color: var(--rcst-foreground);
-  border: 1px solid rgba(9, 9, 11, 0.08);
+  border: 1px solid rgba(35,9,20,0.08);
   border-radius: 16px;
-  box-shadow: 0 1px 3px rgba(9, 9, 11, 0.06);
+  box-shadow: 0 1px 3px rgba(35,9,20,0.06);
 }
 
 body.roi-case-study-template .rcst-chat__msg--user .rcst-chat__bubble-text {
@@ -594,8 +594,8 @@ body.roi-case-study-template .rcst-chat__composer-panel {
 
 body.roi-case-study-template .rcst-chat__composer-panel:hover,
 body.roi-case-study-template .rcst-chat__composer-panel:focus-within {
-  border-color: #c59060;
-  box-shadow: 0 0 0 3px rgba(197, 144, 96, 0.22);
+  border-color: #D16D54;
+  box-shadow: 0 0 0 3px rgba(209,109,84,0.22);
 }
 
 body.roi-case-study-template .rcst-chat__composer--hidden {
@@ -685,14 +685,14 @@ body.roi-case-study-template .rcst-chat__send {
   color: #ffffff;
   cursor: pointer;
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--rcst-foreground) 85%, #000 15%),
+    0 0 0 1px color-mix(in srgb, var(--rcst-foreground) 85%, #1D0710 15%),
     0 4px 6px -1px rgba(0, 0, 0, 0.15),
     0 2px 4px -2px rgba(0, 0, 0, 0.15);
   transition: background 0.15s ease, opacity 0.15s ease;
 }
 
 body.roi-case-study-template .rcst-chat__send:hover:not(:disabled) {
-  background: #1a1a1a;
+  background: #2D0B1A;
 }
 
 body.roi-case-study-template .rcst-chat__send:disabled {
@@ -776,13 +776,13 @@ body.roi-case-study-template .rcst-how__step {
   gap: 0;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 8px 28px rgba(9, 9, 11, 0.05);
+  box-shadow: 0 8px 28px rgba(35,9,20,0.05);
   transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 body.roi-case-study-template .rcst-how__step:hover {
   border-color: rgba(0, 0, 0, 0.14);
-  box-shadow: 0 12px 36px rgba(9, 9, 11, 0.08);
+  box-shadow: 0 12px 36px rgba(35,9,20,0.08);
 }
 
 body.roi-case-study-template .rcst-how__num {
@@ -967,7 +967,7 @@ body.roi-case-study-template .rcst-bridge__eyebrow {
   font-size: var(--ds-size-eyebrow);
   letter-spacing: var(--ds-tracking-eyebrow);
   text-transform: uppercase;
-  color: #c59060;
+  color: #D16D54;
   margin: 0 0 var(--ds-gap-eyebrow);
   line-height: var(--ds-leading-eyebrow);
 }
@@ -998,7 +998,7 @@ body.roi-case-study-template .rcst-bridge__cta {
   padding: 0 28px;
   border-radius: 999px;
   background: #ffffff;
-  color: #000000;
+  color: #1D0710;
   border: 1px solid transparent;
   font-family: var(--ds-font-body);
   font-size: 1.0625rem;
@@ -1017,7 +1017,7 @@ body.roi-case-study-template .rcst-bridge__cta::before {
   inset: -3px;
   border-radius: inherit;
   padding: 3px;
-  background: conic-gradient(from var(--border-angle), transparent 25%, #c59060, #f5d9b0 75%, transparent);
+  background: conic-gradient(from var(--border-angle), transparent 25%, #D16D54, #F4BEB1 75%, transparent);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -1110,12 +1110,12 @@ body.roi-case-study-template .rcst-bridge__cta:hover::before {
   width: 100%;
   height: 56px;
   padding: 0 20px;
-  border: 1px solid rgba(9, 9, 11, 0.14);
+  border: 1px solid rgba(35,9,20,0.14);
   border-radius: 14px;
   background: #fff;
   font: inherit;
   font-size: 16px; /* 16px stops iOS zooming on focus */
-  color: #09090b;
+  color: #230914;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -1125,8 +1125,8 @@ body.roi-case-study-template .rcst-bridge__cta:hover::before {
 
 :is(body.roi-case-study-template, body.builder-loop-challenge) .rcst-form__input:focus {
   outline: none;
-  border-color: #c59060;
-  box-shadow: 0 0 0 3px rgba(197, 144, 96, 0.25);
+  border-color: #D16D54;
+  box-shadow: 0 0 0 3px rgba(209,109,84,0.25);
 }
 
 :is(body.roi-case-study-template, body.builder-loop-challenge) .rcst-form__input[aria-invalid="true"] {
@@ -1144,7 +1144,7 @@ body.roi-case-study-template .rcst-bridge__cta:hover::before {
   margin-top: 4px;
   border: 0;
   border-radius: 999px;
-  background: #0a0a0a;
+  background: #230914;
   color: #fff;
   font: inherit;
   font-size: 16px;
@@ -1155,7 +1155,7 @@ body.roi-case-study-template .rcst-bridge__cta:hover::before {
 }
 
 :is(body.roi-case-study-template, body.builder-loop-challenge) .rcst-form__submit:hover {
-  background: #27272a;
+  background: #2F2228;
 }
 
 :is(body.roi-case-study-template, body.builder-loop-challenge) .rcst-form__submit:active {
@@ -1163,7 +1163,7 @@ body.roi-case-study-template .rcst-bridge__cta:hover::before {
 }
 
 :is(body.roi-case-study-template, body.builder-loop-challenge) .rcst-form__submit:focus-visible {
-  outline: 2px solid #c59060;
+  outline: 2px solid #D16D54;
   outline-offset: 3px;
 }
 

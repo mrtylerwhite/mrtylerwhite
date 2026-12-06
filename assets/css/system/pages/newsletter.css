@@ -7,10 +7,10 @@
   --nl-page-bg: #fcf7f4;
   --nl-hero-bg: #fefcfc;
   --nl-hero-gradient: #f6f0e9;
-  --nl-text: #000;
+  --nl-text: #1D0710;
   --nl-text-body: rgba(0, 0, 0, 0.87);
   --nl-text-muted: rgba(0, 0, 0, 0.6);
-  --nl-accent: #c59060;
+  --nl-accent: #D16D54;
   --nl-shadow-hero: 0 2px 24px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
   --nl-shadow-form: 0 5px 40px rgba(0, 0, 0, 0.05);
 }
@@ -221,7 +221,7 @@ body:has(#post-newsletter) #main-content {
 #post-newsletter .nl-saasify-input-container:hover,
 #post-newsletter .nl-saasify-input-container:focus-within {
   border-color: var(--nl-accent);
-  box-shadow: 0 0 0 6px rgba(197, 144, 96, 0.2), var(--nl-shadow-form);
+  box-shadow: 0 0 0 6px rgba(209,109,84,0.2), var(--nl-shadow-form);
 }
 
 #post-newsletter .nl-saasify-input {
@@ -258,9 +258,9 @@ body:has(#post-newsletter) #main-content {
   margin: 0;
   padding: 8px 14px;
   min-height: 44px;
-  border: 1px solid #000;
+  border: 1px solid #1D0710;
   border-radius: 20px;
-  background-color: #000;
+  background-color: #1D0710;
   color: #fff;
   font-family: Lato, "Open Sans", Arial, sans-serif;
   font-size: 14px;
@@ -272,7 +272,7 @@ body:has(#post-newsletter) #main-content {
 }
 
 #post-newsletter .nl-saasify-submit:hover {
-  background-color: #1a1a1a;
+  background-color: #2D0B1A;
 }
 
 #post-newsletter .nl-saasify-submit:focus {

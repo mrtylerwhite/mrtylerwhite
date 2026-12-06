@@ -258,7 +258,7 @@ body.home #page-container .home-hub__eyebrow {
   font-weight: 500;
   letter-spacing: var(--ds-tracking-eyebrow);
   text-transform: uppercase;
-  color: #c59060;
+  color: #D16D54;
   line-height: var(--ds-leading-eyebrow);
 }
 
@@ -308,7 +308,7 @@ body.home #page-container .home-v3-band {
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
   padding: 0;
-  background: #0a0a0a;
+  background: #230914;
 }
 
 body.home #page-container .home-v3-band .et_pb_row {
@@ -335,7 +335,7 @@ body.home #page-container .home-hub--enemy {
 
 body.home #page-container .home-hub--enemy .home-hub__eyebrow--dark,
 body.home #page-container .home-v3-band--close .home-hub__eyebrow--dark {
-  color: #c59060;
+  color: #D16D54;
 }
 
 body.home #page-container .home-hub--enemy .home-hub__title--cinematic {
@@ -399,16 +399,16 @@ body.home #page-container .home-bento__cell {
 body.home #page-container .home-bento__cell--kit {
   background: #fff;
   border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 8px 28px rgba(9, 9, 11, 0.05);
+  box-shadow: 0 8px 28px rgba(35,9,20,0.05);
 }
 
 body.home #page-container a.home-bento__cell--kit:hover {
   border-color: rgba(0, 0, 0, 0.14);
-  box-shadow: 0 12px 36px rgba(9, 9, 11, 0.08);
+  box-shadow: 0 12px 36px rgba(35,9,20,0.08);
 }
 
 body.home #page-container .home-bento__cell--workshop {
-  background: #0a0a0a;
+  background: #230914;
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
 }
@@ -425,12 +425,12 @@ body.home #page-container .home-bento__eyebrow {
   font-weight: 600;
   letter-spacing: var(--ds-tracking-eyebrow-sm);
   text-transform: uppercase;
-  color: #c59060;
+  color: #D16D54;
   line-height: var(--ds-leading-eyebrow-sm);
 }
 
 body.home #page-container .home-bento__eyebrow--light {
-  color: #c59060;
+  color: #D16D54;
 }
 
 body.home #page-container .home-bento__primary .home-bento__title {
@@ -488,7 +488,7 @@ body.home #page-container .home-bento__btn--ghost {
 
 body.home #page-container .home-bento__btn--white {
   background: #fff;
-  color: #0a0a0a;
+  color: #230914;
   border: 1px solid #fff;
 }
 
@@ -742,7 +742,7 @@ body.home #page-container a.home-close__btn {
 
 body.home #page-container a.home-close__btn--primary {
   background: #fff;
-  color: #0a0a0a;
+  color: #230914;
   border: 1px solid #fff;
 }
 
@@ -803,7 +803,7 @@ body.home #page-container #main-header.main-header--on-dark #top-menu > li:not(.
 /* Mobile hamburger: dark on light sections, light on dark sections */
 body.home #page-container #main-header:not(.main-header--on-dark) .et_divi_100_custom_hamburger_menu__icon div,
 body.home #page-container #main-header:not(.main-header--on-dark) .et_divi_100_custom_hamburger_menu__icon.et_divi_100_custom_hamburger_menu__icon--toggled div {
-  background: #000000 !important;
+  background: #1D0710 !important;
 }
 
 body.home #page-container #main-header.main-header--on-dark .et_divi_100_custom_hamburger_menu__icon div,
@@ -818,7 +818,7 @@ body.home .home-hero__cta-ring {
   display: inline-block;
   border-radius: 999px;
   padding: 2px;
-  background: conic-gradient(from var(--border-angle), transparent 25%, #c59060, #f5d9b0 75%, transparent);
+  background: conic-gradient(from var(--border-angle), transparent 25%, #D16D54, #F4BEB1 75%, transparent);
   animation: border-spin 3s linear infinite;
   vertical-align: middle;
   margin-right: 0;
@@ -830,14 +830,14 @@ body.home .home-hero__cta-ring:hover {
 
 /* Primary button inside the ring — dark pill on light wash */
 body.home #page-container #cta_case_studies {
-  background: #0a0a0a !important;
+  background: #230914 !important;
   color: #ffffff !important;
   border: none !important;
 }
 
 body.home #page-container #cta_case_studies:hover,
 body.home #page-container #cta_case_studies:active {
-  background: #1a1a1a !important;
+  background: #2D0B1A !important;
   color: #ffffff !important;
   transform: none !important;
 }
@@ -845,15 +845,15 @@ body.home #page-container #cta_case_studies:active {
 /* Builder Kickoff — hero secondary (outline on light wash) */
 body.home #page-container #cta_builder_kickoff {
   background: #ffffff !important;
-  color: #0a0a0a !important;
-  border: 1px solid rgba(10, 10, 10, 0.72) !important;
+  color: #230914 !important;
+  border: 1px solid rgba(35,9,20,0.72) !important;
 }
 
 body.home #page-container #cta_builder_kickoff:hover,
 body.home #page-container #cta_builder_kickoff:active {
   background: #f5f5f5 !important;
-  color: #0a0a0a !important;
-  border-color: #0a0a0a !important;
+  color: #230914 !important;
+  border-color: #230914 !important;
 }
 
 /* ── Responsive ─────────────────────────────────────────────────── */

@@ -8,10 +8,10 @@
   "use strict";
 
   var CSS =
-    ".sj-card{background:#161616!important;box-shadow:0 0 0 1px #2a2a2a!important;color:#e8e4dd!important}" +
+    ".sj-card{background:#2B0B19!important;box-shadow:0 0 0 1px #312329!important;color:#e8e4dd!important}" +
     ".sj-text-card .sj-endorser-name{color:#fff!important}" +
     ".sj-text-card .sj-content,.sj-text-card .sj-content *,.sj-text-card p{color:#d6d1c9!important}" +
-    ".sj-text-card{border-color:#2a2a2a!important;background:#161616!important}" +
+    ".sj-text-card{border-color:#312329!important;background:#2B0B19!important}" +
     ".sj-avatar-container{background:transparent!important}";
 
   function apply(embed) {

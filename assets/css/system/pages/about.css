@@ -59,7 +59,7 @@ body.about {
   line-height: var(--ds-leading-h1);
   text-transform: uppercase;
   text-align: center;
-  color: var(--ds-color-text-strong, #09090B);
+  color: var(--ds-color-text-strong, #230914);
   margin-top: 0.2em;
   margin-bottom: var(--ds-gap-title);
 }
@@ -67,7 +67,7 @@ body.about {
 .about-hero__body p {
   font-size: 16px;
   line-height: 1.75;
-  color: var(--ds-color-text, #27272A);
+  color: var(--ds-color-text, #2F2228);
   margin-bottom: 1.1em;
 }
 
@@ -95,7 +95,7 @@ body.about {
   aspect-ratio: 16 / 9;
   border-radius: 12px;
   overflow: hidden;
-  background: #000;
+  background: #1D0710;
 }
 
 .about-video__frame {
@@ -152,7 +152,7 @@ body.about {
   height: 0;
   border-style: solid;
   border-width: 12px 0 12px 20px;
-  border-color: transparent transparent transparent #0a0a0a;
+  border-color: transparent transparent transparent #230914;
   transform: translate(-50%, -50%);
 }
 
@@ -196,12 +196,12 @@ body.about {
 .about-upsell-card:not(.about-upsell-card--dark) {
   background: #fff;
   border: 1px solid rgba(0, 0, 0, 0.08) !important;
-  box-shadow: 0 8px 28px rgba(9, 9, 11, 0.05);
+  box-shadow: 0 8px 28px rgba(35,9,20,0.05);
 }
 
 .about-upsell-card:not(.about-upsell-card--dark):hover {
   border-color: rgba(0, 0, 0, 0.14) !important;
-  box-shadow: 0 12px 36px rgba(9, 9, 11, 0.08);
+  box-shadow: 0 12px 36px rgba(35,9,20,0.08);
 }
 
 .about-upsell-card .ds-card__eyebrow {
@@ -210,7 +210,7 @@ body.about {
   font-weight: 600;
   letter-spacing: var(--ds-tracking-eyebrow-sm);
   text-transform: uppercase;
-  color: #c59060;
+  color: #D16D54;
   margin-bottom: var(--ds-gap-eyebrow-sm) !important;
   line-height: var(--ds-leading-eyebrow-sm);
 }
@@ -227,7 +227,7 @@ body.about {
      default ~0.83em <h2> margin-top, which this page never resets. */
   margin-top: 0 !important;
   margin-bottom: var(--ds-gap-title) !important;
-  color: var(--ds-color-text-strong, #09090B);
+  color: var(--ds-color-text-strong, #230914);
 }
 
 .about-upsell-card .ds-card__body {
@@ -247,7 +247,7 @@ body.about {
 .about-upsell-card__link {
   font-size: 14px;
   font-weight: 500;
-  color: var(--ds-color-text-strong, #09090B);
+  color: var(--ds-color-text-strong, #230914);
   text-decoration: none;
   border-bottom: 1px solid rgba(0, 0, 0, 0.2);
   padding-bottom: 1px;
@@ -260,7 +260,7 @@ body.about {
 
 /* Dark card (Builder Kickoff) */
 .about-upsell-card--dark {
-  background: #0a0a0a;
+  background: #230914;
   border: 1px solid rgba(255, 255, 255, 0.08) !important;
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
   color: #fff;
@@ -272,7 +272,7 @@ body.about {
 }
 
 .about-upsell-card--dark .ds-card__eyebrow {
-  color: #c59060;
+  color: #D16D54;
 }
 
 /* !important + #page-container prefix required: critical.css's base heading
@@ -293,7 +293,7 @@ body.about {
   display: inline-block;
   padding: 12px 24px;
   background: #fff;
-  color: #0a0a0a;
+  color: #230914;
   font-size: 14px;
   font-weight: 600;
   border-radius: 999px;

@@ -31,7 +31,7 @@ body.home #page-container .hero-cntn .et_pb_text_0 h1 {
   text-transform: uppercase !important;
   text-shadow: none !important;
   margin-bottom: 0 !important;
-  color: var(--ds-color-text-strong, #09090B) !important;
+  color: var(--ds-color-text-strong, #230914) !important;
 }
 
 @media screen and (max-width: 980px) {

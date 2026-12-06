@@ -20,13 +20,13 @@
 
 @media screen and (max-width: 980px) {
   :root {
-    --mow-card-bg: rgba(28, 24, 21, 0.72);
+    --mow-card-bg: rgba(44,11,25,0.72);
     --mow-card-edge: rgba(255, 255, 255, 0.06);
     --mow-card-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
     --mow-divider: rgba(255, 255, 255, 0.1);
     --mow-text: #fcf7f4;
     --mow-muted: rgba(252, 247, 244, 0.5);
-    --mow-ink: #1f1a16;
+    --mow-ink: #2E0B1A;
     --mow-soft: rgba(255, 255, 255, 0.12);
     --mow-soft-hover: rgba(255, 255, 255, 0.16);
     --mow-soft-edge: inset 0 1px 0 rgba(255, 255, 255, 0.15);

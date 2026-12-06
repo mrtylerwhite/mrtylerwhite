@@ -198,7 +198,7 @@ body.et_pb_pagebuilder_layout,
 }
 #page-container #main-header #top-menu > li:not(.et_pb_button):not(.site-nav-workshop) > a:hover,
 #page-container #main-header #top-menu > li:not(.et_pb_button):not(.site-nav-workshop) > a:focus-visible {
-  background: #efe7dd;
+  background: #F4DDD8;
 }
 
 /* Horizontal padding used to come from the Divi customizer. Letters no longer
@@ -318,7 +318,7 @@ body.et_fixed_nav #page-container #main-header {
   font-weight: 500 !important;
   letter-spacing: var(--ds-tracking-eyebrow) !important;
   text-transform: uppercase !important;
-  color: #c59060 !important;
+  color: #D16D54 !important;
   line-height: var(--ds-leading-eyebrow) !important;
 }
 
@@ -394,14 +394,14 @@ body.et_fixed_nav #page-container #main-header {
   color: inherit;
 }
 #page-container a:not(.site-footer *):not([class*="et_pb_button"]):not(.ds-btn):not(.ds-btn-primary):not(.ds-btn-secondary):not(.workshop-card__cta):not(.pr-seat-header__cta):not(.pr-bento-cta__btn):not(.pr-hero__cta):not(.pr-ticket__cta):hover {
-  color: var(--ds-color-text-strong, #09090B);
+  color: var(--ds-color-text-strong, #230914);
 }
 
 /* ── Nav CTA buttons (pill primary / secondary) ───────────────────────────── */
 /* Primary — Join the Newsletter */
 #page-container #main-header #top-menu li.et_pb_button:not(.et_pb_button_secondary),
 #page-container #main-header #top-menu li.menu-item-54 {
-  background-color: #000000 !important;
+  background-color: #1D0710 !important;
   border: none !important;
   border-radius: 999px !important;
   box-shadow: none !important;
@@ -418,7 +418,7 @@ body.et_fixed_nav #page-container #main-header {
 }
 #page-container #main-header #top-menu li.et_pb_button:not(.et_pb_button_secondary):hover,
 #page-container #main-header #top-menu li.menu-item-54:hover {
-  background-color: #18181B !important;
+  background-color: #2D0B1A !important;
 }
 
 /* Secondary — Download CV */
@@ -430,7 +430,7 @@ body.et_fixed_nav #page-container #main-header {
 }
 #page-container #main-header #top-menu li.et_pb_button.et_pb_button_secondary a,
 #page-container #main-header #top-menu li.menu-item-53 a {
-  color: var(--ds-color-text-strong, #09090B) !important;
+  color: var(--ds-color-text-strong, #230914) !important;
   font-family: var(--ds-font-body) !important;
   font-weight: 500 !important;
   font-size: 14px !important;
