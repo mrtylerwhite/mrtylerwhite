@@ -33,8 +33,8 @@
   <link rel="preload" as="style" href="https://use.typekit.net/fks5kmr.css" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://use.typekit.net/fks5kmr.css" /></noscript>
   <link rel="stylesheet" href="/assets/css/dist/letters.critical.css?v=7387562b" />
-  <link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=4b4ad581" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=4b4ad581" /></noscript>
+  <link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=29a7a749" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=29a7a749" /></noscript>
   <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" /></noscript>
   <link rel="preload" as="image" href="/wp-content/uploads/2024/08/Case-Study-Copy-6-1.jpg" fetchpriority="high" />
@@ -122,6 +122,8 @@
       </section>
     
     <div class="letter__body cs__body">
+<nav class="cs-loop" aria-label="How this case study runs the Builder Loop"><p class="cs-loop__label">Built with the Builder Loop</p><ol><li><a href="#the-real-constraint"><span>01</span>Find the target</a></li><li><a href="#what-we-found"><span>02</span>Prove it&#8217;s worth hitting</a></li><li><a href="#the-decision"><span>03</span>Build toward it</a></li><li><a href="#what-id-do-differently"><span>04</span>Check your aim</a></li><li><a href="#results"><span>05</span>Did you hit it?</a></li></ol></nav>
+<p class="cs-loop-step"><span>01</span> Find the target</p>
 <h2 id="the-real-constraint">The real constraint</h2>
 <p>Notch Financial is an AP and AR automation platform. Suppliers use it to invoice their customers and collect payment.</p>
 <p>On paper, the system worked. Invoices went out on time. Reminders were automated. Payments could be processed digitally.</p>
@@ -129,6 +131,7 @@
 <p>Most suppliers didn&#39;t have a card or bank account on file for their customers. So payments still depended on follow-ups, checks and manual workarounds. The automation existed. Nothing made customers use it.</p>
 <p>Late payments weren&#39;t caused by broken flows or missing features. They were caused by a decision the product allowed: <strong>customers could see their invoices without ever committing a payment method.</strong></p>
 <p>This was not an execution problem. It was a decision problem.</p>
+<p class="cs-loop-step"><span>02</span> Prove it&#8217;s worth hitting</p>
 <h2 id="what-we-found">What we found</h2>
 <p>We interviewed suppliers and went through support tickets to see why payments stayed late with automation in place. Three patterns pointed at the same gap.</p>
 <ul>
@@ -136,6 +139,7 @@
 <li><strong>No digital method on file.</strong> Most customers had only ever paid by check, so suppliers had nothing to charge even when they wanted to.</li>
 <li><strong>No enforcement.</strong> Automation handled invoicing. Nothing on the product side asked the customer for commitment.</li>
 </ul>
+<p class="cs-loop-step"><span>03</span> Build toward it</p>
 <aside class="letter-offer" aria-label="Get the 15 Minute Case Study">
   <div class="letter-offer__lead"><img class="letter-offer__icon" src="/assets/images/roi-case-study-template/claude-icon.svg" alt="" width="48" height="48" /><p class="letter-offer__text"><span class="letter-offer__eyebrow">Free Claude Skill</span> Turn your last project into a case study that shows what it was worth, in 15 minutes.</p></div>
   <a class="letter-offer__btn" href="/roi-case-study-template/" data-track-event="letters_offer_click" data-track-location="early_case-study">Get the 15 Minute Case Study &rarr;</a>
@@ -155,14 +159,58 @@
 <figure class="cs-media"><img src="/wp-content/uploads/2024/08/Registration-page.webp" alt="Notch customer portal registration page, where a payment method is required before invoice access" loading="lazy" decoding="async" /></figure>
 <p class="cs-linkout"><a class="cs-linkout__btn" data-track-event="case_study_link_click" href="https://www.figma.com/proto/qrplPpZsiVdJ4VFRb8dIEY/Freemium-Email-Upsell-Funnel?node-id=14200-11353" target="_blank" rel="noopener noreferrer">Open the Figma prototype <span aria-hidden="true">&rarr;</span></a></p>
 <p>Shipping it took more than a design handoff. The invite, the email and the registration page all had to enforce the same rule, or customers would find the side door. I worked across product, engineering and go-to-market to land it everywhere at once. Support and customer success got the reasoning and a ready answer before launch, so the added friction read as a clear rule instead of a surprise.</p>
+<p class="cs-loop-step"><span>04</span> Check your aim</p>
+<h2 id="what-id-do-differently">What I&#39;d do differently</h2>
+<p>I&#39;d put a support-ticket and complaint metric in place before launch, not after. A rule that adds friction on purpose needs a counter-metric from day one. Otherwise you can&#39;t tell whether you removed a problem or moved it somewhere else.</p>
+<p class="cs-loop-step"><span>05</span> Did you hit it?</p>
 <h2 id="results">Results</h2>
+<figure class="letter-fig cs-chart">
+  <div class="tk-tray"><div class="tk-ring tk-chart" aria-hidden="true">
+    <div class="tk-chart__head">
+      <div><p class="tk-chart__title">Payment method capture after the portal</p><p class="tk-chart__sub">Customers with a payment method on file, indexed to the month before launch.</p><div class="tk-chart__legend"><span><i class="kc-sw kc-sw--solid"></i>With the access rule</span><span><i class="kc-sw kc-sw--muted"></i>Without it</span></div></div>
+      <div class="tk-chart__kpi"><b>+30%</b><span>payment method capture</span></div>
+    </div>
+      <svg class="tk-ring__d" viewBox="0 0 600 290" fill="none" font-family="Inter, var(--ds-font-body)">
+      <defs><linearGradient id="csn1d" x1="0" y1="24" x2="0" y2="250" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D16D54" stop-opacity="0.18"/><stop offset="1" stop-color="#D16D54" stop-opacity="0.02"/></linearGradient></defs>
+      <text x="42" y="254.0" text-anchor="end" font-size="12" fill="#52525b">90</text><path d="M52 250.0 H580" stroke="rgba(35,9,20,0.06)"/><text x="42" y="203.8" text-anchor="end" font-size="12" fill="#52525b">100</text><path d="M52 199.8 H580" stroke="rgba(35,9,20,0.06)"/><text x="42" y="153.6" text-anchor="end" font-size="12" fill="#52525b">110</text><path d="M52 149.6 H580" stroke="rgba(35,9,20,0.06)"/><text x="42" y="103.3" text-anchor="end" font-size="12" fill="#52525b">120</text><path d="M52 99.3 H580" stroke="rgba(35,9,20,0.06)"/><text x="42" y="53.1" text-anchor="end" font-size="12" fill="#52525b">130</text><path d="M52 49.1 H580" stroke="rgba(35,9,20,0.06)"/><text x="52.0" y="272" text-anchor="start" font-size="12" fill="#52525b">Month 1</text><text x="184.0" y="272" text-anchor="middle" font-size="12" fill="#52525b">Month 3</text><text x="316.0" y="272" text-anchor="middle" font-size="12" fill="#52525b">Month 5</text><text x="448.0" y="272" text-anchor="middle" font-size="12" fill="#52525b">Month 7</text><text x="580.0" y="272" text-anchor="end" font-size="12" fill="#52525b">Month 9</text><g class="tk-fade"><path d="M316.0 18 V250" stroke="#230914" stroke-opacity=".35" stroke-dasharray="3 4"/><text x="322.0" y="28" text-anchor="start" font-size="12" font-weight="600" fill="#230914" fill-opacity=".7">Portal launched</text></g>
+      <path class="tk-fade" d="M52.0 199.8 L118.0 194.8 L184.0 199.8 L250.0 189.7 L316.0 194.8 L382.0 159.6 L448.0 114.4 L514.0 74.2 L580.0 49.1 L580.0 250 L52.0 250 Z" fill="url(#csn1d)"/>
+      <path class="tk-draw" pathLength="1" d="M52.0 199.8 L118.0 194.8 L184.0 199.8 L250.0 189.7 L316.0 194.8 L382.0 194.8 L448.0 189.7 L514.0 194.8 L580.0 189.7" stroke="#a1a1aa" stroke-width="1.75" stroke-dasharray="1" stroke-linecap="round" stroke-linejoin="round"/><path class="tk-draw" pathLength="1" d="M52.0 199.8 L118.0 194.8 L184.0 199.8 L250.0 189.7 L316.0 194.8 L382.0 159.6 L448.0 114.4 L514.0 74.2 L580.0 49.1" stroke="#AA462D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="tk-fade"><circle cx="580.0" cy="49.1" r="5" fill="#fff" stroke="#AA462D" stroke-width="2.5"/><text x="570.0" y="37.1" text-anchor="end" font-size="12" font-weight="600" fill="#AA462D">+30%</text><circle cx="580.0" cy="189.7" r="5" fill="#fff" stroke="#a1a1aa" stroke-width="2.5"/><text x="570.0" y="209.7" text-anchor="end" font-size="12" font-weight="600" fill="#71717a">No gate</text></g>
+      </svg>
+      <svg class="tk-ring__m" viewBox="0 0 360 300" fill="none" font-family="Inter, var(--ds-font-body)">
+      <defs><linearGradient id="csn1m" x1="0" y1="24" x2="0" y2="260" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D16D54" stop-opacity="0.18"/><stop offset="1" stop-color="#D16D54" stop-opacity="0.02"/></linearGradient></defs>
+      <text x="30" y="264.0" text-anchor="end" font-size="13" fill="#52525b">90</text><path d="M40 260.0 H350" stroke="rgba(35,9,20,0.06)"/><text x="30" y="211.6" text-anchor="end" font-size="13" fill="#52525b">100</text><path d="M40 207.6 H350" stroke="rgba(35,9,20,0.06)"/><text x="30" y="159.1" text-anchor="end" font-size="13" fill="#52525b">110</text><path d="M40 155.1 H350" stroke="rgba(35,9,20,0.06)"/><text x="30" y="106.7" text-anchor="end" font-size="13" fill="#52525b">120</text><path d="M40 102.7 H350" stroke="rgba(35,9,20,0.06)"/><text x="30" y="54.2" text-anchor="end" font-size="13" fill="#52525b">130</text><path d="M40 50.2 H350" stroke="rgba(35,9,20,0.06)"/><text x="40.0" y="282" text-anchor="start" font-size="13" fill="#52525b">Month 1</text><text x="195.0" y="282" text-anchor="middle" font-size="13" fill="#52525b">Month 5</text><text x="350.0" y="282" text-anchor="end" font-size="13" fill="#52525b">Month 9</text><g class="tk-fade"><path d="M195.0 18 V260" stroke="#230914" stroke-opacity=".35" stroke-dasharray="3 4"/><text x="201.0" y="28" text-anchor="start" font-size="13" font-weight="600" fill="#230914" fill-opacity=".7">Portal launched</text></g>
+      <path class="tk-fade" d="M40.0 207.6 L78.8 202.3 L117.5 207.6 L156.2 197.1 L195.0 202.3 L233.8 165.6 L272.5 118.4 L311.2 76.4 L350.0 50.2 L350.0 260 L40.0 260 Z" fill="url(#csn1m)"/>
+      <path class="tk-draw" pathLength="1" d="M40.0 207.6 L78.8 202.3 L117.5 207.6 L156.2 197.1 L195.0 202.3 L233.8 202.3 L272.5 197.1 L311.2 202.3 L350.0 197.1" stroke="#a1a1aa" stroke-width="1.75" stroke-dasharray="1" stroke-linecap="round" stroke-linejoin="round"/><path class="tk-draw" pathLength="1" d="M40.0 207.6 L78.8 202.3 L117.5 207.6 L156.2 197.1 L195.0 202.3 L233.8 165.6 L272.5 118.4 L311.2 76.4 L350.0 50.2" stroke="#AA462D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="tk-fade"><circle cx="350.0" cy="50.2" r="5" fill="#fff" stroke="#AA462D" stroke-width="2.5"/><text x="340.0" y="38.2" text-anchor="end" font-size="13" font-weight="600" fill="#AA462D">+30%</text><circle cx="350.0" cy="197.1" r="5" fill="#fff" stroke="#a1a1aa" stroke-width="2.5"/><text x="340.0" y="217.1" text-anchor="end" font-size="13" font-weight="600" fill="#71717a">No gate</text></g>
+      </svg>
+  </div></div>
+  <figcaption>Illustrative, based on reported results. The launch and the +30% are real. The month-by-month shape is drawn to show the jump, not measured.</figcaption>
+</figure>
+
 <ul>
 <li><strong>Payment method capture up 30%</strong> after the portal launched.</li>
 <li><strong>Cash flow predictability up 25%</strong> for suppliers, with fewer outstanding invoices and fewer manual follow-ups.</li>
 <li><strong>Transaction costs down 10 to 20%</strong> from moving payment infrastructure from Stripe to Adyen in the same cycle.</li>
 </ul>
-<h2 id="what-id-do-differently">What I&#39;d do differently</h2>
-<p>I&#39;d put a support-ticket and complaint metric in place before launch, not after. A rule that adds friction on purpose needs a counter-metric from day one. Otherwise you can&#39;t tell whether you removed a problem or moved it somewhere else.</p>
+<figure class="letter-fig cs-chart">
+  <div class="tk-tray"><div class="tk-ring tk-chart" aria-hidden="true">
+    <div class="tk-chart__head">
+      <div><p class="tk-chart__title">Before and after, indexed to 100</p><p class="tk-chart__sub">Three numbers that moved in the same cycle.</p><div class="tk-chart__legend"><span><i class="kc-sw kc-sw--solid"></i>After</span><span><i class="kc-sw kc-sw--hatch"></i>Before</span></div></div>
+      <div class="tk-chart__kpi"><b>3</b><span>numbers moved</span></div>
+    </div>
+      <svg class="tk-ring__d" viewBox="0 0 600 300" fill="none" font-family="Inter, var(--ds-font-body)">
+      <defs><pattern id="csn2d" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="7" height="7" fill="rgba(209,109,84,0.12)"/><path d="M0 0V7" stroke="#C95336" stroke-width="2.2"/></pattern></defs>
+      <text x="42" y="258.0" text-anchor="end" font-size="12" fill="#52525b">0</text><path d="M52 254.0 H580" stroke="rgba(35,9,20,0.06)"/><text x="42" y="200.5" text-anchor="end" font-size="12" fill="#52525b">35</text><path d="M52 196.5 H580" stroke="rgba(35,9,20,0.06)"/><text x="42" y="143.0" text-anchor="end" font-size="12" fill="#52525b">70</text><path d="M52 139.0 H580" stroke="rgba(35,9,20,0.06)"/><text x="42" y="85.5" text-anchor="end" font-size="12" fill="#52525b">105</text><path d="M52 81.5 H580" stroke="rgba(35,9,20,0.06)"/><text x="42" y="28.0" text-anchor="end" font-size="12" fill="#52525b">140</text><path d="M52 24.0 H580" stroke="rgba(35,9,20,0.06)"/><path class="tk-grow" style="--d:0.30s" d="M82.0 254 V94.7 Q82.0 89.7 87.0 89.7 H131.0 Q136.0 89.7 136.0 94.7 V254 Z" fill="url(#csn2d)" stroke="#C95336" stroke-width="1.5"/><text class="tk-fade" x="109.0" y="80.7" text-anchor="middle" font-size="13" font-weight="700" fill="#230914">100</text><path class="tk-grow" style="--d:0.45s" d="M144.0 254 V45.4 Q144.0 40.4 149.0 40.4 H193.0 Q198.0 40.4 198.0 45.4 V254 Z" fill="#C95336"/><text class="tk-fade" x="171.0" y="31.4" text-anchor="middle" font-size="13" font-weight="700" fill="#230914">130</text><text x="140.0" y="274" text-anchor="middle" font-size="12" fill="#52525b">Payment method</text><text x="140.0" y="289" text-anchor="middle" font-size="12" fill="#71717a">capture</text><path class="tk-grow" style="--d:0.60s" d="M258.0 254 V94.7 Q258.0 89.7 263.0 89.7 H307.0 Q312.0 89.7 312.0 94.7 V254 Z" fill="url(#csn2d)" stroke="#C95336" stroke-width="1.5"/><text class="tk-fade" x="285.0" y="80.7" text-anchor="middle" font-size="13" font-weight="700" fill="#230914">100</text><path class="tk-grow" style="--d:0.75s" d="M320.0 254 V53.6 Q320.0 48.6 325.0 48.6 H369.0 Q374.0 48.6 374.0 53.6 V254 Z" fill="#C95336"/><text class="tk-fade" x="347.0" y="39.6" text-anchor="middle" font-size="13" font-weight="700" fill="#230914">125</text><text x="316.0" y="274" text-anchor="middle" font-size="12" fill="#52525b">Cash flow</text><text x="316.0" y="289" text-anchor="middle" font-size="12" fill="#71717a">predictability</text><path class="tk-grow" style="--d:0.90s" d="M434.0 254 V94.7 Q434.0 89.7 439.0 89.7 H483.0 Q488.0 89.7 488.0 94.7 V254 Z" fill="url(#csn2d)" stroke="#C95336" stroke-width="1.5"/><text class="tk-fade" x="461.0" y="80.7" text-anchor="middle" font-size="13" font-weight="700" fill="#230914">100</text><path class="tk-grow" style="--d:1.05s" d="M496.0 254 V119.4 Q496.0 114.4 501.0 114.4 H545.0 Q550.0 114.4 550.0 119.4 V254 Z" fill="#C95336"/><text class="tk-fade" x="523.0" y="105.4" text-anchor="middle" font-size="13" font-weight="700" fill="#230914">85</text><text x="492.0" y="274" text-anchor="middle" font-size="12" fill="#52525b">Transaction</text><text x="492.0" y="289" text-anchor="middle" font-size="12" fill="#71717a">cost</text>
+      </svg>
+      <svg class="tk-ring__m" viewBox="0 0 360 310" fill="none" font-family="Inter, var(--ds-font-body)">
+      <defs><pattern id="csn2m" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="7" height="7" fill="rgba(209,109,84,0.12)"/><path d="M0 0V7" stroke="#C95336" stroke-width="2.2"/></pattern></defs>
+      <text x="30" y="268.0" text-anchor="end" font-size="12" fill="#52525b">0</text><path d="M40 264.0 H350" stroke="rgba(35,9,20,0.06)"/><text x="30" y="208.0" text-anchor="end" font-size="12" fill="#52525b">35</text><path d="M40 204.0 H350" stroke="rgba(35,9,20,0.06)"/><text x="30" y="148.0" text-anchor="end" font-size="12" fill="#52525b">70</text><path d="M40 144.0 H350" stroke="rgba(35,9,20,0.06)"/><text x="30" y="88.0" text-anchor="end" font-size="12" fill="#52525b">105</text><path d="M40 84.0 H350" stroke="rgba(35,9,20,0.06)"/><text x="30" y="28.0" text-anchor="end" font-size="12" fill="#52525b">140</text><path d="M40 24.0 H350" stroke="rgba(35,9,20,0.06)"/><path class="tk-grow" style="--d:0.30s" d="M52.5 264 V97.6 Q52.5 92.6 57.5 92.6 H82.7 Q87.7 92.6 87.7 97.6 V264 Z" fill="url(#csn2m)" stroke="#C95336" stroke-width="1.5"/><text class="tk-fade" x="70.1" y="83.6" text-anchor="middle" font-size="13" font-weight="700" fill="#230914">100</text><path class="tk-grow" style="--d:0.45s" d="M95.7 264 V46.1 Q95.7 41.1 100.7 41.1 H125.8 Q130.8 41.1 130.8 46.1 V264 Z" fill="#C95336"/><text class="tk-fade" x="113.2" y="32.1" text-anchor="middle" font-size="13" font-weight="700" fill="#230914">130</text><text x="91.7" y="284" text-anchor="middle" font-size="12" fill="#52525b">Payment method</text><text x="91.7" y="299" text-anchor="middle" font-size="12" fill="#71717a">capture</text><path class="tk-grow" style="--d:0.60s" d="M155.9 264 V97.6 Q155.9 92.6 160.9 92.6 H186.0 Q191.0 92.6 191.0 97.6 V264 Z" fill="url(#csn2m)" stroke="#C95336" stroke-width="1.5"/><text class="tk-fade" x="173.4" y="83.6" text-anchor="middle" font-size="13" font-weight="700" fill="#230914">100</text><path class="tk-grow" style="--d:0.75s" d="M199.0 264 V54.7 Q199.0 49.7 204.0 49.7 H229.1 Q234.1 49.7 234.1 54.7 V264 Z" fill="#C95336"/><text class="tk-fade" x="216.6" y="40.7" text-anchor="middle" font-size="13" font-weight="700" fill="#230914">125</text><text x="195.0" y="284" text-anchor="middle" font-size="12" fill="#52525b">Cash flow</text><text x="195.0" y="299" text-anchor="middle" font-size="12" fill="#71717a">predictability</text><path class="tk-grow" style="--d:0.90s" d="M259.2 264 V97.6 Q259.2 92.6 264.2 92.6 H289.3 Q294.3 92.6 294.3 97.6 V264 Z" fill="url(#csn2m)" stroke="#C95336" stroke-width="1.5"/><text class="tk-fade" x="276.8" y="83.6" text-anchor="middle" font-size="13" font-weight="700" fill="#230914">100</text><path class="tk-grow" style="--d:1.05s" d="M302.3 264 V123.3 Q302.3 118.3 307.3 118.3 H332.5 Q337.5 118.3 337.5 123.3 V264 Z" fill="#C95336"/><text class="tk-fade" x="319.9" y="109.3" text-anchor="middle" font-size="13" font-weight="700" fill="#230914">85</text><text x="298.3" y="284" text-anchor="middle" font-size="12" fill="#52525b">Transaction</text><text x="298.3" y="299" text-anchor="middle" font-size="12" fill="#71717a">cost</text>
+      </svg>
+  </div></div>
+  <figcaption>Illustrative, based on reported results. Transaction cost uses the midpoint of the 10 to 20% drop, which came from moving payments from Stripe to Adyen in the same cycle.</figcaption>
+</figure>
+
 <h2 id="what-i-learned">What I learned</h2>
 <p>The biggest fix was one access rule.</p>
 <p>Automation without commitment is incomplete. Once payment method capture was enforced, the automation Notch had already built could finally do its job. Most of the attention goes to new features. The highest-leverage fix is usually a decision nobody has revisited.</p>
@@ -221,6 +269,7 @@
   });
 })();
 </script>
+<script src="/assets/js/letter-figures.js?v=d73a4a52" defer></script>
 <!-- partial:footer hide="portfolio" -->
 <footer class="site-footer" role="contentinfo">
   <div class="site-footer__inner">

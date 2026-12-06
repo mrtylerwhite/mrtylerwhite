@@ -16,6 +16,8 @@ stats: "Months → weeks|Client delivery time ;; 30–40|Duplicate notebooks per
 cta: "case-study"
 ---
 
+<!-- loop:1 -->
+
 ## The real cost of rebuilding
 
 Stradigi AI was an ML agency. A dedicated team building custom AI for outside clients, one contract at a time.
@@ -28,6 +30,8 @@ That wasn't a talent problem. The data scientists were good. It was structural: 
 
 This was not a hiring problem. It was a reuse problem.
 
+<!-- loop:2 -->
+
 ## What we found
 
 We sat with the data science team and watched them work instead of asking them to describe it. Three things stood out.
@@ -37,6 +41,8 @@ We sat with the data science team and watched them work instead of asking them t
 - There was no record of what had already been tried, so client changes meant starting over.
 
 The goal became clear. Give experiments a structure: visual, labeled and reusable, without changing how a data scientist thinks through a model.
+
+<!-- loop:3 -->
 
 ## The decision
 
@@ -58,15 +64,23 @@ We built it in stages: the block concept, wireframes and small proof-of-concept 
 
 After six months we had a genuinely useful internal tool. Not fully polished, which is the tradeoff every internal product makes against a client-services budget.
 
+<!-- loop:4 -->
+
+## What I'd do differently
+
+I'd validate every block with the data science team before shipping it. The features that stuck were the ones we tested with them. The ones we skipped that step on got the lowest adoption, no matter how useful they looked on paper.
+
+<!-- loop:5 -->
+
 ## Results
+
+<!-- cs-chart:kepler-pipeline-builder-1 -->
 
 - **Client project timelines dropped from months to weeks.** Work started from a library of validated blocks instead of a blank notebook.
 - **Less custom code per project,** helped by importing an open-source code library into the builder.
 - **Every solved problem became a block,** so each new project started further ahead than the last.
 
-## What I'd do differently
-
-I'd validate every block with the data science team before shipping it. The features that stuck were the ones we tested with them. The ones we skipped that step on got the lowest adoption, no matter how useful they looked on paper.
+<!-- cs-chart:kepler-pipeline-builder-2 -->
 
 ## What I learned
 

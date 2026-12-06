@@ -16,6 +16,8 @@ stats: "+30%|Payment method capture ;; +25%|Cash flow predictability ;; 10–20%
 cta: "case-study"
 ---
 
+<!-- loop:1 -->
+
 ## The real constraint
 
 Notch Financial is an AP and AR automation platform. Suppliers use it to invoice their customers and collect payment.
@@ -30,6 +32,8 @@ Late payments weren't caused by broken flows or missing features. They were caus
 
 This was not an execution problem. It was a decision problem.
 
+<!-- loop:2 -->
+
 ## What we found
 
 We interviewed suppliers and went through support tickets to see why payments stayed late with automation in place. Three patterns pointed at the same gap.
@@ -37,6 +41,8 @@ We interviewed suppliers and went through support tickets to see why payments st
 - **No gate.** Customers could use the product without ever committing to pay.
 - **No digital method on file.** Most customers had only ever paid by check, so suppliers had nothing to charge even when they wanted to.
 - **No enforcement.** Automation handled invoicing. Nothing on the product side asked the customer for commitment.
+
+<!-- loop:3 -->
 
 ## The decision
 
@@ -60,15 +66,23 @@ A white-label customer portal that suppliers send to their customers through a b
 
 Shipping it took more than a design handoff. The invite, the email and the registration page all had to enforce the same rule, or customers would find the side door. I worked across product, engineering and go-to-market to land it everywhere at once. Support and customer success got the reasoning and a ready answer before launch, so the added friction read as a clear rule instead of a surprise.
 
+<!-- loop:4 -->
+
+## What I'd do differently
+
+I'd put a support-ticket and complaint metric in place before launch, not after. A rule that adds friction on purpose needs a counter-metric from day one. Otherwise you can't tell whether you removed a problem or moved it somewhere else.
+
+<!-- loop:5 -->
+
 ## Results
+
+<!-- cs-chart:notch-financial-1 -->
 
 - **Payment method capture up 30%** after the portal launched.
 - **Cash flow predictability up 25%** for suppliers, with fewer outstanding invoices and fewer manual follow-ups.
 - **Transaction costs down 10 to 20%** from moving payment infrastructure from Stripe to Adyen in the same cycle.
 
-## What I'd do differently
-
-I'd put a support-ticket and complaint metric in place before launch, not after. A rule that adds friction on purpose needs a counter-metric from day one. Otherwise you can't tell whether you removed a problem or moved it somewhere else.
+<!-- cs-chart:notch-financial-2 -->
 
 ## What I learned
 

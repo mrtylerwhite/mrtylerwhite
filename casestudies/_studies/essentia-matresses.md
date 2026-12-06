@@ -16,6 +16,8 @@ note: "An earlier client project. It's here for the service design and in-store 
 cta: "case-study"
 ---
 
+<!-- loop:1 -->
+
 ## The real constraint
 
 Essentia makes mattresses from natural materials, with a layered sleep system that's hard to explain in a few minutes on a showroom floor.
@@ -24,11 +26,15 @@ The sales process worked. It didn't scale. A great consultation depended on a gr
 
 ![Essentia in-store experience](/wp-content/uploads/2020/11/tile-essensia.webp)
 
+<!-- loop:2 -->
+
 ## What we found
 
 We started on the floor of one of their stores, watching real consultations. What customers asked, how the salesperson answered, and how they used the proprietary tablet software that ran the whole process.
 
 Then we went back to the studio and sketched how those conversations could become an interactive touchscreen experience.
+
+<!-- loop:3 -->
 
 ## The decision
 
@@ -43,6 +49,10 @@ Every consultation follows the same path, whoever is running it.
 ![Essentia questionnaire screens](/wp-content/uploads/2020/11/img-essentia-feat1.png)
 ![Essentia recommendation screens](/wp-content/uploads/2020/11/img-essentia-feat2.png)
 
+<!-- loop:4,5 -->
+
 ## What I'd measure today
 
 Close rate per store and per rep, before and after rollout, plus average order value. The whole point was consistency, so the gap between the best and worst stores is the number that would prove it.
+
+<!-- cs-chart:essentia-matresses-readout -->

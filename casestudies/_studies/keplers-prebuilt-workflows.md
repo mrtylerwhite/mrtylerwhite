@@ -15,6 +15,8 @@ stats: "Weeks → days|Typical ML project time ;; 0|Lines of code asked of analy
 cta: "case-study"
 ---
 
+<!-- loop:1 -->
+
 ## The real constraint
 
 Kepler sat inside an organization with strong data science. Access to models wasn't the problem. Who could actually use them was.
@@ -29,6 +31,8 @@ As Director of UI and UX, I owned the decision to open machine learning workflow
 
 The goal: analysts run routine models without waiting on data science.
 
+<!-- loop:2 -->
+
 ## What we found
 
 We ran two research tracks in parallel.
@@ -40,6 +44,8 @@ The phrase that came up most: "I just need the output. I don't need to understan
 
 ![Research synthesis for Kepler prebuilt workflows](/wp-content/uploads/2023/11/Rectangle-36-6.webp)
 
+<!-- loop:3 -->
+
 ## The decision
 
 Productize the existing internal ML pipelines into one linear, guided workflow.
@@ -49,6 +55,8 @@ Show analysts only the inputs that change the outcome. Let the platform handle t
 The design rule that followed: **every screen had to be answerable by an analyst with no ML background.** If a step needed technical knowledge, we automated it or removed it.
 
 ![Kepler workflow wireframes](/wp-content/uploads/2023/11/Frame-282-1-2.png)
+
+<!-- loop:4 -->
 
 ## The hard part: waiting
 
@@ -67,11 +75,17 @@ A linear flow that takes an analyst through importing data, training, improving 
 ![Kepler training step](/wp-content/uploads/2023/11/Rectangle-39-2.png)
 ![Kepler deploy step](/wp-content/uploads/2023/11/Rectangle-40-2.png)
 
+<!-- loop:5 -->
+
 ## Results
+
+<!-- cs-chart:keplers-prebuilt-workflows-1 -->
 
 - **Project time cut from weeks to a few days** in typical cases.
 - **Analysts ran models on their own,** without waiting on data science for routine work.
 - **Data science got its time back** for the problems that actually needed it.
+
+<!-- cs-chart:keplers-prebuilt-workflows-2 -->
 
 ## What I learned
 
