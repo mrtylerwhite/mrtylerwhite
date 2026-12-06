@@ -91,7 +91,7 @@ When that number comes in, the decision record is how you [prove what your work 
 
 **In the PRD.** Decisions made at kickoff belong in the doc everyone reads. (New to PRDs? Start with [what a PRD is](/letters/what-is-a-prd/), and [how it differs from a BRD](/letters/prd-vs-brd/).) Here's [the PRD template I use](/letters/prd-template/), which has a decision table built into the ROI section.
 
-**In the case study.** Rationale is the most interesting part of a case study, and the part most designers bury. Structure it around decisions, not the timeline. Here's [the UX case study template](/letters/ux-case-study-template/) that does exactly that.
+**In the case study.** Rationale is the most interesting part of a case study, and the part most designers bury. Structure it around decisions, not the timeline. Here's [the UX case study template](/letters/ux-case-study-template/) that does exactly that. And here are [UX case study examples](/letters/ux-case-study-examples/) built that way, with real results.
 
 **Not in Slack.** If the reasoning only exists in a thread, it doesn't fucking exist. Three weeks from now nobody will find it, and you'll have the same argument again.
 

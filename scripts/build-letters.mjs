@@ -1979,6 +1979,7 @@ registerSitemap("sitemap_index.xml");
 //   stats   "value|label ;; value|label"  (real numbers only)
 //   note    optional context callout (older projects, missing data)
 //   cta     case-study | builder-kickoff
+//   titleSuffix  true = append " | Tyler White" to <title> (off by default, same as letters)
 const STUDIES_DIR = path.join(ROOT, "casestudies", "_studies");
 
 function parseStudy(file) {
@@ -2098,7 +2099,7 @@ function studyPage(study, more) {
     : "";
 
   return `${headCommon({
-    title: `${study.seoTitle} | Tyler White`,
+    title: String(study.titleSuffix) === "true" ? `${study.seoTitle} | Tyler White` : study.seoTitle,
     description: study.description,
     canonical,
     ogImage: study.poster || study.heroImage || DEFAULT_OG,

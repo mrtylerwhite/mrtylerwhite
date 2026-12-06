@@ -56,6 +56,8 @@ Six sections cover almost every feature:
 | **Constraints** | Time, team, tech limits, dependencies |
 | **Open questions** | What we still don't know, who finds out, by when |
 
+Not sure which number belongs in the objective? Start with [the UX metrics that make it into the exec deck](/letters/ux-metrics/).
+
 Notice what's missing. Pixel specs. User flow diagrams. A wish list of nice-to-haves.
 
 Those come later, inside the box the PRD draws.
@@ -115,6 +117,8 @@ Check yours against this list:
 - [ ] It hasn't been touched since the kickoff, but the plan has changed twice
 
 One box ticked is normal. Three or more and the PRD isn't steering anything. It's a souvenir.
+
+The out-of-scope list is the one people skip most, and it's your best defence against [scope creep](/letters/scope-creep/). When someone challenges a call later, the PRD is also where you point to [explain the decision without defending it](/letters/design-rationale/).
 
 Shipped one with no baseline? You can still [prove what your work was actually worth](/roi-case-study-template/ "roi-skill").
 

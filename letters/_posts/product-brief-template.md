@@ -1,12 +1,12 @@
 ---
 title: Product brief template (and the design brief questions that actually matter)
-seoTitle: Product Brief Template (Free, With Examples)
-description: A free product brief template to copy into Word, Google Docs or Notion, plus filled-in product brief examples and the design brief questions that matter.
+seoTitle: Product Brief Template (Free Word Download + Examples)
+description: A free product brief template to download for Word or copy into Google Docs and Notion, plus filled-in product brief examples and what a product brief is.
 subtitle: The brief usually shows up as a Jira ticket with the decisions already baked in. Here's the template, and how to stop it arriving half-wrong.
 answer: A product brief answers one question before anyone commits time: is this problem worth solving, and what does solved look like? It covers the problem, why now, the outcome, the bet, constraints, what you're not doing and open questions. A brief decides whether to do the work. A PRD decides how.
 slug: product-brief-template
 date: 2026-07-01
-updated: 2026-11-07
+updated: 2026-12-05
 topic: kickoffs
 cover: /assets/images/letters/product-brief-template-v2.jpg
 coverAlt: "A person raises a lantern to a glowing crack in a dark wall while stacks of unused building blocks wait behind them"
@@ -30,7 +30,7 @@ That's not a design problem. That's a first five minutes problem. The brief was 
 
 So yes, here's a product brief template. But the template is the easy part. The part that matters is who's in the room when it gets filled in.
 
-## What a product brief is for
+## What is a product brief?
 
 A product brief answers one question before anyone commits time:
 
@@ -69,6 +69,8 @@ It's lighter than a [PRD](/letters/what-is-a-prd/), and that's the point. Even [
 ## Open questions
 - What we still don't know, who owns it, by when
 ```
+
+Working in Word? [Download the product brief template as a .docx](/assets/downloads/product-brief-template.docx). Same sections, already formatted as headings and bullets.
 
 One page. If it runs longer, you're writing the PRD early, and locking in a solution before anyone's challenged the problem.
 
@@ -190,7 +192,7 @@ A creative brief usually comes from marketing and covers messaging, audience and
 
 ### Can I use this product brief template in Word or Google Docs?
 
-Yes. It's plain text with headings. Paste it into Word, Google Docs or Notion and turn the ## lines into headings. Whatever tool you use, keep it to one page.
+Yes. For Word, [download the .docx version](/assets/downloads/product-brief-template.docx). For Google Docs or Notion, paste the template above and turn the ## lines into headings. Whatever tool you use, keep it to one page.
 
 ### Can I skip the brief and go straight to a PRD?
 
