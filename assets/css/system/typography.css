@@ -125,3 +125,7 @@
   outline-offset: 2px;
   border-radius: 2px;
 }
+
+/* No orphans (Dec 2026): headings balance their lines, body copy never leaves one word alone on the last line. */
+h1, h2, h3, h4, .home-hero__line { text-wrap: balance; }
+p, li, figcaption, blockquote { text-wrap: pretty; }

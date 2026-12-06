@@ -43,6 +43,8 @@ light sections use our warm off-white, H1–H4 use our condensed caps, and our c
 8. **Copy restraint (the hero lockup is the benchmark):** announcement pill ≤ 6 words · headline ≤ 6 words ·
    lede = one sentence, ≤ 2 lines (~20 words) · max 2 CTAs of 2–3 words (one solid, one ghost/secondary).
    Section intros follow the same idea: one headline, one short paragraph, then the content. Cut before adding.
+   **No orphans, ever:** headings use `text-wrap: balance`, body copy `text-wrap: pretty` (set globally in typography.css,
+   letters.css and the homepage); in hand-set display lines, glue the last two words with `&nbsp;`.
    **Lockup headlines are always two balanced lines, never one:** inside a `light`/`dark` section, h1/h2 cap
    at 18ch with `text-wrap: balance` automatically. Use your own `<br>` only to choose the break point.
 9. **Charts & illustrations (we're the ROI of design, so show the numbers):**

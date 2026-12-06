@@ -2875,3 +2875,7 @@ html.is-reader .aud-cold { display: none !important; }
 #page-container .cs__body .cs-loop-step { margin: 48px 0 -6px !important; font-size: 13px !important; font-weight: 600 !important; letter-spacing: .06em; text-transform: uppercase; color: #A9452B !important; }
 #page-container .cs__body .cs-loop-step span { font-variant-numeric: tabular-nums; }
 #page-container .cs__body .cs-loop + .cs-loop-step { margin-top: 0 !important; }
+
+/* No orphans (Dec 2026) */
+.letter h1, .letter h2, .letter h3, .cs-card h3 { text-wrap: balance; }
+.letter p, .letter li, .letter figcaption { text-wrap: pretty; }
