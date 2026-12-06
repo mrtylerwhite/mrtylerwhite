@@ -1,8 +1,7 @@
 ---
 title: What is a PRD? The doc that decides what gets built
-seoTitle: "PRD Meaning: What Does PRD Stand For? (+ Template)"
-titleSuffix: false
-description: "PRD meaning: product requirements document, the doc that says what a team will build, why, and how you'll know it worked. Example and free template."
+seoTitle: What Is a PRD? Example, Template and How to Write One
+description: A PRD says what a team will build, why, and how you'll know it worked. See a real PRD example, what goes in each section, and copy the free template.
 answer: PRD stands for product requirements document. It says what a team is building, why, and how they'll know it worked. A good one covers six things: objective, problem and context, ROI and the bet, scope, constraints and open questions. Write it during the kickoff, as a record of decisions already made.
 subtitle: A PRD is a record of decisions. Most teams treat it as a request for decisions, which is why theirs go stale by Thursday.
 slug: what-is-a-prd

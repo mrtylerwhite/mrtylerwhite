@@ -1,7 +1,7 @@
 ---
 title: The UX case study template I'd use (built around decisions, not screens)
-seoTitle: UX Case Study Template Built Around Decisions
-description: A free UX case study template structured around decisions and outcomes, plus five questions that pressure-test the story before your next portfolio review.
+seoTitle: UX Case Study Template (Free, Copy-Paste)
+description: A free UX case study template to copy and paste, built around decisions and outcomes, plus five questions that pressure-test the story before a review.
 subtitle: Copy the template, answer five uncomfortable questions, and you'll have the case study. The screens come last.
 answer: A good UX case study template is built around one decision: the decision, short context, the constraint that made it hard, what you tried first, what went wrong, what you changed, what happened after and what you'd do differently.
 slug: ux-case-study-template

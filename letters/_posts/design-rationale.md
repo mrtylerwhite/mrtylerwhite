@@ -1,7 +1,6 @@
 ---
 title: "Design rationale: how to explain design decisions without defending them"
 seoTitle: Design Rationale Template (and How to Explain Decisions)
-titleSuffix: false
 description: A copy-paste design rationale template, plus how to explain design decisions without defending them: what isn't up for debate, and what needs one clear line.
 subtitle: Engineers don't justify their linter in a design review. Some design calls deserve the same treatment. The rest need one clear line, not a slide deck.
 answer: Design rationale is the short, written reason behind a design decision. Treat standards like accessibility as settled and don't re-argue them. For real bets, write one line on the tradeoff, the evidence and what would change your mind, and keep it in the PRD and the case study.
