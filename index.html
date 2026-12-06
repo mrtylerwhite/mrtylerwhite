@@ -907,6 +907,15 @@ body.home #page-container .home-bento__btn--white {
 
 
 
+
+/* ── Hero below the form: less going on (Dec 2026) ── */
+body.home #page-container .hero-cntn .home-hero__form .home-hero__cta-note { max-width: 46ch; margin: 14px auto 0 !important; text-align: center; color: rgba(250,247,242,.78) !important; line-height: 1.5; }
+@media screen and (max-width: 980px) {
+  /* The ROI chart sits behind the copy on small screens and makes the form area hard to read: hide it */
+  body.home #page-container .hero-cntn .home-hero__bars { display: none !important; }
+  body.home #page-container .hero-cntn .home-logos-row { padding-top: 8px !important; }
+}
+
 /* ── Hero: bigger H1 + featured-in logo marquee (Dec 2026) ── */
 body.home #page-container .hero-cntn .home-logos-row { width: 100% !important; max-width: none !important; padding: 0 0 48px !important; }
 body.home #page-container .hero-cntn .home-logos { display: flex; overflow: hidden; gap: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
@@ -2062,9 +2071,8 @@ body.home #page-container .home-about__links a:hover { border-color: #D16D54; }
 <label class="screen-reader-text" for="home-lead-email">Email address</label>
 <span class="home-hero__cta-ring home-hero__field-ring"><span class="home-hero__form-row"><input id="home-lead-email" class="home-hero__input" type="email" name="email" placeholder="Your email address" autocomplete="email" inputmode="email" required data-lead-email><button id="cta_case_studies" type="submit" class="et_pb_button et_pb_button_0 et_pb_bg_layout_light home-hero__submit" data-lead-submit data-track-location="home_hero">Get the&nbsp;<span class="home-hero__hide-sm">free&nbsp;</span>playbook</button></span></span>
 <p class="home-hero__form-error" data-lead-error role="alert" hidden></p>
-<p class="home-hero__cta-note">Eight short lessons. Free. Unsubscribe anytime.</p>
-</form>
-<p class="home-hero__proof">From a Director of Product Design who built a product from zero to $1.1M ARR in year one.</p></div>
+<p class="home-hero__cta-note">Free. Eight short lessons from a Director of Product Design who built a product from zero to $1.1M ARR in year one.</p>
+</form></div>
 			</div>
 			</div><div class="et_pb_column et_pb_column_1_3 et_pb_column_1  et_pb_css_mix_blend_mode_passthrough et-last-child">
 				
