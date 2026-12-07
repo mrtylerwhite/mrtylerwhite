@@ -26,8 +26,8 @@ One point, not five. If a draft makes several, keep the strongest and cut or spl
 | Rung | Strength | Notes |
 |---|---|---|
 | Explanation | Weakest | Tyler's default habit (lists, tables, how-to steps). Fine as support, never on its own. |
-| Analogy | Stronger | Best is an *agreement analogy*: the reader agrees before you've argued. Built from Tyler's world (product, money, teams). |
-| Story | Strongest | Must be real. If Tyler hasn't given one, ask for it. Never invent one. |
+| Analogy | Stronger | Best is an *agreement analogy*: the reader agrees before you've argued. Drawn from everyday life, never product or design (a mechanic's quote, a renovation). No clichés. |
+| Story | Strongest | A separate rule: Tyler's own real experience. If he hasn't given one, ask for it. Never invent one. |
 
 ### 3. End: make an ask, or be quoted
 

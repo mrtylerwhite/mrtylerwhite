@@ -81,8 +81,8 @@ Tyler is deliberately practising this framework (Dan Henry's "speaking in threes
 
 **2. Middle: make ONE point.** Not five. If the draft makes several points, pick the strongest and cut or split the rest. Climb the ladder:
 - **Explanation** is the weakest rung, and Tyler's default habit (lists, tables, how-to steps). Fine as support, never on its own.
-- **Analogy** is stronger. The best is an *agreement analogy*: the reader realises they already agree with the point before you've argued it. Build these from Tyler's world (product, money, teams), never borrowed generic ones.
-- **Story** is strongest, and must be real (see the fabricated-anecdote rule). If a draft needs a story and Tyler hasn't given one, ask for it.
+- **Analogy** is stronger. The best is an *agreement analogy*: the reader realises they already agree with the point before you've argued it. **Analogies come from everyday life, never from product or design** (Tyler's rule, Dec 2026; overrides any older guidance). Inside the reader's own field an analogy is really just another example, and the reader can argue with it. Outside it, it carries a belief they already hold. Good sources: buying or renovating a house, a mechanic's quote, a restaurant kitchen, a road trip. Make them specific and lived-in. Skip the clichés everyone uses: the gym, compound interest, "it's like insurance", sports teams.
+- **Story** is strongest, and is a separate rule from analogies: it's where Tyler's personal experience goes. It must be real and his own (see the fabricated-anecdote rule). If a draft needs a story and Tyler hasn't given one, ask for it.
 
 **3. End: make an ask, or be quoted.** Either a clear ask (from the funnel ladder) or, when there's no ask, a quotable line that sums up the whole point in one sentence someone could repeat. Quotable means original wording with a specific in it, not the negation-flip template.
 
