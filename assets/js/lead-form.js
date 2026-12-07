@@ -51,7 +51,12 @@
   }
 
   function LeadForm(form) {
-    var nameEl = form.querySelector("[data-lead-first-name]");
+    // Email-only forms (the homepage hero) have no name field: stand in a no-op so nothing below throws.
+    var nameEl = form.querySelector("[data-lead-first-name]") || {
+      value: "", disabled: false,
+      hasAttribute: function () { return false; }, setAttribute: function () {}, removeAttribute: function () {},
+      addEventListener: function () {}, focus: function () {},
+    };
     var emailEl = form.querySelector("[data-lead-email]");
     var errorEl = form.querySelector("[data-lead-error]");
     var submitEl = form.querySelector("[data-lead-submit]");
@@ -59,7 +64,9 @@
     var next = form.getAttribute("data-success-redirect") || "/roi-case-study-skill/thank-you/";
     var prefix = form.getAttribute("data-track-prefix") || "roi_skill";
     var leadMagnet = form.getAttribute("data-lead-magnet") || LEAD_MAGNETS[prefix] || prefix;
-    var label = submitEl.textContent;
+    // Buttons with extra content (the hero's face video) mark their text with [data-lead-label].
+    var labelEl = submitEl.querySelector("[data-lead-label]") || submitEl;
+    var labelHtml = labelEl.innerHTML;
     var nameRequired = nameEl.hasAttribute("required");
     var started = false;
     var guard = window.MTWBotGuard ? window.MTWBotGuard.create(form) : null; // assets/js/bot-guard.js
@@ -86,7 +93,8 @@
       submitEl.disabled = on;
       nameEl.disabled = on;
       emailEl.disabled = on;
-      submitEl.textContent = on ? "Sending…" : label;
+      if (on) labelEl.textContent = "Sending…";
+      else labelEl.innerHTML = labelHtml;
       form.classList.toggle("rcst-form--busy", on);
     }
 
@@ -138,7 +146,7 @@
           track(prefix + "_submit_success", { page: location.pathname });
           track("generate_lead", { page: location.pathname, lead_magnet: leadMagnet });
           form.classList.add("rcst-form--success");
-          submitEl.textContent = "Done. Check your inbox.";
+          labelEl.textContent = "Done. Check your inbox.";
           redirect(next, prefix);
           return;
         }
@@ -162,7 +170,7 @@
       }
     });
 
-    return { focus: function () { nameEl.focus({ preventScroll: true }); } };
+    return { focus: function () { (form.querySelector("[data-lead-first-name]") || emailEl).focus({ preventScroll: true }); } };
   }
 
   function init() {
