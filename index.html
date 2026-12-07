@@ -1710,6 +1710,12 @@ body.home #page-container .hero-cntn .et_pb_row_2.social-proof .et_pb_image img 
     padding: 1px;
     animation: none;
   }
+  /* The email field is a pill again, not a full-width button: same spinning stroke as desktop */
+  body.home #page-container .hero-cntn .home-hero__cta-ring.home-hero__field-ring {
+    background: conic-gradient(from var(--border-angle), transparent 25%, #D16D54, #F4BEB1 75%, transparent);
+    padding: 2px;
+    animation: border-spin 3s linear infinite;
+  }
   body.home #page-container #cta_case_studies {
     box-shadow: none !important;
   }
