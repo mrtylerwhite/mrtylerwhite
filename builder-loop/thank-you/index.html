@@ -89,7 +89,27 @@
       </div>
     </section>
 
-    <!-- Video slot: hidden until Tyler adds a Builder Loop video URL. To fill it, copy the fck-video-section + Vidalytics embed from /roi-case-study-skill/thank-you/. -->
+    <!-- Video (self-hosted 1080p web copy, same card as /free-prd-template/thank-you/). Talking head with sound: no autoplay. -->
+    <section class="fck-video-section" aria-label="A message about the Builder Loop playbook">
+      <div class="fck-container fck-container--video">
+        <div class="fck-video-card">
+          <div class="fck-video-card__embed">
+            <video class="fck-video-card__frame" controls playsinline preload="metadata" width="1920" height="1080" poster="/assets/videos/builder-loop-thank-you-poster.jpg" data-track-location="builder_loop_thank_you">
+              <source src="/assets/videos/builder-loop-thank-you.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script>
+    (function () {
+      var v = document.querySelector('.fck-video-card video'); if (!v) return;
+      var sent = {};
+      function ev(name) { if (sent[name]) return; sent[name] = 1; try { if (window.gtag) gtag('event', name, { video_location: 'builder_loop_thank_you' }); } catch (e) {} }
+      v.addEventListener('play', function () { ev('thank_you_video_play'); });
+      v.addEventListener('ended', function () { ev('thank_you_video_complete'); });
+    })();
+    </script>
 
     <!-- Builder Kickoff next step -->
     <section class="fck-next" aria-labelledby="fck-next-heading">
@@ -152,46 +172,5 @@
   <script src="/assets/js/analytics.js?v=81f4ebf6" defer></script>
 <script src="/assets/js/consent.js?v=d179c46d" defer></script>
 
-  <!-- Vidalytics: hidden until a Builder Loop video URL is added
-  <script type="text/javascript">
-  (function (v, i, d, a, l, y, t, c, s) {
-    y = '_' + d.toLowerCase();
-    c = d + 'L';
-    if (!v[d]) { v[d] = {}; }
-    if (!v[c]) { v[c] = {}; }
-    if (!v[y]) { v[y] = {}; }
-    var vl = 'Loader', vli = v[y][vl], vsl = v[c][vl + 'Script'], vlf = v[c][vl + 'Loaded'], ve = 'Embed';
-    if (!vsl) {
-      vsl = function (u, cb) {
-        if (t) { cb(); return; }
-        s = i.createElement('script');
-        s.type = 'text/javascript';
-        s.async = 1;
-        s.src = u;
-        if (s.readyState) {
-          s.onreadystatechange = function () {
-            if (s.readyState === 'loaded' || s.readyState === 'complete') {
-              s.onreadystatechange = null;
-              vlf = 1;
-              cb();
-            }
-          };
-        } else {
-          s.onload = function () { vlf = 1; cb(); };
-        }
-        i.getElementsByTagName('head')[0].appendChild(s);
-      };
-    }
-    vsl(l + 'loader.min.js', function () {
-      if (!vli) { var vlc = v[c][vl]; vli = new vlc(); }
-      vli.loadScript(l + 'player.min.js', function () {
-        var vec = v[d][ve];
-        t = new vec();
-        t.run(a);
-      });
-    });
-  })(window, document, 'Vidalytics', 'vidalytics_embed_5MNiRabBscO4iGcl', 'https://fast.vidalytics.com/embeds/BXEZ9jY4/5MNiRabBscO4iGcl/');
-  </script>
-  -->
 </body>
 </html>
