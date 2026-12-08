@@ -1,0 +1,75 @@
+/* Lead magnet pages: dark burgundy hero, glass form card, animated button stroke (from /builder-loop/) */
+  body.roi-case-study-template .pr-bar { background: rgba(44, 11, 25, 0.88); }
+  body.roi-case-study-template .pr-bar__wordmark img { filter: brightness(0) invert(1); }
+  body.roi-case-study-template .pr-bar__cta,
+  body.roi-case-study-template .pr-bar__cta:visited,
+  body.roi-case-study-template .pr-bar__cta:focus,
+  body.roi-case-study-template .pr-bar__cta:active { background: #FAF7F2; border-color: #FAF7F2; color: #1D0710 !important; }
+  body.roi-case-study-template .pr-bar__cta:hover { background: #ffffff; color: #1D0710 !important; }
+  body.roi-case-study-template .rcst-hero { background: #2C0B19; margin-bottom: 0; padding-bottom: 3rem; }
+  body.roi-case-study-template .rcst-hero__scene-bg { opacity: 0.25; }
+  body.roi-case-study-template #main-content .rcst-hero__title { color: #FAF7F2 !important; }
+  body.roi-case-study-template #main-content .rcst-hero__sub { color: rgba(250, 247, 242, 0.78) !important; }
+  body.roi-case-study-template .rcst-hero .bl-quote blockquote,
+  body.roi-case-study-template .rcst-hero .bl-quote__name { color: #FAF7F2; }
+  body.roi-case-study-template .rcst-hero .bl-quote__role { color: rgba(250, 247, 242, 0.72); }
+  body.roi-case-study-template .rcst-hero .bl-quote img { box-shadow: 0 0 0 2px rgba(250, 247, 242, 0.15); }
+  body.roi-case-study-template .rcst-hero + section { padding-top: 4rem; }
+  /* Dark elevated form card + animated stroke around the button (like the homepage email field) */
+  @property --border-angle { syntax: "<angle>"; inherits: true; initial-value: 0turn; }
+  @keyframes bl-border-spin { to { --border-angle: 1turn; } }
+  body.roi-case-study-template .rcst-hero .rcst-form__window {
+    padding: 16px;
+    border-radius: 24px;
+    background: linear-gradient(180deg, rgba(250, 247, 242, 0.10) 0%, rgba(250, 247, 242, 0.04) 100%);
+    backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    box-shadow:
+      inset 0 1px 0 rgba(250, 247, 242, 0.14),
+      0 0 0 1px rgba(250, 247, 242, 0.10),
+      0 24px 48px -12px rgba(0, 0, 0, 0.55);
+  }
+  body.roi-case-study-template .rcst-hero .rcst-form__media { border-radius: 16px; }
+  body.roi-case-study-template .rcst-hero .rcst-form__input {
+    background: rgba(15, 3, 8, 0.45);
+    border-color: rgba(250, 247, 242, 0.08);
+    border-radius: 12px;
+    box-shadow: none;
+    color: #FAF7F2;
+  }
+  body.roi-case-study-template .rcst-hero .rcst-form__input::placeholder { color: rgba(250, 247, 242, 0.6); }
+  body.roi-case-study-template .rcst-hero .rcst-form__input:focus { border-color: #E48063; box-shadow: 0 0 0 3px rgba(228, 128, 99, 0.25); }
+  body.roi-case-study-template .rcst-hero .rcst-form__error { color: #F4BEB1; }
+  body.roi-case-study-template .rcst-hero .rcst-form__note { color: rgba(250, 247, 242, 0.72); }
+  body.roi-case-study-template .rcst-hero .bl-ring {
+    display: block; margin-top: 4px; padding: 2px; border-radius: 999px;
+    background: conic-gradient(from var(--border-angle), transparent 25%, #D16D54, #F4BEB1 75%, transparent);
+    animation: bl-border-spin 3s linear infinite;
+  }
+  body.roi-case-study-template .rcst-hero .bl-ring .rcst-form__submit {
+    display: block; width: 100%; margin-top: 0;
+    background: #0B0205; color: #ffffff;
+    box-shadow: none;
+  }
+  body.roi-case-study-template .rcst-hero .bl-ring .rcst-form__submit:hover { background: #1A070F; }
+  /* Inputs + button line up with the cover image edges */
+  body.roi-case-study-template .rcst-hero .rcst-form__body { padding-left: 0; padding-right: 0; }
+  body.roi-case-study-template .rcst-hero .rcst-form--success .bl-ring .rcst-form__submit { background: #15803d; color: #fff; }
+  @media (prefers-reduced-motion: reduce) {
+    body.roi-case-study-template .rcst-hero .bl-ring { animation: none; background: rgba(209, 109, 84, 0.55); }
+  }
+
+  /* Static testimonial */
+  body.roi-case-study-template .bl-quote{margin:0;width:100%}
+  body.roi-case-study-template .bl-quote__stars{display:flex;gap:4px;margin:0 0 12px;color:#F5B21B}
+  body.roi-case-study-template .bl-quote__stars svg{width:22px;height:22px;fill:currentColor}
+  body.roi-case-study-template .bl-quote blockquote{margin:0 0 16px;font-size:1.125rem;line-height:1.55;color:var(--rcst-foreground);text-wrap:pretty}
+  body.roi-case-study-template .bl-quote figcaption{display:flex;align-items:center;gap:12px}
+  body.roi-case-study-template .bl-quote img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+  body.roi-case-study-template .bl-quote__name{display:block;font-weight:500;color:var(--rcst-foreground)}
+  body.roi-case-study-template .bl-quote__role{display:block;font-size:.875rem;color:var(--rcst-muted)}
+
+  /* Other hero bits on the lead pages */
+  body.roi-case-study-template .rcst-hero .rcst-eyebrow { color: rgba(250, 247, 242, 0.6); }
+  body.roi-case-study-template .rcst-hero .prd-inside li { color: rgba(250, 247, 242, 0.78); }
+  body.roi-case-study-template .rcst-hero .prd-inside strong { color: #FAF7F2; }
+  body.roi-case-study-template .rcst-hero .prd-inside li::before { background-color: #D16D54; }
