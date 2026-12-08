@@ -23,6 +23,7 @@
 <noscript><link rel="stylesheet" href="https://use.typekit.net/fks5kmr.css" /></noscript>
 <link rel="stylesheet" href="/assets/css/dist/critical.css?v=2ccd5bd2" />
   <link rel="stylesheet" href="/assets/css/system/pages/free-case-study-kit.css?v=f5aea18d" />
+  <link rel="stylesheet" href="/assets/css/system/components/video-unmute.css?v=11de55ff" />
   <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" />
   <script src="/assets/js/rcst-lead-transition.js?v=60761d02"></script>
 <!-- partial:head -->
@@ -89,27 +90,24 @@
       </div>
     </section>
 
-    <!-- Video (self-hosted 1080p web copy, same card as /free-prd-template/thank-you/). Talking head with sound: no autoplay. -->
+    <!-- Video (self-hosted 1080p web copy, same card as /free-prd-template/thank-you/). Plays muted on load; the overlay restarts it from 0:00 with sound (assets/js/video-unmute.js). -->
     <section class="fck-video-section" aria-label="A message about the Builder Loop playbook">
       <div class="fck-container fck-container--video">
-        <div class="fck-video-card">
+        <div class="fck-video-card" data-unmute-player>
           <div class="fck-video-card__embed">
             <video class="fck-video-card__frame" controls playsinline preload="metadata" width="1920" height="1080" poster="/assets/videos/builder-loop-thank-you-poster.jpg" data-track-location="builder_loop_thank_you">
               <source src="/assets/videos/builder-loop-thank-you.mp4" type="video/mp4" />
             </video>
+            <button type="button" class="fck-video-card__unmute" hidden>
+              <span class="fck-video-card__unmute-pill">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>
+                Tap to play with sound
+              </span>
+            </button>
           </div>
         </div>
       </div>
     </section>
-    <script>
-    (function () {
-      var v = document.querySelector('.fck-video-card video'); if (!v) return;
-      var sent = {};
-      function ev(name) { if (sent[name]) return; sent[name] = 1; try { if (window.gtag) gtag('event', name, { video_location: 'builder_loop_thank_you' }); } catch (e) {} }
-      v.addEventListener('play', function () { ev('thank_you_video_play'); });
-      v.addEventListener('ended', function () { ev('thank_you_video_complete'); });
-    })();
-    </script>
 
     <!-- Builder Kickoff next step -->
     <section class="fck-next" aria-labelledby="fck-next-heading">
@@ -170,6 +168,7 @@
 
   <script src="/assets/js/gtm-defer.js?v=ca2c75ba" defer></script>
   <script src="/assets/js/analytics.js?v=81f4ebf6" defer></script>
+<script src="/assets/js/video-unmute.js?v=3f166c00" defer></script>
 <script src="/assets/js/consent.js?v=d179c46d" defer></script>
 
 </body>
