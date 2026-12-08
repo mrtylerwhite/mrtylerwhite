@@ -90,6 +90,38 @@
   body.roi-case-study-template .rcst-hero .bl-quote__role { color: rgba(250, 247, 242, 0.72); }
   body.roi-case-study-template .rcst-hero .bl-quote img { box-shadow: 0 0 0 2px rgba(250, 247, 242, 0.15); }
   body.roi-case-study-template .rcst-hero + section { padding-top: 4rem; }
+  /* Dark elevated form card + animated stroke around the button (like the homepage email field) */
+  @property --border-angle { syntax: "<angle>"; inherits: true; initial-value: 0turn; }
+  @keyframes bl-border-spin { to { --border-angle: 1turn; } }
+  body.roi-case-study-template .rcst-hero .rcst-form__window {
+    background-color: #3A1626;
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+    box-shadow: 0 0 0 1px rgba(250, 247, 242, 0.08), 0 20px 25px -5px rgba(0, 0, 0, 0.35), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+  }
+  body.roi-case-study-template .rcst-hero .rcst-form__input {
+    background: rgba(250, 247, 242, 0.06);
+    border-color: rgba(250, 247, 242, 0.16);
+    color: #FAF7F2;
+  }
+  body.roi-case-study-template .rcst-hero .rcst-form__input::placeholder { color: rgba(250, 247, 242, 0.6); }
+  body.roi-case-study-template .rcst-hero .rcst-form__input:focus { border-color: #E48063; box-shadow: 0 0 0 3px rgba(228, 128, 99, 0.25); }
+  body.roi-case-study-template .rcst-hero .rcst-form__error { color: #F4BEB1; }
+  body.roi-case-study-template .rcst-hero .rcst-form__note { color: rgba(250, 247, 242, 0.72); }
+  body.roi-case-study-template .rcst-hero .bl-ring {
+    display: block; margin-top: 4px; padding: 2px; border-radius: 999px;
+    background: conic-gradient(from var(--border-angle), transparent 25%, #D16D54, #F4BEB1 75%, transparent);
+    animation: bl-border-spin 3s linear infinite;
+  }
+  body.roi-case-study-template .rcst-hero .bl-ring .rcst-form__submit {
+    display: block; width: 100%; margin-top: 0;
+    background: #FAF7F2; color: #1D0710;
+    box-shadow: none;
+  }
+  body.roi-case-study-template .rcst-hero .bl-ring .rcst-form__submit:hover { background: #ffffff; }
+  body.roi-case-study-template .rcst-hero .rcst-form--success .bl-ring .rcst-form__submit { background: #15803d; color: #fff; }
+  @media (prefers-reduced-motion: reduce) {
+    body.roi-case-study-template .rcst-hero .bl-ring { animation: none; background: rgba(209, 109, 84, 0.55); }
+  }
 </style>
 </head>
 <body class="roi-case-study-template">
@@ -194,7 +226,9 @@
 
                   <p class="rcst-form__error" data-lead-error role="alert" hidden></p>
 
-                  <button type="submit" class="rcst-form__submit" data-lead-submit>Send me the playbook</button>
+                  <span class="bl-ring">
+                    <button type="submit" class="rcst-form__submit" data-lead-submit>Send me the playbook</button>
+                  </span>
 
                   <p class="rcst-form__note">Free. Lands in your inbox in a minute. Unsubscribe anytime.</p>
                 </div>
