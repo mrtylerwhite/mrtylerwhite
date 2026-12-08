@@ -1196,3 +1196,13 @@ body.roi-case-study-template .rcst-bridge__cta:hover::before {
     transition: none;
   }
 }
+
+/* Mobile: hero title + subtitle fill each line (no balanced/evened short lines).
+   #main-content beats the critical.css `#main-content h1 { text-wrap: balance }`. */
+@media screen and (max-width: 767px) {
+  body.roi-case-study-template #main-content .rcst-hero__title,
+  body.roi-case-study-template #main-content .rcst-hero__sub {
+    max-width: none !important;
+    text-wrap: wrap !important;
+  }
+}
