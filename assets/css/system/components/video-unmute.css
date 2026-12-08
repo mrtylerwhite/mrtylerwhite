@@ -1,7 +1,19 @@
-/* Muted autoplay + "play with sound" overlay (our take on the Vidalytics thank-you player).
+/* Muted autoplay + "click to listen" overlay (our take on the Vidalytics thank-you player).
    Used with .fck-video-card[data-unmute-player] and /assets/js/video-unmute.js.
-   The whole video is the hit target; the pill is the visual cue. Clicking restarts
-   from 0:00 with sound and hands over to the native controls. */
+   The whole video is the hit target; the box is the visual cue: Vidalytics' stacked
+   layout (status line, muted-speaker icon, call to action) in transparent black glass,
+   wrapped in the home hero CTA's spinning brown stroke (home.css .home-hero__cta-ring).
+   Clicking restarts from 0:00 with sound and hands over to the native controls. */
+
+@property --unmute-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0turn;
+}
+
+@keyframes unmute-border-spin {
+  to { --unmute-angle: 1turn; }
+}
 
 .fck-video-card__unmute {
   position: absolute;
@@ -15,7 +27,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  background: linear-gradient(to top, rgba(29, 7, 16, 0.45), rgba(29, 7, 16, 0.1) 55%, rgba(29, 7, 16, 0));
+  background: transparent;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -24,64 +36,96 @@
   display: none;
 }
 
-.fck-video-card__unmute-pill {
-  display: inline-flex;
+/* Stroke: same conic gradient + 3s spin as the home hero CTA ring. */
+.fck-video-card__unmute-ring {
+  display: inline-block;
+  padding: 2px;
+  border-radius: 18px;
+  background: conic-gradient(from var(--unmute-angle), transparent 25%, #D16D54, #F4BEB1 75%, transparent);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease;
+}
+
+.fck-video-card__unmute-box {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 0 24px 0 20px;
-  border-radius: var(--ds-radius-pill, 999px);
-  background: #ffffff;
-  color: #1D0710;
+  gap: 6px;
+  padding: 16px 28px 18px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  color: #ffffff;
   font-family: var(--ds-font-body);
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: 0.01em;
+  text-align: center;
   white-space: nowrap;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), 0 2px 8px rgba(0, 0, 0, 0.16);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.fck-video-card__unmute-pill svg {
+.fck-video-card__unmute-status {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.fck-video-card__unmute-box svg {
   flex: none;
-  width: 20px;
-  height: 20px;
-  color: var(--ds-color-gold-deep, #C95336);
+  width: 44px;
+  height: 44px;
+  color: #ffffff;
 }
 
-.fck-video-card__unmute:hover .fck-video-card__unmute-pill {
-  transform: scale(1.04);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32), 0 2px 8px rgba(0, 0, 0, 0.16);
+.fck-video-card__unmute-cta {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.fck-video-card__unmute:hover .fck-video-card__unmute-ring {
+  transform: scale(1.03);
 }
 
 .fck-video-card__unmute:focus-visible {
   outline: none;
 }
 
-.fck-video-card__unmute:focus-visible .fck-video-card__unmute-pill {
-  outline: 2px solid var(--ds-color-gold-deep, #C95336);
+.fck-video-card__unmute:focus-visible .fck-video-card__unmute-ring {
+  outline: 2px solid #ffffff;
   outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .fck-video-card__unmute-pill {
-    animation: fck-unmute-pulse 2.4s ease-in-out infinite;
+  .fck-video-card__unmute-ring {
+    animation: unmute-border-spin 3s linear infinite;
   }
-  .fck-video-card__unmute:hover .fck-video-card__unmute-pill {
-    animation: none;
+  .fck-video-card__unmute:hover .fck-video-card__unmute-ring {
+    animation-play-state: paused;
   }
-}
-
-@keyframes fck-unmute-pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.04); }
 }
 
 @media screen and (max-width: 767px) {
-  .fck-video-card__unmute-pill {
-    min-height: 44px;
-    padding: 0 20px 0 16px;
+  .fck-video-card__unmute-ring {
+    border-radius: 14px;
+  }
+
+  .fck-video-card__unmute-box {
+    gap: 4px;
+    padding: 10px 18px 12px;
+    border-radius: 12px;
+  }
+
+  .fck-video-card__unmute-status {
+    font-size: 0.75rem;
+  }
+
+  .fck-video-card__unmute-box svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .fck-video-card__unmute-cta {
     font-size: 0.9375rem;
   }
 }
