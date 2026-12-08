@@ -78,3 +78,12 @@
   body.roi-case-study-template .rcst-hero .rcst-form__submit { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
   body.roi-case-study-template .rcst-hero .bl-face { flex: none; width: 32px; height: 32px; border-radius: 50%; overflow: hidden; background: #2C0B19; box-shadow: 0 0 0 2px rgba(250, 247, 242, 0.18); }
   body.roi-case-study-template .rcst-hero .bl-face video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* Fix: keep the button a flex row (the ring rule set it to block) and size the face as a box */
+  body.roi-case-study-template .rcst-hero .bl-ring .rcst-form__submit { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  body.roi-case-study-template .rcst-hero .bl-face { display: block; min-width: 32px; max-width: 32px; pointer-events: none; }
+  body.roi-case-study-template .rcst-hero .bl-face video { max-width: none; pointer-events: none; }
+  /* iOS Low Power Mode blocks autoplay and shows a play overlay: hide it so the poster shows */
+  body.roi-case-study-template .rcst-hero .bl-face video::-webkit-media-controls,
+  body.roi-case-study-template .rcst-hero .bl-face video::-webkit-media-controls-start-playback-button,
+  body.roi-case-study-template .rcst-hero .bl-face video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
