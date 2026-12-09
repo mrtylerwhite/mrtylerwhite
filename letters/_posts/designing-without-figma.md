@@ -2,6 +2,7 @@
 title: I tried to quit Figma. Claude wasn't the problem.
 description: I spent two and a half months designing my site with Claude instead of Figma. Claude wasn't the problem. Describing good design in words was.
 slug: designing-without-figma
+homeFeatured: true
 date: 2026-11-21
 topic: ai-workflow
 cover: /assets/images/letters/designing-without-figma.jpg

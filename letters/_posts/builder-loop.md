@@ -4,6 +4,7 @@ subtitle: Shipping is easy now. Hitting the target isn't.
 seoTitle: Hiring an "AI-native designer"? Most teams want the wrong thing.
 description: AI is the easy part. The loop I run from kickoff to the 60-day readout, and how to prove you can actually aim.
 slug: builder-loop
+homeFeatured: true
 date: 2026-11-27
 topic: kickoffs
 cover: /assets/images/letters/builder-loop.jpg
