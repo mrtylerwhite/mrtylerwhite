@@ -2374,6 +2374,15 @@ img.letters-feature__art {
 .cs-media--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cs-media--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .cs-media--grid img { height: 100%; object-fit: cover; }
+.cs-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--ds-radius-md);
+  box-shadow: 0 0 0 1px rgba(35,9,20,0.06), var(--ds-shadow-sm);
+  background: var(--ds-color-surface-raised);
+}
+@media (prefers-reduced-motion: reduce) { .cs-clip { animation: none; } }
 .cs-linkout { margin: 0 0 28px; }
 #page-container .cs-linkout .cs-linkout__btn {
   display: inline-flex;

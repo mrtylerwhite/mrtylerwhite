@@ -165,6 +165,9 @@ function coverPreload(src) {
 const POSTS_DIR = path.join(ROOT, "letters", "_posts");
 const OUT_DIR = path.join(ROOT, "letters");
 
+// Case study clips: play only while on screen; reduced motion keeps the poster still.
+const CS_CLIP_JS = `<script>(function(){var v=[].slice.call(document.querySelectorAll("video.cs-clip"));if(!v.length)return;var still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;v.forEach(function(el){el.removeAttribute("autoplay");el.pause();});if(still||!("IntersectionObserver" in window)){if(!still)v.forEach(function(el){el.play().catch(function(){});});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.play().catch(function(){});}else{e.target.pause();}});},{threshold:0.35});v.forEach(function(el){io.observe(el);});})();</script>\n`;
+
 // Pixel size of a local PNG, JPEG or WebP (no dependency). Returns null when unknown.
 function imageSize(href) {
   if (!href || /^https?:/.test(href)) return null;
@@ -2048,14 +2051,21 @@ function renderStudyBody(study) {
   };
   // Real pixel size: width/height stop layout shift, and max-width keeps a small image from being upscaled (blurry).
   renderer.image = ({ href, text }) => {
+    // ![alt](/clip.mp4) → silent looping clip; the same-name .webp is its poster and its size.
+    if (/\.mp4$/i.test(href)) {
+      const poster = href.replace(/\.mp4$/i, ".webp");
+      const pd = imageSize(poster);
+      const pAttr = pd ? ` poster="${esc(poster)}" width="${pd.w}" height="${pd.h}"` : "";
+      return `<video class="cs-clip" src="${esc(href)}"${pAttr} autoplay muted loop playsinline preload="metadata" aria-label="${String(text).replace(/"/g, "&quot;")}"></video>`;
+    }
     const dim = imageSize(href);
     const size = dim ? ` width="${dim.w}" height="${dim.h}" style="max-width:${dim.w}px"` : "";
     return `<img src="${esc(href)}" alt="${esc(text)}"${size} loading="lazy" decoding="async" />`;
   };
   let html = marked.parse(study.body, { renderer, gfm: true });
   // A paragraph holding only images becomes a figure: one wide shot, or a grid.
-  html = html.replace(/<p>((?:\s*<img [^>]+>\s*)+)<\/p>/g, (mm, imgs) => {
-    const n = (imgs.match(/<img /g) || []).length;
+  html = html.replace(/<p>((?:\s*<(?:img [^>]+>|video [^>]+><\/video>)\s*)+)<\/p>/g, (mm, imgs) => {
+    const n = (imgs.match(/<(img|video) /g) || []).length;
     return `<figure class="cs-media${n > 1 ? ` cs-media--grid cs-media--${Math.min(n, 4)}` : ""}">${imgs.trim()}</figure>`;
   });
   // A paragraph that is just one link reads as a button.
@@ -2200,7 +2210,7 @@ ${studyBodyHtml}
   });
 })();
 </script>
-${studyBodyHtml.includes("cs-chart") ? `<script src="${asset("/assets/js/letter-figures.js")}" defer></script>\n` : ""}${shellClose}`;
+${studyBodyHtml.includes("cs-chart") ? `<script src="${asset("/assets/js/letter-figures.js")}" defer></script>\n` : ""}${studyBodyHtml.includes("cs-clip") ? CS_CLIP_JS : ""}${shellClose}`;
 }
 
 if (fs.existsSync(STUDIES_DIR)) {

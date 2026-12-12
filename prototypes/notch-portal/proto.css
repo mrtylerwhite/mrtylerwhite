@@ -244,7 +244,8 @@ tr.is-click { cursor: pointer; }
 .drawer-scrim { position: fixed; inset: 0; background: rgba(0,0,0,.4); opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 45; }
 .drawer-scrim.is-on { opacity: 1; pointer-events: auto; }
 .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 600px; max-width: 100%; background: #fff; box-shadow: -12px 0 40px -12px rgba(0,0,0,.3); transform: translateX(100%); transition: transform .32s cubic-bezier(.22,1,.36,1); z-index: 46; display: flex; flex-direction: column; }
-.drawer.is-on { transform: none; }
+.drawer { visibility: hidden; transition: transform .32s cubic-bezier(.22,1,.36,1), visibility 0s linear .32s; }
+.drawer.is-on { transform: none; visibility: visible; transition: transform .32s cubic-bezier(.22,1,.36,1); }
 .drawer__head { padding: 32px 32px 0; display: flex; justify-content: space-between; }
 .drawer__title { font: 700 24px/32px "Inter"; letter-spacing: -.3px; }
 .drawer .tabs { margin: 16px 0 0; padding: 0 32px; }
