@@ -1,9 +1,9 @@
 ---
 order: 3
 slug: the-innovation-of-verify
-title: "Document review from days to minutes, and $1M ARR in year one"
+title: "Document review from days to minutes, and $1.1M ARR in year one"
 seoTitle: "Verify: AI Document Review Product Design Case Study"
-description: "How Verify cut pharmaceutical document review from days to under 10 minutes and helped GlobalVision reach $1M ARR in its first year."
+description: "How Verify cut pharmaceutical document review from days to under 10 minutes and helped GlobalVision reach $1.1M ARR in its first year."
 eyebrow: "Regulated SaaS · Pharma"
 subtitle: "Verify is a document quality control platform for pharmaceutical teams, built from scratch. I was the founding product designer."
 client: "GlobalVision"
@@ -11,7 +11,7 @@ clientDesc: "Document quality control software"
 role: "Founding Product Designer"
 focus: "Verify, 0 to 1"
 heroImage: "/wp-content/uploads/2023/11/Frame-282-2.webp"
-stats: "Days → <10 min|Average document review time ;; $1M ARR|GlobalVision, year one ;; 8 months|To a production release"
+stats: "Days → <10 min|Average document review time ;; $1.1M ARR|GlobalVision, year one ;; 8 months|To a production release"
 cta: "case-study"
 ---
 
@@ -77,7 +77,7 @@ Behind it: double diamond to define the problem, several rounds of wireframes, F
 
 - **Review time cut from days to under 10 minutes** on average.
 - **Production release in 8 months.**
-- **GlobalVision reached $1M ARR in year one,** with Verify a key part of that growth.
+- **GlobalVision reached $1.1M ARR in year one,** with Verify a key part of that growth.
 
 <!-- cs-chart:the-innovation-of-verify-2 -->
 

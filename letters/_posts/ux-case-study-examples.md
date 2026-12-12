@@ -157,7 +157,7 @@ If you want this as a fill-in-the-blanks doc, here's [the UX case study template
 Everything above is illustrative. These are real projects of mine, written up the same way: the result first, then the decisions behind it.
 
 - **[Notch Financial customer portal](/casestudies/notch-financial/).** One access rule raised payment method capture by 30%.
-- **[Verify, AI document review](/casestudies/the-innovation-of-verify/).** Document review went from days to under 10 minutes, and GlobalVision reached $1M ARR in year one.
+- **[Verify, AI document review](/casestudies/the-innovation-of-verify/).** Document review went from days to under 10 minutes, and GlobalVision reached $1.1M ARR in year one.
 - **[Kepler pipeline builder](/casestudies/kepler-pipeline-builder/).** A visual pipeline builder cut client delivery from months to weeks.
 - **[Kepler prebuilt workflows](/casestudies/keplers-prebuilt-workflows/).** Guided ML workflows cut typical project time from weeks to days, without asking analysts to write code.
 - **[Guroo dating app MVP](/casestudies/guroo-chat-app/).** An early project with no business numbers, so it leans on 30+ research interviews and the decisions they drove. A useful example of what to do when you don't have metrics.

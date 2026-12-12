@@ -41,9 +41,9 @@ specs={
 'the-innovation-of-verify':dict(
   steps={'the-real-constraint':[1],'what-we-found':[2],'the-decision-we-had-to-reverse':[3,4],'results':[5]},
   results_id='results',
-  f1=lambda: line_fig('csv1','GlobalVision ARR, year one','Recurring revenue by month, in thousands.','<div class="tk-chart__legend"><span><i class="kc-sw kc-sw--solid"></i>ARR</span></div>','$1M','ARR in year one',
-     f'{ILL} The $1M in year one and the 8 months to production are real. The curve between them is drawn, not measured.',
-     main=[0,40,90,150,220,300,390,480,570,670,770,880,1000],base=None,xl=[f'Month {i}' for i in range(0,13)],ymin=0,ymax=1050,ticks=[0,250,500,750,1000],fmt=lambda v:'$1M' if v==1000 else f'${v}K',marker=(8,'Verify in production'),end_main='$1M ARR',show_x=[0,4,8,12]),
+  f1=lambda: line_fig('csv1','GlobalVision ARR, year one','Recurring revenue by month, in thousands.','<div class="tk-chart__legend"><span><i class="kc-sw kc-sw--solid"></i>ARR</span></div>','$1.1M','ARR in year one',
+     f'{ILL} The $1.1M in year one and the 8 months to production are real. The curve between them is drawn, not measured.',
+     main=[0,40,95,160,235,320,415,515,615,720,830,960,1100],base=None,xl=[f'Month {i}' for i in range(0,13)],ymin=0,ymax=1150,ticks=[0,250,500,750,1000],fmt=lambda v:'$1M' if v==1000 else f'${v}K',marker=(8,'Verify in production'),end_main='$1.1M ARR',show_x=[0,4,8,12]),
   f2=lambda: bars_fig('csv2','Average document review time','Hours to review one document.',legend('Verify','Manual proofreading','hatch'),'Days &rarr; &lt;10 min','per document',
      f'{ILL} &ldquo;Days&rdquo; drawn as two working days. Verify&rsquo;s bar is under 10 minutes, which is why you can barely see it.',
      groups=[('Manual|proofreading',[(48,'hatch','Days')]),('Verify',[(0.4,'solid','&lt;10 min')])],ymax=48,ticks=[0,12,24,36,48],fmt=lambda v:f'{v}h')),
