@@ -28,7 +28,7 @@ input { font: inherit; color: inherit; }
 .mail { max-width: 760px; margin: 0 auto; padding: 32px 24px 64px; }
 .mail__head { display: flex; gap: 12px; align-items: center; padding: 16px 20px; background: #fff; border: 1px solid var(--g200); border-radius: 12px; margin-bottom: 24px; }
 .mail__avatar { width: 36px; height: 36px; border-radius: 999px; background: #fff; border: 1px solid var(--g200); display: grid; place-items: center; overflow: hidden; }
-.mail__avatar img { width: 32px; height: auto; }
+.mail__avatar img { width: 26px; height: auto; }
 .mail__from { font-weight: 500; }
 .mail__meta { color: var(--g600); font-size: 12px; line-height: 16px; }
 .mail__subject { font-weight: 600; font-size: 16px; line-height: 24px; }
@@ -36,6 +36,8 @@ input { font: inherit; color: inherit; }
 .mail__body { position: relative; width: 630px; max-width: 100%; margin: 0 auto; }
 .mail__body img { display: block; width: 100%; height: auto; }
 /* CTA hotspot sits exactly on the rendered "Set Up Your Account Now" button */
+.mail__logo { position: absolute; left: 41%; top: 5.9%; width: 18%; height: 7.2%; background: #fff; display: grid; place-items: center; }
+.mail__logo img { width: 84%; height: auto; }
 .mail__cta { position: absolute; left: 7.46%; width: 85.08%; top: 64.98%; height: 3.38%; border-radius: 10px; }
 .mail__cta:hover { box-shadow: 0 0 0 3px rgba(17,17,17,.15); }
 .mail__cta:focus-visible { outline: 3px solid var(--plum); outline-offset: 2px; }
@@ -61,7 +63,7 @@ input { font: inherit; color: inherit; }
 .su__login { display: flex; justify-content: center; gap: 4px; padding-bottom: 40px; font: 500 12px/16px "Inter"; color: var(--g600); }
 .su__login a, .su__terms a { color: var(--plum); text-decoration: underline; }
 .su__brand { display: flex; flex-direction: column; align-items: center; padding-bottom: 16px; }
-.su__brand img { width: 161px; height: 61px; object-fit: contain; }
+.su__brand img { width: 112px; height: auto; margin: 18px 0 22px; }
 .su__brand p { font: 500 16px/24px "Inter"; color: var(--g600); }
 .field { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
 .field label { font-weight: 500; padding-bottom: 4px; }
@@ -87,7 +89,7 @@ input { font: inherit; color: inherit; }
 .nav { flex: none; width: 260px; height: 100%; border-right: 1px solid var(--g200); box-shadow: var(--z2); display: flex; flex-direction: column; }
 .nav__venue { padding: 6px 16px 16px; border-bottom: 1px solid var(--g200); }
 .nav__logo { padding: 16px 10px 12px; }
-.nav__logo img { width: 40px; height: 40px; border: .5px solid var(--g25); border-radius: 6px; object-fit: contain; }
+.nav__logo img { display: block; width: 76px; height: auto; margin: 12px 0 6px; }
 .nav__switch { display: flex; align-items: center; justify-content: space-between; padding: 6px 12px 6px 10px; font-weight: 500; color: #000; }
 .nav__items { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 16px 16px 20px; }
 .nav__item { white-space: nowrap; display: flex; align-items: center; gap: 12px; padding: 6px 12px 6px 10px; border-radius: 8px; font-weight: 500; color: var(--teal); }
@@ -184,7 +186,7 @@ td:first-child, th:first-child { padding-left: 4px; }
 <section class="screen is-on" id="s-email" aria-label="Welcome email">
   <div class="mail">
     <div class="mail__head">
-      <span class="mail__avatar"><img src="assets/npc-logo.png" alt=""></span>
+      <span class="mail__avatar"><img src="assets/notch-logo-dark.svg" alt=""></span>
       <div>
         <p class="mail__subject">Simplify your payments with National Produce Consultants</p>
         <p class="mail__meta"><span class="mail__from">National Produce Consultants</span> &lt;billing@nationalproduce.com&gt; to me</p>
@@ -193,6 +195,7 @@ td:first-child, th:first-child { padding-left: 4px; }
     </div>
     <div class="mail__body">
       <img src="assets/welcome-email.png" width="630" height="1185" alt="Welcome email from National Produce Consultants: Simplify your payments. A bill management portal, powered by Notch. Set Up Your Account Now.">
+      <span class="mail__logo" aria-hidden="true"><img src="assets/notch-logo-dark.svg" alt=""></span>
       <button class="mail__cta" data-go="signup" aria-label="Set Up Your Account Now"></button>
     </div>
   </div>
@@ -212,12 +215,12 @@ td:first-child, th:first-child { padding-left: 4px; }
         <div class="su__feat"><span class="su__check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><p><b>Focus on What Truly Matters</b><span>Experience peace of mind with our secure, encrypted payment system that protects your personal information.</span></p></div>
       </div>
     </div>
-    <p class="powered">Powered by <i><img src="assets/notch-logo.png" alt="notch"></i></p>
+    <p class="powered">Powered by <i><img src="assets/notch-logo.svg" alt="notch"></i></p>
   </div>
   <div class="su__panel">
     <form class="su__form" id="signup-form" novalidate>
       <p class="su__login">Already have an account? <a href="#" onclick="return false">Click here to log in</a></p>
-      <div class="su__brand"><img src="assets/npc-logo.png" alt="National Produce Consultants, powered by Foodbuy"><p>Get Started! Create your account</p></div>
+      <div class="su__brand"><img src="assets/notch-logo-dark.svg" alt="notch"><p>Get Started! Create your account</p></div>
       <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" value="twhite@notch.financial" readonly></div>
       <div class="field"><label for="f-pass">Password</label><input id="f-pass" type="password" autocomplete="new-password"></div>
       <div class="sep"></div>
@@ -235,7 +238,7 @@ td:first-child, th:first-child { padding-left: 4px; }
 <section class="screen" id="s-portal" aria-label="Bills">
   <nav class="nav" aria-label="Portal">
     <div class="nav__venue">
-      <div class="nav__logo"><img src="assets/roomee-logo.png" alt="Roomee"></div>
+      <div class="nav__logo"><img src="assets/notch-logo-dark.svg" alt="notch"></div>
       <div class="nav__switch">Roomee <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></div>
     </div>
     <div class="nav__items">
