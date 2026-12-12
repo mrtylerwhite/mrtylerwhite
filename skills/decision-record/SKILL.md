@@ -91,7 +91,7 @@ Without [out 1], [out 2] or [out 3].
 We revisit this decision if [signal].
 
 ## Check date
-[about 60 days after launch]: compare the metric to the baseline and write down what actually happened.
+[about two weeks after launch, or 30 to 60 days if traffic is low]: compare the metric to the baseline and write down what actually happened.
 
 ## Not agreed yet
 - [ ] Product

@@ -242,11 +242,11 @@ const CTAS = {
   "builder-loop": {
     eyebrow: "Free playbook",
     title: "Shipping is easy now.\nHitting the target isn't.",
-    body: "The Builder Loop. The playbook I run on every project, from kickoff to the 60-day readout. Eight short lessons and one example feature followed all the way around.",
+    body: "The Builder Loop. The playbook I run on every project, from kickoff to the 2-week readout. Eight short lessons and one example feature followed all the way around.",
     href: "/builder-loop/?utm_source=site&utm_medium=letter&utm_campaign=builder-loop",
     label: "Get the free Builder Loop playbook",
     offerEyebrow: "Free playbook",
-    offer: "Kickoff to 60-day readout in eight short lessons.",
+    offer: "Kickoff to 2-week readout in eight short lessons.",
   },
   "builder-kickoff": {
     eyebrow: "Builder Kickoff™ · $97",
@@ -331,7 +331,7 @@ const CTA_ART = {
   </div></div>`,
   "builder-loop": `<div class="letter-cta__art" aria-hidden="true"><div class="cta-card">
     <div class="cta-card__head"><span class="cta-card__dot"></span>The Builder Loop</div>
-    ${[["Find the target", "One decision sentence"], ["Write it down", "The brief everyone builds against"], ["Prove it&rsquo;s worth hitting", "Two insights, one number"], ["Build toward it", "Prototype in five days"], ["Check your aim", "Quality pass and visual QA"], ["Did you hit it?", "60-day readout"]]
+    ${[["Find the target", "One decision sentence"], ["Write it down", "The brief everyone builds against"], ["Prove it&rsquo;s worth hitting", "Two insights, one number"], ["Build toward it", "Prototype in five days"], ["Check your aim", "Quality pass and visual QA"], ["Did you hit it?", "2-week readout"]]
       .map(([t, m], i) => `<div class="cta-step cta-step--num"><span class="cta-step__ico cta-step__num">${i + 1}</span><span class="cta-step__text"><span class="cta-step__title">${t}</span><span class="cta-step__meta">${m}</span></span></div>`).join("\n    ")}
   </div></div>`,
   "hireable-course": `<div class="letter-cta__art" aria-hidden="true"><div class="cta-card">
@@ -930,7 +930,7 @@ const FIGURES = {
         <path class="tk-pulse tk-pulse--out" pathLength="1" d="M0 82C32 82 32 42 64 42" stroke="url(#tkb1-d)"/>
         <defs>${beamGrad("tkb1-d", 0, 82, 64, 42)}</defs>
       </svg>
-      <div class="tk-col tk-col--outs">${tilePill("Predicted vs actual", "Day 60. Written down.", "check", "brown", 0.75)}${tilePill("&ldquo;People seemed to like it&rdquo;", "Not a receipt.", "x", "muted", 0.85, " tk-leave")}</div>
+      <div class="tk-col tk-col--outs">${tilePill("Predicted vs actual", "Week 2. Written down.", "check", "brown", 0.75)}${tilePill("&ldquo;People seemed to like it&rdquo;", "Not a receipt.", "x", "muted", 0.85, " tk-leave")}</div>
     </div>
   </div></div>
   <figcaption>&ldquo;Ship and learn&rdquo; only counts if something actually comes back. Otherwise it&rsquo;s just shipping.</figcaption>
@@ -948,7 +948,7 @@ const FIGURES = {
       <path d="M-5 -4 L2 0 L-5 4" transform="translate(410.0 272.2) rotate(162.8)" stroke="#D16D54" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M-5 -4 L2 0 L-5 4" transform="translate(190.0 272.2) rotate(-162.8)" stroke="#D16D54" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M-5 -4 L2 0 L-5 4" transform="translate(80.0 170.0) rotate(-90.0)" stroke="#D16D54" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="300" y="152.2" text-anchor="middle" font-size="13.0" font-weight="700" fill="#230914">Day 60: make one call</text>
+      <text x="300" y="152.2" text-anchor="middle" font-size="13.0" font-weight="700" fill="#230914">Week 2: make one call</text>
       <text x="300" y="172.0" text-anchor="middle" font-size="11.5" fill="#71717a">Keep &middot; Iterate &middot; Investigate &middot; Stop</text>
       <text x="300" y="189.8" text-anchor="middle" font-size="11.5" font-weight="600" fill="#AA462D">What you learned is the next target</text>
       <g class="tk-ring__node" transform="translate(300.0 52.0)"><rect x="-68.5" y="-15.0" width="137" height="29.9" rx="15.0" fill="#fff" stroke="rgba(35,9,20,0.08)"/><circle cx="-52.4" cy="0" r="9.2" fill="rgba(209,109,84,0.16)"/><text x="-52.4" y="3.7" text-anchor="middle" font-size="9.9" font-weight="700" fill="#AA462D">1</text><text x="-37.5" y="4.0" font-size="11.5" font-weight="600" fill="#230914">Find the target</text></g>
@@ -967,7 +967,7 @@ const FIGURES = {
       <path d="M-5 -4 L2 0 L-5 4" transform="translate(235.0 390.9) rotate(136.6)" stroke="#D16D54" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M-5 -4 L2 0 L-5 4" transform="translate(125.0 390.9) rotate(-136.6)" stroke="#D16D54" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M-5 -4 L2 0 L-5 4" transform="translate(70.0 235.0) rotate(-90.0)" stroke="#D16D54" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="180" y="191.4" text-anchor="middle" font-size="13.5" font-weight="700" fill="#230914">Day 60: make one call</text>
+      <text x="180" y="191.4" text-anchor="middle" font-size="13.5" font-weight="700" fill="#230914">Week 2: make one call</text>
       <text x="180" y="212.0" text-anchor="middle" font-size="12" fill="#71717a">Keep &middot; Iterate &middot; Investigate &middot; Stop</text>
       <text x="180" y="230.6" text-anchor="middle" font-size="12" font-weight="600" fill="#AA462D">What you learned is the next target</text>
       <g class="tk-ring__node" transform="translate(180.0 55.0)"><rect x="-71.5" y="-15.6" width="143" height="31.2" rx="15.6" fill="#fff" stroke="rgba(35,9,20,0.08)"/><circle cx="-54.7" cy="0" r="9.6" fill="rgba(209,109,84,0.16)"/><text x="-54.7" y="3.8" text-anchor="middle" font-size="10.3" font-weight="700" fill="#AA462D">1</text><text x="-39.1" y="4.2" font-size="12" font-weight="600" fill="#230914">Find the target</text></g>
@@ -978,7 +978,7 @@ const FIGURES = {
       <g class="tk-ring__node tk-ring__node--hot" transform="translate(84.7 145.0)"><rect x="-71.5" y="-15.6" width="143" height="31.2" rx="15.6" fill="#230914" stroke="#230914"/><circle cx="-54.7" cy="0" r="9.6" fill="#D16D54"/><text x="-54.7" y="3.8" text-anchor="middle" font-size="10.3" font-weight="700" fill="#fff">6</text><text x="-39.1" y="4.2" font-size="12" font-weight="600" fill="#fff">Did you hit it?</text></g>
       </svg>
   </div></div>
-  <figcaption>Shipping is the halfway point. The call you make at day 60 becomes the next target, and you go round again.</figcaption>
+  <figcaption>Shipping is the halfway point. The call you make at the two-week readout becomes the next target, and you go round again.</figcaption>
 </figure>`,
   // Time series (dashboard-card style): header + KPI, gridlines, one accent line with a
   // soft fill, baseline/target dashed, hollow marker + tooltip at day 60. Phone layout too.
@@ -997,17 +997,17 @@ const FIGURES = {
       <text x="42" y="68.4" text-anchor="end" font-size="12" fill="#52525b">30%</text><path d="M52 64.4 H580" stroke="rgba(35,9,20,0.06)"/>
       <text x="42" y="22.0" text-anchor="end" font-size="12" fill="#52525b">35%</text><path d="M52 18.0 H580" stroke="rgba(35,9,20,0.06)"/>
       <text x="52.0" y="272" text-anchor="start" font-size="12" fill="#52525b">Launch</text>
-      <text x="184.0" y="272" text-anchor="middle" font-size="12" fill="#52525b">Day 15</text>
-      <text x="316.0" y="272" text-anchor="middle" font-size="12" fill="#52525b">Day 30</text>
-      <text x="448.0" y="272" text-anchor="middle" font-size="12" fill="#52525b">Day 45</text>
-      <text x="580.0" y="272" text-anchor="end" font-size="12" fill="#52525b">Day 60</text>
+      <text x="184.0" y="272" text-anchor="middle" font-size="12" fill="#52525b">Day 4</text>
+      <text x="316.0" y="272" text-anchor="middle" font-size="12" fill="#52525b">Day 7</text>
+      <text x="448.0" y="272" text-anchor="middle" font-size="12" fill="#52525b">Day 11</text>
+      <text x="580.0" y="272" text-anchor="end" font-size="12" fill="#52525b">Day 14</text>
       <path d="M52 175.8 H580" stroke="#a1a1aa" stroke-width="1" stroke-dasharray="4 4"/><text x="580" y="191.8" text-anchor="end" font-size="11.5" font-weight="600" fill="#71717a">Baseline 18%</text>
       <path d="M52 64.4 H580" stroke="#D16D54" stroke-width="1" stroke-dasharray="4 4"/><text x="56" y="57.4" font-size="11.5" font-weight="600" fill="#AA462D">Target 30%</text>
       <path class="tk-fade" d="M52.0 175.8 L113.6 172.0 L175.2 160.9 L236.8 147.9 L298.4 134.9 L360.0 123.8 L421.6 114.5 L483.2 108.0 L544.8 103.4 L580.0 101.5 L580.0 250 L52.0 250 Z" fill="url(#tkcg-d)"/>
       <path class="tk-draw" pathLength="1" d="M52.0 175.8 L113.6 172.0 L175.2 160.9 L236.8 147.9 L298.4 134.9 L360.0 123.8 L421.6 114.5 L483.2 108.0 L544.8 103.4 L580.0 101.5" stroke="#AA462D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
       <path class="tk-fade" d="M580.0 109.5 V250" stroke="#71717a" stroke-width="1" stroke-dasharray="3 3"/>
       <circle class="tk-fade" cx="580.0" cy="101.5" r="6" fill="#fff" stroke="#AA462D" stroke-width="3"/>
-      <g class="tk-fade"><rect x="462.8" y="48.1" width="103.2" height="46.8" rx="10" fill="#fff" stroke="rgba(35,9,20,0.08)" style="filter:drop-shadow(0 6px 12px rgba(0,0,0,0.08))"/><text x="514.4" y="66.1" text-anchor="middle" font-size="12" fill="#52525b">Day 60 &middot; iterate</text><text x="514.4" y="85.3" text-anchor="middle" font-size="15" font-weight="700" fill="#230914">26%</text></g>
+      <g class="tk-fade"><rect x="462.8" y="48.1" width="103.2" height="46.8" rx="10" fill="#fff" stroke="rgba(35,9,20,0.08)" style="filter:drop-shadow(0 6px 12px rgba(0,0,0,0.08))"/><text x="514.4" y="66.1" text-anchor="middle" font-size="12" fill="#52525b">Day 14 &middot; iterate</text><text x="514.4" y="85.3" text-anchor="middle" font-size="15" font-weight="700" fill="#230914">26%</text></g>
       </svg>
       <svg class="tk-ring__m" viewBox="0 0 360 300" fill="none" font-family="Inter, var(--ds-font-body)">
       <defs><linearGradient id="tkcg-m" x1="0" y1="18" x2="0" y2="250" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D16D54" stop-opacity="0.18"/><stop offset="1" stop-color="#D16D54" stop-opacity="0.02"/></linearGradient></defs>
@@ -1018,18 +1018,18 @@ const FIGURES = {
       <text x="30" y="68.4" text-anchor="end" font-size="13" fill="#52525b">30%</text><path d="M40 64.4 H350" stroke="rgba(35,9,20,0.06)"/>
       <text x="30" y="22.0" text-anchor="end" font-size="13" fill="#52525b">35%</text><path d="M40 18.0 H350" stroke="rgba(35,9,20,0.06)"/>
       <text x="40.0" y="273" text-anchor="start" font-size="13" fill="#52525b">Launch</text>
-      <text x="195.0" y="273" text-anchor="middle" font-size="13" fill="#52525b">Day 30</text>
-      <text x="350.0" y="273" text-anchor="end" font-size="13" fill="#52525b">Day 60</text>
+      <text x="195.0" y="273" text-anchor="middle" font-size="13" fill="#52525b">Day 7</text>
+      <text x="350.0" y="273" text-anchor="end" font-size="13" fill="#52525b">Day 14</text>
       <path d="M40 175.8 H350" stroke="#a1a1aa" stroke-width="1" stroke-dasharray="4 4"/><text x="350" y="192.8" text-anchor="end" font-size="12.5" font-weight="600" fill="#71717a">Baseline 18%</text>
       <path d="M40 64.4 H350" stroke="#D16D54" stroke-width="1" stroke-dasharray="4 4"/><text x="44" y="57.4" font-size="12.5" font-weight="600" fill="#AA462D">Target 30%</text>
       <path class="tk-fade" d="M40.0 175.8 L76.2 172.0 L112.3 160.9 L148.5 147.9 L184.7 134.9 L220.8 123.8 L257.0 114.5 L293.2 108.0 L329.3 103.4 L350.0 101.5 L350.0 250 L40.0 250 Z" fill="url(#tkcg-m)"/>
       <path class="tk-draw" pathLength="1" d="M40.0 175.8 L76.2 172.0 L112.3 160.9 L148.5 147.9 L184.7 134.9 L220.8 123.8 L257.0 114.5 L293.2 108.0 L329.3 103.4 L350.0 101.5" stroke="#AA462D" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
       <path class="tk-fade" d="M350.0 109.5 V250" stroke="#71717a" stroke-width="1" stroke-dasharray="3 3"/>
       <circle class="tk-fade" cx="350.0" cy="101.5" r="6" fill="#fff" stroke="#AA462D" stroke-width="3"/>
-      <g class="tk-fade"><rect x="224.2" y="46.2" width="111.8" height="50.7" rx="10" fill="#fff" stroke="rgba(35,9,20,0.08)" style="filter:drop-shadow(0 6px 12px rgba(0,0,0,0.08))"/><text x="280.1" y="65.7" text-anchor="middle" font-size="13" fill="#52525b">Day 60 &middot; iterate</text><text x="280.1" y="86.5" text-anchor="middle" font-size="16" font-weight="700" fill="#230914">26%</text></g>
+      <g class="tk-fade"><rect x="224.2" y="46.2" width="111.8" height="50.7" rx="10" fill="#fff" stroke="rgba(35,9,20,0.08)" style="filter:drop-shadow(0 6px 12px rgba(0,0,0,0.08))"/><text x="280.1" y="65.7" text-anchor="middle" font-size="13" fill="#52525b">Day 14 &middot; iterate</text><text x="280.1" y="86.5" text-anchor="middle" font-size="16" font-weight="700" fill="#230914">26%</text></g>
       </svg>
   </div></div>
-  <figcaption>Baseline and target go in the brief before design starts. At day 60 you plot what actually happened: 26% against a 30% target. Four points short, so the call is iterate. (The playbook&rsquo;s worked example.)</figcaption>
+  <figcaption>Baseline and target go in the brief before design starts. At day 14 you plot what actually happened: 26% against a 30% target. Four points short, so the call is iterate. (The playbook&rsquo;s worked example.)</figcaption>
 </figure>`,
   "appetite-cost": invoiceCard("APPETITE &middot; 6 WEEKS", "$112,500", "What the room costs", "",
     [["People", "5: design, PM, 3 eng"], ["Blended salary", "$150k a year"], ["Loaded", "&times;1.3 &rarr; $3,750 a week each"], ["The room", "$18,750 a week"], ["Break-even", "8 accounts at $15k"]],
