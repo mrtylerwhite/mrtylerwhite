@@ -28,6 +28,10 @@ In reality, cash flow was unpredictable.
 
 Most suppliers didn't have a card or bank account on file for their customers. So payments still depended on follow-ups, checks and manual workarounds. The automation existed. Nothing made customers use it.
 
+Here's what that looked like from the supplier's side. Row after row with an empty payment method column, and every empty cell was an invoice someone would have to chase.
+
+![A supplier's customer list in Notch with many customers missing a payment method](/assets/images/case-studies/notch/supplier-customers-before.webp)
+
 Late payments weren't caused by broken flows or missing features. They were caused by a decision the product allowed: **customers could see their invoices without ever committing a payment method.**
 
 This was not an execution problem. It was a decision problem.
@@ -54,15 +58,27 @@ That's it. No new automation. Notch already had that. We closed the gap that let
 
 A white-label customer portal that suppliers send to their customers through a branded invite. Every screen was built around that one rule.
 
-1. **Branded invite.** Suppliers trigger it from their dashboard, so customers land in a controlled onboarding flow instead of a raw product signup.
-2. **Welcome email.** Framed as access to your invoices, not a payment request. That lowers the barrier before the rule kicks in.
-3. **Registration.** Adding a payment method is required to continue. A modal blocks invoice access until a card is on file. No workarounds, no partial access.
-4. **Shared wallet.** Customers who pay several suppliers store every method in one place, so the second and third capture get easier.
-5. **Autopay.** Once a method is on file, suppliers turn on autopay with one toggle. A one-time setup becomes standing collection.
+**1. Branded invite.** Suppliers trigger it from their dashboard, so customers land in a controlled onboarding flow instead of a raw product signup. Filter to customers with no payment method, select them, send. The invite only counts customers who still need one, so nobody who's already set up gets nagged.
 
-![Notch customer portal registration page, where a payment method is required before invoice access](/wp-content/uploads/2024/08/Registration-page.webp)
+![Supplier dashboard with four customers selected and a Send Payment Portal Invitation action](/assets/images/case-studies/notch/bulk-portal-invite.webp)
 
-[Open the Figma prototype](https://www.figma.com/proto/qrplPpZsiVdJ4VFRb8dIEY/Freemium-Email-Upsell-Funnel?node-id=14200-11353)
+**2. Welcome email.** Framed as access to your invoices, not a payment request. That lowers the barrier before the rule kicks in.
+
+**3. Registration.** Adding a payment method is required to continue. A modal blocks invoice access until a card or bank account is on file. It can't be closed. No workarounds, no partial access.
+
+![Welcome email from the supplier, powered by Notch](/assets/images/case-studies/notch/welcome-email.webp) ![Setup Your Payment Method modal blocking the bills page until a method is added](/assets/images/case-studies/notch/payment-method-required.webp)
+
+**4. Shared wallet.** Customers who pay several suppliers store every method in one place, so the second and third capture get easier. Paying bills from four suppliers becomes one overview and one button.
+
+![Customer wallet with a card and a bank account, the card set as default](/assets/images/case-studies/notch/shared-wallet.webp) ![Payment overview grouping selected bills by supplier with one total](/assets/images/case-studies/notch/payment-overview.webp)
+
+**5. Autopay.** Once a method is on file, suppliers turn on autopay with one toggle. The customer's preferred method is preselected. A one-time setup becomes standing collection.
+
+![Supplier turning on AutoPay for a customer, with the preferred card preselected](/assets/images/case-studies/notch/autopay-toggle.webp)
+
+[Try the interactive prototype](/prototypes/notch-portal/)
+
+I rebuilt both sides as a working prototype: the supplier dashboard and the customer portal share one state, so an invite sent on one side lands in the inbox on the other, and a card added by the customer shows up on the supplier's list.
 
 Shipping it took more than a design handoff. The invite, the email and the registration page all had to enforce the same rule, or customers would find the side door. I worked across product, engineering and go-to-market to land it everywhere at once. Support and customer success got the reasoning and a ready answer before launch, so the added friction read as a clear rule instead of a surprise.
 
@@ -75,6 +91,10 @@ I'd put a support-ticket and complaint metric in place before launch, not after.
 <!-- loop:5 -->
 
 ## Results
+
+Same customer list, after. Cards on file and AutoPay on, so new invoices collect themselves.
+
+![The supplier's customer list after rollout, with payment methods and AutoPay on file](/assets/images/case-studies/notch/supplier-customers-after.webp)
 
 <!-- cs-chart:notch-financial-1 -->
 
