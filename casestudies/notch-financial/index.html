@@ -33,8 +33,8 @@
   <link rel="preload" as="style" href="https://use.typekit.net/fks5kmr.css" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://use.typekit.net/fks5kmr.css" /></noscript>
   <link rel="stylesheet" href="/assets/css/dist/letters.critical.css?v=7387562b" />
-  <link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=31928d87" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=31928d87" /></noscript>
+  <link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=10a342d6" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=10a342d6" /></noscript>
   <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" /></noscript>
   <link rel="preload" as="image" href="/wp-content/uploads/2024/08/Case-Study-Copy-6-1.jpg" fetchpriority="high" />
@@ -111,7 +111,7 @@
       <h1 class="letter__title ds-enter ds-enter-d1">Cash flow, unstuck: the product decision behind a 30% jump in payment method capture</h1>
       <p class="letter__subtitle ds-enter ds-enter-d1">Notch had automation in place, but suppliers were still getting paid late. The fix was a rule the product had never enforced.</p>
       <dl class="cs-meta ds-enter ds-enter-d2">
-        <div><dt>Client</dt><dd>Notch Financial<span>B2B AR/AP automation platform</span></dd></div><div><dt>Role</dt><dd>Product Design Lead</dd></div><div><dt>Focus</dt><dd>Customer portal</dd></div><div><dt>Read</dt><dd>4 min</dd></div>
+        <div><dt>Client</dt><dd>Notch Financial<span>B2B AR/AP automation platform</span></dd></div><div><dt>Role</dt><dd>Product Design Lead</dd></div><div><dt>Focus</dt><dd>Customer portal</dd></div><div><dt>Read</dt><dd>5 min</dd></div>
       </dl>
     </header>
     <figure class="cs-hero">
@@ -124,6 +124,12 @@
     
     <div class="letter__body cs__body">
 <nav class="cs-loop" aria-label="How this case study runs the Builder Loop"><p class="cs-loop__label">Built with the Builder Loop</p><ol><li><a href="#the-real-constraint"><span>01</span>Find the target</a></li><li><a href="#what-we-found"><span>02</span>Prove it&#8217;s worth hitting</a></li><li><a href="#the-decision"><span>03</span>Build toward it</a></li><li><a href="#what-id-do-differently"><span>04</span>Check your aim</a></li><li><a href="#results"><span>05</span>Did you hit it?</a></li></ol></nav>
+<div class="cs-tldr">
+<div><p class="cs-k">The problem</p><p>Suppliers had automated invoicing, but most customers had no card or bank account on file. Payments still waited on checks and follow-ups.</p></div>
+<div><p class="cs-k">The decision</p><p>Customers register a payment method before they can see their invoices. One access rule, enforced across the invite, the email and sign-up.</p></div>
+<div><p class="cs-k">The impact</p><p>Payment method capture up 30%. Cash flow predictability up 25% for suppliers.</p></div>
+</div>
+
 <p class="cs-loop-step"><span>01</span> Find the target</p>
 <h2 id="the-real-constraint">The real constraint</h2>
 <p>Notch Financial is an AP and AR automation platform. Suppliers use it to invoice their customers and collect payment.</p>
@@ -131,7 +137,7 @@
 <p>In reality, cash flow was unpredictable.</p>
 <p>Most suppliers didn&#39;t have a card or bank account on file for their customers. So payments still depended on follow-ups, checks and manual workarounds. The automation existed. Nothing made customers use it.</p>
 <p>Here&#39;s what that looked like from the supplier&#39;s side. Row after row with an empty payment method column, and every empty cell was an invoice someone would have to chase.</p>
-<figure class="cs-media"><video class="cs-clip" src="/assets/images/case-studies/notch/supplier-customers-before.mp4" poster="/assets/images/case-studies/notch/supplier-customers-before.webp" width="2880" height="1800" autoplay muted loop playsinline preload="metadata" aria-label="A supplier&#39;s customer list in Notch with many customers missing a payment method"></video></figure>
+<figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/notch/supplier-customers-before.mp4" poster="/assets/images/case-studies/notch/supplier-customers-before.webp" width="2880" height="1800" autoplay muted loop playsinline preload="metadata" aria-label="A supplier&#39;s customer list in Notch with many customers missing a payment method"></video></span><span class="cs-cap"><b>Before.</b> Filtering to customers with no payment method shows how much of the list still pays by check.</span></span><!--/shot--></figure>
 <p>Late payments weren&#39;t caused by broken flows or missing features. They were caused by a decision the product allowed: <strong>customers could see their invoices without ever committing a payment method.</strong></p>
 <p>This was not an execution problem. It was a decision problem.</p>
 <p class="cs-loop-step"><span>02</span> Prove it&#8217;s worth hitting</p>
@@ -150,17 +156,24 @@
 <h2 id="the-decision">The decision</h2>
 <p>Customers could no longer view their invoices without registering a payment method first.</p>
 <p>That&#39;s it. No new automation. Notch already had that. We closed the gap that let customers opt out of it.</p>
+<p>Three principles kept every screen honest to that rule.</p>
+<div class="cs-principles">
+<div><p class="cs-k"><span>01</span>Commit first</p><p>Nothing past the gate until a payment method is on file. No partial access, no side door.</p></div>
+<div><p class="cs-k"><span>02</span>Access, not a bill</p><p>Every touchpoint opens with what the customer gets: their invoices in one place. The ask comes second.</p></div>
+<div><p class="cs-k"><span>03</span>Set up once</p><p>One wallet across suppliers and one AutoPay toggle, so a single setup keeps paying.</p></div>
+</div>
+
 <h2 id="what-shipped">What shipped</h2>
 <p>A white-label customer portal that suppliers send to their customers through a branded invite. Every screen was built around that one rule.</p>
 <p><strong>1. Branded invite.</strong> Suppliers trigger it from their dashboard, so customers land in a controlled onboarding flow instead of a raw product signup. Filter to customers with no payment method, select them, send. The invite only counts customers who still need one, so nobody who&#39;s already set up gets nagged.</p>
-<figure class="cs-media"><video class="cs-clip" src="/assets/images/case-studies/notch/bulk-portal-invite.mp4" poster="/assets/images/case-studies/notch/bulk-portal-invite.webp" width="2880" height="1800" autoplay muted loop playsinline preload="metadata" aria-label="Supplier dashboard with four customers selected and a Send Payment Portal Invitation action"></video></figure>
+<figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/notch/bulk-portal-invite.mp4" poster="/assets/images/case-studies/notch/bulk-portal-invite.webp" width="2880" height="1800" autoplay muted loop playsinline preload="metadata" aria-label="Supplier dashboard with four customers selected and a Send Payment Portal Invitation action"></video></span><span class="cs-cap"><b>Step 1 · Invite.</b> Select the customers with nothing on file and send them all the branded invite at once.</span></span><!--/shot--></figure>
 <p><strong>2. Welcome email.</strong> Framed as access to your invoices, not a payment request. That lowers the barrier before the rule kicks in.</p>
 <p><strong>3. Registration.</strong> Adding a payment method is required to continue. A modal blocks invoice access until a card or bank account is on file. It can&#39;t be closed. No workarounds, no partial access.</p>
-<figure class="cs-media cs-media--grid cs-media--2"><video class="cs-clip" src="/assets/images/case-studies/notch/welcome-email.mp4" poster="/assets/images/case-studies/notch/welcome-email.webp" width="2880" height="1800" autoplay muted loop playsinline preload="metadata" aria-label="Welcome email from the supplier, powered by Notch"></video> <video class="cs-clip" src="/assets/images/case-studies/notch/payment-method-required.mp4" poster="/assets/images/case-studies/notch/payment-method-required.webp" width="2880" height="1800" autoplay muted loop playsinline preload="metadata" aria-label="Setup Your Payment Method modal blocking the bills page until a method is added"></video></figure>
+<figure class="cs-media cs-media--grid cs-media--2"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/notch/welcome-email.mp4" poster="/assets/images/case-studies/notch/welcome-email.webp" width="2880" height="1800" autoplay muted loop playsinline preload="metadata" aria-label="Welcome email from the supplier, powered by Notch"></video></span><span class="cs-cap"><b>Step 2 · Welcome email.</b> The email sells access to invoices, then hands off to a short sign-up.</span></span><!--/shot--> <span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/notch/payment-method-required.mp4" poster="/assets/images/case-studies/notch/payment-method-required.webp" width="2880" height="1800" autoplay muted loop playsinline preload="metadata" aria-label="Setup Your Payment Method modal blocking the bills page until a method is added"></video></span><span class="cs-cap"><b>Step 3 · The rule.</b> The setup modal can&#39;t be dismissed. A card or bank account unlocks the bills.</span></span><!--/shot--></figure>
 <p><strong>4. Shared wallet.</strong> Customers who pay several suppliers store every method in one place, so the second and third capture get easier. Paying bills from four suppliers becomes one overview and one button.</p>
-<figure class="cs-media cs-media--grid cs-media--2"><video class="cs-clip" src="/assets/images/case-studies/notch/shared-wallet.mp4" poster="/assets/images/case-studies/notch/shared-wallet.webp" width="2880" height="1800" autoplay muted loop playsinline preload="metadata" aria-label="Customer wallet with a card and a bank account, the card set as default"></video> <video class="cs-clip" src="/assets/images/case-studies/notch/payment-overview.mp4" poster="/assets/images/case-studies/notch/payment-overview.webp" width="2880" height="1800" autoplay muted loop playsinline preload="metadata" aria-label="Payment overview grouping selected bills by supplier with one total"></video></figure>
+<figure class="cs-media cs-media--grid cs-media--2"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/notch/shared-wallet.mp4" poster="/assets/images/case-studies/notch/shared-wallet.webp" width="2880" height="1800" autoplay muted loop playsinline preload="metadata" aria-label="Customer wallet with a card and a bank account, the card set as default"></video></span><span class="cs-cap"><b>Step 4 · Shared wallet.</b> A bank account added through Stripe sits beside the card, and either can be the default.</span></span><!--/shot--> <span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/notch/payment-overview.mp4" poster="/assets/images/case-studies/notch/payment-overview.webp" width="2880" height="1800" autoplay muted loop playsinline preload="metadata" aria-label="Payment overview grouping selected bills by supplier with one total"></video></span><span class="cs-cap"><b>Paying several suppliers.</b> Selected bills group by supplier, credits apply, and one button pays them all.</span></span><!--/shot--></figure>
 <p><strong>5. Autopay.</strong> Once a method is on file, suppliers turn on autopay with one toggle. The customer&#39;s preferred method is preselected. A one-time setup becomes standing collection.</p>
-<figure class="cs-media"><video class="cs-clip" src="/assets/images/case-studies/notch/autopay-toggle.mp4" poster="/assets/images/case-studies/notch/autopay-toggle.webp" width="2880" height="1800" autoplay muted loop playsinline preload="metadata" aria-label="Supplier turning on AutoPay for a customer, with the preferred card preselected"></video></figure>
+<figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/notch/autopay-toggle.mp4" poster="/assets/images/case-studies/notch/autopay-toggle.webp" width="2880" height="1800" autoplay muted loop playsinline preload="metadata" aria-label="Supplier turning on AutoPay for a customer, with the preferred card preselected"></video></span><span class="cs-cap"><b>Step 5 · AutoPay.</b> The supplier flips one toggle. The customer&#39;s preferred method is already selected.</span></span><!--/shot--></figure>
 <p class="cs-linkout"><a class="cs-linkout__btn" data-track-event="case_study_link_click" href="/prototypes/notch-portal/">Try the interactive prototype <span aria-hidden="true">&rarr;</span></a></p>
 <p>I rebuilt both sides as a working prototype: the supplier dashboard and the customer portal share one state, so an invite sent on one side lands in the inbox on the other, and a card added by the customer shows up on the supplier&#39;s list.</p>
 <p>Shipping it took more than a design handoff. The invite, the email and the registration page all had to enforce the same rule, or customers would find the side door. I worked across product, engineering and go-to-market to land it everywhere at once. Support and customer success got the reasoning and a ready answer before launch, so the added friction read as a clear rule instead of a surprise.</p>
@@ -170,7 +183,7 @@
 <p class="cs-loop-step"><span>05</span> Did you hit it?</p>
 <h2 id="results">Results</h2>
 <p>Same customer list, after. Cards on file and AutoPay on, so new invoices collect themselves.</p>
-<figure class="cs-media"><video class="cs-clip" src="/assets/images/case-studies/notch/supplier-customers-after.mp4" poster="/assets/images/case-studies/notch/supplier-customers-after.webp" width="2880" height="1800" autoplay muted loop playsinline preload="metadata" aria-label="The supplier&#39;s customer list after rollout, with payment methods and AutoPay on file"></video></figure>
+<figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/notch/supplier-customers-after.mp4" poster="/assets/images/case-studies/notch/supplier-customers-after.webp" width="2880" height="1800" autoplay muted loop playsinline preload="metadata" aria-label="The supplier&#39;s customer list after rollout, with payment methods and AutoPay on file"></video></span><span class="cs-cap"><b>After.</b> Filtered to AutoPay on. These customersFiltered to AutoPay on: invoices now collect without a follow-up.#39; new invoices collect themselves.</span></span><!--/shot--></figure>
 <figure class="letter-fig cs-chart">
   <div class="tk-tray"><div class="tk-ring tk-chart" aria-hidden="true">
     <div class="tk-chart__head">

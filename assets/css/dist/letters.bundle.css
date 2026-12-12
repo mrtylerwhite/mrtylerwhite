@@ -4477,6 +4477,58 @@ img.letters-feature__art {
   background: var(--ds-color-surface-raised);
 }
 @media (prefers-reduced-motion: reduce) { .cs-clip { animation: none; } }
+
+/* Product canvas: the UI sits on a maroon field, inset top/left/bottom and running off the right edge. */
+.cs-shot { display: block; min-width: 0; }
+.cs-canvas {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  padding: 7% 0 7% 8%;
+  border-radius: var(--ds-radius-lg);
+  background:
+    radial-gradient(120% 90% at 100% 100%, color-mix(in oklab, var(--ds-color-gold) 34%, transparent) 0%, transparent 55%),
+    linear-gradient(135deg, color-mix(in oklab, var(--ds-dusk-dark-bg) 78%, black) 0%, var(--ds-dusk-dark-bg) 48%, color-mix(in oklab, var(--ds-dusk-dark-bg) 82%, var(--ds-color-gold)) 100%);
+}
+.cs-canvas::after { /* hairline so the field reads as a surface on the off-white page */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+}
+.cs-media .cs-canvas video {
+  border-radius: 10px 0 0 10px;
+  box-shadow: 0 24px 60px -18px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08);
+  background: #fff;
+}
+.cs-media--grid .cs-canvas { padding: 9% 0 9% 9%; }
+.cs-cap {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ds-color-muted);
+  text-wrap: pretty;
+}
+.cs-cap b, .cs-cap strong { color: var(--ds-color-text); font-weight: 600; }
+
+/* "The project in 30 seconds" and named design principles */
+.cs-tldr, .cs-principles { display: grid; gap: 12px; margin: 28px 0 8px; }
+.cs-tldr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cs-principles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cs-tldr > div, .cs-principles > div {
+  padding: 20px;
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-surface-raised);
+  box-shadow: 0 0 0 1px rgba(35,9,20,0.08);
+}
+.cs-tldr .cs-k, .cs-principles .cs-k {
+  margin: 0 0 6px;
+  font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ds-color-gold-ink);
+}
+.cs-principles .cs-k { font-family: var(--ds-font-heading); font-size: 26px; letter-spacing: .01em; line-height: 1; color: var(--ds-color-text); margin-bottom: 10px; }
+.cs-principles .cs-k span { color: var(--ds-color-gold-deep); margin-right: 6px; }
+.cs-tldr > div > p:not(.cs-k), .cs-principles > div > p:not(.cs-k) { margin: 0; font-size: 15px; line-height: 1.5; }
+@media (max-width: 720px) { .cs-tldr, .cs-principles { grid-template-columns: 1fr; } }
 .cs-linkout { margin: 0 0 28px; }
 #page-container .cs-linkout .cs-linkout__btn {
   display: inline-flex;
