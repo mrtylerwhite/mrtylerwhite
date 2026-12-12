@@ -144,13 +144,22 @@ body.cs-v2 #main-content .csx-card--wide h3 { font-size: clamp(24px, 2.6vw, 32px
 /* Earlier work: compact rows, no metrics */
 body.cs-v2 .csx-list { border-top: 1px solid rgba(44,11,25,.10); }
 body.cs-v2 .csx-list a {
-  display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; align-items: center;
-  padding: 22px 4px; border-bottom: 1px solid rgba(44,11,25,.10); color: #2C0B19;
+  display: grid; grid-template-columns: auto 1fr auto; gap: 4px 24px; align-items: center;
+  padding: 18px 4px; border-bottom: 1px solid rgba(44,11,25,.10); color: #2C0B19;
 }
+body.cs-v2 .csx-list__thumb {
+  grid-column: 1; grid-row: 1 / span 2;
+  width: 96px; height: 64px; max-width: none; object-fit: cover; object-position: center top;
+  border-radius: 10px; background: #F6EDE6;
+  box-shadow: 0 0 0 1px rgba(44,11,25,.08);
+  transition: transform .3s cubic-bezier(.22,1,.36,1);
+}
+body.cs-v2 .csx-list a:hover .csx-list__thumb { transform: scale(1.04); }
 body.cs-v2 .csx-list a:hover { background: rgba(44,11,25,.03); }
 body.cs-v2 .csx-list__title { font-weight: 600; font-size: 18px; }
-body.cs-v2 .csx-list__meta { grid-column: 1; font-size: 15px; color: rgba(44,11,25,.62); }
-body.cs-v2 .csx-list svg { grid-column: 2; grid-row: 1 / span 2; color: #C95336; }
+body.cs-v2 .csx-list__title { grid-column: 2; }
+body.cs-v2 .csx-list__meta { grid-column: 2; font-size: 15px; color: rgba(44,11,25,.62); }
+body.cs-v2 .csx-list svg { grid-column: 3; grid-row: 1 / span 2; color: #C95336; }
 
 /* ── 5. Story band (podcast clip, after the proof) ─────────────── */
 body.cs-v2 .csx-story { padding: clamp(64px, 9vw, 112px) 0; background: #F6EDE6; margin-top: clamp(56px, 8vw, 96px); }
@@ -373,6 +382,8 @@ body.cs-v2 #page-container #main-header.main-header--on-dark .et_divi_100_custom
   body.cs-v2 .csx-proof__item + .csx-proof__item { border-left: 0; border-top: 1px solid rgba(44,11,25,.10); padding-top: 24px; margin-top: 16px; }
   body.cs-v2 .csx-group__head { flex-direction: column; align-items: flex-start; gap: 12px; }
   body.cs-v2 .csx-card__body { padding: 24px; }
+  body.cs-v2 .csx-list a { gap: 2px 16px; }
+  body.cs-v2 .csx-list__thumb { width: 72px; height: 54px; }
 }
 @media (prefers-reduced-motion: reduce) {
   body.cs-v2 #main-content .csx-hero h1 { animation: none; }
