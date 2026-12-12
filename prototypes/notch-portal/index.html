@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Notch customer portal: payment method required (prototype)</title>
+<link rel="preload" href="/assets/fonts/inter/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Inter"; src: url("/assets/fonts/inter/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --g25:#F9F9F9; --g100:#F6F6F6; --g200:#EEEEEE; --g250:#E6E6E6; --g300:#DFDFDF; --g400:#D8D8D8; --g500:#A2A2A2;
+  --g600:#6E6E6E; --g650:#484848; --g700:#111111; --teal:#004C64; --plum:#880058; --stripe:#016AC2;
+  --serif: "Reckless", "Reckless Neue", "Tiempos Headline", Georgia, "Times New Roman", serif;
+  --shadow-btn: 0 1px 2px 0 rgba(0,0,0,.08); --z2: 0 2px 4px 0 rgba(0,0,0,.05); --z4: 0 5px 24px 0 rgba(0,0,0,.12);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { font: 400 14px/20px "Inter", system-ui, sans-serif; color: var(--g700); background: #fff; -webkit-font-smoothing: antialiased; overflow: hidden; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+input { font: inherit; color: inherit; }
+.screen { position: fixed; inset: 0; display: none; }
+.screen.is-on { display: block; animation: fade .35s ease both; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── 1. Welcome email ───────────────────────────── */
+#s-email { background: var(--g25); overflow: auto; }
+.mail { max-width: 760px; margin: 0 auto; padding: 32px 24px 64px; }
+.mail__head { display: flex; gap: 12px; align-items: center; padding: 16px 20px; background: #fff; border: 1px solid var(--g200); border-radius: 12px; margin-bottom: 24px; }
+.mail__avatar { width: 36px; height: 36px; border-radius: 999px; background: #fff; border: 1px solid var(--g200); display: grid; place-items: center; overflow: hidden; }
+.mail__avatar img { width: 32px; height: auto; }
+.mail__from { font-weight: 500; }
+.mail__meta { color: var(--g600); font-size: 12px; line-height: 16px; }
+.mail__subject { font-weight: 600; font-size: 16px; line-height: 24px; }
+.mail__time { margin-left: auto; color: var(--g600); font-size: 12px; }
+.mail__body { position: relative; width: 630px; max-width: 100%; margin: 0 auto; }
+.mail__body img { display: block; width: 100%; height: auto; }
+/* CTA hotspot sits exactly on the rendered "Set Up Your Account Now" button */
+.mail__cta { position: absolute; left: 7.46%; width: 85.08%; top: 64.98%; height: 3.38%; border-radius: 10px; }
+.mail__cta:hover { box-shadow: 0 0 0 3px rgba(17,17,17,.15); }
+.mail__cta:focus-visible { outline: 3px solid var(--plum); outline-offset: 2px; }
+
+/* ── 2. Create account ──────────────────────────── */
+#s-signup { background: #000; }
+.su__photo { position: absolute; inset: 0 auto 0 0; width: 57.66%; background: url("assets/signup-bg.jpg") center / cover no-repeat; }
+.su__photo::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.6); }
+.su__panel { position: absolute; inset: 0 0 0 54.85%; background: #fff; box-shadow: var(--z4); display: grid; place-items: center; overflow: auto; }
+.su__pitch { position: absolute; left: 5%; top: 50%; transform: translateY(-50%); width: min(508px, 44%); color: #fff; display: flex; flex-direction: column; gap: 120px; z-index: 1; }
+.su__kicker { font-weight: 500; }
+.su__title { font: 500 44px/45px var(--serif); margin: 8px 0; font-feature-settings: "ss09" 1; }
+.su__intro b { font-weight: 700; }
+.su__feats { display: flex; flex-direction: column; gap: 8px; width: 368px; max-width: 100%; margin-top: 32px; }
+.su__feat { display: flex; gap: 16px; padding: 8px 24px 16px 0; }
+.su__check { flex: none; margin-top: 3px; width: 18px; height: 18px; border-radius: 999px; background: #fff; display: grid; place-items: center; color: #111; }
+.su__feat b { display: block; font-weight: 500; }
+.su__feat p span { display: block; font-size: 12px; line-height: 16px; color: var(--g250); margin-top: 4px; }
+.powered { display: inline-flex; align-items: center; gap: 8px; padding: 4px 5px 4px 16px; border-radius: 53px; background: rgba(255,255,255,.4); backdrop-filter: blur(5px); font-size: 11px; line-height: 16px; color: #fff; align-self: flex-start; }
+.powered i { display: block; background: #111; border-radius: 36px; padding: 8px 12px 9px; line-height: 0; }
+.powered img { width: 38px; height: auto; }
+.su__form { width: 460px; max-width: 100%; padding: 32px; }
+.su__login { display: flex; justify-content: center; gap: 4px; padding-bottom: 40px; font: 500 12px/16px "Inter"; color: var(--g600); }
+.su__login a, .su__terms a { color: var(--plum); text-decoration: underline; }
+.su__brand { display: flex; flex-direction: column; align-items: center; padding-bottom: 16px; }
+.su__brand img { width: 161px; height: 61px; object-fit: contain; }
+.su__brand p { font: 500 16px/24px "Inter"; color: var(--g600); }
+.field { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.field label { font-weight: 500; padding-bottom: 4px; }
+.field input { width: 100%; padding: 10px 12px; border: 1px solid var(--g400); border-radius: 10px; background: #fff; outline: none; transition: border-color .15s, box-shadow .15s; }
+.field input:focus { border-color: var(--g700); box-shadow: 0 0 0 3px rgba(17,17,17,.08); }
+.field input[readonly] { background: var(--g100); color: var(--g500); }
+.field input::placeholder { color: var(--g500); }
+.sep { height: 1px; background: var(--g200); margin: 14px 0 6px; }
+.row2 { display: flex; gap: 24px; }
+.row2 .field { flex: 1; }
+.btn { display: flex; align-items: center; justify-content: center; width: 100%; padding: 10px 16px; border-radius: 10px; background: var(--g700); color: #fff; font-weight: 500; box-shadow: var(--shadow-btn); transition: background-color .15s, opacity .15s, transform .1s; }
+.btn:hover:not(:disabled) { background: #000; }
+.btn:active:not(:disabled) { transform: scale(.99); }
+.btn:disabled { background: var(--g200); color: var(--g500); box-shadow: none; cursor: default; }
+.btn--stripe { background: var(--stripe); height: 40px; }
+.btn--stripe:hover:not(:disabled) { background: #0159a3; }
+.su__submit { padding: 24px 0 32px; }
+.su__terms { text-align: center; font: 500 12px/16px "Inter"; color: var(--g600); }
+
+/* ── 3. Portal (bills) ──────────────────────────── */
+#s-portal { background: #fff; display: none; }
+#s-portal.is-on { display: flex; }
+.nav { flex: none; width: 260px; height: 100%; border-right: 1px solid var(--g200); box-shadow: var(--z2); display: flex; flex-direction: column; }
+.nav__venue { padding: 6px 16px 16px; border-bottom: 1px solid var(--g200); }
+.nav__logo { padding: 16px 10px 12px; }
+.nav__logo img { width: 40px; height: 40px; border: .5px solid var(--g25); border-radius: 6px; object-fit: contain; }
+.nav__switch { display: flex; align-items: center; justify-content: space-between; padding: 6px 12px 6px 10px; font-weight: 500; color: #000; }
+.nav__items { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 16px 16px 20px; }
+.nav__item { white-space: nowrap; display: flex; align-items: center; gap: 12px; padding: 6px 12px 6px 10px; border-radius: 8px; font-weight: 500; color: var(--teal); }
+.nav__item.is-on { background: var(--g200); }
+.nav__item--acct { color: var(--g650); }
+.nav__avatar { width: 16px; height: 16px; border-radius: 999px; background: var(--g300); display: grid; place-items: center; font-size: 10px; line-height: 1; }
+.main { flex: 1; min-width: 0; overflow: auto; position: relative; }
+.main__inner { padding: 64px 40px 16px; min-width: 1180px; }
+.h1 { font: 500 44px/60px var(--serif); font-feature-settings: "ss09" 1; color: #000; }
+.search { display: flex; gap: 10px; align-items: center; height: 40px; padding: 10px 12px; border: 1px solid #ccc; border-radius: 10px; margin-top: 40px; color: var(--g600); }
+.filters { display: flex; gap: 8px; margin: 10px 0 36px; }
+.chip { display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 8px; background: var(--g200); font-weight: 500; }
+table { width: 100%; border-collapse: collapse; }
+th, td { height: 60px; text-align: left; padding: 0; border-top: 1px solid var(--g200); border-bottom: 1px solid var(--g200); white-space: nowrap; }
+th { font-weight: 500; color: var(--g600); }
+td { color: var(--g700); }
+td:first-child, th:first-child { padding-left: 4px; }
+.cb { display: inline-block; width: 16px; height: 16px; border: 1px solid var(--g400); border-radius: 5px; background: #fff; vertical-align: -3px; margin-right: 10px; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 0 6px; border-radius: 6px; background: var(--g200); color: #000; }
+.pm { display: inline-flex; align-items: center; gap: 10px; opacity: 0; transform: translateY(4px); transition: opacity .5s ease, transform .5s ease; }
+.is-unlocked .pm { opacity: 1; transform: none; }
+.pm__icon { width: 24px; height: 20px; border: 1px solid var(--g200); border-radius: 6px; display: grid; place-items: center; background: #fff; }
+.more { width: 32px; text-align: center; color: var(--g700); }
+.pager { display: flex; justify-content: flex-end; align-items: center; gap: 20px; padding: 20px 0 4px; color: var(--g650); }
+.pager span { display: flex; gap: 4px; }
+.pager i { padding: 6px; line-height: 0; }
+
+/* Modal layer */
+.scrim { position: fixed; inset: 0; background: rgba(0,0,0,.4); display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity .25s ease; z-index: 10; }
+.scrim.is-on { opacity: 1; pointer-events: auto; }
+.modal { display: none; flex-direction: column; background: #fff; border-radius: 12px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.35); overflow: hidden; }
+.modal.is-on { display: flex; animation: pop .28s cubic-bezier(.22,1,.36,1) both; }
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+.modal.shake { animation: shake .4s ease; }
+@keyframes shake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+.modal--setup { width: 460px; }
+.modal--stripe { width: 400px; }
+.m__head { display: flex; align-items: flex-start; justify-content: space-between; padding: 32px 32px 24px; }
+.m__title { font: 700 20px/28px "Inter"; letter-spacing: -.2px; color: #000; width: 305px; }
+.m__title--sm { font: 600 18px/24px "Inter"; letter-spacing: 0; width: 315px; }
+.m__sub { margin-top: 8px; color: var(--g600); width: 305px; }
+.m__close { width: 16px; height: 16px; line-height: 0; color: var(--g650); }
+.m__close:hover { color: #000; }
+.m__body { display: flex; flex-direction: column; gap: 8px; padding: 32px; border-top: 1px solid var(--g200); border-bottom: 1px solid var(--g200); }
+.opt { display: flex; align-items: center; gap: 13px; padding: 16px; border: 1px solid #DBDBDB; border-radius: 8px; background: #fff; text-align: left; transition: border-color .15s, box-shadow .15s; }
+.opt:hover { border-color: var(--g500); }
+.opt[aria-checked="true"] { border-color: var(--g700); box-shadow: var(--z2); }
+.radio { width: 16px; height: 16px; border-radius: 999px; border: 1px solid var(--g400); background: #fff; position: relative; flex: none; }
+.opt[aria-checked="true"] .radio { border: 5px solid var(--g700); }
+.opt__label { display: flex; align-items: center; gap: 8px; }
+.m__foot { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px 32px 32px; }
+.m__note { font-size: 12px; line-height: 16px; color: var(--g600); text-align: center; }
+.stripe__body { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 30px 32px 50px; color: var(--g600); font-weight: 500; }
+.stripe__body img { width: 295px; height: 93px; }
+.stripe__body p + p { margin-top: 20px; }
+.stripe__link { color: var(--stripe); align-self: stretch; }
+.stripe__foot { display: flex; flex-direction: column; gap: 24px; padding: 24px 32px 32px; }
+.stripe__alt { font: 500 12px/16px "Inter"; color: var(--g600); text-align: center; }
+.stripe__legal { display: flex; justify-content: center; gap: 4px; font: 500 12px/16px "Inter"; color: #5A5A5A; margin-top: 6px; }
+.stripe__legal b { color: #111; font-weight: 500; }
+.pad__body { display: flex; flex-direction: column; gap: 8px; padding: 0 32px; color: var(--g600); font-weight: 500; }
+.pad__box { background: var(--g25); border: 1px solid var(--g200); border-radius: 6px; padding: 16px; color: var(--g700); }
+.pad__row { display: flex; justify-content: space-between; gap: 16px; }
+.pad__row + .pad__row { border-top: 1px solid var(--g200); margin-top: 8px; padding-top: 8px; }
+.pad__body p + p { margin-top: 20px; }
+.pad__strong { color: var(--g650); font-weight: 600; }
+.card__body { padding: 32px; border-top: 1px solid var(--g200); }
+.card__row { display: flex; align-items: center; gap: 10px; }
+.card__row input { border: 0; outline: none; background: transparent; color: #000; }
+.card__num { flex: 1; min-width: 0; }
+.card__exp { width: 120px; text-align: right; }
+.card__row input::placeholder { color: #000; opacity: 1; }
+.card__row:focus-within .card__num::placeholder, .card__row:focus-within .card__exp::placeholder { color: var(--g500); }
+.card__actions { display: flex; justify-content: flex-end; gap: 12px; padding: 20px; border-top: 1px solid var(--g200); }
+.sbtn { padding: 6px 14px; border-radius: 8px; font-weight: 500; background: var(--g200); color: var(--g700); }
+.sbtn--dark { background: var(--g700); color: #fff; box-shadow: var(--shadow-btn); }
+.sbtn--dark:disabled { background: var(--g200); color: var(--g500); box-shadow: none; cursor: default; }
+
+/* Toast */
+.toast { position: absolute; left: 50%; bottom: 32px; transform: translate(-50%, 20px); display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 8px; background: #111; color: #fff; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .3s ease, transform .3s cubic-bezier(.22,1,.36,1); z-index: 20; }
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* Recording helper (press H to hide) */
+.rec { position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; gap: 6px; align-items: center; padding: 6px; border-radius: 12px; background: rgba(17,17,17,.88); color: #fff; font-size: 12px; line-height: 16px; backdrop-filter: blur(8px); }
+.rec button { padding: 6px 10px; border-radius: 8px; color: #fff; }
+.rec button:hover, .rec button[aria-current="true"] { background: rgba(255,255,255,.14); }
+.rec span { padding: 0 6px; opacity: .6; }
+.rec.is-hidden { display: none; }
+</style>
+</head>
+<body>
+
+<!-- 1. Welcome email -->
+<section class="screen is-on" id="s-email" aria-label="Welcome email">
+  <div class="mail">
+    <div class="mail__head">
+      <span class="mail__avatar"><img src="assets/npc-logo.png" alt=""></span>
+      <div>
+        <p class="mail__subject">Simplify your payments with National Produce Consultants</p>
+        <p class="mail__meta"><span class="mail__from">National Produce Consultants</span> &lt;billing@nationalproduce.com&gt; to me</p>
+      </div>
+      <span class="mail__time">9:41 AM</span>
+    </div>
+    <div class="mail__body">
+      <img src="assets/welcome-email.png" width="630" height="1185" alt="Welcome email from National Produce Consultants: Simplify your payments. A bill management portal, powered by Notch. Set Up Your Account Now.">
+      <button class="mail__cta" data-go="signup" aria-label="Set Up Your Account Now"></button>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Create account -->
+<section class="screen" id="s-signup" aria-label="Create your account">
+  <div class="su__photo" aria-hidden="true"></div>
+  <div class="su__pitch">
+    <div>
+      <p class="su__kicker">Simplify Your Bill Payment Process</p>
+      <h1 class="su__title">Work is about more than managing bills</h1>
+      <p class="su__intro">That&#8217;s why <b>National Produce Consultants</b> has enabled a comprehensive bill management portal for you, designed to simplify your payment process.</p>
+      <div class="su__feats">
+        <div class="su__feat"><span class="su__check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><p><b>Fee-Free Payments</b><span>Enjoy the convenience of making payments without incurring any fees.</span></p></div>
+        <div class="su__feat"><span class="su__check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><p><b>Payment security</b><span>View and manage all your outstanding bills in one central location.</span></p></div>
+        <div class="su__feat"><span class="su__check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><p><b>Focus on What Truly Matters</b><span>Experience peace of mind with our secure, encrypted payment system that protects your personal information.</span></p></div>
+      </div>
+    </div>
+    <p class="powered">Powered by <i><img src="assets/notch-logo.png" alt="notch"></i></p>
+  </div>
+  <div class="su__panel">
+    <form class="su__form" id="signup-form" novalidate>
+      <p class="su__login">Already have an account? <a href="#" onclick="return false">Click here to log in</a></p>
+      <div class="su__brand"><img src="assets/npc-logo.png" alt="National Produce Consultants, powered by Foodbuy"><p>Get Started! Create your account</p></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" value="twhite@notch.financial" readonly></div>
+      <div class="field"><label for="f-pass">Password</label><input id="f-pass" type="password" autocomplete="new-password"></div>
+      <div class="sep"></div>
+      <div class="row2">
+        <div class="field"><label for="f-first">First Name</label><input id="f-first" autocomplete="off"></div>
+        <div class="field"><label for="f-last">Last Name</label><input id="f-last" autocomplete="off"></div>
+      </div>
+      <div class="su__submit"><button class="btn" type="submit" id="signup-go" disabled>Continue</button></div>
+      <p class="su__terms">By continuing, you agree to our<br><a href="#" onclick="return false">Terms &amp; Privacy policy</a></p>
+    </form>
+  </div>
+</section>
+
+<!-- 3. Portal: bills, locked behind a required payment method -->
+<section class="screen" id="s-portal" aria-label="Bills">
+  <nav class="nav" aria-label="Portal">
+    <div class="nav__venue">
+      <div class="nav__logo"><img src="assets/roomee-logo.png" alt="Roomee"></div>
+      <div class="nav__switch">Roomee <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></div>
+    </div>
+    <div class="nav__items">
+      <div>
+        <a class="nav__item is-on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3" fill="currentColor"/><path d="m8 12 3 3 5-6" stroke="#fff"/></svg>Bills</a>
+        <a class="nav__item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-15-6.7L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15 6.7l3-2.7"/><path d="M16 16h5v5"/></svg>Sync Bills with Quickbooks</a>
+      </div>
+      <a class="nav__item nav__item--acct"><span class="nav__avatar">A</span>Account</a>
+    </div>
+  </nav>
+  <div class="main" id="portal-main">
+    <div class="main__inner">
+      <h1 class="h1">Bills</h1>
+      <div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search for invoice number</div>
+      <div class="filters">
+        <span class="chip">Status <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+        <span class="chip">Supplier <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+        <span class="chip">Due date <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+        <span class="chip">Invoice Date <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </div>
+      <table>
+        <thead><tr><th style="width:120px"><span class="cb"></span>Invoice #</th><th style="width:140px"></th><th style="width:180px">Remaining Amount</th><th style="width:140px">Issue Date</th><th style="width:140px">Due Date</th><th style="width:250px">Supplier</th><th style="width:200px">Payment Method</th><th style="width:100px">invoice #</th><th class="more"></th></tr></thead>
+        <tbody id="bills"></tbody>
+      </table>
+      <div class="pager">Showing 1-10 of 439 <span><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A2A2A2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></i><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></i></span></div>
+    </div>
+
+    <div class="scrim" id="scrim">
+      <!-- Choose a method (required: closing it doesn't dismiss) -->
+      <div class="modal modal--setup" id="m-setup" role="dialog" aria-modal="true" aria-labelledby="m-setup-title">
+        <div class="m__head">
+          <div><p class="m__title" id="m-setup-title">Setup Your Payment Method</p><p class="m__sub">Please take a moment to set up your payment method before proceeding.</p></div>
+          <button class="m__close" data-close aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+        <div class="m__body" role="radiogroup" aria-label="Payment method">
+          <button class="opt" role="radio" aria-checked="false" data-method="bank"><span class="radio"></span><span class="opt__label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/></svg>Setup Canadian Bank Account</span></button>
+          <button class="opt" role="radio" aria-checked="false" data-method="card"><span class="radio"></span><span class="opt__label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Setup a Credit Card</span></button>
+        </div>
+        <div class="m__foot">
+          <button class="btn" id="configure" disabled>Configure</button>
+          <p class="m__note">Setting up your payment method pre-authorizes it for use.</p>
+        </div>
+      </div>
+
+      <!-- Bank: Stripe link -->
+      <div class="modal modal--stripe" id="m-stripe" role="dialog" aria-modal="true" aria-labelledby="m-stripe-title">
+        <div class="m__head"><p class="m__title m__title--sm" id="m-stripe-title">Link your bank account for future payments</p><button class="m__close" data-back aria-label="Back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+        <div class="stripe__body">
+          <img src="assets/stripe-link.png" width="295" height="93" alt="">
+          <div><p>Notch (US) Inc. uses Stripe to link to your bank account to verify your account and complete your transactions.</p><p>By clicking on &#8220;Agree,&#8221; you agree that Stripe may use your credentials and bank account data in accordance.</p></div>
+          <p class="stripe__link">Stripe&#8217;s Verification Terms and Privacy. Learn More.</p>
+        </div>
+        <div class="stripe__foot">
+          <button class="btn btn--stripe" data-go-modal="m-pad">Agree</button>
+          <div><p class="stripe__alt">Don&#8217;t want to connect to your bank account? You can still manually verify your account (takes 1-3 business days).</p><p class="stripe__legal" style="margin-top:30px">Powered by Stripe <b>|</b> Terms&nbsp;&nbsp;&nbsp;&nbsp;Privacy</p></div>
+        </div>
+      </div>
+
+      <!-- Bank: PAD agreement -->
+      <div class="modal modal--stripe" id="m-pad" role="dialog" aria-modal="true" aria-labelledby="m-pad-title">
+        <div class="m__head"><p class="m__title m__title--sm" id="m-pad-title">Pre-authorized debit agreement</p><button class="m__close" data-back aria-label="Back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+        <div class="pad__body">
+          <div class="pad__box">
+            <div class="pad__row"><span>Account ending In 6789</span></div>
+            <div class="pad__row"><span>Date</span><span id="pad-date">3/26/2024</span></div>
+            <div class="pad__row"><span>Type</span><span>Personal</span></div>
+          </div>
+          <div><p>By accepting this Pre Authorized Debit (&#8220;PAD&#8221;) Agreement, you authorize Notch (US) Inc to debit the specified bank account for any amount owed for charges arising from the use of services and or purchase of products.</p><p>One-time, sporadic payments may be debited from the specified account only after your authorization is obtained.</p></div>
+          <p class="pad__strong">You agree that any payments due will be debited from your account immediately upon acceptance of this.</p>
+        </div>
+        <div class="stripe__foot">
+          <button class="btn btn--stripe" data-finish="bank">Agree</button>
+          <p class="stripe__legal">Powered by Stripe <b>|</b> Terms&nbsp;&nbsp;&nbsp;&nbsp;Privacy</p>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="modal modal--setup" id="m-card" role="dialog" aria-modal="true" aria-labelledby="m-card-title">
+        <div class="m__head"><p class="m__title" id="m-card-title">Enter payment</p><button class="m__close" data-back aria-label="Back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+        <div class="card__body">
+          <label class="card__row">
+            <svg width="24" height="16" viewBox="0 0 24 16" aria-hidden="true"><rect x=".5" y=".5" width="23" height="15" rx="2" fill="#fff" stroke="#D9D9D9"/><text x="12" y="10.5" text-anchor="middle" font-family="Arial" font-weight="700" font-style="italic" font-size="6.5" fill="#1A1F71">VISA</text></svg>
+            <input class="card__num" id="card-num" inputmode="numeric" placeholder="1234 1234 1324 1324" aria-label="Card number" maxlength="19">
+            <input class="card__exp" id="card-exp" inputmode="numeric" placeholder="MM / YY /CVC" aria-label="Expiry and CVC" maxlength="13">
+          </label>
+        </div>
+        <div class="card__actions"><button class="sbtn" data-back>Cancel</button><button class="sbtn sbtn--dark" id="card-save" disabled>Save</button></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>You&#8217;ve successfully attached your pre-authorized payment method</span></div>
+  </div>
+</section>
+
+<div class="rec" id="rec" aria-label="Prototype controls">
+  <span>Prototype</span>
+  <button data-jump="email">Email</button>
+  <button data-jump="signup">Sign up</button>
+  <button data-jump="portal">Portal</button>
+  <button data-jump="restart" title="R">Restart</button>
+  <span>H hides · . autofills</span>
+</div>
+
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* Bills table (same rows as the Figma frames) */
+  var suppliers = ['National Produce Consultants', 'Brothers foodservice (Austin)', 'McCarney Produce', 'Sirna &amp; Sons', 'Brothers Produce - Houston', 'Brothers Produce - Houston'];
+  $('#bills').innerHTML = suppliers.map(function (s) {
+    return '<tr><td><span class="cb"></span>$324.32</td>' +
+      '<td><span class="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>Open</span></td>' +
+      '<td>$324.32</td><td>Dec 14, 2022</td><td>Dec 14, 2022</td><td>' + s + '</td>' +
+      '<td><span class="pm"><span class="pm__icon" data-pm-icon></span><span data-pm-label>**** 6789</span></span></td>' +
+      '<td>06565955</td><td class="more"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></td></tr>';
+  }).join('');
+
+  var screens = { email: $('#s-email'), signup: $('#s-signup'), portal: $('#s-portal') };
+  var method = null;
+
+  function show(name) {
+    Object.keys(screens).forEach(function (k) { screens[k].classList.toggle('is-on', k === name); });
+    $$('#rec [data-jump]').forEach(function (b) { b.setAttribute('aria-current', b.getAttribute('data-jump') === name ? 'true' : 'false'); });
+    if (name === 'signup') setTimeout(function () { $('#f-pass').focus(); }, 350);
+    if (name === 'portal') openPortal();
+  }
+  function modal(id) {
+    $$('.modal').forEach(function (m) { m.classList.toggle('is-on', m.id === id); });
+    $('#scrim').classList.toggle('is-on', !!id);
+  }
+  function openPortal() {
+    $('#portal-main').classList.remove('is-unlocked');
+    $('#toast').classList.remove('is-on');
+    method = null;
+    $$('.opt').forEach(function (o) { o.setAttribute('aria-checked', 'false'); });
+    $('#configure').disabled = true;
+    $('#card-num').value = ''; $('#card-exp').value = ''; $('#card-save').disabled = true;
+    setTimeout(function () { modal('m-setup'); }, 700);
+  }
+  function restart() {
+    $('#signup-form').reset(); $('#f-email').value = 'twhite@notch.financial'; $('#signup-go').disabled = true;
+    modal(null); show('email');
+  }
+
+  /* 1 → 2 */
+  $$('[data-go="signup"]').forEach(function (b) { b.addEventListener('click', function () { show('signup'); }); });
+
+  /* 2: Continue unlocks once the form is filled */
+  var req = ['#f-pass', '#f-first', '#f-last'];
+  function checkSignup() { $('#signup-go').disabled = !req.every(function (s) { return $(s).value.trim().length > 0; }); }
+  req.forEach(function (s) { $(s).addEventListener('input', checkSignup); });
+  $('#signup-form').addEventListener('submit', function (e) { e.preventDefault(); if (!$('#signup-go').disabled) show('portal'); });
+
+  /* 3: choose a method */
+  $$('.opt').forEach(function (o) {
+    o.addEventListener('click', function () {
+      method = o.getAttribute('data-method');
+      $$('.opt').forEach(function (x) { x.setAttribute('aria-checked', x === o ? 'true' : 'false'); });
+      $('#configure').disabled = false;
+    });
+  });
+  $('#configure').addEventListener('click', function () { modal(method === 'bank' ? 'm-stripe' : 'm-card'); });
+
+  /* The rule: the payment method step can't be dismissed */
+  $$('[data-close]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var m = $('#m-setup'); m.classList.remove('shake'); void m.offsetWidth; m.classList.add('shake');
+    });
+  });
+  $('#scrim').addEventListener('click', function (e) { if (e.target === e.currentTarget && $('#m-setup').classList.contains('is-on')) $('[data-close]').click(); });
+  $$('[data-back]').forEach(function (b) { b.addEventListener('click', function () { modal('m-setup'); }); });
+  $$('[data-go-modal]').forEach(function (b) { b.addEventListener('click', function () { modal(b.getAttribute('data-go-modal')); }); });
+
+  /* Card input: format number and expiry as you type */
+  $('#card-num').addEventListener('input', function (e) {
+    var d = e.target.value.replace(/\D/g, '').slice(0, 16);
+    e.target.value = d.replace(/(.{4})/g, '$1 ').trim(); cardOk();
+  });
+  $('#card-exp').addEventListener('input', function (e) {
+    var d = e.target.value.replace(/\D/g, '').slice(0, 7), out = d.slice(0, 2);
+    if (d.length > 2) out += ' / ' + d.slice(2, 4);
+    if (d.length > 4) out += ' / ' + d.slice(4);
+    e.target.value = out; cardOk();
+  });
+  function cardOk() { $('#card-save').disabled = $('#card-num').value.replace(/\D/g, '').length < 16 || $('#card-exp').value.replace(/\D/g, '').length < 7; }
+  $('#card-save').addEventListener('click', function () { finish('card'); });
+  $$('[data-finish]').forEach(function (b) { b.addEventListener('click', function () { finish('bank'); }); });
+
+  var bankIcon = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-6 9 6"/><path d="M5 10v8M12 10v8M19 10v8"/><path d="M3 21h18"/></svg>';
+  var visaIcon = '<svg width="20" height="12" viewBox="0 0 24 16"><text x="12" y="11" text-anchor="middle" font-family="Arial" font-weight="700" font-style="italic" font-size="8" fill="#1A1F71">VISA</text></svg>';
+  function finish(kind) {
+    var last4 = kind === 'card' ? ($('#card-num').value.replace(/\D/g, '').slice(-4) || '1324') : '6789';
+    $$('[data-pm-icon]').forEach(function (el) { el.innerHTML = kind === 'card' ? visaIcon : bankIcon; });
+    $$('[data-pm-label]').forEach(function (el) { el.textContent = '**** ' + last4; });
+    modal(null);
+    setTimeout(function () {
+      $('#portal-main').classList.add('is-unlocked');
+      $('#toast').classList.add('is-on');
+      setTimeout(function () { $('#toast').classList.remove('is-on'); }, 4200);
+    }, 250);
+  }
+
+  /* Today's date on the PAD agreement */
+  var t = new Date(); $('#pad-date').textContent = (t.getMonth() + 1) + '/' + t.getDate() + '/' + t.getFullYear();
+
+  /* Recording helpers */
+  $$('#rec [data-jump]').forEach(function (b) {
+    b.addEventListener('click', function () { var j = b.getAttribute('data-jump'); if (j === 'restart') restart(); else show(j); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'INPUT' && e.key !== '.') return;
+    if (e.key === 'h' || e.key === 'H') $('#rec').classList.toggle('is-hidden');
+    if (e.key === 'r' || e.key === 'R') restart();
+    if (e.key === '.') {
+      e.preventDefault();
+      if (screens.signup.classList.contains('is-on')) { $('#f-pass').value = 'produce-2024'; $('#f-first').value = 'Tyler'; $('#f-last').value = 'White'; checkSignup(); }
+      if ($('#m-card').classList.contains('is-on')) { $('#card-num').value = '4242 4242 4242 1324'; $('#card-exp').value = '12 / 27 / 123'; cardOk(); }
+    }
+  });
+  if (new URLSearchParams(location.search).has('clean')) $('#rec').classList.add('is-hidden');
+})();
+</script>
+</body>
+</html>
