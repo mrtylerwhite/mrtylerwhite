@@ -2,7 +2,7 @@
 title: "Ship and learn" is a lie. Here's the loop that replaced it.
 subtitle: Shipping is easy now. Hitting the target isn't.
 seoTitle: Hiring an "AI-native designer"? Most teams want the wrong thing.
-description: AI is the easy part. The loop I run from kickoff to the 60-day readout, and how to prove you can actually aim.
+description: AI is the easy part. The loop I run from kickoff to the 2-week readout, and how to prove you can actually aim.
 slug: builder-loop
 homeFeatured: true
 date: 2026-11-27
@@ -35,7 +35,7 @@ It used to be making the thing. Now it's picking the thing. And three questions 
 
 1. What do we build?
 2. What do we leave alone?
-3. Sixty days after launch, did it actually work?
+3. Two weeks after launch, did it actually work?
 
 Those used to be the PM's problem. They're yours now too. Your team can ship the wrong feature in a week, and nobody's going to stop you because it looks great in the demo.
 
@@ -53,11 +53,11 @@ Every job post wants an "AI-native designer" now.
 
 I think most of them are hiring for the wrong thing.
 
-AI is the easiest part of my workflow. It builds my prototypes. It drafts the brief after a kickoff. It reminds me when a feature has been live for 60 days. Any decent designer can pick that up in a month.
+AI is the easiest part of my workflow. It builds my prototypes. It drafts the brief after a kickoff. It reminds me when a feature has been live for two weeks. Any decent designer can pick that up in a month.
 
 What nobody picks up in a month is aiming at what you're shooting at.
 
-Getting product, engineering and design to agree on what something is worth. Deciding what you're not building. Writing down the number you expect to move before anyone opens a tool. Then going back 60 days later and saying "this didn't work" out loud, in front of the people who asked for it.
+Getting product, engineering and design to agree on what something is worth. Deciding what you're not building. Writing down the number you expect to move before anyone opens a tool. Then going back two weeks later and saying "this didn't work" out loud, in front of the people who asked for it.
 
 If your pitch is "I'm fluent in eight AI tools," you're competing with every designer who watched the same YouTube video.
 
@@ -65,9 +65,9 @@ If your pitch is "I know what we're shooting at and I can prove we hit it," you'
 
 So what does "AI-native" actually mean, then? My answer: you use AI to get to evidence faster.
 
-A prototype in five days instead of five weeks means real users see it sooner. A brief drafted from the kickoff transcript means the decision is written down the same afternoon. A reminder at day 60 means somebody actually checks the number. Every one of those makes the loop shorter. None of them pick the target for you.
+A prototype in five days instead of five weeks means real users see it sooner. A brief drafted from the kickoff transcript means the decision is written down the same afternoon. A reminder two weeks after launch means somebody actually checks the number. Every one of those makes the loop shorter. None of them pick the target for you.
 
-And when you apply? Skip the tool list. Bring one 60-day readout: what you predicted, what actually happened, and the call you made. Even if the answer was "we missed." Especially then. That one page says more about you than "Figma, Cursor, Claude" ever will. (Here's [how to turn it into a case study](/letters/ux-case-study-template/).)
+And when you apply? Skip the tool list. Bring one 2-week readout: what you predicted, what actually happened, and the call you made. Even if the answer was "we missed." Especially then. That one page says more about you than "Figma, Cursor, Claude" ever will. (Here's [how to turn it into a case study](/letters/ux-case-study-template/).)
 
 So how do you actually learn to aim? For me it started with one question I couldn't stop asking.
 
@@ -126,7 +126,7 @@ Now flip the question. What does this feature have to make or save to pay that b
 
 **Break-even** is the number where it pays for itself. If an average account is worth $15k a year, you need about eight new or saved accounts in year one just to get your money back.
 
-**Revenue** is everything above that line. That's the number that goes in the decision sentence, and it's the number you check at day 60.
+**Revenue** is everything above that line. That's the number that goes in the decision sentence, and it's the number you check two weeks after launch.
 
 If nobody in the room believes this can land eight accounts, the appetite's wrong. Cut it to three weeks ($56k, four accounts), or don't build the damn thing.
 
@@ -140,7 +140,7 @@ You've heard it. Let's just ship it and learn.
 
 I'm not against that. Build fast, launch, iterate. Great.
 
-But here's what actually happens. The iteration cycle is so long it never comes. The feature ships, everyone moves on, and the learning part dies without anyone noticing. Sixty days later somebody asks what it did, and the honest answer is "no fucking idea, but people seemed to like it."
+But here's what actually happens. The iteration cycle is so long it never comes. The feature ships, everyone moves on, and the learning part dies without anyone noticing. A couple of months later somebody asks what it did, and the honest answer is "no fucking idea, but people seemed to like it."
 
 That's a vibe with a launch date.
 
@@ -152,7 +152,7 @@ Or are we just saying it to get the damn thing out the door?
 
 If you want it to be real, set it up before launch, while everyone still cares:
 
-- **Book the readout the day you ship.** Sixty days out, PM and engineering lead invited. If it's not on a calendar, it doesn't exist.
+- **Book the readout the day you ship.** Two weeks out, PM and engineering lead invited. Not enough data by then? Push it to 30 or 60 days and write down why. If it's not on a calendar, it doesn't exist.
 - **Name who pulls the number.** Before launch. "Someone will check the dashboard" means nobody will.
 - **Bring more than a chart.** One note from a sales call and one quote from a user, next to the number. The chart tells you what moved. The people tell you why.
 
@@ -171,7 +171,7 @@ This is what I run now, start to finish. I call it the Builder Loop.
 3. **Prove it's worth hitting.** Two real insights with a source, and the number you expect to move. Written down before design starts.
 4. **Build toward it.** A working prototype in five days, checked against the decision sentence every single day.
 5. **Check your aim.** A quality pass before handoff, and visual QA before you call it done.
-6. **Did you hit it?** Sixty days after real customers can use it, predicted next to actual. Then one call: keep, iterate, investigate or stop.
+6. **Did you hit it?** Two weeks after real customers can use it, predicted next to actual. Then one call: keep, iterate, investigate or stop.
 
 Stage six feeds the next stage one. What you learned becomes the next target. That's why it's a loop.
 
@@ -192,7 +192,7 @@ Now ask these in order. One per stage of the loop:
 3. What number was it supposed to move, and where was that number on day one?
 4. Did we see it working before we committed a full build to it?
 5. Does what shipped match what we decided?
-6. Sixty days later, did the number move?
+6. Two weeks later, did the number move?
 
 If the answer to number two is "it's in a Slack thread somewhere," that's a no. If the answer to number three is a shrug, that's a hell no.
 
@@ -213,15 +213,15 @@ So before anyone opens Figma, write four lines at the top of the brief:
 1. **The decision:** We will ship X for Y by Z.
 2. **The non-goals:** Three things we're not building this cycle.
 3. **The number:** We expect [metric] to go from [baseline] to [target], measured in [source].
-4. **The date:** 60 days after real customers can use it, we check.
+4. **The date:** Two weeks after real customers can use it, we check. Low traffic or a long sales cycle? Make it 30 or 60 days and say why.
 
 It takes about 15 minutes. Put that date in your calendar right now, while you still care.
 
 If line three is hard to fill in, that's the most useful thing you'll learn all week. No baseline means you instrument first. Ask engineering to add the tracking as part of the build, and write "none yet" instead of guessing.
 
-Then you wait sixty days. And then comes the meeting most teams quietly chicken out of.
+Then you wait two weeks. And then comes the meeting most teams quietly chicken out of.
 
-## What the day-60 call sounds like
+## What the two-week call sounds like
 
 This is the meeting where careers get made. Most designers skip it, because the answer might be "it didn't work" and nobody wants to say that with the VP in the room.
 
@@ -236,7 +236,7 @@ When the date comes up, put what you predicted next to what actually happened, w
 
 Then write one more line: what would change your mind about this call? It keeps you honest, and it tells the next loop exactly what to look for.
 
-In the playbook's example, the team expected new workspaces with two or more members to go from 18% to 30%. At day 60 it was 26%. The call was iterate, because most failed invites came from one gap the team had already spotted while building. That gap became the next target. That's the loop closing.
+In the playbook's example, the team expected new workspaces with two or more members to go from 18% to 30%. At two weeks it was 26%. The call was iterate, because most failed invites came from one gap the team had already spotted while building. That gap became the next target. That's the loop closing.
 
 <!-- figure:day60-chart -->
 

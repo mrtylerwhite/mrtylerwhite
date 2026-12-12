@@ -41,7 +41,7 @@ export const LEAD_MAGNETS = {
   "builder-loop": {
     label: "Free playbook",
     title: "The Builder Loop",
-    description: "Kickoff to 60-day readout in eight short lessons.",
+    description: "Kickoff to 2-week readout in eight short lessons.",
     image: "/assets/images/lead-magnets/builder-loop-cover.jpg?v=wrist",
     href: "/builder-loop/?utm_source=site&utm_medium=letter&utm_campaign=builder-loop",
   },
