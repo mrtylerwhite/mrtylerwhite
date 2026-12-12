@@ -115,7 +115,7 @@ body.custom-background { background-color: #f9f9fe; }
 <link rel="stylesheet" href="/assets/css/dist/critical.css?v=2ccd5bd2" />
 <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23"></noscript>
-<link rel="stylesheet" href="/assets/css/system/pages/case-studies.css?v=5" />
+<link rel="stylesheet" href="/assets/css/system/pages/case-studies.css?v=6" />
 <!-- partial:head -->
 <style id="page-transitions">
 /* Page transitions (details.so port). Inline on purpose: Chrome decides whether
@@ -303,31 +303,69 @@ body.custom-background { background-color: #f9f9fe; }
     </div>
   </section>
 
-  <!-- 5. A bit of story: podcast clip + why the numbers lead -->
-  <section class="csx-story" aria-labelledby="csx-story-heading">
-    <div class="csx__wrap home-about">
-      <div class="home-about__grid">
-        <figure class="home-about__media">
-          <div class="home-about__frame"><video muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" poster="/assets/video/home/tyler-about-poster.jpg" width="720" height="900" aria-hidden="true"><source src="/assets/video/home/tyler-about.mp4" type="video/mp4"></video></div>
-          <p class="home-about__chip"><span class="home-about__chip-dot" aria-hidden="true"></span>Co-host, The Design Table</p>
-          <div class="home-about__roi" role="img" aria-label="Product built from zero: $1.1M ARR in year one, 50% of company revenue">
-            <p class="home-about__roi-label">Built from zero</p>
-            <p class="home-about__roi-value">$1.1M <span>ARR, year one</span></p>
-            <svg class="home-about__roi-spark" viewBox="0 0 160 44" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="csx-roi-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D16D54" stop-opacity="0.35"/><stop offset="1" stop-color="#D16D54" stop-opacity="0"/></linearGradient></defs><path class="home-about__roi-area" d="M0 40 C18 39 28 37 42 34 S66 30 80 25 S108 18 122 12 S146 5 160 3 L160 44 L0 44 Z" fill="url(#csx-roi-fill)"/><path class="home-about__roi-line" d="M0 40 C18 39 28 37 42 34 S66 30 80 25 S108 18 122 12 S146 5 160 3" fill="none" stroke="#D16D54" stroke-width="2" stroke-linecap="round" pathLength="1"/><circle cx="160" cy="3" r="3" fill="#D16D54"/></svg>
-            <p class="home-about__roi-foot"><b>50%</b> of company revenue</p>
-          </div>
-        </figure>
-        <div class="home-about__cols">
-          <h2 id="csx-story-heading">Why every case study <br>starts with a&nbsp;number.</h2>
-          <div class="home-about__lead">
-            <p>My first design job had no mentor. The senior designer quit two months in, so I had to work out why a screen should exist before I drew it. That&#8217;s when the work started&nbsp;landing.</p>
-          </div>
-          <div class="home-about__body">
-            <p>It landed big once: a product built from zero to $1.1M ARR in year one, half the company&#8217;s revenue. Then I got let go twice in the same year. Since then I don&#8217;t show screens without the number they&nbsp;moved.</p>
-            <p>I talk about this every week with product leaders on The Design Table&nbsp;podcast.</p>
-            <p class="home-about__links"><a href="/about/">Read the full story <span aria-hidden="true">&rarr;</span></a><a href="https://www.designtablepodcast.com/" target="_blank" rel="noopener noreferrer" data-track-event="podcast_click" data-track-location="cs_story">Listen to the podcast <span aria-hidden="true">&rarr;</span></a></p>
-          </div>
-        </div>
+  <!-- 5. Social proof: podcast episodes carousel -->
+  <section class="csx-pod" aria-labelledby="csx-pod-heading">
+    <div class="csx__wrap">
+      <div class="csx-pod__head">
+        <h2 id="csx-pod-heading">Product talk, <br>every&nbsp;week.</h2>
+        <p>I co-host The Design Table, a weekly show on AI, prototyping and design that moves the&nbsp;numbers.</p>
+      </div>
+      <div class="csx-pod__viewport">
+        <ul class="csx-pod__track" tabindex="0" aria-label="Podcast episodes">
+          <li class="csx-pod__item"><a class="csx-pod__card" href="https://www.designtablepodcast.com/episodes/10-years-of-conversion-secrets-ux-design-hacks-that-actually-make-money" target="_blank" rel="noopener noreferrer" data-track-event="podcast_episode_click" data-track-location="cs_podcast">
+            <span class="csx-pod__thumb"><img src="https://i.ytimg.com/vi/CQt1Ym1lEz4/sddefault.jpg" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="csx-pod__play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+            <span class="csx-pod__date">Oct 15, 2025</span>
+            <span class="csx-pod__title">10 Years of Conversion Secrets: UX Design Hacks That Actually Make Money</span>
+            <span class="csx-pod__more">Watch episode <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+          </a></li>
+          <li class="csx-pod__item"><a class="csx-pod__card" href="https://www.designtablepodcast.com/episodes/live-senior-product-designers-solve-a-real-user-adoption-problem" target="_blank" rel="noopener noreferrer" data-track-event="podcast_episode_click" data-track-location="cs_podcast">
+            <span class="csx-pod__thumb"><img src="https://i.ytimg.com/vi/jMFZon1zh4w/sddefault.jpg" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="csx-pod__play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+            <span class="csx-pod__date">Nov 19, 2025</span>
+            <span class="csx-pod__title">(Live) Senior Product Designers Solve a Real User Adoption Problem</span>
+            <span class="csx-pod__more">Watch episode <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+          </a></li>
+          <li class="csx-pod__item"><a class="csx-pod__card" href="https://www.designtablepodcast.com/episodes/how-a-product-design-director-uses-ai-to-explore-10-ideas-at-once" target="_blank" rel="noopener noreferrer" data-track-event="podcast_episode_click" data-track-location="cs_podcast">
+            <span class="csx-pod__thumb"><img src="https://i.ytimg.com/vi/lLkZCxNWHMY/sddefault.jpg" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="csx-pod__play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+            <span class="csx-pod__date">Oct 14, 2026</span>
+            <span class="csx-pod__title">How a Product Design Director Uses AI to Explore 10 Ideas at Once</span>
+            <span class="csx-pod__more">Watch episode <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+          </a></li>
+          <li class="csx-pod__item"><a class="csx-pod__card" href="https://www.designtablepodcast.com/episodes/your-product-design-setup-how-to-go-from-idea-to-live-prototype-in-just-a-few-clicks" target="_blank" rel="noopener noreferrer" data-track-event="podcast_episode_click" data-track-location="cs_podcast">
+            <span class="csx-pod__thumb"><img src="https://i.ytimg.com/vi/JnMRmGQ-dCU/sddefault.jpg" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="csx-pod__play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+            <span class="csx-pod__date">Sep 23, 2026</span>
+            <span class="csx-pod__title">From Idea to Live Prototype in Just a Few Clicks</span>
+            <span class="csx-pod__more">Watch episode <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+          </a></li>
+          <li class="csx-pod__item"><a class="csx-pod__card" href="https://www.designtablepodcast.com/episodes/70-claude-30-figma-todays-product-design-workflow-that-works" target="_blank" rel="noopener noreferrer" data-track-event="podcast_episode_click" data-track-location="cs_podcast">
+            <span class="csx-pod__thumb"><img src="https://i.ytimg.com/vi/DivbS0iTOA4/sddefault.jpg" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="csx-pod__play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+            <span class="csx-pod__date">Dec 2, 2026</span>
+            <span class="csx-pod__title">70% Claude, 30% Figma: The Product Design Workflow That Works</span>
+            <span class="csx-pod__more">Watch episode <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+          </a></li>
+          <li class="csx-pod__item"><a class="csx-pod__card" href="https://www.designtablepodcast.com/episodes/everyone-can-ship-now-but-should-they-product-designers-ai-and-the-shipping-problem" target="_blank" rel="noopener noreferrer" data-track-event="podcast_episode_click" data-track-location="cs_podcast">
+            <span class="csx-pod__thumb"><img src="https://i.ytimg.com/vi/tKgyyDIeuKE/sddefault.jpg" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="csx-pod__play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+            <span class="csx-pod__date">Mar 25, 2026</span>
+            <span class="csx-pod__title">Everyone Can Ship Now… But Should They?</span>
+            <span class="csx-pod__more">Watch episode <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+          </a></li>
+          <li class="csx-pod__item"><a class="csx-pod__card" href="https://www.designtablepodcast.com/episodes/why-im-building-my-own-tools-and-why-you-should-too" target="_blank" rel="noopener noreferrer" data-track-event="podcast_episode_click" data-track-location="cs_podcast">
+            <span class="csx-pod__thumb"><img src="https://i.ytimg.com/vi/fWGoqV9nDxg/sddefault.jpg" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="csx-pod__play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+            <span class="csx-pod__date">Jan 28, 2026</span>
+            <span class="csx-pod__title">Why I&#8217;m Building My Own Tools (And Why You Should Too)</span>
+            <span class="csx-pod__more">Watch episode <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+          </a></li>
+          <li class="csx-pod__item"><a class="csx-pod__card" href="https://www.designtablepodcast.com/episodes/i-got-let-go-twice-here-s-how-i-still-built-a-16-year-design-career" target="_blank" rel="noopener noreferrer" data-track-event="podcast_episode_click" data-track-location="cs_podcast">
+            <span class="csx-pod__thumb"><img src="https://i.ytimg.com/vi/w6FoqF91ZNo/sddefault.jpg" width="640" height="480" alt="" loading="lazy" decoding="async"><span class="csx-pod__play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></span>
+            <span class="csx-pod__date">May 27, 2026</span>
+            <span class="csx-pod__title">I Got Let Go Twice. Here&#8217;s How I Still Built a 16-Year Design Career</span>
+            <span class="csx-pod__more">Watch episode <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+          </a></li>
+        </ul>
+      </div>
+      <div class="csx-pod__controls">
+        <button type="button" class="csx-pod__nav" data-dir="-1" aria-label="Previous episodes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <a class="csx-pod__all" href="https://www.designtablepodcast.com/episodes" target="_blank" rel="noopener noreferrer" data-track-event="podcast_click" data-track-location="cs_podcast">All episodes</a>
+        <button type="button" class="csx-pod__nav" data-dir="1" aria-label="Next episodes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
     </div>
   </section>
@@ -359,62 +397,25 @@ body.custom-background { background-color: #f9f9fe; }
   </section>
 
 </div>
-<script id="cs-story-clip-js">
-/* About section: the portrait clip plays (muted, looping, inline) only while on screen and
-   the ROI sparkline draws in once. Reduced motion: poster frame only, no draw-in.
-   If the browser refuses autoplay (iOS Low Power Mode, data saver), the frame shows the
-   poster with no play button, and playback starts on the next tap anywhere on the page. */
+<script id="cs-pod-js">
+/* Podcast carousel: native scroll-snap; the arrows page by one viewport. */
 (function () {
-  var fig = document.querySelector('.home-about__media');
-  if (!fig) return;
-  var v = fig.querySelector('video');
-  var frame = fig.querySelector('.home-about__frame');
-  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var visible = false, waitingForTap = false;
-  if (v) {
-    // Muted must be a property, set before any play(), for iOS to allow autoplay.
-    v.muted = true; v.defaultMuted = true; v.playsInline = true;
-    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
-    v.addEventListener('playing', function () { frame.classList.remove('is-still'); });
+  var track = document.querySelector('.csx-pod__track');
+  if (!track) return;
+  var btns = document.querySelectorAll('.csx-pod__nav');
+  function update() {
+    var max = track.scrollWidth - track.clientWidth - 2;
+    btns[0].disabled = track.scrollLeft <= 2;
+    btns[1].disabled = track.scrollLeft >= max;
   }
-  if (still && frame) frame.classList.add('is-still');
-  function retryOnTap() {
-    if (waitingForTap) return;
-    waitingForTap = true;
-    function go() {
-      document.removeEventListener('touchend', go, true);
-      document.removeEventListener('click', go, true);
-      waitingForTap = false;
-      if (visible) tryPlay();
-    }
-    document.addEventListener('touchend', go, true);
-    document.addEventListener('click', go, true);
-  }
-  function tryPlay() {
-    v.muted = true;
-    var p;
-    try { p = v.play(); } catch (e) { p = null; frame.classList.add('is-still'); retryOnTap(); return; }
-    if (p && p.then) {
-      p.catch(function (err) {
-        if (err && err.name === 'AbortError') return; // paused or reloaded mid-play: harmless
-        frame.classList.add('is-still');
-        retryOnTap();
-      });
-    }
-  }
-  function show(on) {
-    visible = on;
-    if (on && !fig.classList.contains('is-drawing')) fig.classList.add('is-drawing');
-    if (still || !v) return;
-    if (on) {
-      if (!v.dataset.ready) { v.dataset.ready = '1'; v.preload = 'auto'; v.load(); }
-      tryPlay();
-    } else { v.pause(); }
-  }
-  if (!('IntersectionObserver' in window)) { show(true); return; }
-  new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { show(e.isIntersecting); });
-  }, { rootMargin: '200px 0px' }).observe(fig);
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      track.scrollBy({ left: track.clientWidth * 0.9 * Number(b.getAttribute('data-dir')), behavior: 'smooth' });
+    });
+  });
+  track.addEventListener('scroll', function () { requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 })();
 </script>
 <script>
