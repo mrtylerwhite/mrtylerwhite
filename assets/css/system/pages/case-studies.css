@@ -68,8 +68,8 @@ body.cs-v2 .csx-hero__callout {
 }
 body.cs-v2 #main-content .csx-hero h1 {
   color: #FAF7F2 !important;
-  /* Same size as the homepage hero H1 */
-  font-size: max(2.25rem, min(calc(min(90vw, 1080px) / 9.7), calc((100svh - 27rem) / 2.9), 7.5rem)) !important;
+  /* Homepage H1 scale, ~35% smaller so the longer headline sits in 3–4 lines */
+  font-size: max(2.25rem, min(calc(min(90vw, 1080px) / 15), calc((100svh - 27rem) / 4.4), 4.9rem)) !important;
   line-height: 0.85 !important;
   letter-spacing: -0.035em !important;
   max-width: 100%; margin: 0 auto;
@@ -151,6 +151,198 @@ body.cs-v2 .csx-list a:hover { background: rgba(44,11,25,.03); }
 body.cs-v2 .csx-list__title { font-weight: 600; font-size: 18px; }
 body.cs-v2 .csx-list__meta { grid-column: 1; font-size: 15px; color: rgba(44,11,25,.62); }
 body.cs-v2 .csx-list svg { grid-column: 2; grid-row: 1 / span 2; color: #C95336; }
+
+/* ── 5. Story band (podcast clip, after the proof) ─────────────── */
+body.cs-v2 .csx-story { padding: clamp(64px, 9vw, 112px) 0; background: #F6EDE6; margin-top: clamp(56px, 8vw, 96px); }
+body.cs-v2 #main-content .csx-story h2 { font-size: clamp(2.5rem, 5vw, 4rem) !important; color: #2C0B19 !important; }
+body.cs-v2 .csx-story .home-about__cols { display: flex; flex-direction: column; gap: 1.25rem; }
+body.cs-v2 .csx-story .home-about__lead p { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; color: #2C0B19; }
+body.cs-v2 .csx-story .home-about__body p { font-size: 17px; line-height: 1.6; color: rgba(44,11,25,.72); }
+body.cs-v2 .csx-story .home-about__links { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 8px !important; }
+body.cs-v2 .csx-story .home-about__links a { color: #2C0B19; font-weight: 600; border-bottom: 1px solid rgba(44,11,25,.2); padding-bottom: 2px; }
+body.cs-v2 .csx-story .home-about__links a:hover { border-color: #C95336; }
+
+/* ── Story: looping podcast clip + short bio (ported from the homepage about section) ─────────────────────────── */
+body.cs-v2 #page-container .home-about { max-width: 1080px; margin: 0 auto; }
+body.cs-v2 #page-container .home-about__title { margin-bottom: clamp(2rem, 4vw, 3rem) !important; }
+body.cs-v2 #page-container .home-about__accent { color: #D16D54; }
+/* One looping portrait clip with a floating ROI card (Tailark-style) */
+body.cs-v2 #page-container .home-about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: start;
+}
+body.cs-v2 #page-container .home-about__media {
+  position: relative;
+  margin: 0 0 0 auto;
+  width: 100%;
+  max-width: 380px;
+}
+body.cs-v2 #page-container .home-about__frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #2B0B19 url("/assets/video/home/tyler-about-poster.jpg") center / cover no-repeat;
+  box-shadow: 0 1px 0 rgba(84,35,22,0.06), 0 30px 60px -28px rgba(84,35,22,0.55), 0 12px 24px -16px rgba(84,35,22,0.3);
+}
+body.cs-v2 #page-container .home-about__frame video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none; /* decorative: no tap-to-fullscreen on iOS */
+}
+/* iOS Safari (e.g. Low Power Mode) can refuse autoplay and paint its big play
+   button. Hide native controls; if play() is refused, show the poster instead. */
+body.cs-v2 #page-container .home-about__frame video::-webkit-media-controls,
+body.cs-v2 #page-container .home-about__frame video::-webkit-media-controls-start-playback-button,
+body.cs-v2 #page-container .home-about__frame video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+body.cs-v2 #page-container .home-about__frame.is-still video { visibility: hidden; }
+body.cs-v2 #page-container .home-about__roi,
+body.cs-v2 #page-container .home-about__chip {
+  position: absolute;
+  background: rgba(250, 247, 242, 0.9);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+          backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid rgba(84,35,22,0.12);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 18px 36px -18px rgba(40, 28, 16, 0.5), 0 4px 10px -6px rgba(40, 28, 16, 0.25);
+  color: #230914;
+  text-align: left;
+}
+body.cs-v2 #page-container .home-about__roi {
+  right: -28px;
+  bottom: -24px;
+  width: 210px;
+  padding: 14px 16px 12px;
+  border-radius: 14px;
+}
+body.cs-v2 #page-container .home-about__roi p { margin: 0 !important; padding: 0 !important; }
+body.cs-v2 #page-container .home-about__roi-label {
+  font-size: 11px !important;
+  line-height: 1.3 !important;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(35,9,20,0.55) !important;
+}
+body.cs-v2 #page-container .home-about__roi-value {
+  margin-top: 4px !important;
+  font-size: 28px !important;
+  line-height: 1.05 !important;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #230914 !important;
+}
+body.cs-v2 #page-container .home-about__roi-value span {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: rgba(35,9,20,0.55);
+}
+body.cs-v2 #page-container .home-about__roi-spark {
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin: 8px 0 6px;
+  overflow: visible;
+}
+body.cs-v2 #page-container .home-about__roi-line { stroke-dasharray: 1; stroke-dashoffset: 0; }
+body.cs-v2 #page-container .home-about__media.is-drawing .home-about__roi-line { animation: home-about-draw 1.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes home-about-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+body.cs-v2 #page-container .home-about__roi-foot {
+  padding-top: 8px !important;
+  border-top: 1px solid rgba(84,35,22,0.1);
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+  color: rgba(35,9,20,0.6) !important;
+  white-space: nowrap;
+}
+body.cs-v2 #page-container .home-about__roi-foot b {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(209,109,84,0.18);
+  color: #933D27;
+  font-weight: 700;
+}
+body.cs-v2 #page-container .home-about__chip {
+  top: 22px;
+  left: -22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 !important;
+  padding: 8px 12px !important;
+  border-radius: 999px;
+  font-size: 12px !important;
+  line-height: 1 !important;
+  font-weight: 600;
+  white-space: nowrap;
+}
+body.cs-v2 #page-container .home-about__chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #D16D54;
+  box-shadow: 0 0 0 3px rgba(209,109,84,0.22);
+}
+body.cs-v2 #page-container .home-about__cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.25rem;
+  text-align: left;
+}
+body.cs-v2 #page-container .home-about__lead p {
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem) !important;
+  line-height: 1.35 !important;
+  color: rgba(35,9,20,0.55) !important;
+  margin: 0 0 1.25rem !important;
+  text-wrap: pretty;
+}
+body.cs-v2 #page-container .home-about__body p {
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  color: rgba(35,9,20,0.82) !important;
+  margin: 0 0 1.25rem !important;
+  text-wrap: pretty;
+}
+body.cs-v2 #page-container .home-about__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1.75rem !important;
+}
+body.cs-v2 #page-container .home-about__links a {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #230914;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(35,9,20,0.3);
+  padding-bottom: 2px;
+  transition: border-color 0.3s ease;
+}
+body.cs-v2 #page-container .home-about__links a:hover { border-color: #D16D54; }
+@media screen and (max-width: 767px) {
+  body.cs-v2 #page-container .home-about__grid { grid-template-columns: 1fr; gap: 3.5rem; }
+  /* Room for the card and chip to sit past the edges without side-scrolling */
+  body.cs-v2 #page-container .home-about__media { margin: 0 auto; width: calc(100% - 48px); max-width: 320px; }
+  body.cs-v2 #page-container .home-about__roi { right: -22px; bottom: -26px; width: 196px; padding: 12px 14px 10px; }
+  body.cs-v2 #page-container .home-about__roi-foot { font-size: 11.5px !important; }
+  body.cs-v2 #page-container .home-about__roi-value { font-size: 24px !important; }
+  body.cs-v2 #page-container .home-about__roi-spark { height: 32px; }
+  body.cs-v2 #page-container .home-about__chip { left: -20px; top: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.cs-v2 #page-container .home-about__media.is-drawing .home-about__roi-line { animation: none; }
+}
 
 /* ── 6. Exit path ────────────────────────────────────────── */
 body.cs-v2 .csx-exit { background: #2C0B19; color: #FAF7F2; text-align: center; padding: clamp(72px, 10vw, 120px) 0; }
