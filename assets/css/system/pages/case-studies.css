@@ -68,10 +68,11 @@ body.cs-v2 .csx-hero__callout {
 }
 body.cs-v2 #main-content .csx-hero h1 {
   color: #FAF7F2 !important;
-  font-size: clamp(2.25rem, 5vw, 4.75rem) !important;
-  line-height: 0.9 !important;
-  letter-spacing: -0.03em !important;
-  max-width: 24ch; margin: 0 auto;
+  /* Same size as the homepage hero H1 */
+  font-size: max(2.25rem, min(calc(min(90vw, 1080px) / 9.7), calc((100svh - 27rem) / 2.9), 7.5rem)) !important;
+  line-height: 0.85 !important;
+  letter-spacing: -0.035em !important;
+  max-width: 100%; margin: 0 auto;
   animation: csx-land 1.2s cubic-bezier(.22,1,.36,1) both;
 }
 @keyframes csx-land { 0% { transform: scale(1.35); opacity: 0; } 15% { opacity: 1; } 100% { transform: none; opacity: 1; } }
