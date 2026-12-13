@@ -51,10 +51,10 @@
 #main-content .rv-job:first-child { border-top: 0; padding-top: 0; }
 #main-content .rv-job__meta p { margin: 4px 0 0 !important; font-size: 14px; line-height: 1.45; color: var(--muted); }
 #page-container #main-content .rv h3 { margin: 0 !important; padding: 0 !important; font: 600 19px/1.25 Inter, system-ui, sans-serif !important; letter-spacing: -.01em; text-transform: none; color: var(--ink) !important; }
-#main-content .rv .rv-dates { margin-top: 10px !important; font: 500 12px/1.4 var(--mono); letter-spacing: .04em; color: var(--copper); }
+#main-content .rv .rv-dates { margin-top: 8px !important; font-size: 14px; color: var(--muted); }
 #main-content .rv-role + .rv-role { margin-top: 22px; }
-#main-content .rv-prose .rv-role__title { margin: 0 0 6px !important; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; font-size: 16.5px; font-weight: 600; color: var(--ink); }
-#main-content .rv-role__title span { font: 500 12px/1.4 var(--mono); letter-spacing: .04em; color: var(--muted); }
+#main-content .rv-prose .rv-role__title { margin: 0 0 6px !important; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 16.5px; font-weight: 600; color: var(--ink); }
+#main-content .rv-role__title span { padding-left: 10px; border-left: 1px solid var(--line); font-size: 15px; font-weight: 400; color: var(--muted); }
 
 /* Skills, creator, education */
 #main-content .rv-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: clamp(56px, 7vw, 88px); }

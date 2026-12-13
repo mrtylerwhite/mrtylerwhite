@@ -168,11 +168,13 @@
       color: var(--muted);
     }
     .dates {
-      flex: 0 0 auto;
-      font-family: var(--mono);
-      font-size: 8pt;
-      letter-spacing: 0.04em;
-      color: var(--gold);
+      margin-left: 6px;
+      padding-left: 8px;
+      border-left: 1px solid var(--border);
+      font-size: 9.5pt;
+      font-weight: 400;
+      letter-spacing: 0;
+      color: var(--muted);
       white-space: nowrap;
     }
 
@@ -315,6 +317,20 @@
     .page:last-child .footer-mark { bottom: 0.2in; }
     .company { margin-bottom: 10px; }
     .split .section { margin-top: 12px; }
+    /* Breathing room */
+    .lede { line-height: 1.6; }
+    .proof { margin-top: 18px; }
+    .section { margin-top: 22px; }
+    .section-head { margin-bottom: 12px; }
+    .company { margin-bottom: 16px; }
+    .company-head { margin-bottom: 4px; }
+    .nested { margin-top: 10px; }
+    .role + .role, .nested + .nested { margin-top: 12px; }
+    ul { margin-top: 6px; }
+    li { line-height: 1.5; margin-top: 4px; }
+    .split .section { margin-top: 20px; }
+    .skills { gap: 6px; }
+    .edu p { margin-top: 5px; }
   </style>
 </head>
 <body>
@@ -350,16 +366,14 @@
       <div class="company">
         <div class="company-head">
           <div>
-            <p class="company-name">CapIntel</p>
+            <p class="company-name">CapIntel <span class="dates">Nov 2024 – Present</span></p>
             <p class="company-meta">Permanent Full-time · Montreal, Remote</p>
           </div>
-          <p class="dates">Nov 2024 – Present</p>
         </div>
 
         <div class="role nested">
           <div class="role-head">
-            <p class="role-title">Director of Product Design</p>
-            <p class="dates">Sep 2026 – Present</p>
+            <p class="role-title">Director of Product Design <span class="dates">Sep 2026 – Present</span></p>
           </div>
           <ul>
             <li>Own product design strategy and grow a team of designers who work as builders across the whole lifecycle.</li>
@@ -369,8 +383,7 @@
 
         <div class="role nested">
           <div class="role-head">
-            <p class="role-title">Principal Product Designer</p>
-            <p class="dates">May 2026 – Sep 2026</p>
+            <p class="role-title">Principal Product Designer <span class="dates">May 2026 – Sep 2026</span></p>
           </div>
           <ul>
             <li>Led design across onboarding, advisor workflows, AI-powered experiences and enterprise systems.</li>
@@ -380,8 +393,7 @@
 
         <div class="role nested">
           <div class="role-head">
-            <p class="role-title">Senior Product Designer</p>
-            <p class="dates">Nov 2024 – May 2026</p>
+            <p class="role-title">Senior Product Designer <span class="dates">Nov 2024 – May 2026</span></p>
           </div>
           <ul>
             <li>Owned advisor activation and time to first value, and built the activation and adoption analytics product and engineering actually used.</li>
@@ -393,10 +405,9 @@
       <div class="company">
         <div class="company-head">
           <div>
-            <p class="company-name">Notch</p>
+            <p class="company-name">Notch <span class="dates">Mar 2024 – Oct 2024</span></p>
             <p class="company-meta">Senior Product Designer · Toronto, Remote</p>
           </div>
-          <p class="dates">Mar 2024 – Oct 2024</p>
         </div>
         <ul>
           <li>Designed the customer portal and invite flow that required a payment method before invoice access. Payment method capture went up 30%.</li>
@@ -420,14 +431,13 @@
       <div class="company">
         <div class="company-head">
           <div>
-            <p class="company-name">GlobalVision</p>
+            <p class="company-name">GlobalVision <span class="dates">May 2020 – Mar 2024</span></p>
             <p class="company-meta">Founding Product Designer · Montreal, QC</p>
           </div>
-          <p class="dates">May 2020 – Mar 2024</p>
         </div>
         <ul>
           <li>Founding designer on Verify, a new product line for automated document inspection in pharma, CPG and agencies. $1.1M ARR in year one.</li>
-          <li>Owned the product experience from beta through launch, including the design system and the working model between design and engineering.</li>
+          <li>Owned the product from beta through launch, including the design system.</li>
           <li>No release strategy existed, so I owned one: in-app announcements and in-context tours in Chameleon on every release. Feature adoption rose 20&#8211;30% over baseline.</li>
         </ul>
       </div>
@@ -435,28 +445,25 @@
       <div class="company">
         <div class="company-head">
           <div>
-            <p class="company-name">Stradigi AI</p>
+            <p class="company-name">Stradigi AI <span class="dates">Mar 2016 – May 2020</span></p>
             <p class="company-meta">Montreal, QC</p>
           </div>
-          <p class="dates">Mar 2016 – May 2020</p>
         </div>
         <div class="role nested">
           <div class="role-head">
-            <p class="role-title">Director of Product Design</p>
-            <p class="dates">Feb 2018 – May 2020</p>
+            <p class="role-title">Director of Product Design <span class="dates">Feb 2018 – May 2020</span></p>
           </div>
           <ul>
             <li>Owned UX for Kepler: a visual pipeline builder and guided workflows that let analysts run models without code. Typical ML projects went from weeks to days.</li>
-            <li>Hired and led a small team through research, systems, prototyping, and shipped work. The company raised $53M CAD Series A to expand in North America.</li>
+            <li>Hired and led a small team through research, systems, prototyping, and shipped work. The company raised a $53M CAD Series A.</li>
           </ul>
         </div>
         <div class="role nested">
           <div class="role-head">
-            <p class="role-title">Product Designer</p>
-            <p class="dates">Mar 2016 – Feb 2018</p>
+            <p class="role-title">Product Designer <span class="dates">Mar 2016 – Feb 2018</span></p>
           </div>
           <ul>
-            <li>Designed mobile, web, and internal products during the agency-to-SaaS pivot. Built the reusable patterns that became the design system.</li>
+            <li>Designed web, mobile and internal products through the agency-to-SaaS pivot.</li>
           </ul>
         </div>
       </div>
@@ -464,10 +471,9 @@
       <div class="company">
         <div class="company-head">
           <div>
-            <p class="company-name">JoMedia Inc.</p>
+            <p class="company-name">JoMedia Inc. <span class="dates">Nov 2014 – Mar 2016</span></p>
             <p class="company-meta">Content Marketing Manager, then Web Designer · Montreal, QC</p>
           </div>
-          <p class="dates">Nov 2014 – Mar 2016</p>
         </div>
         <ul>
           <li>Owned the full funnel for Everyday Happy, a baby subscription brand: Facebook ads, landing pages, product and front-end code.</li>
@@ -478,26 +484,23 @@
       <div class="company">
         <div class="company-head">
           <div>
-            <p class="company-name">Beezid.com</p>
+            <p class="company-name">Beezid.com <span class="dates">Sep 2010 – Nov 2014</span></p>
             <p class="company-meta">Lead Web Designer, then Junior Web Designer · Montreal, QC</p>
           </div>
-          <p class="dates">Sep 2010 – Nov 2014</p>
         </div>
         <ul>
-          <li>Grew the user base from 1.5 million to 3 million. Wrote the HTML and CSS, owned conversion on the pages that made money, and shipped on time.</li>
+          <li>Grew the user base from 1.5 million to 3 million, writing the HTML and CSS myself.</li>
         </ul>
       </div>
       <div class="company">
         <div class="company-head">
           <div>
-            <p class="company-name">Creator work: The Design Table Podcast and newsletter</p>
-            <p class="company-meta">Co-Host · Weekly conversations with operators on SaaS adoption, activation, and revenue</p>
+            <p class="company-name">Creator work: The Design Table Podcast and newsletter <span class="dates">Apr 2025 – Present</span></p>
+            <p class="company-meta">Co-host and writer</p>
           </div>
-          <p class="dates">Apr 2025 – Present</p>
         </div>
         <ul>
-          <li>Co-host with Nick Groeneveld. A weekly show on the decisions behind SaaS adoption, activation and revenue.</li>
-          <li>Write a weekly newsletter on proving the value of design work, with open rates around 50%.</li>
+          <li>Co-host the show with Nick Groeneveld and write a weekly newsletter on proving the value of design work, with open rates around 50%.</li>
         </ul>
       </div>
 
