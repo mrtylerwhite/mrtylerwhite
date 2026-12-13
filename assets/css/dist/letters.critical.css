@@ -2166,6 +2166,11 @@ img.letters-feature__art {
   background: var(--ds-color-surface-inset);
   box-shadow: 0 0 0 1px rgba(35,9,20,0.06), var(--ds-shadow-lg);
 }
+.cs-hero__credit {
+  margin: 12px 0 0;
+  font: 400 14px/1.4 var(--ds-font-body);
+  color: var(--ds-color-muted);
+}
 .cs-hero__media {
   display: block;
   width: 100%;

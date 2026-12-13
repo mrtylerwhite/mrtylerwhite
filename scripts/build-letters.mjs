@@ -2106,7 +2106,8 @@ function studyHero(study) {
     return `<figure class="cs-hero">
       <video class="cs-hero__media" src="${esc(bust(study.heroVideo))}" poster="${esc(bust(study.poster || ""))}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(study.client)} product walkthrough"></video>
       <button type="button" class="cs-hero__sound" data-cs-video-toggle aria-pressed="false">Play with sound</button>
-    </figure>`;
+    </figure>${study.heroCredit ? `
+    <p class="cs-hero__credit">${esc(study.heroCredit)}</p>` : ""}`;
   }
   if (study.heroImage) {
     return `<figure class="cs-hero"><img class="cs-hero__media" src="${esc(study.heroImage)}" alt="${esc(study.client)}: ${esc(study.focus || "project")}" fetchpriority="high" decoding="async" /></figure>`;
