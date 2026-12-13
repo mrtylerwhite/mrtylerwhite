@@ -69,6 +69,26 @@ The feedback was blunt: just make the software do it. So we scrapped the shipped
 
 Behind it: double diamond to define the problem, several rounds of wireframes, Figma prototypes, small proofs of concept, and validation of every feature with end users.
 
+## After launch: one file, one dictionary
+
+Once comparisons worked, customers asked for two things. Check a single file without uploading a second one to compare against. And stop flagging their own brand names as spelling errors on every run.
+
+Both shipped as one loop: an inspector flags a word, an admin approves it into a shared dictionary, and the next inspection stays clean. I rebuilt the loop as a working prototype from the original design files.
+
+![New release announcement introducing Single Document Inspections, then a file upload](/assets/images/case-studies/verify/verify-release.mp4 "<b>Launch.</b> Every release opened with an in-app announcement. There was no release strategy before, so I owned it with Chameleon, and adoption rose 20 to 30%.")
+
+![Prep step: spell check with dictionary selection and barcode inspection, then Inspect](/assets/images/case-studies/verify/verify-prep.mp4 "<b>Prep.</b> Turn on only the checks you need. Spell check runs against any mix of languages and custom dictionaries.")
+
+![Results list linked to highlights on the label, with barcode details and a comment](/assets/images/case-studies/verify/verify-results.mp4 "<b>Results.</b> Every card is tied to its spot on the artwork. Barcodes decode and grade in place. Comments travel into the report.")
+
+![An inspector sends the brand word OZO to their admin for the custom dictionary](/assets/images/case-studies/verify/verify-request.mp4 "<b>Request.</b> OZO is a brand name, not a typo. One click sends it to the admin, without leaving the inspection.") ![The admin assigns OZO to a dictionary and approves the request](/assets/images/case-studies/verify/verify-approve.mp4 "<b>Approve.</b> Requests queue for the admin, who picks the dictionary and approves. The audit trail records both steps.")
+
+![Managing the OZO dictionary: search to add a word, then bulk upload a list](/assets/images/case-studies/verify/verify-dictionary.mp4 "<b>Manage.</b> Search doubles as add. Bulk upload takes a pasted list and skips duplicates.")
+
+![Re-running the inspection with the OZO dictionary: brand words are no longer flagged](/assets/images/case-studies/verify/verify-reinspect.mp4 "<b>Re-inspect.</b> With the OZO dictionary selected, the brand words drop out. Only real errors are left.")
+
+[Try the interactive prototype](/prototypes/verify/)
+
 <!-- loop:5 -->
 
 ## Results
