@@ -54,6 +54,13 @@
     { kind: 'spelling', word: 'SATI', sug: 'Sate, Satin, Satire', box: [19.6, 69.2, 5.6, 4.6], y: 69 },
     { kind: 'spelling', word: 'Biend', sug: 'Blend, Blended, Blends', box: [49.18, 76.05, 12.32, 6.15], y: 76 }
   ];
+  /* Comparison: what changed between the approved Source and the New artwork. */
+  var CMP = [
+    { kind: 'graphic', word: 'GF badge', to: 'Removed', label: 'Graphic zone 1', box: [20.4, 35.0, 5.8, 9.9], y: 35 },
+    { kind: 'change', word: '0', to: '10', label: 'Calories', box: [88.6, 36.2, 3.8, 5.6], y: 36 },
+    { kind: 'change', word: '135mg', to: '155mg', label: 'Caffeine content', box: [52.0, 85.3, 4.6, 3.4], y: 85 }
+  ];
+  var KIND = { spelling: 'Spelling', barcode: 'Barcode', change: 'Content change', graphic: 'Graphic' };
   var LANGS = [['en-US', 'English (USA)'], ['en-GB', 'English (UK)'], ['fr-CA', 'French (Canada)'], ['es', 'Spanish']];
   var WORDS = {
     OZO: ['launch', 'shiver', 'formula', 'interface', 'dump', 'sleep', 'moving', 'move', 'advertise', 'nitro', 'cold brew', 'house blend', 'oat milk', 'decaf', 'espresso', 'macchiato', 'cortado', 'single origin', 'roastery', 'pour over', 'flat white', 'crema', 'nitrogen'],
@@ -133,24 +140,35 @@
       sessions.slice(0, 5).map(function (s, i) { return '<button class="session" data-s="' + i + '"><span>' + esc(s.name) + (s.mine ? '<span class="session__new">• open</span>' : '') + '</span><span>' + s.date + '</span><span>' + I.right + '</span></button>'; }).join('') +
       '</aside><section class="stage home-stage"><div class="modebar"><div class="seg" role="group" aria-label="Inspection type">' +
       '<button aria-pressed="' + (S.mode === 'comparison') + '" data-mode="comparison">' + I.cmp + 'Comparison</button><button aria-pressed="' + (S.mode === 'single') + '" data-mode="single">' + I.single + 'Single File</button></div></div>' +
-      '<div class="drops">' + (S.mode === 'comparison' ? drop('Source') + drop('New') : drop('')) + '</div></section>';
+      '<div class="drops">' + (S.mode === 'comparison' ? drop('Source') + drop('New') : drop('')) + '</div></section>'; S.up = {};
     $$('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { S.mode = b.getAttribute('data-mode'); renderHome(); }); });
     $$('.session').forEach(function (b, i) { b.addEventListener('click', function () { if (sessions[i].mine) { go('inspect'); } else toast('That session is archived in this prototype. Start a new inspection instead.'); }); });
     $$('.drop__in').forEach(function (z) {
       z.addEventListener('dragover', function (e) { e.preventDefault(); z.classList.add('is-over'); });
       z.addEventListener('dragleave', function () { z.classList.remove('is-over'); });
-      z.addEventListener('drop', function (e) { e.preventDefault(); z.classList.remove('is-over'); upload(z, 'Sample_Cosmetic_Carton.pdf'); });
-      $('[data-browse]', z).addEventListener('click', function () { upload(z, 'Sample_Cosmetic_Carton.pdf'); });
+      var fname = function () { return S.mode === 'comparison' ? (z.getAttribute('data-role') === 'Source' ? 'OZO_ColdBrew_Can_v3.pdf' : 'OZO_ColdBrew_Can_v4.pdf') : 'Sample_Cosmetic_Carton.pdf'; };
+      z.addEventListener('drop', function (e) { e.preventDefault(); z.classList.remove('is-over'); upload(z, fname()); });
+      $('[data-browse]', z).addEventListener('click', function () { upload(z, fname()); });
       $('[data-lib]', z).addEventListener('click', function () { library(z); });
     });
     if (!S.releaseSeen) setTimeout(release, 500);
   }
   function drop(title) {
-    return '<div class="drop"><div class="drop__in">' + (title ? '<span class="drop__title">' + title + ' <span class="info">i</span></span>' : '') + I.folder +
+    return '<div class="drop"><div class="drop__in" data-role="' + (title || 'Single') + '">' + (title ? '<span class="drop__title">' + title + ' <span class="info">i</span></span>' : '') + I.folder +
       '<span>Drag &amp; drop your file(s), <a data-browse tabindex="0">Browse File(s)</a></span><span>or</span><button class="btn" data-lib>Open Library</button></div></div>';
   }
   function upload(zone, name) {
-    if (S.mode === 'comparison') { toast('Comparison needs two files. This prototype covers Single File inspection.'); S.mode = 'single'; renderHome(); return; }
+    var role = zone.getAttribute('data-role');
+    if (S.mode === 'comparison') {
+      zone.innerHTML = '<div class="uploading">Uploading ' + esc(name) + '<div class="bar"><i></i></div></div>';
+      var b2 = $('.bar i', zone), q = 0;
+      var t2 = setInterval(function () { q += 12 + Math.random() * 14; b2.style.width = Math.min(q, 100) + '%'; if (q >= 100) { clearInterval(t2);
+        S.up[role] = name; zone.classList.add('is-done');
+        zone.innerHTML = '<span class="drop__title">' + role + '</span><div class="uploaded"><span class="pdf">PDF</span>' + esc(name) + '<i>' + I.ccheck + '</i></div><span style="color:var(--muted)">' + (S.up.Source && S.up.New ? 'Opening both files…' : 'Now add the ' + (role === 'Source' ? 'New' : 'Source') + ' file') + '</span>';
+        if (S.up.Source && S.up.New) setTimeout(function () { startSession(S.up.New, S.up.Source); }, 700);
+      } }, 110);
+      return;
+    }
     zone.innerHTML = '<div class="uploading">Uploading ' + esc(name) + '<div class="bar"><i></i></div></div>';
     var bar = $('.bar i', zone), p = 0;
     var t = setInterval(function () { p += 12 + Math.random() * 14; bar.style.width = Math.min(p, 100) + '%'; if (p >= 100) { clearInterval(t); setTimeout(function () { startSession(name); }, 250); } }, 110);
@@ -162,8 +180,8 @@
       $$('[data-f]', m).forEach(function (b) { b.addEventListener('click', function () { closeModal(); upload(zone, files[+b.getAttribute('data-f')]); }); });
     });
   }
-  function startSession(name) {
-    S.session = { project: 'Report 143', file: name, tab: 'prep', spell: false, barcode: false, dicts: ['en-US'], inspected: false, results: [], sel: null, filter: 'all', sort: 'page', showDiscarded: false, zoom: 1, sideOpen: true, layers: { text: true, notes: true }, pages: 'all', tool: null, report: { name: 'Report143-Inspection_1', dest: 'Download', append: false }, lastDicts: null, runs: 0 };
+  function startSession(name, src) {
+    S.session = { project: 'Report 143', file: name, src: src || null, cmp: !!src, compare: !!src, graphics: false, tab: 'prep', spell: false, barcode: false, dicts: ['en-US'], inspected: false, results: [], sel: null, filter: 'all', sort: 'page', showDiscarded: false, zoom: 1, sideOpen: true, layers: { text: true, notes: true }, pages: 'all', tool: null, report: { name: 'Report143-Inspection_1', dest: 'Download', append: false }, lastDicts: null, runs: 0 };
     go('inspect');
   }
 
@@ -191,14 +209,20 @@
     var s = S.session; if (!s) return go('home');
     app.innerHTML = '<aside class="side" id="iside"' + (s.sideOpen ? '' : ' hidden') + '><div class="tabs" role="tablist">' +
       ['prep', 'results', 'report'].map(function (t) { return '<button class="tab" role="tab" data-tab="' + t + '" aria-selected="' + (s.tab === t) + '"' + (t !== 'prep' && !s.inspected ? ' disabled' : '') + '>' + t + '</button>'; }).join('') +
-      '</div><div class="pane" id="pane"></div></aside><section class="stage">' + viewerBar() + '<div class="doc-wrap" id="docwrap"><div class="doc-file"><span class="pdf">PDF</span>' + esc(s.file) + '<button data-closefile aria-label="Close file">' + I.x + '</button></div><div class="doc-center"><div class="doc" id="doc"><img src="assets/ozo-label.jpg" alt="OZO Coffee cold brew can label artwork" width="1031" height="618"></div></div>' +
+      '</div><div class="pane" id="pane"></div></aside><section class="stage">' + viewerBar() + '<div class="doc-wrap" id="docwrap"><div class="doc-file"><span class="pdf">PDF</span>' + (s.cmp ? 'Comparing ' + esc(s.src) + ' with ' + esc(s.file) : esc(s.file)) + '<button data-closefile aria-label="Close file">' + I.x + '</button></div>' + docs(s) +
       '<div class="bcode" id="bcode"><div class="bcode__head">Barcode Details<button class="ibtn" data-bx aria-label="Close barcode details">' + I.chev + '</button></div><div class="bcode__grid"><div>Type<b>UPC-A</b></div><div>Decoded<b>850018623087</b></div><div>Check digit<b>Valid</b></div><div>Grade<b class="grade">A</b></div></div></div></div></section>';
     $$('[data-tab]').forEach(function (b) { b.addEventListener('click', function () { s.tab = b.getAttribute('data-tab'); renderInspect(); }); });
     $('[data-closefile]').addEventListener('click', function () { confirmBox('Close this file?', 'Your inspection results stay in Recent Sessions.', 'Close file', function () { go('home'); }); });
     $('[data-bx]').addEventListener('click', function () { $('#bcode').classList.remove('is-on'); });
     bindViewer();
     paintHighlights();
+    endTour();
     if (s.tab === 'prep') renderPrep(); else if (s.tab === 'results') renderResults(); else renderReport();
+    if (s.cmp) setTimeout(function () { tour(s.tab); }, 650);
+  }
+  function docs(s) {
+    return s.cmp ? '<div class="doc-center is-cmp"><div class="doc-col"><div class="doc-tag"><b>Source</b>' + esc(s.src) + '</div><div class="doc" id="doc0"><img src="assets/ozo-label.jpg" alt="Source: approved OZO Coffee can label" width="1031" height="618"></div></div><div class="doc-col"><div class="doc-tag doc-tag--new"><b>New</b>' + esc(s.file) + '</div><div class="doc" id="doc"><img src="assets/ozo-label-v2.jpg" alt="New: revised OZO Coffee can label" width="1031" height="618"></div></div></div>'
+      : '<div class="doc-center"><div class="doc" id="doc"><img src="assets/ozo-label.jpg" alt="OZO Coffee cold brew can label artwork" width="1031" height="618"></div></div>';
   }
   function viewerBar() {
     var s = S.session;
@@ -219,7 +243,7 @@
   }
   function applyZoom(silent) {
     var s = S.session, d = $('#doc'); if (!d) return;
-    d.style.maxWidth = Math.round(1031 * s.zoom) + 'px';
+    $$('.doc').forEach(function (x) { x.style.maxWidth = Math.round(1031 * s.zoom) + 'px'; });
     var f = $('#fit'); if (f && !silent) { var v = String(s.zoom); var o = $$('option', f).filter(function (x) { return x.value === v; })[0]; if (o) f.value = v; else { f.innerHTML = '<option value="1">Fit to width</option><option value="1.5">150%</option><option value="2">200%</option><option selected>' + Math.round(s.zoom * 100) + '%</option>'; } }
   }
   function visibleResults() {
@@ -231,7 +255,7 @@
   }
   function paintHighlights(fresh) {
     var s = S.session, d = $('#doc'); if (!d) return;
-    $$('.hl', d).forEach(function (h) { h.remove(); });
+    $$('.hl').forEach(function (h) { h.remove(); });
     d.classList.toggle('is-dim', false);
     if (!s.inspected || s.hideHl || s.tab === 'prep') return;
     s.results.filter(function (r) { return !r.discarded && (s.filter === 'all' || r.kind === s.filter); }).forEach(function (r, i) {
@@ -240,7 +264,9 @@
       h.style.cssText = 'left:' + r.box[0] + '%;top:' + r.box[1] + '%;width:' + r.box[2] + '%;height:' + r.box[3] + '%;' + (fresh ? 'animation-delay:' + (i * 90) + 'ms' : '');
       h.setAttribute('aria-label', 'Result ' + r.n + ': ' + r.word);
       h.addEventListener('click', function () { select(r.id, true); });
+      if (s.cmp) h.classList.add('hl--' + r.kind);
       d.appendChild(h);
+      var d0 = $('#doc0'); if (d0 && (r.kind === 'change' || r.kind === 'graphic')) { var h0 = h.cloneNode(); h0.addEventListener('click', function () { select(r.id, true); }); d0.appendChild(h0); }
     });
   }
   function select(rid, fromDoc) {
@@ -256,19 +282,20 @@
   function renderPrep() {
     var s = S.session, pane = $('#pane');
     var chips = s.dicts.map(function (k) { return '<span class="chip">' + esc(dictLabel(k)) + '<button data-rm="' + k + '" aria-label="Remove ' + esc(dictLabel(k)) + '">' + I.x.replace('width="14" height="14"', 'width="10" height="10"') + '</button></span>'; }).join('');
-    var changed = s.inspected && JSON.stringify([s.spell, s.barcode, s.dicts]) !== JSON.stringify(s.lastDicts);
-    pane.innerHTML = '<h2>Prepare your file for inspection</h2><div class="tools"><button class="tool' + (s.tool === 'area' ? ' is-on' : '') + '" data-tool="area" aria-label="Select an area">' + I.area + '</button><button class="tool' + (s.tool === 'text' ? ' is-on' : '') + '" data-tool="text" aria-label="Select text">' + I.text + '</button><button class="clearall" data-clear' + (s.spell || s.barcode || s.tool ? '' : ' disabled') + '>' + I.trash + 'Clear All</button></div>' +
-      acc('set', 'Inspection Settings', true, '<label class="cb"><input type="checkbox" id="spell"' + (s.spell ? ' checked' : '') + '><i></i>Enable Spell Check <span class="info" title="Flags words that are not in your selected dictionaries">i</span></label>' +
+    var changed = s.inspected && JSON.stringify([s.spell, s.barcode, s.dicts, s.compare, s.graphics]) !== JSON.stringify(s.lastDicts);
+    pane.innerHTML = '<h2>Prepare your ' + (s.cmp ? 'files' : 'file') + ' for inspection</h2><div class="tools"><button class="tool' + (s.tool === 'area' ? ' is-on' : '') + '" data-tool="area" aria-label="Select an area">' + I.area + '</button><button class="tool' + (s.tool === 'text' ? ' is-on' : '') + '" data-tool="text" aria-label="Select text">' + I.text + '</button><button class="clearall" data-clear' + (s.spell || s.barcode || s.tool ? '' : ' disabled') + '>' + I.trash + 'Clear All</button></div>' +
+      acc('set', 'Inspection Settings', true, (s.cmp ? '<label class="cb"><input type="checkbox" id="cmpt"' + (s.compare ? ' checked' : '') + '><i></i>Text Compare <span class="info" title="Every text change between Source and New">i</span></label><label class="cb" id="cmpg-row"><input type="checkbox" id="cmpg"' + (s.graphics ? ' checked' : '') + '><i></i>Full Page Graphics Compare <span class="info" title="Matches graphics automatically and flags what moved, changed or disappeared">i</span></label>' : '') + '<label class="cb"><input type="checkbox" id="spell"' + (s.spell ? ' checked' : '') + '><i></i>Enable Spell Check <span class="info" title="Flags words that are not in your selected dictionaries">i</span></label>' +
         (s.spell ? '<div class="dictsel dd" id="dictsel" data-menu="m-dicts" tabindex="0" role="button" aria-haspopup="listbox"><div class="dictsel__label">Dictionary</div><div class="dictsel__chips">' + (chips || '<span style="color:var(--dim)">Choose at least one</span>') + '</div>' + I.chev + '<div class="menu" id="m-dicts"><div class="menu__k">Languages</div>' +
           LANGS.map(function (l) { return '<label><span class="cb"><input type="checkbox" data-d="' + l[0] + '"' + (s.dicts.indexOf(l[0]) > -1 ? ' checked' : '') + '><i></i></span>' + l[1] + '</label>'; }).join('') +
           '<div class="menu__k">Custom dictionaries</div>' + S.dicts.map(function (d) { return '<label><span class="cb"><input type="checkbox" data-d="' + d.id + '"' + (s.dicts.indexOf(d.id) > -1 ? ' checked' : '') + '><i></i></span>' + esc(d.name) + ' <span style="margin-left:auto;color:var(--dim);font-size:11px">' + count(d) + '</span></label>'; }).join('') + '</div></div>' : '') +
         '<label class="cb"><input type="checkbox" id="barcode"' + (s.barcode ? ' checked' : '') + '><i></i>Enable Barcode Inspection <span class="info" title="Decodes and grades every barcode on the file">i</span></label>') +
       acc('lay', 'Layer Controls', false, '<label class="cb"><input type="checkbox" data-layer="text"' + (s.layers.text ? ' checked' : '') + '><i></i>Text layer</label><label class="cb"><input type="checkbox" data-layer="notes"' + (s.layers.notes ? ' checked' : '') + '><i></i>Annotations</label>') +
       acc('pg', 'Page Selection', false, '<div class="radio-row"><label class="cb"><input type="radio" name="pg" value="all"' + (s.pages === 'all' ? ' checked' : '') + '><i style="border-radius:99px"></i>All pages</label><label class="cb"><input type="radio" name="pg" value="1"' + (s.pages === '1' ? ' checked' : '') + '><i style="border-radius:99px"></i>Page 1 only</label></div>') +
-      '<div class="pane__foot"><button class="btn--pill btn" id="go-inspect"' + (s.spell || s.barcode ? '' : ' disabled') + '>' + I.mark + (s.inspected ? (changed ? 'Re-inspect' : 'Inspect again') : 'Inspect') + '</button></div>';
+      '<div class="pane__foot"><button class="btn--pill btn" id="go-inspect"' + (s.spell || s.barcode || (s.cmp && (s.compare || s.graphics)) ? '' : ' disabled') + '>' + I.mark + (s.inspected ? (changed ? 'Re-inspect' : 'Inspect again') : 'Inspect') + '</button></div>';
     bindAcc(pane);
     $('#spell', pane).addEventListener('change', function (e) { s.spell = e.target.checked; renderPrep(); });
     $('#barcode', pane).addEventListener('change', function (e) { s.barcode = e.target.checked; renderPrep(); });
+    if (s.cmp) { $('#cmpt', pane).addEventListener('change', function (e) { s.compare = e.target.checked; renderPrep(); }); $('#cmpg', pane).addEventListener('change', function (e) { s.graphics = e.target.checked; renderPrep(); }); }
     $$('[data-tool]', pane).forEach(function (b) { b.addEventListener('click', function () { var t = b.getAttribute('data-tool'); s.tool = s.tool === t ? null : t; renderPrep(); if (s.tool) toast(t === 'area' ? 'Drag on the file to limit the inspection to an area' : 'Click text on the file to exclude it'); }); });
     $('[data-clear]', pane).addEventListener('click', function () { s.spell = false; s.barcode = false; s.tool = null; s.dicts = ['en-US']; renderPrep(); });
     $$('[data-layer]', pane).forEach(function (c) { c.addEventListener('change', function () { s.layers[c.getAttribute('data-layer')] = c.checked; }); });
@@ -291,9 +318,9 @@
     if (s.spell && !s.dicts.length) { toast('Pick at least one dictionary for spell check', true); return; }
     var wrap = $('#docwrap'), ov = document.createElement('div');
     ov.className = 'inspecting';
-    ov.innerHTML = '<div class="inspecting__box"><div class="inspecting__t">' + I.mark + 'Inspecting your file…</div><div class="bar"><i></i></div><div class="inspecting__a"><button data-cancel>Cancel</button><span style="color:var(--muted)" id="phase">Reading text</span></div></div>';
+    ov.innerHTML = '<div class="inspecting__box"><div class="inspecting__t">' + I.mark + (s.cmp ? 'Comparing your files…' : 'Inspecting your file…') + '</div><div class="bar"><i></i></div><div class="inspecting__a"><button data-cancel>Cancel</button><span style="color:var(--muted)" id="phase">Reading text</span></div></div>';
     wrap.appendChild(ov); $('#go-inspect').disabled = true;
-    var bar = $('.bar i', ov), p = 0, phases = ['Reading text', s.spell ? 'Checking spelling' : 'Locating barcodes', s.barcode ? 'Grading barcodes' : 'Building results'];
+    var bar = $('.bar i', ov), p = 0, phases = s.cmp ? ['Reading both files', s.graphics ? 'Matching graphics' : 'Comparing text', s.spell ? 'Checking spelling' : 'Building results'] : ['Reading text', s.spell ? 'Checking spelling' : 'Locating barcodes', s.barcode ? 'Grading barcodes' : 'Building results'];
     var t = setInterval(function () {
       p += 7 + Math.random() * 6; bar.style.width = Math.min(p, 100) + '%';
       $('#phase', ov).textContent = phases[Math.min(2, Math.floor(p / 34))];
@@ -303,15 +330,16 @@
     function finish() {
       var prev = s.results;
       var n = 0;
-      s.results = FINDINGS.filter(function (f) {
+      s.results = (s.cmp ? CMP.filter(function (f) { return f.kind === 'change' ? s.compare : s.graphics; }) : []).concat(FINDINGS).filter(function (f) {
+        if (f.kind === 'change' || f.kind === 'graphic') return true;
         if (f.kind === 'barcode') return s.barcode;
         return s.spell && !inAnyDict(f.word, s.dicts);
       }).map(function (f) {
         var old = prev.filter(function (r) { return r.word === f.word; })[0];
-        return { id: old ? old.id : id(), n: ++n, kind: f.kind, word: f.word, sug: f.sug, box: f.box, y: f.y, discarded: old ? old.discarded : false, comments: old ? old.comments : [], requested: old ? old.requested : false };
+        return { id: old ? old.id : id(), n: ++n, kind: f.kind, word: f.word, sug: f.sug, to: f.to, label: f.label, box: f.box, y: f.y, discarded: old ? old.discarded : false, comments: old ? old.comments : [], requested: old ? old.requested : false };
       });
       var skipped = s.spell ? FINDINGS.filter(function (f) { return f.kind === 'spelling' && inAnyDict(f.word, s.dicts); }).map(function (f) { return f.word; }) : [];
-      s.inspected = true; s.runs++; s.lastDicts = [s.spell, s.barcode, s.dicts.slice()]; s.tab = 'results'; s.sel = null; s.showDiscarded = false;
+      s.inspected = true; s.runs++; s.lastDicts = [s.spell, s.barcode, s.dicts.slice(), s.compare, s.graphics]; s.tab = 'results'; s.sel = null; s.showDiscarded = false;
       s.report.name = 'Report143-Inspection_' + s.runs;
       renderInspect(); paintHighlights(true);
       if (skipped.length) toast(skipped.join(', ') + ' matched your custom dictionary, so ' + (skipped.length > 1 ? 'they were' : 'it was') + ' not flagged');
@@ -324,12 +352,12 @@
     var discarded = s.results.filter(function (r) { return r.discarded; }).length;
     var active = s.results.filter(function (r) { return !r.discarded; }).length;
     pane.innerHTML = '<h2 style="font-size:24px">' + (s.showDiscarded ? discarded + ' Discarded' : active + ' Result' + (active === 1 ? '' : 's')) + '</h2>' +
-      '<div class="res-head"><div class="dd"><button class="btn' + (s.filter !== 'all' ? ' is-active' : '') + '" data-menu="m-filter">' + I.filter + 'Filter' + (s.filter !== 'all' ? ': ' + s.filter : '') + '</button><div class="menu" id="m-filter">' +
-      [['all', 'All results'], ['spelling', 'Spelling'], ['barcode', 'Barcode']].map(function (o) { return '<button role="menuitemradio" aria-checked="' + (s.filter === o[0]) + '" data-f="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div></div>' +
+      '<div class="res-head"><div class="dd"><button class="btn' + (s.filter !== 'all' ? ' is-active' : '') + '" data-menu="m-filter">' + I.filter + 'Filter' + (s.filter !== 'all' ? ': ' + KIND[s.filter] : '') + '</button><div class="menu" id="m-filter">' +
+      [['all', 'All results']].concat(s.cmp ? [['change', 'Content changes'], ['graphic', 'Graphics']] : [], [['spelling', 'Spelling'], ['barcode', 'Barcode']]).map(function (o) { return '<button role="menuitemradio" aria-checked="' + (s.filter === o[0]) + '" data-f="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div></div>' +
       '<div class="dd"><button class="btn' + (s.sort !== 'page' ? ' is-active' : '') + '" data-menu="m-sort">' + I.sort + 'Sort</button><div class="menu" id="m-sort">' +
       [['page', 'Position on page'], ['type', 'Type'], ['az', 'A to Z']].map(function (o) { return '<button role="menuitemradio" aria-checked="' + (s.sort === o[0]) + '" data-o="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div></div>' +
       '<button class="res-discard" aria-pressed="' + s.showDiscarded + '" data-disc>' + (s.showDiscarded ? 'Back to results' : 'Discarded (' + discarded + ')') + '</button></div>' +
-      (list.length ? list.map(card).join('') : '<div class="empty"><b>' + (s.showDiscarded ? 'Nothing discarded' : s.results.length ? 'No results match' : 'Clean file') + '</b>' + (s.showDiscarded ? 'Discarded results show up here so you can restore them.' : s.results.length ? 'Try another filter.' : 'No spelling or barcode issues found.') + '</div>');
+      (list.length ? list.map(card).join('') : '<div class="empty"><b>' + (s.showDiscarded ? 'Nothing discarded' : s.results.length ? 'No results match' : 'Clean file') + '</b>' + (s.showDiscarded ? 'Discarded results show up here so you can restore them.' : s.results.length ? 'Try another filter.' : (s.cmp ? 'Source and New match.' : 'No spelling or barcode issues found.')) + '</div>');
     $$('[data-f]', pane).forEach(function (b) { b.addEventListener('click', function () { s.filter = b.getAttribute('data-f'); renderResults(); paintHighlights(); }); });
     $$('[data-o]', pane).forEach(function (b) { b.addEventListener('click', function () { s.sort = b.getAttribute('data-o'); renderResults(); }); });
     $('[data-disc]', pane).addEventListener('click', function () { s.showDiscarded = !s.showDiscarded; s.sel = null; renderResults(); paintHighlights(); $('#bcode').classList.remove('is-on'); });
@@ -352,9 +380,11 @@
     var acts = r.discarded ? '<button class="ibtn" data-restore data-tip="Restore">' + I.restore + '</button>' :
       (r.kind === 'spelling' ? (r.requested ? '<span class="ibtn is-on" data-tip="Sent to your admin">' + I.ccheck + '</span>' : '<button class="ibtn" data-dict data-tip="Add to custom dictionary">' + I.book + '</button>') : '') +
       '<button class="ibtn" data-comment data-tip="Comment">' + I.comment + '</button><button class="ibtn ibtn--x" data-discard data-tip="Discard">' + I.x + '</button>';
-    var body = r.kind === 'spelling' ? '<div class="rcard__body"><span>' + esc(r.word) + '</span>' + I.right + '<span>' + esc(r.sug) + '</span></div><div class="rcard__meta"><span>Identified (P1)</span><span></span><span>Suggestions</span></div>'
+    var body = r.kind === 'change' ? '<div class="rcard__body"><span class="was">' + esc(r.word) + '</span>' + I.right + '<span class="now">' + esc(r.to) + '</span></div><div class="rcard__meta"><span>' + esc(r.label) + '</span><span></span><span>Source → New (P1)</span></div>'
+      : r.kind === 'graphic' ? '<div class="rcard__body"><span>' + esc(r.word) + '</span>' + I.right + '<span class="now">' + esc(r.to) + '</span></div><div class="rcard__meta"><span>' + esc(r.label) + ' · matched automatically</span></div>'
+      : r.kind === 'spelling' ? '<div class="rcard__body"><span>' + esc(r.word) + '</span>' + I.right + '<span>' + esc(r.sug) + '</span></div><div class="rcard__meta"><span>Identified (P1)</span><span></span><span>Suggestions</span></div>'
       : '<div class="rcard__note">' + (s.sel === r.id ? 'UPC-A · 850018623087 · Grade A. Details open below the file.' : 'Select this card to view the barcode details') + '</div>';
-    return '<div class="rcard' + (s.sel === r.id ? ' is-sel' : '') + (r.requested ? ' is-added' : '') + '" data-id="' + r.id + '" tabindex="0"><i class="rcard__dot"></i><div class="rcard__top"><b>' + r.n + '.</b>' + r.kind + '<div class="rcard__acts">' + acts + '</div></div>' + body +
+    return '<div class="rcard' + (s.sel === r.id ? ' is-sel' : '') + (r.requested ? ' is-added' : '') + '" data-id="' + r.id + '" tabindex="0"><i class="rcard__dot"></i><div class="rcard__top"><b>' + r.n + '.</b>' + KIND[r.kind] + '<div class="rcard__acts">' + acts + '</div></div>' + body +
       r.comments.map(function (c) { return '<div class="rcard__said"><b>Tyler White</b> ' + esc(c) + '</div>'; }).join('') +
       (r.commenting ? '<div class="rcard__comment"><textarea placeholder="Add a comment for the report"></textarea><div><button class="btn btn--ghost" data-ccancel>Cancel</button><button class="btn btn--red" data-csave>Comment</button></div></div>' : '') + '</div>';
   }
@@ -386,8 +416,49 @@
     $('#rp-go', pane).addEventListener('click', function () {
       var w = $('#docwrap'), b = document.createElement('div'); b.className = 'building';
       b.innerHTML = '<div>' + I.mark + '<div>Building Report…</div></div>'; w.appendChild(b); $('#rp-go').disabled = true;
-      setTimeout(function () { b.remove(); $('#rp-go').disabled = false; toast(rp.dest === 'Download' ? rp.name + '.pdf downloaded' : rp.dest === 'Save to Library' ? rp.name + '.pdf saved to your library' : 'Report sent to your team'); log(S.profile.first + ' ' + S.profile.last, 'created report ' + rp.name); }, 1600);
+      setTimeout(function () { b.remove(); $('#rp-go').disabled = false; preview(s, rp, kept); toast(rp.dest === 'Download' ? rp.name + '.pdf downloaded' : rp.dest === 'Save to Library' ? rp.name + '.pdf saved to your library' : 'Report sent to your team'); log(S.profile.first + ' ' + S.profile.last, 'created report ' + rp.name); }, 1600);
     });
+  }
+
+  /* In-context tours (Chameleon-style): one per release, shown where the feature lives. */
+  var TOURS = {
+    prep: [
+      ['#cmpg-row', 'New · Graphics', 'Full Page Graphics Compare', 'Verify now finds and matches every graphic for you. Turn it on to catch artwork changes, not just text.', 'right'],
+      ['#go-inspect', 'Then', 'Run both checks at once', 'Text and graphics compare together, with spell check and barcodes if you need them.', 'right']
+    ],
+    results: [
+      ['.res-head .dd', 'New · Difference types', 'Filter by what changed', 'Content changes, graphics, spelling and barcodes each get a type, so you review the riskiest first.', 'below']
+    ],
+    report: [
+      ['#rp-go', 'New · Reports', 'Hand off a marked-up PDF', 'Every result and comment you kept lands on the artwork, ready for regulatory sign-off.', 'right']
+    ]
+  };
+  var tourEls = [];
+  function endTour() { tourEls.forEach(function (e) { e.remove(); }); tourEls = []; $$('.ring-on').forEach(function (e) { e.classList.remove('ring-on'); }); }
+  function tour(name, i) {
+    i = i || 0; var steps = TOURS[name]; S.toured = S.toured || {};
+    if (!steps || (S.toured[name] && !i) || S.noTours) return;
+    S.toured[name] = true; endTour();
+    var st = steps[i], el = $(st[0]); if (!el) return;
+    var z = parseFloat(document.documentElement.style.zoom) || 1, b = el.getBoundingClientRect(), x, y;
+    el.classList.add('ring-on');
+    var bc = document.createElement('div'); bc.className = 'beacon'; bc.style.left = (b.right / z + 4) + 'px'; bc.style.top = (b.top / z + b.height / z / 2) + 'px';
+    var t = document.createElement('div'); t.className = 'ttip' + (st[4] === 'below' ? ' ttip--below' : '');
+    if (st[4] === 'below') { x = b.left / z; y = b.bottom / z + 12; } else { x = b.right / z + 18; y = b.top / z + b.height / z / 2 - 24; }
+    var vh = innerHeight / z, vw = innerWidth / z; y = Math.max(12, Math.min(y, vh - 190)); x = Math.min(x, vw - 290);
+    t.style.left = x + 'px'; t.style.top = y + 'px'; if (y !== (st[4] === 'below' ? b.bottom / z + 12 : b.top / z + b.height / z / 2 - 24)) t.classList.add('ttip--noarrow');
+    t.innerHTML = '<div class="ttip__k">' + st[1] + '<span>' + (i + 1) + ' of ' + steps.length + '</span></div><h4>' + st[2] + '</h4><p>' + st[3] + '</p><div class="ttip__f"><button data-tskip>Skip</button><button data-tnext>' + (i + 1 < steps.length ? 'Next' : 'Got it') + '</button></div>';
+    document.body.append(bc, t); tourEls = [bc, t];
+    $('[data-tskip]', t).addEventListener('click', endTour);
+    $('[data-tnext]', t).addEventListener('click', function () { if (i + 1 < steps.length) tour(name, i + 1); else endTour(); });
+  }
+
+  function preview(s, rp, kept) {
+    var comments = kept.reduce(function (a, r) { return a.concat(r.comments.map(function (c) { return [r.n, c]; })); }, []);
+    modal('<div class="pdfv"><div class="pdfv__bar"><span class="pdf">PDF</span>' + esc(rp.name) + '.pdf<span style="margin-left:auto;color:var(--muted)">' + (rp.append ? '2 pages' : '1 page') + '</span><button class="ibtn" data-close aria-label="Close preview">' + I.x + '</button></div><div class="pdfv__pages">' +
+      (rp.append ? '<div class="pdfv__page pdfv__sum"><h4>Inspection summary</h4><p>' + esc(s.cmp ? s.src + ' → ' + s.file : s.file) + '</p><table>' + Object.keys(KIND).map(function (k) { var c = kept.filter(function (r) { return r.kind === k; }).length; return c ? '<tr><td>' + KIND[k] + '</td><td>' + c + '</td></tr>' : ''; }).join('') + '<tr><td>Comments</td><td>' + comments.length + '</td></tr></table><p class="pdfv__by">Inspected by Tyler White · ' + fmt(NOW) + '</p></div>' : '') +
+      '<div class="pdfv__page"><div class="pdfv__art"><img src="assets/' + (s.cmp ? 'ozo-label-v2.jpg' : 'ozo-label.jpg') + '" alt="">' + kept.map(function (r) { return '<i style="left:' + r.box[0] + '%;top:' + r.box[1] + '%;width:' + r.box[2] + '%;height:' + r.box[3] + '%"><b>' + r.n + '</b></i>'; }).join('') + '</div>' +
+      '<ol class="pdfv__list">' + kept.map(function (r) { return '<li><b>' + r.n + '</b>' + KIND[r.kind] + ': ' + esc(r.kind === 'change' || r.kind === 'graphic' ? r.word + ' → ' + r.to : r.kind === 'spelling' ? r.word + ' → ' + r.sug.split(',')[0] : 'UPC-A, grade A') + (r.comments.length ? ' <em>“' + esc(r.comments[0]) + '”</em>' : '') + '</li>'; }).join('') + '</ol></div></div></div>', 'modal--pdf', function (m) { $('[data-close]', m).addEventListener('click', closeModal); });
   }
 
   /* ===================== ACCOUNT ===================== */
