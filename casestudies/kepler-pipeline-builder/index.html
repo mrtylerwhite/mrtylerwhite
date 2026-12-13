@@ -67,6 +67,33 @@
 }
 </style>
 <script src="/assets/js/attribution.js?v=5a7e1710" defer></script>
+<script id="visit-mode">
+/* People who arrive through the case studies (usually recruiters and hiring
+   managers) see the portfolio without product upsells for the whole visit.
+   People who start on the homepage see the full site. Decided once per tab. */
+(function () {
+  try {
+    var ss = sessionStorage, p = location.pathname, mode = ss.getItem('mtw_mode');
+    if (!mode) {
+      mode = /^\/(case-studies|casestudies|prototypes|resume)(\/|$)/.test(p) ? 'portfolio' : 'site';
+      ss.setItem('mtw_mode', mode);
+    }
+    if (mode === 'portfolio') document.documentElement.classList.add('is-portfolio');
+  } catch (e) {}
+})();
+</script>
+<style id="visit-mode-css">
+html:not(.is-portfolio) body #page-container #main-header #top-menu li.site-nav-connect, html:not(.is-portfolio) body #page-container .et_mobile_menu li.site-nav-connect, html:not(.is-portfolio) body li.site-nav-connect { display: none !important; }
+html.is-portfolio body #page-container #main-header #top-menu li.site-nav-workshop:not(.site-nav-connect),
+html.is-portfolio body #page-container .et_mobile_menu li.site-nav-workshop:not(.site-nav-connect),
+html.is-portfolio body #page-container #main-header #top-menu li#menu-item-4000,
+html.is-portfolio body li.site-nav-workshop:not(.site-nav-connect),
+html.is-portfolio body #top-menu li#menu-item-4000,
+html.is-portfolio .letter-offer,
+html.is-portfolio .letter-cta,
+html.is-portfolio .site-footer__cta-block,
+html.is-portfolio [data-upsell] { display: none !important; }
+</style>
 <!-- /partial:head -->
 </head>
 <body class="letters-page letter-page cs-page ds-standalone-nav et_fixed_nav et_show_nav et_header_style_left et_pb_svg_logo et_divi_100_custom_hamburger_menu et_divi_100_custom_hamburger_menu--style-2 et_divi_100_custom_hamburger_menu--type-1 et_button_no_icon et_button_custom_icon et_pb_button_helper_class">
@@ -88,7 +115,7 @@
 <li id="menu-item-3458" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3458"><a href="/letters/">Letters</a></li>
 <li id="menu-item-3464" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3464"><a href="https://www.designtablepodcast.com/" target="_blank" rel="noopener noreferrer">Podcast</a></li><li id="menu-item-4000" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-4000"><a href="/builder-kickoff/">Builder Kickoff™</a></li>
 
-<li id="menu-item-54" class="site-nav-workshop menu-item menu-item-type-custom menu-item-object-custom menu-item-54"><a href="/builder-loop/" data-track-event="builder_loop_cta_click" data-track-location="nav">Get the playbook</a></li>
+<li id="menu-item-54" class="site-nav-workshop menu-item menu-item-type-custom menu-item-object-custom menu-item-54"><a href="/builder-loop/" data-track-event="builder_loop_cta_click" data-track-location="nav">Get the playbook</a></li><li class="site-nav-workshop site-nav-connect menu-item menu-item-type-custom menu-item-object-custom"><a href="https://www.linkedin.com/in/mrtylerwhite/" target="_blank" rel="noopener noreferrer" data-track-event="connect_click" data-track-location="nav_recruiter">Let&#8217;s connect</a></li>
 </ul>						</nav>
 
 
@@ -115,7 +142,7 @@
       </dl>
     </header>
     <figure class="cs-hero">
-      <video class="cs-hero__media" src="/wp-content/uploads/2022/11/TylerWhite-KeplerTeaser-optimized.mp4" poster="/wp-content/uploads/2023/11/Screenshot-2023-11-30-at-10.31.29-AM.png" autoplay muted loop playsinline preload="metadata" aria-label="Stradigi AI product walkthrough"></video>
+      <video class="cs-hero__media" src="/wp-content/uploads/2022/11/TylerWhite-KeplerTeaser-optimized.mp4?v=227f8802" poster="/wp-content/uploads/2023/11/Screenshot-2023-11-30-at-10.31.29-AM.png?v=8082cab6" autoplay muted loop playsinline preload="metadata" aria-label="Stradigi AI product walkthrough"></video>
       <button type="button" class="cs-hero__sound" data-cs-video-toggle aria-pressed="false">Play with sound</button>
     </figure>
     <section class="cs-stats cs-stats--4" aria-label="Results at a glance">
@@ -162,16 +189,16 @@
 </div>
 
 <figure class="cs-media"><img src="/wp-content/uploads/2023/11/Rectangle-36-3.webp" alt="Kepler pipeline builder canvas with connected blocks" width="1650" height="900" style="max-width:1650px" loading="lazy" decoding="async" /></figure>
-<figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler/kepler-build.mp4" poster="/assets/images/case-studies/kepler/kepler-build.webp" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="Creating a pipeline, dropping three blocks anywhere on the canvas, then dragging from port to port to connect them"></video></span><span class="cs-cap"><b>Blocks.</b> Drop blocks anywhere on the canvas. Drag from one block&#39;s output dot to another&#39;s input to connect them, the way you&#39;d wire a prototype in Figma.</span></span><!--/shot--></figure>
+<figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler/kepler-build.mp4?v=25a6a21a" poster="/assets/images/case-studies/kepler/kepler-build.webp?v=b5c0657b" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="Creating a pipeline, dropping three blocks anywhere on the canvas, then dragging from port to port to connect them"></video></span><span class="cs-cap"><b>Blocks.</b> Drop blocks anywhere on the canvas. Drag from one block&#39;s output dot to another&#39;s input to connect them, the way you&#39;d wire a prototype in Figma.</span></span><!--/shot--></figure>
 <h2 id="what-shipped">What shipped</h2>
 <p>We built it in stages: the block concept, wireframes and small proof-of-concept builds, usability tests with the data science team, then iteration on what they told us.</p>
 <p><strong>Data import and cleaning came first.</strong> It&#39;s the messiest part of any experiment, because data rarely arrives clean. We shipped a way to visualize incoming data, a table view to inspect it, and cleaning tools that work without leaving the pipeline.</p>
-<figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler/kepler-viz.mp4" poster="/assets/images/case-studies/kepler/kepler-viz.webp" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="Visualizing the raw data with missing values in red, then the cleaned output with none"></video></span><span class="cs-cap"><b>See the data.</b> Every column gets a histogram. Missing values show in red on the raw data, and disappear once a cleaning block runs upstream.</span></span><!--/shot--></figure>
+<figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler/kepler-viz.mp4?v=b5e53a3d" poster="/assets/images/case-studies/kepler/kepler-viz.webp?v=e0f1ccaf" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="Visualizing the raw data with missing values in red, then the cleaned output with none"></video></span><span class="cs-cap"><b>See the data.</b> Every column gets a histogram. Missing values show in red on the raw data, and disappear once a cleaning block runs upstream.</span></span><!--/shot--></figure>
 <p><strong>Then blocks created a new problem.</strong> People liked snapping blocks together. They hated debugging pipelines when blocks were connected wrong. So we built logic into the blocks and added visual cues for which blocks can connect to which. A bad connection now fails loudly instead of silently. That one change turned a fun but fragile interaction into one people trusted with real projects.</p>
-<figure class="cs-media cs-media--grid cs-media--2"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler/kepler-connect.mp4" poster="/assets/images/case-studies/kepler/kepler-connect.webp" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="A random forest refuses a dataframe input, a train/test split block is added, and the connection works"></video></span><span class="cs-cap"><b>Connections that fail loudly.</b> While you drag, every dot that can take the connection lights up blue and the rest go red. A bad drop says what the block needs and what to add between them.</span></span><!--/shot--> <span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler/kepler-run.mp4" poster="/assets/images/case-studies/kepler/kepler-run.webp" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="A run stops on a missing setting, the field is fixed, then every block runs with live status"></video></span><span class="cs-cap"><b>Runs that explain themselves.</b> Validation catches a missing setting before anything runs. Then each block shows its status as the pipeline executes.</span></span><!--/shot--></figure>
+<figure class="cs-media cs-media--grid cs-media--2"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler/kepler-connect.mp4?v=72b9d89f" poster="/assets/images/case-studies/kepler/kepler-connect.webp?v=3ccf7724" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="A random forest refuses a dataframe input, a train/test split block is added, and the connection works"></video></span><span class="cs-cap"><b>Connections that fail loudly.</b> While you drag, every dot that can take the connection lights up blue and the rest go red. A bad drop says what the block needs and what to add between them.</span></span><!--/shot--> <span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler/kepler-run.mp4?v=b7ea5c57" poster="/assets/images/case-studies/kepler/kepler-run.webp?v=688e6b66" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="A run stops on a missing setting, the field is fixed, then every block runs with live status"></video></span><span class="cs-cap"><b>Runs that explain themselves.</b> Validation catches a missing setting before anything runs. Then each block shows its status as the pipeline executes.</span></span><!--/shot--></figure>
 <p><strong>A process around the tool.</strong> When a client raised a problem, the team checked the library first, reused anything already solved, and only wrote new code for genuinely new problems. That new code became a new block, so the library compounded with every project. A companion dashboard showed experiment results and model performance without leaving the workflow.</p>
-<figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler/kepler-reuse.mp4" poster="/assets/images/case-studies/kepler/kepler-reuse.webp" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="Saving a configured block to the project library, then grouping two blocks"></video></span><span class="cs-cap"><b>Solved once, reused after.</b> A configured block saves to the Project library for every pipeline in the project. Related steps group together.</span></span><!--/shot--></figure>
-<figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler/kepler-lab.mp4" poster="/assets/images/case-studies/kepler/kepler-lab.webp" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="A 40-block experiment: clicking blocks updates the properties panel, a block is moved, then the pipeline runs branch by branch"></video></span><span class="cs-cap"><b>Made to be played with.</b> A real experiment runs 40 blocks or more: several sources, shared prep, models compared side by side. Click any block and the right panel shows its inputs. Independent branches run at the same time.</span></span><!--/shot--></figure>
+<figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler/kepler-reuse.mp4?v=58d82b9a" poster="/assets/images/case-studies/kepler/kepler-reuse.webp?v=42cb0d4b" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="Saving a configured block to the project library, then grouping two blocks"></video></span><span class="cs-cap"><b>Solved once, reused after.</b> A configured block saves to the Project library for every pipeline in the project. Related steps group together.</span></span><!--/shot--></figure>
+<figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler/kepler-lab.mp4?v=c3c5640e" poster="/assets/images/case-studies/kepler/kepler-lab.webp?v=a696d962" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="A 40-block experiment: clicking blocks updates the properties panel, a block is moved, then the pipeline runs branch by branch"></video></span><span class="cs-cap"><b>Made to be played with.</b> A real experiment runs 40 blocks or more: several sources, shared prep, models compared side by side. Click any block and the right panel shows its inputs. Independent branches run at the same time.</span></span><!--/shot--></figure>
 <p class="cs-linkout"><a class="cs-linkout__btn" data-track-event="case_study_link_click" href="/prototypes/kepler/">Try the interactive prototype <span aria-hidden="true">&rarr;</span></a></p>
 <p>After six months we had a genuinely useful internal tool. Not fully polished, which is the tradeoff every internal product makes against a client-services budget.</p>
 <p class="cs-loop-step"><span>04</span> Check your aim</p>

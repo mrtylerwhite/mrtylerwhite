@@ -69,7 +69,7 @@ Three principles kept every screen honest to that rule.
 <div><p class="cs-k"><span>03</span>Never leave them guessing</p><p>Every wait says what's happening, every limit says why, and the product tells you when it's done.</p></div>
 </div>
 
-![Wireframe of the choose-dataset step: upload or connect a source](/wp-content/uploads/2023/11/Frame-282-1-2.png "<b>Wireframes first.</b> Each step was tested with analysts as a wireframe before it got a visual design.")
+![The original Figma flow: task, data, target, budget, training, best model, deploy, predict and API](/assets/images/case-studies/kepler-gen/figma-flow.webp "<b>The whole flow, in order.</b> Eight steps from a business question to predictions, each tested with analysts before it got a final visual design.")
 
 I rebuilt the flow as a working prototype from the original Figma files, with a refreshed UI. The clips below are from it.
 

@@ -169,6 +169,11 @@ const OUT_DIR = path.join(ROOT, "letters");
 const CS_CLIP_JS = `<script>(function(){var v=[].slice.call(document.querySelectorAll("video.cs-clip"));if(!v.length)return;var still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;v.forEach(function(el){el.removeAttribute("autoplay");el.pause();});if(still||!("IntersectionObserver" in window)){if(!still)v.forEach(function(el){el.play().catch(function(){});});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.play().catch(function(){});}else{e.target.pause();}});},{threshold:0.35});v.forEach(function(el){io.observe(el);});})();</script>\n`;
 
 // Pixel size of a local PNG, JPEG or WebP (no dependency). Returns null when unknown.
+// Cache-busting for media that gets re-encoded under the same name (clips, posters).
+function bust(href) {
+  if (!href || !href.startsWith("/") || href.includes("?")) return href;
+  try { return href + "?v=" + crypto.createHash("md5").update(fs.readFileSync(path.join(ROOT, href))).digest("hex").slice(0, 8); } catch { return href; }
+}
 function imageSize(href) {
   if (!href || /^https?:/.test(href)) return null;
   let b;
@@ -2055,8 +2060,8 @@ function renderStudyBody(study) {
     if (/\.mp4$/i.test(href)) {
       const poster = href.replace(/\.mp4$/i, ".webp");
       const pd = imageSize(poster);
-      const pAttr = pd ? ` poster="${esc(poster)}" width="${pd.w}" height="${pd.h}"` : "";
-      const clip = `<video class="cs-clip" src="${esc(href)}"${pAttr} autoplay muted loop playsinline preload="metadata" aria-label="${String(text).replace(/"/g, "&quot;")}"></video>`;
+      const pAttr = pd ? ` poster="${esc(bust(poster))}" width="${pd.w}" height="${pd.h}"` : "";
+      const clip = `<video class="cs-clip" src="${esc(bust(href))}"${pAttr} autoplay muted loop playsinline preload="metadata" aria-label="${String(text).replace(/"/g, "&quot;")}"></video>`;
       const cap = title ? `<span class="cs-cap">${String(title).replace(/&lt;(\/?b)&gt;/g, "<$1>").replace(/&amp;(#\d+;)/g, "&$1")}</span>` : "";
       return `<span class="cs-shot"><span class="cs-canvas">${clip}</span>${cap}</span><!--/shot-->`;
     }
@@ -2099,7 +2104,7 @@ const CS_CHARTS = fs.existsSync(CS_CHARTS_FILE) ? JSON.parse(fs.readFileSync(CS_
 function studyHero(study) {
   if (study.heroVideo) {
     return `<figure class="cs-hero">
-      <video class="cs-hero__media" src="${esc(study.heroVideo)}" poster="${esc(study.poster || "")}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(study.client)} product walkthrough"></video>
+      <video class="cs-hero__media" src="${esc(bust(study.heroVideo))}" poster="${esc(bust(study.poster || ""))}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(study.client)} product walkthrough"></video>
       <button type="button" class="cs-hero__sound" data-cs-video-toggle aria-pressed="false">Play with sound</button>
     </figure>`;
   }

@@ -115,7 +115,7 @@ body.custom-background { background-color: #f9f9fe; }
 <link rel="stylesheet" href="/assets/css/dist/critical.css?v=2ccd5bd2" />
 <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23"></noscript>
-<link rel="stylesheet" href="/assets/css/system/pages/case-studies.css?v=10" />
+<link rel="stylesheet" href="/assets/css/system/pages/case-studies.css?v=11" />
 <!-- partial:head -->
 <style id="page-transitions">
 /* Page transitions (details.so port). Inline on purpose: Chrome decides whether
@@ -145,6 +145,33 @@ body.custom-background { background-color: #f9f9fe; }
 }
 </style>
 <script src="/assets/js/attribution.js?v=5a7e1710" defer></script>
+<script id="visit-mode">
+/* People who arrive through the case studies (usually recruiters and hiring
+   managers) see the portfolio without product upsells for the whole visit.
+   People who start on the homepage see the full site. Decided once per tab. */
+(function () {
+  try {
+    var ss = sessionStorage, p = location.pathname, mode = ss.getItem('mtw_mode');
+    if (!mode) {
+      mode = /^\/(case-studies|casestudies|prototypes|resume)(\/|$)/.test(p) ? 'portfolio' : 'site';
+      ss.setItem('mtw_mode', mode);
+    }
+    if (mode === 'portfolio') document.documentElement.classList.add('is-portfolio');
+  } catch (e) {}
+})();
+</script>
+<style id="visit-mode-css">
+html:not(.is-portfolio) body #page-container #main-header #top-menu li.site-nav-connect, html:not(.is-portfolio) body #page-container .et_mobile_menu li.site-nav-connect, html:not(.is-portfolio) body li.site-nav-connect { display: none !important; }
+html.is-portfolio body #page-container #main-header #top-menu li.site-nav-workshop:not(.site-nav-connect),
+html.is-portfolio body #page-container .et_mobile_menu li.site-nav-workshop:not(.site-nav-connect),
+html.is-portfolio body #page-container #main-header #top-menu li#menu-item-4000,
+html.is-portfolio body li.site-nav-workshop:not(.site-nav-connect),
+html.is-portfolio body #top-menu li#menu-item-4000,
+html.is-portfolio .letter-offer,
+html.is-portfolio .letter-cta,
+html.is-portfolio .site-footer__cta-block,
+html.is-portfolio [data-upsell] { display: none !important; }
+</style>
 <!-- /partial:head -->
 </head>
 <body data-rsssl=1 class="cs-v2 wp-singular page-template-default page page-id-2147 custom-background wp-theme-Divi et_divi_100_custom_hamburger_menu et_divi_100_custom_hamburger_menu--style-2 et_divi_100_custom_hamburger_menu--type-1 et_button_no_icon et_button_custom_icon et_pb_button_helper_class et_fixed_nav et_show_nav et_primary_nav_dropdown_animation_fade et_secondary_nav_dropdown_animation_fade et_header_style_left et_pb_svg_logo et_pb_footer_columns4 et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_no_sidebar et_divi_theme et-db">
@@ -169,7 +196,7 @@ body.custom-background { background-color: #f9f9fe; }
 <li id="menu-item-3458" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3458"><a href="/letters/">Letters</a></li>
 <li id="menu-item-3464" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3464"><a href="https://www.designtablepodcast.com/" target="_blank" rel="noopener noreferrer">Podcast</a></li><li id="menu-item-4000" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-4000"><a href="/builder-kickoff/">Builder Kickoff™</a></li>
 
-<li id="menu-item-54" class="site-nav-workshop menu-item menu-item-type-custom menu-item-object-custom menu-item-54"><a href="/builder-loop/" data-track-event="builder_loop_cta_click" data-track-location="nav">Get the playbook</a></li>
+<li id="menu-item-54" class="site-nav-workshop menu-item menu-item-type-custom menu-item-object-custom menu-item-54"><a href="/builder-loop/" data-track-event="builder_loop_cta_click" data-track-location="nav">Get the playbook</a></li><li class="site-nav-workshop site-nav-connect menu-item menu-item-type-custom menu-item-object-custom"><a href="https://www.linkedin.com/in/mrtylerwhite/" target="_blank" rel="noopener noreferrer" data-track-event="connect_click" data-track-location="nav_recruiter">Let&#8217;s connect</a></li>
 </ul>						</nav>
 
 
@@ -236,28 +263,28 @@ body.custom-background { background-color: #f9f9fe; }
       </div>
       <div class="csx-cards csx-cards--lf">
         <a class="csx-card" href="/casestudies/notch-financial/" data-track-event="case_study_click" data-track-location="cs_grid" data-clip>
-          <div class="csx-card__media csx-card__media--canvas"><div class="csx-card__zoom"><img src="/assets/images/case-studies/notch/cover.webp" width="1600" height="1000" alt="Notch customer portal: the setup modal that requires a payment method before bills unlock" loading="eager" decoding="async"><video class="csx-card__clip" muted loop playsinline preload="none" data-src="/assets/images/case-studies/notch/payment-method-required.mp4" aria-hidden="true"></video></div><span class="csx-card__pill" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>View case study</span></div>
+          <div class="csx-card__media csx-card__media--canvas"><div class="csx-card__zoom"><img src="/assets/images/case-studies/notch/cover.webp?v=5597bbcf" width="1600" height="1000" alt="Notch customer portal: the setup modal that requires a payment method before bills unlock" loading="eager" decoding="async"><video class="csx-card__clip" muted loop playsinline preload="none" data-src="/assets/images/case-studies/notch/payment-method-required.mp4?v=236c3ff5" aria-hidden="true"></video></div><span class="csx-card__pill" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>View case study</span></div>
           <div class="csx-card__row">
             <div class="csx-card__txt"><h3>Payment method capture up 30%</h3><p>Notch Financial · Fintech payments portal</p></div>
             <span class="csx-card__view"><span class="csx-arw" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>View case study</span>
           </div>
         </a>
         <a class="csx-card" href="/casestudies/the-innovation-of-verify/" data-track-event="case_study_click" data-track-location="cs_grid" data-clip>
-          <div class="csx-card__media csx-card__media--canvas"><div class="csx-card__zoom"><img src="/assets/images/case-studies/verify/cover.webp" width="1600" height="1000" alt="Verify single file inspection: results linked to highlights on a cold brew can label" loading="eager" decoding="async"><video class="csx-card__clip" muted loop playsinline preload="none" data-src="/assets/images/case-studies/verify/verify-compare.mp4" aria-hidden="true"></video></div><span class="csx-card__pill" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>View case study</span></div>
+          <div class="csx-card__media csx-card__media--canvas"><div class="csx-card__zoom"><img src="/assets/images/case-studies/verify/cover.webp?v=09c96013" width="1600" height="1000" alt="Verify single file inspection: results linked to highlights on a cold brew can label" loading="eager" decoding="async"><video class="csx-card__clip" muted loop playsinline preload="none" data-src="/assets/images/case-studies/verify/verify-compare.mp4?v=521d492c" aria-hidden="true"></video></div><span class="csx-card__pill" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>View case study</span></div>
           <div class="csx-card__row">
             <div class="csx-card__txt"><h3>Document review from days to minutes</h3><p>GlobalVision Verify · $1.1M ARR in year one</p></div>
             <span class="csx-card__view"><span class="csx-arw" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>View case study</span>
           </div>
         </a>
         <a class="csx-card" href="/casestudies/kepler-pipeline-builder/" data-track-event="case_study_click" data-track-location="cs_grid" data-clip>
-          <div class="csx-card__media csx-card__media--canvas"><div class="csx-card__zoom"><img src="/assets/images/case-studies/kepler/cover.webp" width="1600" height="1000" alt="Kepler pipeline builder: a 40-block experiment comparing models" loading="lazy" decoding="async"><video class="csx-card__clip" muted loop playsinline preload="none" data-src="/assets/images/case-studies/kepler/kepler-lab.mp4" aria-hidden="true"></video></div><span class="csx-card__pill" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>View case study</span></div>
+          <div class="csx-card__media csx-card__media--canvas"><div class="csx-card__zoom"><img src="/assets/images/case-studies/kepler/cover.webp?v=25b9bac0" width="1600" height="1000" alt="Kepler pipeline builder: a 40-block experiment comparing models" loading="lazy" decoding="async"><video class="csx-card__clip" muted loop playsinline preload="none" data-src="/assets/images/case-studies/kepler/kepler-lab.mp4?v=c3c5640e" aria-hidden="true"></video></div><span class="csx-card__pill" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>View case study</span></div>
           <div class="csx-card__row">
             <div class="csx-card__txt"><h3>Client delivery from months to weeks</h3><p>Kepler · AI/ML pipeline builder</p></div>
             <span class="csx-card__view"><span class="csx-arw" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>View case study</span>
           </div>
         </a>
         <a class="csx-card" href="/casestudies/keplers-prebuilt-workflows/" data-track-event="case_study_click" data-track-location="cs_grid" data-clip>
-          <div class="csx-card__media csx-card__media--canvas"><div class="csx-card__zoom"><img src="/assets/images/case-studies/kepler-gen/cover.webp" width="1600" height="1000" alt="Kepler guided ML workflow: training in progress with live model results" loading="lazy" decoding="async"><video class="csx-card__clip" muted loop playsinline preload="none" data-src="/assets/images/case-studies/kepler-gen/gen-e2e.mp4" aria-hidden="true"></video></div><span class="csx-card__pill" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>View case study</span></div>
+          <div class="csx-card__media csx-card__media--canvas"><div class="csx-card__zoom"><img src="/assets/images/case-studies/kepler-gen/cover.webp?v=9d4e3848" width="1600" height="1000" alt="Kepler guided ML workflow: training in progress with live model results" loading="lazy" decoding="async"><video class="csx-card__clip" muted loop playsinline preload="none" data-src="/assets/images/case-studies/kepler-gen/gen-e2e.mp4?v=1e9a443a" aria-hidden="true"></video></div><span class="csx-card__pill" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>View case study</span></div>
           <div class="csx-card__row">
             <div class="csx-card__txt"><h3>ML projects from weeks to days</h3><p>Kepler · No-code workflows for analysts</p></div>
             <span class="csx-card__view"><span class="csx-arw" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>View case study</span>
@@ -268,27 +295,6 @@ body.custom-background { background-color: #f9f9fe; }
   </section>
 
   <!-- 4. How I work: the Builder Loop behind every case study above -->
-  <!-- About: the short version, with me talking -->
-  <section class="csx-about" id="about" data-nav-theme="dark" aria-labelledby="csx-about-heading">
-    <video class="csx-about__video" aria-hidden="true" autoplay muted loop playsinline preload="none" poster="/assets/images/prototype-ready/tyler-host.png">
-      <source src="/assets/video/prototype-ready/background-video-tyler.mp4" type="video/mp4" media="(min-width: 768px)">
-    </video>
-    <div class="csx__wrap">
-      <div class="csx-about__copy ds-reveal">
-        <p class="csx-about__eyebrow">About me</p>
-        <h2 id="csx-about-heading">The person behind the work, <em>in ten&nbsp;seconds.</em></h2>
-        <ul class="csx-about__list" role="list">
-          <li><strong>Who I am.</strong>Director of Product Design in fintech, based in Montreal. 16 years in SaaS, and I started in product management.</li>
-          <li><strong>What I do.</strong>I design products that move a number, then build the prototype that proves it before anyone writes production code.</li>
-          <li><strong>What I’ve moved.</strong>Founding designer on a product line that reached $1.1M ARR in year one. Every feature release lifted adoption 20 to 30% over baseline.</li>
-          <li><strong>How I work.</strong>The same loop on every project: find the target, prove it’s worth hitting, build toward it, check the aim, see if it&nbsp;hit.</li>
-          <li><strong>Outside work.</strong>I write the ROI of Design newsletter and co-host The Design Table Podcast.</li>
-        </ul>
-        <a class="csx-btn csx-btn--solid" href="/resume/" data-track-event="resume_click" data-track-location="cs_about">View resume</a>
-      </div>
-    </div>
-  </section>
-
   <section class="csx-how" aria-labelledby="csx-how-heading">
     <div class="csx__wrap">
       <div class="csx-group__head">
@@ -343,6 +349,26 @@ body.custom-background { background-color: #f9f9fe; }
           <li><strong>A brief drafted from the kickoff transcript,</strong> so the decision is written down the same&nbsp;afternoon.</li>
           <li><strong>A reminder two weeks after launch,</strong> so somebody actually checks the&nbsp;number.</li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- About: the short version, with me talking -->
+  <section class="csx-about" id="about" data-nav-theme="dark" aria-labelledby="csx-about-heading">
+    <video class="csx-about__video" aria-hidden="true" autoplay muted loop playsinline preload="none" poster="/assets/images/prototype-ready/tyler-host.png">
+      <source src="/assets/video/prototype-ready/background-video-tyler.mp4" type="video/mp4" media="(min-width: 768px)">
+    </video>
+    <div class="csx__wrap">
+      <div class="csx-about__copy ds-reveal">
+        <p class="csx-about__eyebrow">About me</p>
+        <h2 id="csx-about-heading">The person behind the work, <em>in ten&nbsp;seconds.</em></h2>
+        <ul class="csx-about__list" role="list">
+          <li><strong>Who I am.</strong>Director of Product Design in fintech, based in Montreal. 16 years in SaaS, and I started in product management.</li>
+          <li><strong>What I do.</strong>I design products that move a number, then build the prototype that proves it before anyone writes production code.</li>
+          <li><strong>What I’ve moved.</strong>Founding designer on a product line that reached $1.1M ARR in year one. Every feature release lifted adoption 20 to 30% over baseline.</li>
+          <li><strong>Outside work.</strong>I write the ROI of Design newsletter and co-host The Design Table Podcast.</li>
+        </ul>
+        <a class="csx-btn csx-btn--solid" href="/resume/" data-track-event="resume_click" data-track-location="cs_about">View resume</a>
       </div>
     </div>
   </section>

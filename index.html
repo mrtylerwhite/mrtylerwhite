@@ -1540,6 +1540,33 @@ body.home #page-container #cta_builder_kickoff:active {
 }
 </style>
 <script src="/assets/js/attribution.js?v=5a7e1710" defer></script>
+<script id="visit-mode">
+/* People who arrive through the case studies (usually recruiters and hiring
+   managers) see the portfolio without product upsells for the whole visit.
+   People who start on the homepage see the full site. Decided once per tab. */
+(function () {
+  try {
+    var ss = sessionStorage, p = location.pathname, mode = ss.getItem('mtw_mode');
+    if (!mode) {
+      mode = /^\/(case-studies|casestudies|prototypes|resume)(\/|$)/.test(p) ? 'portfolio' : 'site';
+      ss.setItem('mtw_mode', mode);
+    }
+    if (mode === 'portfolio') document.documentElement.classList.add('is-portfolio');
+  } catch (e) {}
+})();
+</script>
+<style id="visit-mode-css">
+html:not(.is-portfolio) body #page-container #main-header #top-menu li.site-nav-connect, html:not(.is-portfolio) body #page-container .et_mobile_menu li.site-nav-connect, html:not(.is-portfolio) body li.site-nav-connect { display: none !important; }
+html.is-portfolio body #page-container #main-header #top-menu li.site-nav-workshop:not(.site-nav-connect),
+html.is-portfolio body #page-container .et_mobile_menu li.site-nav-workshop:not(.site-nav-connect),
+html.is-portfolio body #page-container #main-header #top-menu li#menu-item-4000,
+html.is-portfolio body li.site-nav-workshop:not(.site-nav-connect),
+html.is-portfolio body #top-menu li#menu-item-4000,
+html.is-portfolio .letter-offer,
+html.is-portfolio .letter-cta,
+html.is-portfolio .site-footer__cta-block,
+html.is-portfolio [data-upsell] { display: none !important; }
+</style>
 <!-- /partial:head -->
 <style id="home-hero-editorial">
 /*
@@ -2041,7 +2068,7 @@ body.home #page-container .home-about__links a:hover { border-color: #D16D54; }
 <li id="menu-item-3458" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3458"><a href="/letters/">Letters</a></li>
 <li id="menu-item-3464" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3464"><a href="https://www.designtablepodcast.com/" target="_blank" rel="noopener noreferrer">Podcast</a></li><li id="menu-item-4000" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-4000"><a href="/builder-kickoff/">Builder Kickoff™</a></li>
 
-<li id="menu-item-54" class="site-nav-workshop menu-item menu-item-type-custom menu-item-object-custom menu-item-54"><a href="/builder-loop/" data-track-event="builder_loop_cta_click" data-track-location="nav">Get the playbook</a></li>
+<li id="menu-item-54" class="site-nav-workshop menu-item menu-item-type-custom menu-item-object-custom menu-item-54"><a href="/builder-loop/" data-track-event="builder_loop_cta_click" data-track-location="nav">Get the playbook</a></li><li class="site-nav-workshop site-nav-connect menu-item menu-item-type-custom menu-item-object-custom"><a href="https://www.linkedin.com/in/mrtylerwhite/" target="_blank" rel="noopener noreferrer" data-track-event="connect_click" data-track-location="nav_recruiter">Let&#8217;s connect</a></li>
 </ul>						</nav>
 
 
@@ -2324,11 +2351,11 @@ body.home #page-container .home-about__links a:hover { border-color: #D16D54; }
 </style>
 <div class="hcs">
 <a class="hcs-card" href="/casestudies/notch-financial/" data-clip data-track-event="case_study_click" data-track-location="home_notch">
-  <div class="hcs-media"><div class="hcs-zoom"><img src="/assets/images/case-studies/notch/cover.webp" width="1600" height="1000" alt="Notch customer portal: a payment method required before invoices" loading="lazy" decoding="async"><video class="hcs-clip" muted loop playsinline preload="none" data-src="/assets/images/case-studies/notch/payment-method-required.mp4" aria-hidden="true"></video></div></div>
+  <div class="hcs-media"><div class="hcs-zoom"><img src="/assets/images/case-studies/notch/cover.webp?v=5597bbcf" width="1600" height="1000" alt="Notch customer portal: a payment method required before invoices" loading="lazy" decoding="async"><video class="hcs-clip" muted loop playsinline preload="none" data-src="/assets/images/case-studies/notch/payment-method-required.mp4?v=236c3ff5" aria-hidden="true"></video></div></div>
   <div class="hcs-row"><div><h3>Payment method capture up 30%</h3><p>Notch Financial · Fintech payments portal</p></div><span class="hcs-view"><span class="hcs-arw" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>View case study</span></div>
 </a>
 <a class="hcs-card" href="/casestudies/the-innovation-of-verify/" data-clip data-track-event="case_study_click" data-track-location="home_verify">
-  <div class="hcs-media"><div class="hcs-zoom"><img src="/assets/images/case-studies/verify/cover.webp" width="1600" height="1000" alt="Verify comparing two versions of a can label side by side" loading="lazy" decoding="async"><video class="hcs-clip" muted loop playsinline preload="none" data-src="/assets/images/case-studies/verify/verify-compare.mp4" aria-hidden="true"></video></div></div>
+  <div class="hcs-media"><div class="hcs-zoom"><img src="/assets/images/case-studies/verify/cover.webp?v=09c96013" width="1600" height="1000" alt="Verify comparing two versions of a can label side by side" loading="lazy" decoding="async"><video class="hcs-clip" muted loop playsinline preload="none" data-src="/assets/images/case-studies/verify/verify-compare.mp4?v=521d492c" aria-hidden="true"></video></div></div>
   <div class="hcs-row"><div><h3>A new product line to $1.1M ARR in year one</h3><p>GlobalVision Verify · Founding product designer</p></div><span class="hcs-view"><span class="hcs-arw" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>View case study</span></div>
 </a>
 </div>

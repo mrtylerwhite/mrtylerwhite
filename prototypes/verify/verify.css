@@ -360,3 +360,9 @@ svg { flex: none; }
 .ttip__f [data-tskip] { color: var(--muted); }
 .ring-on { box-shadow: 0 0 0 2px #ea3632, 0 0 0 6px rgba(234,54,50,.25) !important; border-radius: 4px; }
 .ttip--noarrow::before { display: none; }
+
+.pdfv__pages { align-items: flex-start; max-height: 76vh; }
+.pdfv__sum { flex: 0 0 40%; }
+.pdfv__full { flex: 1 1 0; padding: 0; }
+.pdfv__full .pdfv__art { margin: 0; }
+.pdfv__sum .pdfv__list { margin-top: 14px; }
