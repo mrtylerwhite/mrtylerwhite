@@ -237,6 +237,7 @@ body.cs-v2 #page-container #main-header.main-header--on-dark .et_divi_100_custom
 }
 @media (max-width: 767px) {
   body.cs-v2 #main-content .csx-hero h1 br { display: none; }
+  body.cs-v2 #main-content .csx-hero h1 { font-size: 3.25rem !important; }
   body.cs-v2 .csx-cards { grid-template-columns: 1fr; }
   body.cs-v2 .csx-proof__grid { grid-template-columns: 1fr; }
   body.cs-v2 .csx-proof__item + .csx-proof__item { border-left: 0; border-top: 1px solid rgba(44,11,25,.10); padding-top: 24px; margin-top: 16px; }
