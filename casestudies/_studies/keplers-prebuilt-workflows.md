@@ -8,7 +8,7 @@ eyebrow: "AI/ML · No-code"
 subtitle: "Machine learning was locked behind technical skill. Business analysts waited days or weeks on data science to run models they couldn't run themselves."
 client: "Stradigi AI"
 clientDesc: "Kepler, an ML platform"
-role: "Director of UI & UX"
+role: "Director of Product Design"
 focus: "Prebuilt ML workflows"
 heroVideo: "/assets/images/case-studies/kepler-gen/gen-e2e.mp4"
 poster: "/assets/images/case-studies/kepler-gen/gen-predict.webp"
@@ -34,7 +34,7 @@ This was not a tooling gap. It was an access bottleneck.
 
 ## My role
 
-As Director of UI and UX, I owned the decision to open machine learning workflows to non-technical users without giving up rigor or trust. That meant turning internal data science tools into a guided system analysts could run on their own: the workflow structure, which decisions needed user input, and what complexity to remove.
+As Director of Product Design, I owned the decision to open machine learning workflows to non-technical users without giving up rigor or trust. That meant turning internal data science tools into a guided system analysts could run on their own: the workflow structure, which decisions needed user input, and what complexity to remove.
 
 The goal: analysts run routine models without waiting on data science.
 
