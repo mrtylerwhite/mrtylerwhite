@@ -220,9 +220,12 @@
     if (s.tab === 'prep') renderPrep(); else if (s.tab === 'results') renderResults(); else renderReport();
     if (s.cmp) setTimeout(function () { tour(s.tab); }, 650);
   }
+  /* Findings are measured on the artwork; the artwork sits on a full PDF page. */
+  var ART = { x: 50 / 1100 * 100, y: 118 / 1560 * 100, w: 1000 / 1100, h: 599 / 1560 };
+  function onPage(b) { return [ART.x + b[0] * ART.w, ART.y + b[1] * ART.h, b[2] * ART.w, b[3] * ART.h]; }
   function docs(s) {
-    return s.cmp ? '<div class="doc-center is-cmp"><div class="doc-col"><div class="doc-tag"><b>Source</b>' + esc(s.src) + '</div><div class="doc" id="doc0"><img src="assets/ozo-label.jpg" alt="Source: approved OZO Coffee can label" width="1031" height="618"></div></div><div class="doc-col"><div class="doc-tag doc-tag--new"><b>New</b>' + esc(s.file) + '</div><div class="doc" id="doc"><img src="assets/ozo-label-v2.jpg" alt="New: revised OZO Coffee can label" width="1031" height="618"></div></div></div>'
-      : '<div class="doc-center"><div class="doc" id="doc"><img src="assets/ozo-label.jpg" alt="OZO Coffee cold brew can label artwork" width="1031" height="618"></div></div>';
+    return s.cmp ? '<div class="doc-center is-cmp"><div class="doc-col"><div class="doc-tag"><b>Source</b>' + esc(s.src) + '</div><div class="doc" id="doc0"><img src="assets/page-v3.jpg" alt="Source: approved OZO Coffee can artwork page" width="1100" height="1560"></div></div><div class="doc-col"><div class="doc-tag doc-tag--new"><b>New</b>' + esc(s.file) + '</div><div class="doc" id="doc"><img src="assets/page-v4.jpg" alt="New: revised OZO Coffee can artwork page" width="1100" height="1560"></div></div></div>'
+      : '<div class="doc-center"><div class="doc" id="doc"><img src="assets/page-v3.jpg" alt="OZO Coffee cold brew can artwork page" width="1100" height="1560"></div></div>';
   }
   function viewerBar() {
     var s = S.session;
@@ -261,7 +264,7 @@
     s.results.filter(function (r) { return !r.discarded && (s.filter === 'all' || r.kind === s.filter); }).forEach(function (r, i) {
       var h = document.createElement('button');
       h.className = 'hl' + (s.sel === r.id ? ' is-sel' : '') + (fresh ? ' is-new' : '');
-      h.style.cssText = 'left:' + r.box[0] + '%;top:' + r.box[1] + '%;width:' + r.box[2] + '%;height:' + r.box[3] + '%;' + (fresh ? 'animation-delay:' + (i * 90) + 'ms' : '');
+      var bx = onPage(r.box); h.style.cssText = 'left:' + bx[0] + '%;top:' + bx[1] + '%;width:' + bx[2] + '%;height:' + bx[3] + '%;' + (fresh ? 'animation-delay:' + (i * 90) + 'ms' : '');
       h.setAttribute('aria-label', 'Result ' + r.n + ': ' + r.word);
       h.addEventListener('click', function () { select(r.id, true); });
       if (s.cmp) h.classList.add('hl--' + r.kind);
@@ -423,14 +426,14 @@
   /* In-context tours (Chameleon-style): one per release, shown where the feature lives. */
   var TOURS = {
     prep: [
-      ['#cmpg-row', 'New · Graphics', 'Full Page Graphics Compare', 'Verify now finds and matches every graphic for you. Turn it on to catch artwork changes, not just text.', 'right'],
-      ['#go-inspect', 'Then', 'Run both checks at once', 'Text and graphics compare together, with spell check and barcodes if you need them.', 'right']
+      ['#cmpg-row', 'New · Graphics', 'Full Page Graphics Compare', 'Verify now finds and matches every graphic for you. Turn it on to catch artwork changes, not just text.', 'right', 'tour-graphics.jpg'],
+      ['#go-inspect', 'Then', 'Run every check at once', 'Text and graphics compare together, with spell check and barcodes if you need them.', 'right', 'tour-inspect.jpg']
     ],
     results: [
-      ['.res-head .dd', 'New · Difference types', 'Filter by what changed', 'Content changes, graphics, spelling and barcodes each get a type, so you review the riskiest first.', 'below']
+      ['.res-head .dd', 'New · Difference types', 'Filter by what changed', 'Content changes, graphics, spelling and barcodes each get a type, so you review the riskiest first.', 'below', 'tour-types.jpg']
     ],
     report: [
-      ['#rp-go', 'New · Reports', 'Hand off a marked-up PDF', 'Every result and comment you kept lands on the artwork, ready for regulatory sign-off.', 'right']
+      ['#rp-go', 'New · Reports', 'Hand off a marked-up PDF', 'Every result and comment you kept lands on the artwork, ready for regulatory sign-off.', 'right', 'tour-report.jpg']
     ]
   };
   var tourEls = [];
@@ -444,10 +447,11 @@
     el.classList.add('ring-on');
     var bc = document.createElement('div'); bc.className = 'beacon'; bc.style.left = (b.right / z + 4) + 'px'; bc.style.top = (b.top / z + b.height / z / 2) + 'px';
     var t = document.createElement('div'); t.className = 'ttip' + (st[4] === 'below' ? ' ttip--below' : '');
-    if (st[4] === 'below') { x = b.left / z; y = b.bottom / z + 12; } else { x = b.right / z + 18; y = b.top / z + b.height / z / 2 - 24; }
-    var vh = innerHeight / z, vw = innerWidth / z; y = Math.max(12, Math.min(y, vh - 190)); x = Math.min(x, vw - 290);
+    if (st[4] === 'below') { x = b.left / z; y = b.bottom / z + 12; } else { x = b.right / z + 18; y = b.top / z + b.height / z / 2 - 150; }
+    var vh = innerHeight / z, vw = innerWidth / z; y = Math.max(12, Math.min(y, vh - 330)); x = Math.min(x, vw - 290);
     t.style.left = x + 'px'; t.style.top = y + 'px'; if (y !== (st[4] === 'below' ? b.bottom / z + 12 : b.top / z + b.height / z / 2 - 24)) t.classList.add('ttip--noarrow');
-    t.innerHTML = '<div class="ttip__k">' + st[1] + '<span>' + (i + 1) + ' of ' + steps.length + '</span></div><h4>' + st[2] + '</h4><p>' + st[3] + '</p><div class="ttip__f"><button data-tskip>Skip</button><button data-tnext>' + (i + 1 < steps.length ? 'Next' : 'Got it') + '</button></div>';
+    if (st[4] !== 'below') { var ay = (b.top / z + b.height / z / 2) - y - 6; t.style.setProperty('--ay', Math.max(14, Math.min(ay, 300)) + 'px'); t.classList.remove('ttip--noarrow'); }
+    t.innerHTML = (st[5] ? '<img class="ttip__img" src="assets/' + st[5] + '" alt="" width="560" height="240">' : '') + '<div class="ttip__k">' + st[1] + '<span>' + (i + 1) + ' of ' + steps.length + '</span></div><h4>' + st[2] + '</h4><p>' + st[3] + '</p><div class="ttip__f"><button data-tskip>Skip</button><button data-tnext>' + (i + 1 < steps.length ? 'Next' : 'Got it') + '</button></div>';
     document.body.append(bc, t); tourEls = [bc, t];
     $('[data-tskip]', t).addEventListener('click', endTour);
     $('[data-tnext]', t).addEventListener('click', function () { if (i + 1 < steps.length) tour(name, i + 1); else endTour(); });
