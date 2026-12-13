@@ -265,7 +265,7 @@ body.cs-v2 .csx-step__link:focus-visible { outline: 2px solid #C95336; outline-o
 body.cs-v2 .csx-ai { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; align-items: start; padding: 28px 30px; border-radius: 16px; background: #2C0B19; color: #fff; }
 body.cs-v2 #main-content .csx .csx-ai h3 { font-size: 22px; color: #fff !important; }
 body.cs-v2 .csx-ai__head p { margin-top: 8px !important; color: rgba(255,255,255,.66); font-size: 15px; }
-body.cs-v2 .csx-ai__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+body.cs-v2 .csx-ai__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 body.cs-v2 .csx-ai__list li { margin: 0; padding: 0; display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.78); }
 body.cs-v2 .csx-ai__icon { flex-shrink: 0; margin-top: 3px; color: var(--ds-color-gold, #D16D54); }
 body.cs-v2 .csx-ai__list strong { color: #fff; font-weight: 600; }
