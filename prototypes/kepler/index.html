@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kepler pipeline builder (prototype)</title>
+<link rel="preload" href="assets/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kepler.css?v=2">
+</head>
+<body>
+<header class="top">
+  <span class="top__user"><span class="av">JK</span>John Kenneth<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+</header>
+<nav class="rail" aria-label="Main">
+  <button class="rail__logo" data-go="projects" aria-label="Kepler home"><svg width="31" height="41" viewBox="0 0 31 41" fill="#fff" aria-hidden="true"><path d="M10.69 0H9.39L0 9.39v1.31L10.69 0ZM16.07 0 0 16.08v1.3L17.37 0h-1.3ZM22.74 0 0 22.76v1.3L24.04 0h-1.3ZM29.42 0 0 29.45v1.3L30.72 0h-1.3ZM10.69 40.26H9.39L0 30.86v-1.3l10.69 10.7ZM16.07 40.26 3.28 27.46l.65-.65 13.43 13.45h-1.3ZM22.74 40.26 6.56 24.06l.71-.59 16.77 16.79h-1.3ZM29.42 40.26 9.96 20.78l.65-.65 20.1 20.13h-1.3Z"/></svg></button>
+  <button class="rail__item" data-toast="The dashboard isn't part of this prototype"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-4"/></svg>Dashboard</button>
+  <button class="rail__item is-on" data-go="projects"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="9" r="2"/><circle cx="15" cy="15" r="2"/><path d="M9 11v2a2 2 0 0 0 2 2h2"/></svg>Pipeline</button>
+  <button class="rail__item" data-toast="Permissions aren't part of this prototype"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19a6 6 0 0 1 12 0M15 19a4.5 4.5 0 0 1 6-4"/></svg>Permissions</button>
+</nav>
+<main id="app"></main>
+<div class="scrim" id="scrim"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"><span id="toast-i"></span><span id="toast-t"></span></div>
+<div class="rec" id="rec"><span>Prototype</span><button data-go="projects">Projects</button><button data-demo>Demo pipeline</button><button data-restart>Restart</button><span>H hides · R restarts</span></div>
+<script src="kepler.js?v=2"></script>
+</body>
+</html>
