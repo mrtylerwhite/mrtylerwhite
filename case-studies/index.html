@@ -115,7 +115,7 @@ body.custom-background { background-color: #f9f9fe; }
 <link rel="stylesheet" href="/assets/css/dist/critical.css?v=2ccd5bd2" />
 <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23"></noscript>
-<link rel="stylesheet" href="/assets/css/system/pages/case-studies.css?v=7" />
+<link rel="stylesheet" href="/assets/css/system/pages/case-studies.css?v=8" />
 <!-- partial:head -->
 <style id="page-transitions">
 /* Page transitions (details.so port). Inline on purpose: Chrome decides whether
@@ -244,12 +244,60 @@ body.custom-background { background-color: #f9f9fe; }
     </div>
   </section>
 
-  <!-- 2b. How I work: the Builder Loop gives every case study its structure -->
+  <!-- 3. All case studies in one grid, ordered by the number they moved -->
+  <section class="csx-group" id="work" aria-labelledby="csx-work">
+    <div class="csx__wrap">
+      <div class="csx-group__head">
+        <h2 id="csx-work">Selected <br>work</h2>
+        <p class="csx-group__intro">Four products. Each case study starts with the number it&nbsp;moved.</p>
+      </div>
+      <div class="csx-cards">
+        <a class="csx-card" href="/casestudies/notch-financial/" data-track-event="case_study_click" data-track-location="cs_grid" data-clip>
+          <div class="csx-card__media csx-card__media--canvas"><img src="/assets/images/case-studies/notch/cover.webp" width="1600" height="1000" alt="Notch customer portal: the setup modal that requires a payment method before bills unlock" loading="eager" decoding="async"><video class="csx-card__clip" muted loop playsinline preload="none" data-src="/assets/images/case-studies/notch/payment-method-required.mp4" aria-hidden="true"></video></div>
+          <div class="csx-card__body">
+            <span class="csx-card__tag">Fintech · Billing &amp; checkout</span>
+            <h3>Payment method capture up 30%, from one rule the product never&nbsp;enforced</h3>
+            <p class="csx-card__stat"><b>+30%</b> payment method capture at Notch&nbsp;Financial</p>
+            <span class="csx-card__more">Read the case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </div>
+        </a>
+        <a class="csx-card" href="/casestudies/the-innovation-of-verify/" data-track-event="case_study_click" data-track-location="cs_grid" data-clip>
+          <div class="csx-card__media csx-card__media--canvas"><img src="/assets/images/case-studies/verify/cover.webp" width="1600" height="1000" alt="Verify single file inspection: results linked to highlights on a cold brew can label" loading="eager" decoding="async"><video class="csx-card__clip" muted loop playsinline preload="none" data-src="/assets/images/case-studies/verify/verify-results.mp4" aria-hidden="true"></video></div>
+          <div class="csx-card__body">
+            <span class="csx-card__tag">Regulated SaaS · 0 to 1</span>
+            <h3>Document review from days to minutes, and $1.1M ARR in year&nbsp;one</h3>
+            <p class="csx-card__stat"><b>$1.1M</b> ARR for GlobalVision in year&nbsp;one</p>
+            <span class="csx-card__more">Read the case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </div>
+        </a>
+        <a class="csx-card" href="/casestudies/kepler-pipeline-builder/" data-track-event="case_study_click" data-track-location="cs_grid">
+          <div class="csx-card__media"><img src="/wp-content/uploads/2024/08/Frame-5748-1.webp" width="1280" height="1711" alt="Kepler visual pipeline builder on a laptop" loading="lazy" decoding="async"></div>
+          <div class="csx-card__body">
+            <span class="csx-card__tag">AI/ML · Internal tooling</span>
+            <h3>Client delivery from months to weeks with a reusable pipeline&nbsp;builder</h3>
+            <p class="csx-card__stat"><b>Months → weeks</b> client delivery&nbsp;time</p>
+            <span class="csx-card__more">Read the case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </div>
+        </a>
+        <a class="csx-card" href="/casestudies/keplers-prebuilt-workflows/" data-track-event="case_study_click" data-track-location="cs_grid">
+          <div class="csx-card__media"><img src="/wp-content/uploads/2024/08/workflow-1.webp" width="1600" height="2033" alt="Kepler prebuilt machine learning workflows on a laptop" loading="lazy" decoding="async"></div>
+          <div class="csx-card__body">
+            <span class="csx-card__tag">AI/ML · No-code</span>
+            <h3>Business analysts running models on their own, weeks to&nbsp;days</h3>
+            <p class="csx-card__stat"><b>Weeks → days</b> typical ML project&nbsp;time</p>
+            <span class="csx-card__more">Read the case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. How I work: the Builder Loop behind every case study above -->
   <section class="csx-how" aria-labelledby="csx-how-heading">
     <div class="csx__wrap">
       <div class="csx-group__head">
         <h2 id="csx-how-heading">One loop, <br>every&nbsp;project.</h2>
-        <p class="csx-group__intro">Every case study below follows the same six steps. The numbered labels inside each one point back&nbsp;here.</p>
+        <p class="csx-group__intro">Every case study above follows the same six steps. The numbered labels inside each one point back&nbsp;here.</p>
       </div>
       <ol class="csx-steps">
         <li class="csx-step">
@@ -299,65 +347,6 @@ body.custom-background { background-color: #f9f9fe; }
           <li><strong>A brief drafted from the kickoff transcript,</strong> so the decision is written down the same&nbsp;afternoon.</li>
           <li><strong>A reminder two weeks after launch,</strong> so somebody actually checks the&nbsp;number.</li>
         </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. Grid sorted by outcome, not chronology -->
-  <section class="csx-group" id="work" aria-labelledby="csx-revenue">
-    <div class="csx__wrap">
-      <div class="csx-group__head">
-        <h2 id="csx-revenue">Conversion <br>&amp;&nbsp;revenue</h2>
-        <p class="csx-group__intro">Where a product decision showed up in the&nbsp;money.</p>
-      </div>
-      <div class="csx-cards">
-        <a class="csx-card" href="/casestudies/notch-financial/" data-track-event="case_study_click" data-track-location="cs_grid">
-          <div class="csx-card__media csx-card__media--ui"><img src="/wp-content/uploads/2024/08/notch-platform-1.webp?v=2" width="1100" height="941" alt="Notch Financial customer portal showing saved payment methods" loading="eager" decoding="async"></div>
-          <div class="csx-card__body">
-            <span class="csx-card__tag">Fintech · Billing &amp; checkout</span>
-            <h3>Payment method capture up 30%, from one rule the product never&nbsp;enforced</h3>
-            <p class="csx-card__stat"><b>+30%</b> payment method capture at Notch&nbsp;Financial</p>
-            <span class="csx-card__more">Read the case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-          </div>
-        </a>
-        <a class="csx-card" href="/casestudies/the-innovation-of-verify/" data-track-event="case_study_click" data-track-location="cs_grid">
-          <div class="csx-card__media"><img src="/wp-content/uploads/2024/08/verify.webp" width="1500" height="1847" alt="Verify document review on a laptop" loading="lazy" decoding="async"></div>
-          <div class="csx-card__body">
-            <span class="csx-card__tag">Regulated SaaS · 0 to 1</span>
-            <h3>Document review from days to minutes, and $1.1M ARR in year&nbsp;one</h3>
-            <p class="csx-card__stat"><b>$1.1M</b> ARR for GlobalVision in year&nbsp;one</p>
-            <span class="csx-card__more">Read the case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="csx-group" aria-labelledby="csx-efficiency">
-    <div class="csx__wrap">
-      <div class="csx-group__head">
-        <h2 id="csx-efficiency">Efficiency</h2>
-        <p class="csx-group__intro">Where design gave a team its time&nbsp;back.</p>
-      </div>
-      <div class="csx-cards">
-        <a class="csx-card" href="/casestudies/kepler-pipeline-builder/" data-track-event="case_study_click" data-track-location="cs_grid">
-          <div class="csx-card__media"><img src="/wp-content/uploads/2024/08/Frame-5748-1.webp" width="1280" height="1711" alt="Kepler visual pipeline builder on a laptop" loading="lazy" decoding="async"></div>
-          <div class="csx-card__body">
-            <span class="csx-card__tag">AI/ML · Internal tooling</span>
-            <h3>Client delivery from months to weeks with a reusable pipeline&nbsp;builder</h3>
-            <p class="csx-card__stat"><b>Months → weeks</b> client delivery&nbsp;time</p>
-            <span class="csx-card__more">Read the case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-          </div>
-        </a>
-        <a class="csx-card" href="/casestudies/keplers-prebuilt-workflows/" data-track-event="case_study_click" data-track-location="cs_grid">
-          <div class="csx-card__media"><img src="/wp-content/uploads/2024/08/workflow-1.webp" width="1600" height="2033" alt="Kepler prebuilt machine learning workflows on a laptop" loading="lazy" decoding="async"></div>
-          <div class="csx-card__body">
-            <span class="csx-card__tag">AI/ML · No-code</span>
-            <h3>Business analysts running models on their own, weeks to&nbsp;days</h3>
-            <p class="csx-card__stat"><b>Weeks → days</b> typical ML project&nbsp;time</p>
-            <span class="csx-card__more">Read the case study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-          </div>
-        </a>
       </div>
     </div>
   </section>
@@ -578,5 +567,32 @@ body.custom-background { background-color: #f9f9fe; }
 <script type="text/javascript" src="/assets/js/mobile-menu-a11y.js?v=2b161847" id="mobile-menu-a11y-js" defer></script>
 <script src="/assets/js/scroll-reveal.js?v=7f35e6c2" defer></script>
 <script src="/assets/js/controls.js?v=9fa4c65f" defer></script>
+<script id="cs-clip-js">
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('.csx-card[data-clip]'));
+  if (!cards.length) return;
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) return;
+  var touch = window.matchMedia && matchMedia('(hover: none)').matches;
+  function play(card) {
+    var v = card.querySelector('video'); if (!v) return;
+    if (!v.src) v.src = v.getAttribute('data-src');
+    try { v.currentTime = 0; } catch (e) {}
+    var p = v.play(); if (p && p.then) p.then(function () { card.classList.add('is-playing'); }).catch(function () {}); else card.classList.add('is-playing');
+  }
+  function stop(card) { var v = card.querySelector('video'); card.classList.remove('is-playing'); if (v) v.pause(); }
+  if (touch && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) play(e.target); else stop(e.target); }); }, { threshold: 0.6 });
+    cards.forEach(function (c) { io.observe(c); });
+    return;
+  }
+  cards.forEach(function (c) {
+    c.addEventListener('pointerenter', function () { play(c); });
+    c.addEventListener('pointerleave', function () { stop(c); });
+    c.addEventListener('focus', function () { play(c); });
+    c.addEventListener('blur', function () { stop(c); });
+  });
+})();
+</script>
 </body>
 </html>

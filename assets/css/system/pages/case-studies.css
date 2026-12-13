@@ -275,3 +275,30 @@ body.cs-v2 .csx-ai__list strong { color: #fff; font-weight: 600; }
   body.cs-v2 .csx-steps { grid-template-columns: 1fr; }
   body.cs-v2 .csx-step { padding: 22px 20px; }
 }
+
+/* Canvas covers: product UI on the maroon field; the clip plays on hover (in view on touch) */
+body.cs-v2 .csx-card__media--canvas {
+  background:
+    radial-gradient(120% 90% at 100% 100%, rgba(209,109,84,.34) 0%, transparent 55%),
+    linear-gradient(135deg, #1d0711 0%, #2C0B19 48%, #4a1a24 100%);
+}
+body.cs-v2 .csx-card__media--canvas img,
+body.cs-v2 .csx-card__clip {
+  position: absolute; left: 8%; top: 9%; width: 100%; height: auto; bottom: auto; transform: none;
+  border-radius: 8px 0 0 0;
+  box-shadow: 0 24px 60px -18px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08);
+  transition: transform .4s cubic-bezier(.22,1,.36,1), opacity .3s ease;
+}
+body.cs-v2 .csx-card__clip { opacity: 0; background: transparent; }
+body.cs-v2 .csx-card.is-playing .csx-card__clip { opacity: 1; }
+body.cs-v2 .csx-card:hover .csx-card__media--canvas img,
+body.cs-v2 .csx-card:hover .csx-card__clip { transform: translateY(-6px); }
+body.cs-v2 .csx-card__media--canvas::after {
+  content: "Hover to play"; position: absolute; right: 14px; bottom: 12px; z-index: 2;
+  padding: 5px 10px; border-radius: 999px; background: rgba(28,7,16,.72); color: #fff;
+  font: 500 11px/1 var(--ds-font-mono); letter-spacing: .06em; text-transform: uppercase;
+  transition: opacity .25s ease;
+}
+body.cs-v2 .csx-card.is-playing .csx-card__media--canvas::after { opacity: 0; }
+@media (hover: none) { body.cs-v2 .csx-card__media--canvas::after { content: none; } }
+@media (prefers-reduced-motion: reduce) { body.cs-v2 .csx-card__media--canvas::after { content: none; } }
