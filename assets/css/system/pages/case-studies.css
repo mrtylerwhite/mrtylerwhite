@@ -334,7 +334,7 @@ body.cs-v2 .csx-card__pill {
 body.cs-v2 .csx-cards--lf .csx-card:hover .csx-card__pill { opacity: 1; }
 @media (hover: none), (pointer: coarse) { body.cs-v2 .csx-card__pill { display: none; } }
 body.cs-v2 .csx-card__row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-body.cs-v2 #main-content .csx-cards--lf .csx-card h3 { font-family: var(--ds-font-body) !important; font-size: 19px !important; font-weight: 600 !important; line-height: 1.3 !important; letter-spacing: -0.01em !important; color: #2C0B19 !important; text-transform: none; }
+body.cs-v2 #main-content .csx-cards--lf .csx-card h3 { font-family: var(--ds-font-body) !important; font-size: 17px !important; font-weight: 600 !important; line-height: 1.35 !important; text-wrap: balance; letter-spacing: -0.01em !important; color: #2C0B19 !important; text-transform: none; }
 body.cs-v2 .csx-card__txt p { margin-top: 4px !important; font-size: 14px; color: rgba(44,11,25,.62); }
 body.cs-v2 .csx-card__view { flex: none; display: inline-flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 13px; font-weight: 600; color: rgba(44,11,25,.62); transition: color .2s ease; }
 body.cs-v2 .csx-cards--lf .csx-card:hover .csx-card__view { color: #9A4029; }
