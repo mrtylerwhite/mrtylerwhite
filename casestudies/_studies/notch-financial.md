@@ -108,7 +108,7 @@ I'd put a support-ticket and complaint metric in place before launch, not after.
 
 Same customer list, after. Cards on file and AutoPay on, so new invoices collect themselves.
 
-![The supplier's customer list after rollout, with payment methods and AutoPay on file](/assets/images/case-studies/notch/supplier-customers-after.mp4 "<b>After.</b> Filtered to AutoPay on. These customersFiltered to AutoPay on: invoices now collect without a follow-up.#39; new invoices collect themselves.")
+![The supplier's customer list after rollout, with payment methods and AutoPay on file](/assets/images/case-studies/notch/supplier-customers-after.mp4 "<b>After.</b> Filtered to AutoPay on: new invoices now collect without a follow-up.")
 
 <!-- cs-chart:notch-financial-1 -->
 
