@@ -74,6 +74,7 @@
     s.pipelines = [
       mkPipe(s, 'Churn baseline', 'Training', 'Random forest on 2019 customers', 'trained', 2880, true),
       mkPipe(s, 'Churn v2 – XGBoost', 'Training', 'Boosted trees with one-hot plans', 'failed', 1440, false),
+      (function () { var p = mkPipe(s, 'Churn model lab', 'Training', '40 blocks: three sources, eight models compared', 'trained', 300, false); seedLab(p); return p; })(),
       mkPipe(s, 'Churn scoring', 'Inference', 'Weekly scoring of active customers', 'deployed', 600, false),
       mkPipe(s, 'Call volume weekly', 'Training', 'Forecast inbound calls', 'draft', 9000, false, 'Call volume forecast')
     ];
@@ -91,9 +92,40 @@
   }
   function addNode(p, k, x, y) { var sp = spec(k); var n = { id: id(), k: k, x: x, y: y, vals: {}, st: '' }; sp.props.forEach(function (pr) { n.vals[pr[0]] = pr[2]; }); p.nodes.push(n); return n; }
   function seedDemo(p) {
-    var a = addNode(p, 'csv', 300, 30), b = addNode(p, 'fill', 300, 130), c = addNode(p, 'onehot', 300, 230), d = addNode(p, 'split', 300, 330), e = addNode(p, 'rf', 300, 430), f = addNode(p, 'eval', 300, 530);
+    var a = addNode(p, 'csv', 60, 30), b = addNode(p, 'fill', 380, 70), c = addNode(p, 'onehot', 170, 200), d = addNode(p, 'split', 520, 240), e = addNode(p, 'rf', 260, 380), f = addNode(p, 'eval', 600, 430);
     e.vals['Max depth'] = '12';
     [[a, b], [b, c], [c, d], [d, e], [e, f]].forEach(function (x) { p.edges.push({ id: id('e'), from: x[0].id, to: x[1].id }); });
+  }
+  /* A 40-block experiment: three data sources, shared prep, models compared side by side. Laid out loosely, the way people actually leave a canvas. */
+  function seedLab(p) {
+    var T = function (k, label, vals, kids) { return { k: k, label: label, vals: vals || {}, kids: kids || [] }; };
+    var ev = function (l) { return T('eval', 'Evaluate · ' + l); }, pr = function (l) { return T('predict', 'Predict · ' + l); };
+    var trees = [
+      T('csv', 'Customers 2019', {}, [T('fill', 0, {}, [T('onehot', 0, {}, [T('norm', 0, {}, [T('py', 'Tenure in years', {}, [
+        T('split', 0, {}, [T('rf', 0, { 'Max depth': '12' }, [ev('RF'), pr('RF')])]),
+        T('split', 0, { 'Test size': '0.25' }, [T('xgb', 0, {}, [ev('XGB'), pr('XGB')])]),
+        T('split', 0, {}, [T('logreg', 0, {}, [ev('LogReg'), pr('LogReg')])]),
+        T('pca', 0, {}, [T('split', 0, {}, [T('rf', 'RF on PCA', { 'Max depth': '8' }, [ev('RF PCA')]), T('xgb', 'XGB on PCA', {}, [ev('XGB PCA')])])])
+      ])])])])]),
+      T('pg', 0, {}, [T('dropna', 0, {}, [T('py', 'Monthly spend', { Code: "df['spend'] = df.groupby('customer_id')['amount'].transform('sum')\nreturn df" }, [T('norm', 0, {}, [T('onehot', 0, {}, [
+        T('split', 0, {}, [T('xgb', 0, {}, [ev('Billing XGB'), pr('Billing XGB')]), T('rf', 0, { 'Max depth': '16' }, [ev('Billing RF')])])
+      ])])])])]),
+      T('csv', 'Customers 2020', { Source: 'telco/customers_2020.csv' }, [T('dropna', 0, {}, [T('onehot', 0, {}, [T('split', 0, {}, [T('logreg', 0, { C: '0.5' }, [ev('2020 LogReg'), pr('2020 LogReg')])])])])])
+    ];
+    var leafX = 0, rnd = 7;
+    function jit(r) { rnd = (rnd * 9301 + 49297) % 233280; return Math.round((rnd / 233280 - .5) * r); }
+    function place(t, depth, parent, y0) {
+      var n = addNode(p, t.k, 0, 0); if (t.label) n.label = t.label; Object.keys(t.vals).forEach(function (k) { n.vals[k] = t.vals[k]; });
+      if (parent) p.edges.push({ id: id('e'), from: parent.id, to: n.id });
+      var x, leaves = t.kids.length > 1 && t.kids.every(function (c) { return !c.kids.length; });
+      if (leaves) { // outputs of one model stack under it, so the canvas stays readable
+        x = (leafX += 245);
+        t.kids.forEach(function (c, i) { var m = addNode(p, c.k, 0, 0); if (c.label) m.label = c.label; p.edges.push({ id: id('e'), from: n.id, to: m.id }); m.x = Math.round(x - 60 + i * 120 + jit(30)); m.y = Math.round(y0 + (depth + 1 + i) * 112 + jit(20)); });
+      } else { var xs = t.kids.map(function (c) { return place(c, depth + 1, n, y0); }); x = xs.length ? (xs[0] + xs[xs.length - 1]) / 2 : (leafX += 245); }
+      n.x = Math.round(x + jit(50)); n.y = Math.round(y0 + depth * 112 + jit(30)); return x;
+    }
+    place(trees[0], 0, null, 0); leafX += 80; var bx = leafX; place(trees[1], 0, null, 0); leafX = bx + 120; place(trees[2], 0, null, 1030);
+    p.autofit = true;
   }
   S = fresh();
   function pipe() { return S.pipelines.filter(function (p) { return p.id === S.open; })[0]; }
@@ -110,6 +142,7 @@
     var t = e.target.closest('[data-toast]'); if (t) toast(t.getAttribute('data-toast'));
     if (e.target.closest('[data-restart]')) restart();
     if (e.target.closest('[data-demo]')) { var d = S.pipelines.filter(function (p) { return p.name === 'Churn baseline'; })[0]; if (d) openPipe(d.id); }
+    if (e.target.closest('[data-lab]')) { var d2 = S.pipelines.filter(function (p) { return p.name === 'Churn model lab'; })[0]; if (d2) openPipe(d2.id); }
   });
   function modal(html, cls, bind) { var m = $('#modal'); m.className = 'modal ' + (cls || ''); m.innerHTML = html; $('#scrim').classList.add('is-on'); if (bind) bind(m); }
   function closeModal() { $('#scrim').classList.remove('is-on'); }
@@ -181,7 +214,7 @@
 
   /* ===================== BUILDER ===================== */
   var ui = { tab: 'public', q: '', closed: {}, sel: [], running: false, banner: null };
-  function openPipe(pid) { S.open = pid; S.route = 'builder'; ui.sel = []; ui.banner = null; ui.q = ''; render(); }
+  function openPipe(pid) { S.open = pid; S.route = 'builder'; ui.sel = []; ui.banner = null; ui.q = ''; render(); var p = pipe(); if (p && p.autofit) { p.autofit = false; fit(p); } }
   function dirty(p) { p.saved = false; var s = $('#save-state'); if (s) s.textContent = 'Unsaved changes'; }
 
   function renderBuilder() {
@@ -235,13 +268,12 @@
   function ico(cat) { return '<span class="ico" style="background:' + CAT[cat][1] + '">' + CAT_ICO[cat] + '</span>'; }
   function freeSpot(p) {
     if (!p.nodes.length) { var c = $('#canvas').getBoundingClientRect(), z = PZ(); return [Math.round((c.width / z / 2 - p.pan[0]) / p.zoom - 110), Math.round((c.height / z / 3 - p.pan[1]) / p.zoom)]; }
-    var last = p.nodes[p.nodes.length - 1]; return [last.x, last.y + 100];
+    var c2 = $('#canvas').getBoundingClientRect(), z2 = PZ(), k = (ui.addN = (ui.addN || 0) + 1) % 6;
+    return [Math.round(((c2.width / z2 / 2 - p.pan[0]) / p.zoom - 110 + (k % 3) * 60 - 60) / 10) * 10, Math.round(((c2.height / z2 / 2 - p.pan[1]) / p.zoom - 23 + Math.floor(k / 3) * 70 - 35) / 10) * 10];
   }
   function afterAdd(p, n) {
     dirty(p); ui.sel = [n.id]; p.trained = p.trained && false; renderCanvas(); renderProps(); renderSteps();
-    // Auto-connect to the selected/last block when the types match: the common case is a straight line.
-    var prev = p.nodes.filter(function (x) { return x !== n; }).slice(-1)[0];
-    if (prev && spec(n.k).inp && spec(prev.k).out === spec(n.k).inp && !p.edges.some(function (e) { return e.from === prev.id; }) && Math.abs(prev.x - n.x) < 260 && n.y > prev.y) { p.edges.push({ id: id('e'), from: prev.id, to: n.id }); renderCanvas(); toast('Connected to “' + spec(prev.k).name + '”'); }
+    if (p.nodes.length === 2 && !p.edges.length) toast('Drag from a block’s bottom dot to another block’s top dot to connect them.');
   }
   function dragFromLib(e, k) {
     var sp = spec(k), sx = e.clientX, sy = e.clientY, gh = null, moved = false, cv = $('#canvas');
@@ -320,7 +352,7 @@
   function fit(p) {
     if (!p.nodes.length) { p.zoom = 1; p.pan = [40, 80]; renderCanvas(); return; }
     var r0 = $('#canvas').getBoundingClientRect(), r = { width: r0.width / PZ(), height: r0.height / PZ() }, x0 = Math.min.apply(null, p.nodes.map(function (n) { return n.x; })) - 40, y0 = Math.min.apply(null, p.nodes.map(function (n) { return n.y; })) - 70, x1 = Math.max.apply(null, p.nodes.map(function (n) { return n.x + 220; })) + 40, y1 = Math.max.apply(null, p.nodes.map(function (n) { return n.y + 46; })) + 90;
-    var z = Math.min(1.25, Math.max(.4, Math.min(r.width / (x1 - x0), r.height / (y1 - y0)))); p.zoom = z; p.pan = [(r.width - (x1 - x0) * z) / 2 - x0 * z, (r.height - (y1 - y0) * z) / 2 - y0 * z + 10]; renderCanvas();
+    var z = Math.min(1.25, Math.max(.3, Math.min(r.width / (x1 - x0), r.height / (y1 - y0)))); p.zoom = z; p.pan = [(r.width - (x1 - x0) * z) / 2 - x0 * z, (r.height - (y1 - y0) * z) / 2 - y0 * z + 10]; renderCanvas();
   }
   function moveNode(e, nid) {
     var p = pipe(), n = node(p, nid), sx = e.clientX, sy = e.clientY, x0 = n.x, y0 = n.y, moved = false, el = $('.node[data-n="' + nid + '"]');
@@ -338,7 +370,7 @@
     document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up);
   }
 
-  /* Typed connections: compatible inputs glow green, the rest go red; a bad drop says why. */
+  /* Typed connections, dragged port to port like Figma: compatible inputs light up blue, the rest go red; a bad drop says why. */
   function link(e, fromId) {
     var p = pipe(), a = node(p, fromId), sa = spec(a.k), cv = $('#canvas'), r = cv.getBoundingClientRect();
     cv.classList.add('is-linking');
@@ -366,7 +398,7 @@
         toast('Can’t connect: “' + sb.name + '” needs a ' + TYPE[sb.inp] + ', “' + sa.name + '” outputs a ' + TYPE[sa.out] + '.' + hint(sa.out, sb.inp), true);
         return;
       }
-      if (reaches(p, b.id, a.id)) { toast('That would create a loop. Pipelines run top to bottom.', true); return; }
+      if (reaches(p, b.id, a.id)) { toast('That would create a loop. Data can’t flow back into a block it came from.', true); return; }
       p.edges = p.edges.filter(function (x) { return x.to !== b.id; });
       p.edges.push({ id: id('e'), from: a.id, to: b.id }); clearStatus(p); dirty(p); renderCanvas();
       toast('Connected “' + sa.name + '” → “' + sb.name + '”');
@@ -426,7 +458,7 @@
       var nIn = p.nodes.length, nE = p.edges.length;
       el.innerHTML = '<h2>Properties</h2>' + (ui.sel.length > 1 ? '<div class="props__empty"><b>' + ui.sel.length + ' blocks selected</b>Group them to keep related steps together.<div style="margin-top:12px"><button class="btn" id="grp">Group selected</button></div></div>'
         : '<div class="props__h">' + esc(p.name) + '</div><div class="props__body"><div class="props__meta"><span>Type</span><b>' + esc(p.type) + '</b><span>Blocks</span><b>' + nIn + '</b><span>Connections</span><b>' + nE + '</b><span>Runs</span><b>' + S.history.filter(function (h) { return h.pipe === p.name; }).length + '</b></div><label class="fld"><span>Description</span><textarea id="pdesc" placeholder="What is this experiment for?">' + esc(p.desc || '') + '</textarea></label>' +
-          '<div class="props__empty" style="padding:8px 0"><b>Tips</b><ul><li>Drag from a block’s bottom dot to another block’s top dot.</li><li>Green dots accept the connection. Red ones would break the run.</li><li>Shift-click to select several blocks, then group them.</li><li>Delete removes the selected block.</li></ul></div></div>');
+          '<div class="props__empty" style="padding:8px 0"><b>Tips</b><ul><li>Drag from a block’s bottom dot to another block’s top dot.</li><li>Blue dots accept the connection. Red ones would break the run.</li><li>Place blocks anywhere. Click one to edit its inputs here.</li><li>Shift-click to select several blocks, then group them.</li><li>Delete removes the selected block.</li></ul></div></div>');
       var g = $('#grp'); if (g) g.addEventListener('click', function () { groupSel(p); });
       var d = $('#pdesc'); if (d) d.addEventListener('input', function () { p.desc = d.value; dirty(p); });
       return;
@@ -492,9 +524,12 @@
     while (q.length) { var c = q.shift(); order.push(c); p.edges.filter(function (e) { return e.from === c.id; }).forEach(function (e) { if (!--indeg[e.to]) q.push(node(p, e.to)); }); }
     ui.running = true; $('#run').innerHTML = I.stop + 'Stop'; var t0 = Date.now();
     ui.banner = { kind: 'run', text: 'Running ' + order.length + ' blocks…', pct: 0 }; renderBanner();
-    order.forEach(function (n, i) {
-      runT.push(setTimeout(function () { n.st = 'run'; renderCanvas(); ui.banner.pct = Math.round(i / order.length * 100); ui.banner.text = (n.label || spec(n.k).name) + '…'; renderBanner(); }, i * 650));
-      runT.push(setTimeout(function () { n.st = 'ok'; renderCanvas(); }, i * 650 + 560));
+    var lvl = {}; order.forEach(function (n) { lvl[n.id] = lvl[n.id] || 0; p.edges.filter(function (e) { return e.from === n.id; }).forEach(function (e) { lvl[e.to] = Math.max(lvl[e.to] || 0, lvl[n.id] + 1); }); });
+    var depth = Math.max.apply(null, order.map(function (n) { return lvl[n.id]; })) + 1, done = 0;
+    order.forEach(function (n) {
+      var t = lvl[n.id] * 650;
+      runT.push(setTimeout(function () { n.st = 'run'; renderCanvas(); ui.banner.pct = Math.round(done / order.length * 100); ui.banner.text = (n.label || spec(n.k).name) + '…'; renderBanner(); }, t));
+      runT.push(setTimeout(function () { n.st = 'ok'; done++; renderCanvas(); }, t + 560));
     });
     runT.push(setTimeout(function () {
       ui.running = false; $('#run').innerHTML = I.play + (p.type === 'Inference' ? 'Run inference' : 'Run pipeline');
@@ -505,7 +540,7 @@
       S.history.unshift({ pipe: p.name, type: p.type, n: S.history.filter(function (h) { return h.pipe === p.name; }).length + 1, when: ago(0), dur: dur, model: est ? spec(est.k).name : 'Random forest', metric: p.type === 'Inference' ? '7,043 rows scored' : metric, status: 'Succeeded', fresh: true });
       ui.banner = p.type === 'Training' ? { kind: 'ok', text: 'Trained in ' + dur + ' · ' + metric + '. Saved to run history.', action: 'Request deployment', fn: function () { deployModal(p); } } : { kind: 'ok', text: 'Scored 7,043 rows in ' + dur + '.', action: 'Run history', fn: function () { historyModal(p.name); } };
       renderBanner(); renderSteps(); dirty(p);
-    }, order.length * 650 + 200));
+    }, depth * 650 + 200));
   }
   function stopRun() { runT.forEach(clearTimeout); runT = []; ui.running = false; var p = pipe(); p.nodes.forEach(function (n) { if (n.st === 'run') n.st = ''; }); $('#run').innerHTML = I.play + 'Run pipeline'; ui.banner = { kind: 'bad', text: 'Run stopped. Nothing was saved.' }; renderCanvas(); renderBanner(); }
   function deployModal(p) {

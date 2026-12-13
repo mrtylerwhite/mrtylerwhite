@@ -66,7 +66,7 @@ Three principles kept the builder useful instead of just visual.
 
 ![Kepler pipeline builder canvas with connected blocks](/wp-content/uploads/2023/11/Rectangle-36-3.webp)
 
-![Creating a pipeline and dragging a data source, a cleaning step and an encoder onto the canvas](/assets/images/case-studies/kepler/kepler-build.mp4 "<b>Blocks.</b> Start a pipeline, drag blocks from the library, and they connect in the order a data scientist already thinks in.")
+![Creating a pipeline, dropping three blocks anywhere on the canvas, then dragging from port to port to connect them](/assets/images/case-studies/kepler/kepler-build.mp4 "<b>Blocks.</b> Drop blocks anywhere on the canvas. Drag from one block's output dot to another's input to connect them, the way you'd wire a prototype in Figma.")
 
 ## What shipped
 
@@ -78,11 +78,13 @@ We built it in stages: the block concept, wireframes and small proof-of-concept 
 
 **Then blocks created a new problem.** People liked snapping blocks together. They hated debugging pipelines when blocks were connected wrong. So we built logic into the blocks and added visual cues for which blocks can connect to which. A bad connection now fails loudly instead of silently. That one change turned a fun but fragile interaction into one people trusted with real projects.
 
-![A random forest refuses a dataframe input, a train/test split block is added, and the connection works](/assets/images/case-studies/kepler/kepler-connect.mp4 "<b>Connections that fail loudly.</b> Compatible ports glow, the rest go red. A bad drop says what the block needs and what to add between them.") ![A run stops on a missing setting, the field is fixed, then every block runs with live status](/assets/images/case-studies/kepler/kepler-run.mp4 "<b>Runs that explain themselves.</b> Validation catches a missing setting before anything runs. Then each block shows its status as the pipeline executes.")
+![A random forest refuses a dataframe input, a train/test split block is added, and the connection works](/assets/images/case-studies/kepler/kepler-connect.mp4 "<b>Connections that fail loudly.</b> While you drag, every dot that can take the connection lights up blue and the rest go red. A bad drop says what the block needs and what to add between them.") ![A run stops on a missing setting, the field is fixed, then every block runs with live status](/assets/images/case-studies/kepler/kepler-run.mp4 "<b>Runs that explain themselves.</b> Validation catches a missing setting before anything runs. Then each block shows its status as the pipeline executes.")
 
 **A process around the tool.** When a client raised a problem, the team checked the library first, reused anything already solved, and only wrote new code for genuinely new problems. That new code became a new block, so the library compounded with every project. A companion dashboard showed experiment results and model performance without leaving the workflow.
 
 ![Saving a configured block to the project library, then grouping two blocks](/assets/images/case-studies/kepler/kepler-reuse.mp4 "<b>Solved once, reused after.</b> A configured block saves to the Project library for every pipeline in the project. Related steps group together.")
+
+![A 40-block experiment: clicking blocks updates the properties panel, a block is moved, then the pipeline runs branch by branch](/assets/images/case-studies/kepler/kepler-lab.mp4 "<b>Made to be played with.</b> A real experiment runs 40 blocks or more: several sources, shared prep, models compared side by side. Click any block and the right panel shows its inputs. Independent branches run at the same time.")
 
 [Try the interactive prototype](/prototypes/kepler/)
 

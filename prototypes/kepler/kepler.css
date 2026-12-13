@@ -147,11 +147,12 @@ tr.is-new { animation: rownew 1.4s ease both; }
 .node__n { flex: 1; min-width: 0; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .node__st { width: 18px; height: 18px; display: grid; place-items: center; }
 .node__st .spin { width: 13px; height: 13px; border: 2px solid rgba(255,255,255,.25); border-top-color: var(--green); border-radius: 99px; animation: spin .7s linear infinite; }
-.port { position: absolute; left: 50%; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 99px; background: #c9d3dc; box-shadow: 0 0 0 3px var(--bg); cursor: crosshair; z-index: 2; transition: transform .12s, background-color .12s; }
+.port { position: absolute; left: 50%; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 99px; background: #fff; box-shadow: 0 0 0 3px var(--bg); cursor: crosshair; z-index: 2; transition: transform .12s, background-color .12s; }
 .port--in { top: -6px; }
 .port--out { bottom: -6px; }
 .port:hover { transform: scale(1.35); background: var(--blue); }
-.port.is-ok { background: var(--green); transform: scale(1.45); box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px rgba(111,212,0,.25); }
+.port.is-ok { background: var(--blue); transform: scale(1.5); box-shadow: 0 0 0 3px var(--bg), 0 0 0 7px rgba(0,156,255,.3); }
+.port.is-ok:hover { transform: scale(1.9); }
 .port.is-bad { background: var(--red); transform: scale(1.2); }
 .port.is-dim { opacity: .3; }
 .port__type { position: absolute; left: 50%; top: -24px; transform: translateX(-50%); font-size: 9.5px; color: var(--muted); white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s; }
@@ -233,3 +234,7 @@ tr.is-new { animation: rownew 1.4s ease both; }
 .rec button:hover { background: rgba(0,0,0,.08); }
 .rec span { padding: 0 6px; opacity: .55; }
 .rec.is-hidden { display: none; }
+/* The panel re-reveals for each selected block */
+.props__h, .props__body { animation: props-in .24s cubic-bezier(.2,.7,.2,1); }
+@keyframes props-in { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .props__h, .props__body { animation: none; } }
