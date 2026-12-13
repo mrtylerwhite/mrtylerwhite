@@ -174,5 +174,11 @@
       "destination": "https://buy.stripe.com/3cI28k4zf5wJ9286Krebu01",
       "permanent": true
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "*": false,
+      "main": true
+    }
+  }
 }
