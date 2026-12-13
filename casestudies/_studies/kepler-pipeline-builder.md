@@ -16,6 +16,12 @@ stats: "Months → weeks|Client delivery time ;; 30–40|Duplicate notebooks per
 cta: "case-study"
 ---
 
+<div class="cs-tldr">
+<div><p class="cs-k">The problem</p><p>Every client project rebuilt work the last one had solved. Data scientists juggled 30 to 40 duplicate notebooks with no way to compare or reuse them.</p></div>
+<div><p class="cs-k">The decision</p><p>Turn code into reusable blocks on a visual canvas that connect the way data scientists already think through a model.</p></div>
+<div><p class="cs-k">The impact</p><p>Client delivery from months to weeks. Every solved problem became a block the next project started with.</p></div>
+</div>
+
 <!-- loop:1 -->
 
 ## The real cost of rebuilding
@@ -49,6 +55,14 @@ The goal became clear. Give experiments a structure: visual, labeled and reusabl
 Build on an open-source, node-based framework and customize it, instead of building the engine from scratch.
 
 The core idea was **blocks**: snippets of code saved as reusable nodes. Data scientists connect blocks the same way they already reasoned through a notebook. The difference is that each block is now a saved, shareable unit instead of a line buried in a one-off script.
+
+Three principles kept the builder useful instead of just visual.
+
+<div class="cs-principles">
+<div><p class="cs-k"><span>01</span>Keep how they think</p><p>Blocks connect in the same order a data scientist reasons through a notebook. No new mental model.</p></div>
+<div><p class="cs-k"><span>02</span>Fail loudly</p><p>A wrong connection says why and what to add, instead of breaking quietly at run time.</p></div>
+<div><p class="cs-k"><span>03</span>Solve once</p><p>New code becomes a block in the library, so each project starts further ahead than the last.</p></div>
+</div>
 
 ![Kepler pipeline builder canvas with connected blocks](/wp-content/uploads/2023/11/Rectangle-36-3.webp)
 

@@ -15,6 +15,12 @@ stats: "Days → <10 min|Average document review time ;; $1.1M ARR|GlobalVision,
 cta: "case-study"
 ---
 
+<div class="cs-tldr">
+<div><p class="cs-k">The problem</p><p>Pharma teams proofread every document by hand across departments. Each revision added days, risk and another review round.</p></div>
+<div><p class="cs-k">The decision</p><p>Automate the inspection and show the work, so compliance could trust it. When manual graphic matching frustrated users, we scrapped it and automated that too.</p></div>
+<div><p class="cs-k">The impact</p><p>Review time from days to under 10 minutes. GlobalVision reached $1.1M ARR in year one.</p></div>
+</div>
+
 <!-- loop:1 -->
 
 ## The real constraint
@@ -56,6 +62,14 @@ Our first version shipped a manual tool for it. Depending on the user's comfort 
 The feedback was blunt: just make the software do it. So we scrapped the shipped feature and rebuilt it as fully automated matching that hands users the results directly.
 
 ![Rebuilt version: automated graphic matching](/wp-content/uploads/2023/11/Rectangle-37.png)
+
+That reversal set the rules for everything after it.
+
+<div class="cs-principles">
+<div><p class="cs-k"><span>01</span>The software does the work</p><p>If a reviewer has to match or compare by hand, the feature isn't done.</p></div>
+<div><p class="cs-k"><span>02</span>Show the work</p><p>Every flagged difference is typed and tied to its spot on the document, so compliance can act on it.</p></div>
+<div><p class="cs-k"><span>03</span>Only what matters</p><p>Reviewers say what they care about up front, and results show only those errors.</p></div>
+</div>
 
 ## What shipped
 

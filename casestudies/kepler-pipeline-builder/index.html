@@ -124,6 +124,12 @@
     
     <div class="letter__body cs__body">
 <nav class="cs-loop" aria-label="How this case study runs the Builder Loop"><p class="cs-loop__label">Built with the Builder Loop</p><ol><li><a href="#the-real-cost-of-rebuilding"><span>01</span>Find the target</a></li><li><a href="#what-we-found"><span>02</span>Prove it&#8217;s worth hitting</a></li><li><a href="#the-decision"><span>03</span>Build toward it</a></li><li><a href="#what-id-do-differently"><span>04</span>Check your aim</a></li><li><a href="#results"><span>05</span>Did you hit it?</a></li></ol></nav>
+<div class="cs-tldr">
+<div><p class="cs-k">The problem</p><p>Every client project rebuilt work the last one had solved. Data scientists juggled 30 to 40 duplicate notebooks with no way to compare or reuse them.</p></div>
+<div><p class="cs-k">The decision</p><p>Turn code into reusable blocks on a visual canvas that connect the way data scientists already think through a model.</p></div>
+<div><p class="cs-k">The impact</p><p>Client delivery from months to weeks. Every solved problem became a block the next project started with.</p></div>
+</div>
+
 <p class="cs-loop-step"><span>01</span> Find the target</p>
 <h2 id="the-real-cost-of-rebuilding">The real cost of rebuilding</h2>
 <p>Stradigi AI was an ML agency. A dedicated team building custom AI for outside clients, one contract at a time.</p>
@@ -148,6 +154,13 @@
 <h2 id="the-decision">The decision</h2>
 <p>Build on an open-source, node-based framework and customize it, instead of building the engine from scratch.</p>
 <p>The core idea was <strong>blocks</strong>: snippets of code saved as reusable nodes. Data scientists connect blocks the same way they already reasoned through a notebook. The difference is that each block is now a saved, shareable unit instead of a line buried in a one-off script.</p>
+<p>Three principles kept the builder useful instead of just visual.</p>
+<div class="cs-principles">
+<div><p class="cs-k"><span>01</span>Keep how they think</p><p>Blocks connect in the same order a data scientist reasons through a notebook. No new mental model.</p></div>
+<div><p class="cs-k"><span>02</span>Fail loudly</p><p>A wrong connection says why and what to add, instead of breaking quietly at run time.</p></div>
+<div><p class="cs-k"><span>03</span>Solve once</p><p>New code becomes a block in the library, so each project starts further ahead than the last.</p></div>
+</div>
+
 <figure class="cs-media"><img src="/wp-content/uploads/2023/11/Rectangle-36-3.webp" alt="Kepler pipeline builder canvas with connected blocks" width="1650" height="900" style="max-width:1650px" loading="lazy" decoding="async" /></figure>
 <figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler/kepler-build.mp4" poster="/assets/images/case-studies/kepler/kepler-build.webp" width="2880" height="1800" autoplay muted loop playsinline preload="metadata" aria-label="Creating a pipeline and dragging a data source, a cleaning step and an encoder onto the canvas"></video></span><span class="cs-cap"><b>Blocks.</b> Start a pipeline, drag blocks from the library, and they connect in the order a data scientist already thinks in.</span></span><!--/shot--></figure>
 <h2 id="what-shipped">What shipped</h2>
