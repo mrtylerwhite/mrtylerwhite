@@ -136,11 +136,11 @@
   function est() { var b = S.budget, f = 1 - Math.exp(-(b - 1350) / 3600), o = S.opt === 'Accuracy' ? .02 : S.opt === 'Speed' ? -.025 : 0; return { acc: Math.min(.95, .79 + .11 * f + o), mins: Math.round((6 + 52 * f) * (S.opt === 'Speed' ? .6 : S.opt === 'Accuracy' ? 1.3 : 1)) }; }
   function gauge() {
     var R = 110, C = Math.PI * 1.5 * R, p = S.budget / 12000, mn = 1350 / 12000;
-    return '<svg width="280" height="230" viewBox="0 0 280 230"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#3d8bff"/><stop offset="1" stop-color="#33d6ff"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="5"/></filter></defs>' +
-      '<g transform="rotate(135 140 140)"><circle cx="140" cy="140" r="' + R + '" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14" stroke-linecap="round" stroke-dasharray="' + C + ' 999"/>' +
-      '<circle cx="140" cy="140" r="' + R + '" fill="none" stroke="#ff4d6d" stroke-width="14" stroke-dasharray="' + (C * mn) + ' 999" opacity=".55"/>' +
-      '<circle id="arcg" cx="140" cy="140" r="' + R + '" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="' + (C * p) + ' 999" filter="url(#gl)" opacity=".7"/>' +
-      '<circle id="arc" cx="140" cy="140" r="' + R + '" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="' + (C * p) + ' 999"/></g>' +
+    return '<svg width="280" height="230" viewBox="0 0 280 230">' +
+      '<g transform="rotate(135 140 140)"><circle cx="140" cy="140" r="' + R + '" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10" stroke-dasharray="' + C + ' 999"/>' +
+      '<circle cx="140" cy="140" r="' + R + '" fill="none" stroke="#ff4d6d" stroke-width="10" stroke-dasharray="' + (C * mn) + ' 999" opacity=".55"/>' +
+      '<circle id="arcg" cx="140" cy="140" r="' + R + '" fill="none" stroke="none" stroke-width="0" stroke-dasharray="' + (C * p) + ' 999"/>' +
+      '<circle id="arc" cx="140" cy="140" r="' + R + '" fill="none" stroke="#3d8bff" stroke-width="10" stroke-dasharray="' + (C * p) + ' 999"/></g>' +
       '<text x="38" y="226" fill="#5d6782" font-size="11">0</text><text x="218" y="226" fill="#5d6782" font-size="11">12,000</text></svg>';
   }
   function vPrefs() {
@@ -167,7 +167,7 @@
       (S.training ? '<button class="btn btn--danger" data-stop>' + I.stop + 'Stop training</button>' : '<button class="btn btn--ghost" data-more>+ Keep training</button>') + '</div>' +
       S.pipes.map(function (p, i) {
         var done = p.p >= 100, isBest = !S.training && p === best, isPick = !S.training && S.pick === i;
-        return '<div class="pipe' + (done && !S.training ? ' is-done' : '') + (isBest ? ' is-best' : '') + (isPick && !isBest ? ' is-pick' : '') + '" data-pipe="' + i + '"><span class="pipe__i">' + I.branch + '</span><div class="pipe__n"><b>' + p.m + '</b><div class="meter"><i style="width:' + p.p + '%;' + (done ? 'background:var(--green);box-shadow:0 0 10px var(--green)' : '') + '"></i></div></div>' +
+        return '<div class="pipe' + (done && !S.training ? ' is-done' : '') + (isBest ? ' is-best' : '') + (isPick && !isBest ? ' is-pick' : '') + '" data-pipe="' + i + '"><span class="pipe__i">' + I.branch + '</span><div class="pipe__n"><b>' + p.m + '</b><div class="meter"><i style="width:' + p.p + '%;' + (done ? 'background:var(--green)' : '') + '"></i></div></div>' +
           ['Accuracy', 'Precision', 'Recall', 'Time'].map(function (k, j) { var v = p.p < 20 ? '–' : j === 3 ? Math.max(1, Math.round(p.t * p.p / 100)) + ' min' : ((j === 0 ? p.acc : j === 1 ? p.pr : p.rc) * (0.9 + p.p / 1000)).toFixed(3); return '<div class="pipe__m"><small>' + k + '</small><b>' + v + '</b></div>'; }).join('') +
           '<div class="pipe__st">' + (isBest ? '<span class="badge">' + I.spark + 'Best</span>' : done ? (isPick ? '<span class="badge" style="background:rgba(61,139,255,.15);color:var(--blue)">Selected</span>' : '<span style="color:var(--green)">' + I.check + '</span>') : p.p > 0 ? '<span class="spin"></span>' : '<span class="badge badge--q">Queued</span>') + '</div></div>';
       }).join('') + '</div>' +
