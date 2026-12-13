@@ -1,3 +1,4 @@
+@font-face { font-family: "League Gothic"; font-weight: 400; font-display: swap; src: url("/assets/fonts/league-gothic/LeagueGothic-Regular.woff2") format("woff2"); }
 /* Resume (web): warm off-white, burgundy ink, copper accents, Alternate Gothic headings. */
 #main-content .rv { max-width: 1120px; margin: 0 auto; padding: clamp(120px, 14vh, 150px) 24px clamp(64px, 8vw, 96px); color: #2F2228; font-family: Inter, system-ui, sans-serif; }
 #main-content .rv a { color: #9A4029; text-decoration: none; }
@@ -6,7 +7,7 @@
 /* Masthead */
 #main-content .rv-mast { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px 48px; align-items: end; padding-bottom: 28px; border-bottom: 1px solid rgba(44,11,25,.12); }
 #main-content .rv-eyebrow { margin: 0 0 10px !important; padding: 0 !important; font: 500 12px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .2em; text-transform: uppercase; color: #9A4029; }
-#page-container #main-content .rv h1 { margin: 0 !important; padding: 0 !important; font: 700 clamp(3.2rem, 7vw, 5.6rem)/.88 "alternate-gothic-atf", "Arial Narrow", sans-serif !important; letter-spacing: -.01em; text-transform: uppercase; color: #230914 !important; }
+#page-container #main-content .rv h1 { margin: 0 !important; padding: 0 !important; font: 700 clamp(3.2rem, 7vw, 5.6rem)/.88 "alternate-gothic-atf", "League Gothic", "Arial Narrow", sans-serif !important; letter-spacing: -.01em; text-transform: uppercase; color: #230914 !important; }
 #main-content .rv-headline { margin: 14px 0 0 !important; padding: 0 !important; max-width: 34ch; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.35; font-weight: 500; color: #230914; text-wrap: balance; }
 #main-content .rv-contact { display: grid; gap: 4px; justify-items: start; font-size: 15px; }
 #main-content .rv-contact p { margin: 0 !important; padding: 0 !important; color: rgba(44,11,25,.66); }
@@ -21,12 +22,12 @@
 #main-content .rv-lede { margin: 28px 0 0 !important; padding: 0 !important; max-width: 62rem; font-size: clamp(17px, 1.5vw, 19px); line-height: 1.6; color: rgba(44,11,25,.78); text-wrap: pretty; }
 #main-content .rv-proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 32px 0 0 !important; padding: 0 !important; }
 #main-content .rv-proof div { padding-top: 16px; border-top: 1px solid rgba(44,11,25,.14); }
-#main-content .rv-proof dt { white-space: nowrap; font: 700 clamp(2.2rem, 3.4vw, 3rem)/1 "alternate-gothic-atf", "Arial Narrow", sans-serif; color: #B5543A; }
+#main-content .rv-proof dt { white-space: nowrap; font: 700 clamp(2.2rem, 3.4vw, 3rem)/1 "alternate-gothic-atf", "League Gothic", "Arial Narrow", sans-serif; color: #B5543A; }
 #main-content .rv-proof dd { margin: 8px 0 0 !important; font-size: 14px; line-height: 1.4; color: rgba(44,11,25,.62); }
 
 /* Body grid */
 #main-content .rv-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(32px, 5vw, 64px); margin-top: clamp(40px, 6vw, 64px); }
-#page-container #main-content .rv h2 { margin: 0 0 18px !important; padding: 0 0 10px !important; border-bottom: 1px solid rgba(44,11,25,.12); font: 700 26px/1 "alternate-gothic-atf", "Arial Narrow", sans-serif !important; text-transform: uppercase; color: #230914 !important; }
+#page-container #main-content .rv h2 { margin: 0 0 18px !important; padding: 0 0 10px !important; border-bottom: 1px solid rgba(44,11,25,.12); font: 700 26px/1 "alternate-gothic-atf", "League Gothic", "Arial Narrow", sans-serif !important; text-transform: uppercase; color: #230914 !important; }
 #main-content .rv-side section + section { margin-top: 40px; }
 
 /* Jobs */

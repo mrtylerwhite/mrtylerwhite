@@ -16,6 +16,13 @@
       src: url("../assets/fonts/inter/InterVariable.woff2") format("woff2");
     }
     @font-face {
+      font-family: "League Gothic";
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+      src: url("../assets/fonts/league-gothic/LeagueGothic-Regular.woff2") format("woff2");
+    }
+    @font-face {
       font-family: "JetBrains Mono";
       font-style: normal;
       font-weight: 400;
@@ -32,7 +39,9 @@
       --gold: #D16D54;
       --gold-soft: #E99C89;
       --border: #E2D6CD;
-      --display: "alternate-gothic-atf", "Arial Narrow", Arial, sans-serif;
+      --display: "alternate-gothic-atf", "League Gothic", "Arial Narrow", sans-serif;
+      --burgundy: #240914;
+      --copper: #E48063;
       --sans: "Inter", system-ui, -apple-system, sans-serif;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
@@ -274,12 +283,38 @@
         box-shadow: 0 12px 40px rgba(35,9,20,.10);
       }
     }
+
+    /* ── Site look: burgundy hero band, gothic caps, copper stats ── */
+    .mast { margin: -0.62in -0.68in 0; padding: 0.5in 0.68in 0.34in; background: var(--burgundy); border-bottom: 0; align-items: flex-end; }
+    .mast .kicker { font-family: var(--mono); font-size: 8pt; letter-spacing: .2em; text-transform: uppercase; color: var(--copper); margin-bottom: 8px; }
+    h1 { font-weight: 400; font-size: 58pt; line-height: .86; letter-spacing: .005em; color: #FAF7F2; }
+    .headline { margin-top: 10px; max-width: 4.3in; font-size: 12.5pt; line-height: 1.3; color: rgba(250,247,242,.86); }
+    .contact { color: rgba(250,247,242,.72); font-family: var(--mono); font-size: 8pt; line-height: 1.75; letter-spacing: .02em; }
+    .contact .label { color: var(--copper); }
+    .lede { margin-top: 18px; font-size: 10.5pt; }
+    .proof { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
+    .proof div { padding-top: 8px; border: 0; border-top: 1px solid var(--border); background: none; }
+    .proof b { display: block; font-family: var(--display); font-weight: 400; font-size: 26pt; line-height: 1; color: #B5543A; }
+    .proof span { display: block; margin-top: 4px; font-size: 8pt; line-height: 1.3; color: var(--muted); }
+    .section { margin-top: 16px; }
+    .section-head h2, .page-2-name { font-weight: 400; font-size: 18pt; letter-spacing: .01em; }
+    .section-head::after { background: var(--border); }
+    .section-head { margin-bottom: 10px; }
+    .company { margin-bottom: 12px; }
+    li { font-size: 9.5pt; line-height: 1.4; margin-top: 2px; }
+    li::marker { color: var(--gold); }
+    .page-2-top { margin: -0.62in -0.68in 0; padding: 0.3in 0.68in 0.22in; background: var(--burgundy); border-bottom: 0; }
+    .page-2-name { color: #FAF7F2; font-size: 20pt; }
+    .page-2-meta { color: var(--copper); }
+    .skill { background: #F6EFEA; border-color: var(--border); padding: 4px 9px; font-size: 8.5pt; }
+    .skills { gap: 5px; }
   </style>
 </head>
 <body>
   <article class="page">
     <header class="mast">
       <div>
+        <p class="kicker">Resume</p>
         <h1>Tyler White</h1>
         <p class="headline">Product designer for growth: onboarding, activation, adoption and upgrades</p>
       </div>
@@ -294,6 +329,13 @@
     </header>
 
     <p class="lede">16 years designing SaaS, most of it on the moments that decide whether people stay: sign-up, onboarding, first value, adoption and the upgrade. I prototype in code, test with real users, ship in small experiments and measure what happened. I also run my own newsletter and digital product business, so I know the creator side from the inside.</p>
+
+    <div class="proof">
+      <div><b>+30%</b><span>Payment method capture, B2B payments portal</span></div>
+      <div><b>$1.1M</b><span>ARR in year one, as founding designer</span></div>
+      <div><b>+20&#8211;30%</b><span>Feature adoption over baseline, every release</span></div>
+      <div><b>+20%</b><span>Landing page and checkout conversion, A/B tested</span></div>
+    </div>
 
     <section class="section">
       <div class="section-head"><h2>Experience</h2></div>
@@ -339,20 +381,6 @@
             <li>Built reusable patterns and replaced preference-based reviews with arguments tied to a business outcome. Promoted twice in under two years.</li>
           </ul>
         </div>
-      </div>
-
-      <div class="company">
-        <div class="company-head">
-          <div>
-            <p class="company-name">Design Table</p>
-            <p class="company-meta">Co-Host · Weekly conversations with operators on SaaS adoption, activation, and revenue</p>
-          </div>
-          <p class="dates">Apr 2025 – Present</p>
-        </div>
-        <ul>
-          <li>Co-host with Nick Groeneveld. A weekly show on the decisions behind SaaS adoption, activation and revenue.</li>
-          <li>I also write a weekly newsletter (around 50% open rates) and sell digital products through my own email funnels and checkout.</li>
-        </ul>
       </div>
 
       <div class="company">
@@ -453,6 +481,20 @@
           <li>Grew the user base from 1.5 million to 3 million. Wrote the HTML and CSS, owned conversion on the pages that made money, and shipped on time.</li>
         </ul>
       </div>
+      <div class="company">
+        <div class="company-head">
+          <div>
+            <p class="company-name">Creator work: The Design Table Podcast and newsletter</p>
+            <p class="company-meta">Co-Host · Weekly conversations with operators on SaaS adoption, activation, and revenue</p>
+          </div>
+          <p class="dates">Apr 2025 – Present</p>
+        </div>
+        <ul>
+          <li>Co-host with Nick Groeneveld. A weekly show on the decisions behind SaaS adoption, activation and revenue.</li>
+          <li>I also write a weekly newsletter (around 50% open rates) and sell digital products through my own email funnels and checkout.</li>
+        </ul>
+      </div>
+
     </section>
 
     <div class="split">
@@ -466,7 +508,6 @@
           <span class="skill">Prototyping in code</span>
           <span class="skill">AI prototyping with Claude Code</span>
           <span class="skill">Design systems</span>
-          <span class="skill">Product trio partnership</span>
           <span class="skill">Design leadership</span>
         </div>
       </section>
@@ -476,7 +517,7 @@
           <div class="edu">
             <p><strong>Memorisely</strong><br><span class="sub">UX Research Bootcamp, 2022</span></p>
             <p><strong>Herzing College</strong><br><span class="sub">Graphic Design for the Web, 2011</span></p>
-            <p><strong>Coll&egrave;ge Inter-Dec</strong><br><span class="sub">2D and 3D Animation, College Diploma, 2007</span></p>
+            <p><strong>Coll&egrave;ge Inter-Dec</strong><br><span class="sub">2D and 3D Animation diploma, 2007</span></p>
           </div>
         </section>
       </div>
