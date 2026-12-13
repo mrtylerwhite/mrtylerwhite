@@ -39,7 +39,7 @@ svg { flex: none; }
 
 /* Sign up */
 #s-signup { background: #000; }
-.su__photo { position: absolute; inset: 0 auto 0 0; width: 57.66%; background: url("assets/signup-bg.jpg") center / cover no-repeat; }
+.su__photo { position: absolute; inset: 0 auto 0 0; width: 57.66%; background: url("assets/signup-bg.jpg?v=2") center / cover no-repeat; }
 .su__photo::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.6); }
 .su__panel { position: absolute; inset: 0 0 0 54.85%; background: #fff; box-shadow: var(--z4); display: grid; place-items: center; overflow: auto; }
 .su__pitch { position: absolute; left: 5%; top: 50%; transform: translateY(-50%); width: min(508px, 44%); color: #fff; display: flex; flex-direction: column; gap: 120px; z-index: 1; }
@@ -293,3 +293,10 @@ body.no-nav .toast { left: 50%; }
 .rec button:hover, .rec button[aria-current="true"] { background: rgba(255,255,255,.16); }
 .rec span { padding: 0 6px; opacity: .55; }
 .rec.is-hidden { display: none; }
+
+/* Sign up, matched to the updated Figma: form in a card on a soft grey panel */
+.su__panel { background: #f9f9f9; }
+.su__form--card { width: 500px; padding: 32px; background: #fff; border: 1px solid #e6e6e6; border-radius: 12px; }
+.su__form--card .su__brand img { margin: 6px 0 18px; }
+.su__form--card .su__submit { padding: 24px 0 24px; }
+.su__form--card .su__login { padding: 0; }

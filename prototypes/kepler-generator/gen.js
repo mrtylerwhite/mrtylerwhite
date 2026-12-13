@@ -76,11 +76,14 @@
 
   function stepper() {
     var idx = STEPS.map(function (s) { return s[0]; }).indexOf(S.step);
-    return '<div class="stepper"><div class="crumb">Projects / <b>' + esc(S.name) + '</b></div><div class="steps">' + STEPS.map(function (s, i) {
-      return (i ? '<hr>' : '') + '<span class="step' + (i < idx ? ' is-done' : i === idx ? ' is-on' : '') + '"><i>' + (i < idx ? I.check : i + 1) + '</i>' + s[1] + '</span>';
-    }).join('') + '</div></div>';
+    return '<div class="stepper"><div class="crumb">' + I.back + 'Projects / <b>' + esc(S.name) + '</b></div><div class="tabrow"><div class="steps" role="list">' + STEPS.map(function (s, i) {
+      return '<span role="listitem" class="step' + (i < idx ? ' is-done' : i === idx ? ' is-on' : '') + '"><i>' + (i < idx ? I.check : i + 1) + '</i>' + s[1] + '</span>';
+    }).join('') + '</div>' + (S._acts || '') + '</div></div>';
   }
   function foot(msg, back, next, nextLabel, ok) {
+    S._acts = '<div class="acts"><span class="acts__msg">' + msg + '</span>' + (back ? '<button class="btn btn--ghost" data-back="' + back + '">' + I.back + 'Back</button>' : '') +
+      (next ? '<button class="btn btn--pri" id="next" data-next="' + next + '"' + (ok ? '' : ' aria-disabled="true"') + '>' + nextLabel + I.arrow + '</button>' : '') + '</div>';
+    return '';
     return '<div class="foot"><div class="foot__msg">' + msg + '</div><div class="foot__r">' + (back ? '<button class="btn btn--ghost" data-back="' + back + '">' + I.back + 'Back</button>' : '') +
       (next ? '<button class="btn btn--pri" id="next" data-next="' + next + '"' + (ok ? '' : ' aria-disabled="true"') + '>' + nextLabel + I.arrow + '</button>' : '') + '</div></div>';
   }
@@ -88,7 +91,7 @@
     credits();
     var v = { task: vTask, data: vData, target: vTarget, prefs: vPrefs, train: vTrain, predict: vPredict }[S.step]();
     var same = render.last === S.step; render.last = S.step;
-    app.innerHTML = stepper() + (same ? v.replace(/ fade"/g, '"') : v);
+    app.innerHTML = stepper().replace('class="stepper"', same ? 'class="stepper"' : 'class="stepper is-enter"') + (same ? v.replace(/ fade"/g, '"') : v);
     bind();
   }
 
@@ -244,7 +247,7 @@
       bg.style.setProperty('--p', ((S.budget - 1350) / (12000 - 1350) * 100) + '%'); $('#bv').textContent = fmt(S.budget);
       $('#arc').setAttribute('stroke-dasharray', (C * p) + ' 999'); $('#arcg').setAttribute('stroke-dasharray', (C * p) + ' 999');
       $('#ea').textContent = (e.acc * 100).toFixed(1) + '%'; $('#eam').style.width = ((e.acc - .7) / .25 * 100) + '%'; $('#et').textContent = '~' + e.mins + ' min'; $('#etm').style.width = Math.min(100, e.mins / 75 * 100) + '%';
-      $('.foot__msg').innerHTML = 'Budget <b>' + fmt(S.budget) + ' credits</b> · ' + S.mods.length + ' models';
+      $('.acts__msg').innerHTML = 'Budget <b>' + fmt(S.budget) + ' credits</b> · ' + S.mods.length + ' models';
     });
     $$('[data-opt]').forEach(function (b) { b.addEventListener('click', function () { S.opt = b.getAttribute('data-opt'); render(); }); });
     $$('[data-mod]').forEach(function (b) { b.addEventListener('click', function () { var m = b.getAttribute('data-mod'), i = S.mods.indexOf(m); if (i > -1) S.mods.splice(i, 1); else S.mods.push(m); render(); }); });
@@ -272,6 +275,7 @@
   document.addEventListener('click', function (e) {
     if (S.menu && !e.target.closest('.pick')) { S.menu = null; render(); }
     var n = $('#notes'); if (!n.hidden && !e.target.closest('#notes') && !e.target.closest('#bell')) n.hidden = true;
+    var rt = e.target.closest('[data-rtoast]'); if (rt) toast(rt.getAttribute('data-rtoast'));
     var g = e.target.closest('[data-go]'); if (g) { if (g.getAttribute('data-go') === 'home') { S = fresh(); $('#bell-dot').hidden = true; go('task'); } }
     var j = e.target.closest('[data-jump]'); if (j) { S.task = 'tab'; S.data = 0; S.target = 'churned'; S.feats = COLS.filter(function (c) { return !c.id && !c.target; }).map(function (c) { return c.k; }); startTraining(); }
   });

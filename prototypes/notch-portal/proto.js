@@ -374,12 +374,12 @@
       '<div class="mail__body"><img src="assets/welcome-email.png" width="630" height="1185" alt="Welcome email: Simplify your payments. A bill management portal, powered by Notch. Set Up Your Account Now."><span class="mail__logo" aria-hidden="true"><img src="assets/notch-logo-dark.svg" alt=""></span><button class="mail__cta" id="mail-cta" aria-label="Set Up Your Account Now"></button></div>';
     $('#mail-cta').addEventListener('click', function () { show(S.signedUp ? 'portal' : 'signup'); });
   }
-  var req = ['#f-pass', '#f-first', '#f-last'];
+  var req = ['#f-pass'];
   function checkSignup() { $('#signup-go').disabled = !req.every(function (s) { return $(s).value.trim().length > 0; }); }
   req.forEach(function (s) { $(s).addEventListener('input', checkSignup); });
   $('#signup-form').addEventListener('submit', function (e) {
     e.preventDefault(); if ($('#signup-go').disabled) return;
-    S.signedUp = true; S.por.general.first = $('#f-first').value.trim(); S.por.general.last = $('#f-last').value.trim(); show('portal');
+    S.signedUp = true; show('portal');
   });
 
   /* ===================================================
@@ -663,7 +663,7 @@
     if (e.key === '.' && (modalOpen('m-card') || current === 'signup')) {
       e.preventDefault();
       if (modalOpen('m-card')) { $('#card-num').value = '4242 4242 4242 1324'; $('#card-exp').value = '12 / 28 / 123'; cardBrand(); cardOk(); }
-      else { $('#f-pass').value = 'libretto-2026'; $('#f-first').value = 'Tyler'; $('#f-last').value = 'White'; checkSignup(); }
+      else { $('#f-pass').value = 'libretto-2026'; checkSignup(); }
       return;
     }
     if (/INPUT|SELECT|TEXTAREA/.test(t.tagName)) return;

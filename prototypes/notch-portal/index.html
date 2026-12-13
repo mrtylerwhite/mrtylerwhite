@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Notch payment portal: supplier invites to customer payments (prototype)</title>
 <link rel="preload" href="/assets/fonts/inter/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="proto.css?v=3">
+<link rel="stylesheet" href="proto.css?v=4">
 </head>
 <body>
 
@@ -42,30 +42,25 @@
   <div class="su__photo" aria-hidden="true"></div>
   <div class="su__pitch">
     <div>
-      <p class="su__kicker">Simplify Your Bill Payment Process</p>
-      <h1 class="su__title">Work is about more than managing bills</h1>
-      <p class="su__intro">That&#8217;s why <b>Juice Concepts</b> has enabled a comprehensive bill management portal for you, designed to simplify your payment process.</p>
+      <p class="su__kicker">Spend more time doing what you love</p>
+      <h1 class="su__title">Easily Manage Your Bills!</h1>
+      <p class="su__intro">Our comprehensive bill management portal is crafted to make your payment process hassle-free.</p>
       <div class="su__feats">
-        <div class="su__feat"><span class="su__check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><p><b>Fee-Free Payments</b><span>Enjoy the convenience of making payments without incurring any fees.</span></p></div>
-        <div class="su__feat"><span class="su__check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><p><b>Payment security</b><span>View and manage all your outstanding bills in one central location.</span></p></div>
-        <div class="su__feat"><span class="su__check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><p><b>Focus on What Truly Matters</b><span>Experience peace of mind with our secure, encrypted payment system that protects your personal information.</span></p></div>
+        <div class="su__feat"><span class="su__check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><p><b>Invoice Copies</b><span>Get a comprehensive breakdown of your invoices.</span></p></div>
+        <div class="su__feat"><span class="su__check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><p><b>Historical Bill Access</b><span>Get access to your past invoices for record-keeping and review.</span></p></div>
+        <div class="su__feat"><span class="su__check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><p><b>Safe Payments</b><span>Your information is protected in our secure system.</span></p></div>
       </div>
     </div>
     <p class="powered">Powered by <i><img src="assets/notch-logo.svg" alt="notch"></i></p>
   </div>
   <div class="su__panel">
-    <form class="su__form" id="signup-form" novalidate>
-      <p class="su__login">Already have an account? <a data-toast="Sign in isn't part of this prototype">Click here to log in</a></p>
+    <form class="su__form su__form--card" id="signup-form" novalidate>
       <div class="su__brand"><img src="assets/notch-logo-dark.svg" alt="notch"><p>Get Started! Create your account</p></div>
+      <div class="field"><label for="f-biz">Business Name</label><input id="f-biz" value="Pizzeria Libretto" readonly></div>
       <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" value="twhite@pizzerialibretto.com" readonly></div>
       <div class="field"><label for="f-pass">Password</label><input id="f-pass" type="password" autocomplete="new-password"></div>
-      <div class="sep"></div>
-      <div class="row2">
-        <div class="field"><label for="f-first">First Name</label><input id="f-first" autocomplete="off"></div>
-        <div class="field"><label for="f-last">Last Name</label><input id="f-last" autocomplete="off"></div>
-      </div>
       <div class="su__submit"><button class="btn" type="submit" id="signup-go" disabled>Continue</button></div>
-      <p class="su__terms">By continuing, you agree to our<br><a data-toast="Terms aren't part of this prototype">Terms &amp; Privacy policy</a></p>
+      <p class="su__login">Already have an account? <a data-toast="Sign in isn't part of this prototype">Click here to log in</a></p>
     </form>
   </div>
 </section>
@@ -182,6 +177,6 @@
   <span>H hides · . autofills</span>
 </div>
 
-<script src="proto.js?v=2"></script>
+<script src="proto.js?v=3"></script>
 </body>
 </html>

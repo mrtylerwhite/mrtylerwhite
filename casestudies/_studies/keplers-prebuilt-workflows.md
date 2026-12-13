@@ -71,7 +71,7 @@ Three principles kept every screen honest to that rule.
 
 ![The original Figma flow: task, data, target, budget, training, best model, deploy, predict and API](/assets/images/case-studies/kepler-gen/figma-flow.webp "<b>The whole flow, in order.</b> Eight steps from a business question to predictions, each tested with analysts before it got a final visual design.")
 
-I rebuilt the flow as a working prototype from the original Figma files, with a refreshed UI. The clips below are from it.
+I rebuilt the flow as a working prototype from the original Figma files, in the original Kepler style, with real data in place of placeholder copy. The clips below are from it.
 
 ![Picking a tabular classification workflow, then a dataset; files that can't be used explain why](/assets/images/case-studies/kepler-gen/gen-data.mp4 "<b>Question, then data.</b> Pick the question you're asking, then a dataset. Files Kepler can't use say why, instead of failing three steps later.") ![Choosing churned as the target; the ID column is left out and missing values are explained](/assets/images/case-studies/kepler-gen/gen-target.mp4 "<b>One decision that matters.</b> Choose what to predict. Kepler picks the columns to learn from, leaves out IDs, and explains missing values instead of asking you to clean them.")
 
