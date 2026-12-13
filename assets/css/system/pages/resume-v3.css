@@ -32,8 +32,7 @@
 /* Proof stats */
 #main-content .rv-proof { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: clamp(32px, 4vw, 48px) 0 0 !important; padding: 0 !important; }
 #main-content .rv-proof div { padding-top: 18px; border-top: 1px solid rgba(252,247,244,.14); }
-#main-content .rv-proof dt { white-space: nowrap; font: 700 clamp(2.4rem, 3.8vw, 3.4rem)/1 var(--gothic);
-  background: linear-gradient(180deg, #F4A58C 0%, #D16D54 55%, #B5543A 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#main-content .rv-proof dt { white-space: nowrap; font: 700 clamp(2.4rem, 3.8vw, 3.4rem)/1 var(--gothic); color: #FCF7F4; }
 #main-content .rv-proof dd { margin: 10px 0 0 !important; max-width: 22ch; font-size: 14px; line-height: 1.45; color: rgba(252,247,244,.62); }
 
 /* Sections: heading column + prose column */
