@@ -1,0 +1,69 @@
+/* Resume (web): warm off-white, burgundy ink, copper accents, Alternate Gothic headings. */
+#main-content .rv { max-width: 1120px; margin: 0 auto; padding: clamp(120px, 14vh, 150px) 24px clamp(64px, 8vw, 96px); color: #2F2228; font-family: Inter, system-ui, sans-serif; }
+#main-content .rv a { color: #9A4029; text-decoration: none; }
+#main-content .rv a:hover { text-decoration: underline; }
+
+/* Masthead */
+#main-content .rv-mast { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px 48px; align-items: end; padding-bottom: 28px; border-bottom: 1px solid rgba(44,11,25,.12); }
+#main-content .rv-eyebrow { margin: 0 0 10px !important; padding: 0 !important; font: 500 12px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .2em; text-transform: uppercase; color: #9A4029; }
+#page-container #main-content .rv h1 { margin: 0 !important; padding: 0 !important; font: 700 clamp(3.2rem, 7vw, 5.6rem)/.88 "alternate-gothic-atf", "Arial Narrow", sans-serif !important; letter-spacing: -.01em; text-transform: uppercase; color: #230914 !important; }
+#main-content .rv-headline { margin: 14px 0 0 !important; padding: 0 !important; max-width: 34ch; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.35; font-weight: 500; color: #230914; text-wrap: balance; }
+#main-content .rv-contact { display: grid; gap: 4px; justify-items: start; font-size: 15px; }
+#main-content .rv-contact p { margin: 0 !important; padding: 0 !important; color: rgba(44,11,25,.66); }
+#main-content .rv-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+#main-content .rv-btn { display: inline-flex; align-items: center; height: 42px; padding: 0 20px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none !important; transition: background-color .35s ease, box-shadow .35s ease; }
+#main-content .rv-btn--solid { background: #2C0B19; color: #FCF7F4 !important; }
+#main-content .rv-btn--solid:hover { background: #4a1a24; }
+#main-content .rv-btn--ghost { color: #2C0B19 !important; box-shadow: inset 0 0 0 1px rgba(44,11,25,.25); }
+#main-content .rv-btn--ghost:hover { background: rgba(44,11,25,.05); }
+
+/* Lede + proof */
+#main-content .rv-lede { margin: 28px 0 0 !important; padding: 0 !important; max-width: 62rem; font-size: clamp(17px, 1.5vw, 19px); line-height: 1.6; color: rgba(44,11,25,.78); text-wrap: pretty; }
+#main-content .rv-proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 32px 0 0 !important; padding: 0 !important; }
+#main-content .rv-proof div { padding-top: 16px; border-top: 1px solid rgba(44,11,25,.14); }
+#main-content .rv-proof dt { white-space: nowrap; font: 700 clamp(2.2rem, 3.4vw, 3rem)/1 "alternate-gothic-atf", "Arial Narrow", sans-serif; color: #B5543A; }
+#main-content .rv-proof dd { margin: 8px 0 0 !important; font-size: 14px; line-height: 1.4; color: rgba(44,11,25,.62); }
+
+/* Body grid */
+#main-content .rv-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(32px, 5vw, 64px); margin-top: clamp(40px, 6vw, 64px); }
+#page-container #main-content .rv h2 { margin: 0 0 18px !important; padding: 0 0 10px !important; border-bottom: 1px solid rgba(44,11,25,.12); font: 700 26px/1 "alternate-gothic-atf", "Arial Narrow", sans-serif !important; text-transform: uppercase; color: #230914 !important; }
+#main-content .rv-side section + section { margin-top: 40px; }
+
+/* Jobs */
+#main-content .rv-job { padding: 0 0 26px; margin: 0 0 26px; border-bottom: 1px solid rgba(44,11,25,.08); }
+#main-content .rv-job:last-child { border-bottom: 0; margin-bottom: 0; }
+#main-content .rv-job__head, #main-content .rv-role__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+#page-container #main-content .rv h3 { margin: 0 !important; padding: 0 !important; font: 600 19px/1.3 Inter, system-ui, sans-serif !important; letter-spacing: -.01em; text-transform: none; color: #230914 !important; }
+#main-content .rv-meta { margin: 2px 0 0 !important; padding: 0 !important; font-size: 14px; color: rgba(44,11,25,.6); }
+#main-content .rv-dates { flex: none; margin: 0 !important; padding: 0 !important; font: 500 12px/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .04em; color: rgba(44,11,25,.55); }
+#main-content .rv-role { margin-top: 16px; padding-left: 14px; border-left: 2px solid rgba(181,84,58,.35); }
+#main-content .rv-role__title { margin: 0 !important; padding: 0 !important; font-weight: 600; color: #9A4029; }
+#main-content .rv ul { margin: 10px 0 0 !important; padding: 0 !important; list-style: none !important; }
+#main-content .rv li { position: relative; margin: 0 0 8px !important; padding: 0 0 0 18px !important; font-size: 15.5px; line-height: 1.55; color: rgba(44,11,25,.78); }
+#main-content .rv li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: #D16D54; }
+
+/* Sidebar */
+#main-content .rv-skills { margin: 0 !important; padding: 0 !important; display: grid; gap: 16px; }
+#main-content .rv-skills dt { font-weight: 600; color: #230914; }
+#main-content .rv-skills dd { margin: 2px 0 0 !important; font-size: 14.5px; line-height: 1.5; color: rgba(44,11,25,.7); }
+#main-content .rv-side .rv-job h3 { font-size: 17px !important; }
+#main-content .rv-side .rv-job__head { flex-direction: column; gap: 2px; }
+#main-content .rv-edu li { padding-left: 0 !important; }
+#main-content .rv-edu li::before { content: none; }
+#main-content .rv-edu b { display: block; font-weight: 600; color: #230914; }
+#main-content .rv-edu span { font-size: 14px; color: rgba(44,11,25,.6); }
+
+/* Motion: content rises in on load */
+@media (prefers-reduced-motion: no-preference) {
+  #main-content .rv-mast, #main-content .rv-lede, #main-content .rv-proof, #main-content .rv-grid { animation: rv-in .45s cubic-bezier(.2,.7,.2,1) both; }
+  #main-content .rv-lede { animation-delay: .06s; } #main-content .rv-proof { animation-delay: .12s; } #main-content .rv-grid { animation-delay: .18s; }
+  @keyframes rv-in { from { opacity: 0; transform: translateY(12px); } }
+}
+
+@media (max-width: 900px) {
+  #main-content .rv-mast, #main-content .rv-grid { grid-template-columns: 1fr; }
+  #main-content .rv-proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  #main-content .rv-job__head, #main-content .rv-role__head { flex-direction: column; gap: 2px; }
+}
