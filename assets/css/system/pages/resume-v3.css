@@ -1,0 +1,88 @@
+@font-face { font-family: "League Gothic"; font-weight: 400; font-display: swap; src: url("/assets/fonts/league-gothic/LeagueGothic-Regular.woff2") format("woff2"); }
+/* Resume (web): burgundy hero card, warm off-white page, copper accents, paragraph style. */
+#main-content .rv { --ink: #230914; --body: rgba(44,11,25,.78); --muted: rgba(44,11,25,.58); --line: rgba(44,11,25,.12); --copper: #9A4029; --gothic: "alternate-gothic-atf", "League Gothic", "Arial Narrow", sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+  max-width: 1160px; margin: 0 auto; padding: clamp(112px, 13vh, 140px) 24px clamp(64px, 8vw, 104px); color: var(--body); font-family: Inter, system-ui, sans-serif; }
+#main-content .rv p { padding: 0 !important; }
+#main-content .rv a { color: var(--copper); text-decoration: none; }
+#main-content .rv a:hover { text-decoration: underline; text-underline-offset: 3px; }
+#page-container #main-content .rv h1, #page-container #main-content .rv h2 { padding: 0 !important; font-family: var(--gothic) !important; font-weight: 700 !important; text-transform: uppercase; text-wrap: balance; }
+
+/* Hero card */
+#main-content .rv-hero { position: relative; overflow: hidden; padding: clamp(28px, 4.5vw, 56px); border-radius: 20px; background: #2C0B19; color: rgba(252,247,244,.72);
+  box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 30px 60px -30px rgba(44,11,25,.55); }
+#main-content .rv-hero::after { content: ""; position: absolute; inset: auto -10% -60% 40%; height: 120%; background: radial-gradient(closest-side, rgba(209,109,84,.22), transparent 70%); pointer-events: none; }
+#main-content .rv-hero__top { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px 56px; align-items: end; }
+#main-content .rv-eyebrow { margin: 0 0 14px !important; font: 500 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: #E48063; }
+#page-container #main-content .rv h1 { margin: 0 !important; font-size: clamp(3.4rem, 8vw, 6.4rem) !important; line-height: .86 !important; letter-spacing: -.005em; color: #FCF7F4 !important; }
+#main-content .rv-headline { margin: 18px 0 0 !important; max-width: 30ch; font-size: clamp(18px, 1.9vw, 23px); line-height: 1.35; font-weight: 500; color: #FCF7F4; text-wrap: balance; }
+#main-content .rv-contact { margin: 0 !important; padding: 0 !important; list-style: none !important; display: grid; gap: 6px; font-size: 15px; }
+#main-content .rv-contact li { margin: 0 !important; padding: 0 !important; color: rgba(252,247,244,.66); }
+#main-content .rv-hero .rv-contact a { color: #FCF7F4; }
+#main-content .rv-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+#main-content .rv .rv-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 22px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none !important; transition: background-color .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s cubic-bezier(.2,.7,.2,1), transform .4s cubic-bezier(.2,.7,.2,1); }
+#main-content .rv .rv-btn:hover { transform: translateY(-1px); }
+#main-content .rv-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#main-content .rv .rv-btn--solid { background: #D16D54; color: #fff !important; }
+#main-content .rv .rv-btn--solid:hover { background: #E07E64; }
+#main-content .rv .rv-btn--ghost { color: #FCF7F4 !important; box-shadow: inset 0 0 0 1px rgba(252,247,244,.28); }
+#main-content .rv .rv-btn--ghost:hover { background: rgba(252,247,244,.06); }
+#main-content .rv .rv-btn--light { background: #FCF7F4; color: #2C0B19 !important; }
+#main-content .rv .rv-btn--light:hover { background: #fff; }
+
+/* Proof stats */
+#main-content .rv-proof { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: clamp(32px, 4vw, 48px) 0 0 !important; padding: 0 !important; }
+#main-content .rv-proof div { padding-top: 18px; border-top: 1px solid rgba(252,247,244,.14); }
+#main-content .rv-proof dt { white-space: nowrap; font: 700 clamp(2.4rem, 3.8vw, 3.4rem)/1 var(--gothic);
+  background: linear-gradient(180deg, #F4A58C 0%, #D16D54 55%, #B5543A 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#main-content .rv-proof dd { margin: 10px 0 0 !important; max-width: 22ch; font-size: 14px; line-height: 1.45; color: rgba(252,247,244,.62); }
+
+/* Sections: heading column + prose column */
+#main-content .rv-block { margin-top: clamp(56px, 7vw, 88px); }
+#page-container #main-content .rv .rv-block > h2 { padding-bottom: 16px !important; margin-bottom: 28px !important; border-bottom: 1px solid var(--line); }
+#main-content .rv-about .rv-prose { margin-left: 268px; }
+#page-container #main-content .rv h2 { margin: 0 !important; font-size: 30px !important; line-height: 1 !important; color: var(--ink) !important; }
+#main-content .rv-prose { max-width: 68ch; }
+#main-content .rv-prose p { margin: 0 0 14px !important; font-size: 16.5px; line-height: 1.7; text-wrap: pretty; }
+#main-content .rv-prose p:last-child { margin-bottom: 0 !important; }
+#main-content .rv-prose .rv-lede { font-size: clamp(19px, 1.8vw, 22px); line-height: 1.5; font-weight: 500; color: var(--ink); }
+
+/* Jobs */
+#main-content .rv-jobs { display: grid; }
+#main-content .rv-job { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 12px 48px; padding: 28px 0; border-top: 1px solid var(--line); }
+#main-content .rv-job:first-child { border-top: 0; padding-top: 0; }
+#main-content .rv-job__meta p { margin: 4px 0 0 !important; font-size: 14px; line-height: 1.45; color: var(--muted); }
+#page-container #main-content .rv h3 { margin: 0 !important; padding: 0 !important; font: 600 19px/1.25 Inter, system-ui, sans-serif !important; letter-spacing: -.01em; text-transform: none; color: var(--ink) !important; }
+#main-content .rv .rv-dates { margin-top: 10px !important; font: 500 12px/1.4 var(--mono); letter-spacing: .04em; color: var(--copper); }
+#main-content .rv-role + .rv-role { margin-top: 22px; }
+#main-content .rv-prose .rv-role__title { margin: 0 0 6px !important; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; font-size: 16.5px; font-weight: 600; color: var(--ink); }
+#main-content .rv-role__title span { font: 500 12px/1.4 var(--mono); letter-spacing: .04em; color: var(--muted); }
+
+/* Skills, creator, education */
+#main-content .rv-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: clamp(56px, 7vw, 88px); }
+#main-content .rv-col { padding: 28px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px rgba(44,11,25,.08), 0 12px 24px -18px rgba(44,11,25,.25); }
+#page-container #main-content .rv .rv-col h2 { margin-bottom: 18px !important; font-size: 24px !important; }
+#main-content .rv-col p { margin: 0 0 12px !important; font-size: 15px; line-height: 1.6; text-wrap: pretty; }
+#main-content .rv-col p:last-child { margin-bottom: 0 !important; }
+#main-content .rv-col b { font-weight: 600; color: var(--ink); }
+
+/* Closing download */
+#main-content .rv-end { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 24px; padding: clamp(24px, 3.5vw, 36px) clamp(24px, 4vw, 44px); border-radius: 16px; background: #2C0B19; }
+#page-container #main-content .rv-end h2 { font-size: 32px !important; color: #FCF7F4 !important; }
+#main-content .rv-end p { margin: 8px 0 0 !important; font-size: 15px; color: rgba(252,247,244,.66); }
+
+@media (prefers-reduced-motion: no-preference) {
+  #main-content .rv-hero, #main-content .rv-about { animation: rv-in .45s cubic-bezier(.2,.7,.2,1) both; }
+  #main-content .rv-about { animation-delay: .1s; }
+  @keyframes rv-in { from { opacity: 0; transform: translateY(12px); } }
+}
+@media (max-width: 960px) {
+  #main-content .rv-hero__top { grid-template-columns: 1fr; }
+  #main-content .rv-proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #main-content .rv-job { grid-template-columns: 1fr; }
+  #main-content .rv-about .rv-prose { margin-left: 0; }
+  #main-content .rv-cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  #main-content .rv-end { flex-direction: column; align-items: flex-start; }
+  #main-content .rv-hero { border-radius: 16px; }
+}
