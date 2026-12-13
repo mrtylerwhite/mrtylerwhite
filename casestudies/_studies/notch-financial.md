@@ -8,7 +8,7 @@ eyebrow: "Fintech · B2B AR/AP"
 subtitle: "Notch had automation in place, but suppliers were still getting paid late. The fix was a rule the product had never enforced."
 client: "Notch Financial"
 clientDesc: "B2B AR/AP automation platform"
-role: "Product Design Lead & Motion Design"
+role: "Design Lead, PM & Motion Design"
 focus: "Customer portal"
 heroVideo: "/wp-content/uploads/2024/08/Payment-Portal-Jul3-optimized.mp4"
 heroCredit: "Promo video: I designed and animated it."
@@ -42,6 +42,8 @@ Here's what that looked like from the supplier's side. Row after row with an emp
 Late payments weren't caused by broken flows or missing features. They were caused by a decision the product allowed: **customers could see their invoices without ever committing a payment method.**
 
 This was not an execution problem. It was a decision problem.
+
+I joined as the design lead. The head of product quit my first week, so I took on the PM role too.
 
 <!-- loop:2 -->
 
