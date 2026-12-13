@@ -249,3 +249,29 @@ body.cs-v2 #page-container #main-header.main-header--on-dark .et_divi_100_custom
   body.cs-v2 #main-content .csx-hero h1 { animation: none; }
   body.cs-v2 .csx-card, body.cs-v2 .csx-card__media img, body.cs-v2 .csx-btn svg { transition: none; }
 }
+
+/* How I work: Builder Loop steps + AI note */
+body.cs-v2 .csx-how { padding: clamp(56px, 8vw, 96px) 0; border-bottom: 1px solid rgba(44,11,25,.08); }
+body.cs-v2 .csx-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(44,11,25,.10); border-left: 1px solid rgba(44,11,25,.10); }
+body.cs-v2 .csx-step { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 28px 26px 26px; border-right: 1px solid rgba(44,11,25,.10); border-bottom: 1px solid rgba(44,11,25,.10); margin: 0; }
+body.cs-v2 .csx-step__n { font: 500 12px/1 var(--ds-font-mono); letter-spacing: .08em; color: #9A4029; }
+body.cs-v2 #main-content .csx .csx-step h3 { font-size: 20px; color: #2C0B19 !important; }
+body.cs-v2 .csx-step p { font-size: 15px; line-height: 1.5; color: rgba(44,11,25,.70); flex: 1; }
+body.cs-v2 .csx-step__link { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 14px; font-weight: 600; color: #9A4029; }
+body.cs-v2 .csx-step__link svg { transition: transform .2s ease; }
+body.cs-v2 .csx-step__link:hover svg { transform: translateX(3px); }
+body.cs-v2 .csx-step__link:focus-visible { outline: 2px solid #C95336; outline-offset: 3px; border-radius: 4px; }
+body.cs-v2 .csx-ai { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px; align-items: start; padding: 28px 30px; border-radius: 16px; background: #2C0B19; color: #fff; }
+body.cs-v2 #main-content .csx .csx-ai h3 { font-size: 22px; color: #fff !important; }
+body.cs-v2 .csx-ai__head p { margin-top: 8px !important; color: rgba(255,255,255,.66); font-size: 15px; }
+body.cs-v2 .csx-ai__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+body.cs-v2 .csx-ai__list li { margin: 0; padding: 0 0 0 16px; border-left: 2px solid #D16D54; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.78); }
+body.cs-v2 .csx-ai__list strong { color: #fff; font-weight: 600; }
+@media (max-width: 900px) {
+  body.cs-v2 .csx-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.cs-v2 .csx-ai, body.cs-v2 .csx-ai__list { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  body.cs-v2 .csx-steps { grid-template-columns: 1fr; }
+  body.cs-v2 .csx-step { padding: 22px 20px; }
+}
