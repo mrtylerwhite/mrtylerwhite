@@ -163,9 +163,10 @@ body.cs-v2 .csx-list__meta { grid-column: 2; font-size: 15px; color: rgba(44,11,
 body.cs-v2 .csx-list svg { grid-column: 3; grid-row: 1 / span 2; color: #C95336; }
 
 /* ── 5. Podcast carousel (social proof) ───────────────────── */
-body.cs-v2 .csx-pod { padding: clamp(64px, 9vw, 112px) 0; background: #F6EDE6; margin-top: clamp(56px, 8vw, 96px); overflow: hidden; }
+body.cs-v2 .csx-pod { padding: clamp(64px, 9vw, 112px) 0; background: #F6EDE6; overflow: hidden; }
 body.cs-v2 .csx-pod__head { text-align: center; max-width: 40rem; margin: 0 auto clamp(32px, 5vw, 48px); }
 body.cs-v2 #main-content .csx-pod h2 { font-size: clamp(2.5rem, 5vw, 4rem) !important; color: #2C0B19 !important; }
+@media (min-width: 601px) { body.cs-v2 #main-content .csx-pod h2 { white-space: nowrap; max-width: none; } }
 body.cs-v2 .csx-pod__head p { margin-top: 16px !important; font-size: clamp(17px, 1.5vw, 19px); line-height: 1.5; color: rgba(44,11,25,.68); }
 body.cs-v2 .csx-pod__track {
   display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 20px) / 3.4);
