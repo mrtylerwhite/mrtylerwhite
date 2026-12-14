@@ -4502,7 +4502,8 @@ img.letters-feature__art {
 .cs-media .cs-canvas video {
   border-radius: 10px 0 0 10px;
   box-shadow: 0 24px 60px -18px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08);
-  background: #fff;
+  background: transparent; /* a white fill leaked as a thin edge around dark-UI clips */
+  object-fit: cover;
 }
 .cs-media--grid .cs-canvas { padding: 9% 0 9% 9%; }
 .cs-cap {
