@@ -68,8 +68,9 @@ body.cs-v2 .csx-hero__callout {
 }
 body.cs-v2 #main-content .csx-hero h1 {
   color: #FAF7F2 !important;
-  /* Homepage H1 scale, ~35% smaller so the longer headline sits in 3–4 lines */
-  font-size: max(2.25rem, min(calc(min(90vw, 1080px) / 15), calc((100svh - 27rem) / 4.4), 4.9rem)) !important;
+  /* Homepage H1 scale (7rem cap). The height guard only shrinks it on short
+     laptop screens so the 4-line headline and CTAs stay above the fold. */
+  font-size: max(2.25rem, min(calc(min(92vw, 1180px) / 10.5), calc((100svh - 27rem) / 3.4), 7rem)) !important;
   line-height: 0.85 !important;
   letter-spacing: -0.035em !important;
   max-width: 100%; margin: 0 auto;
