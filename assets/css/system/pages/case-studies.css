@@ -68,8 +68,9 @@ body.cs-v2 .csx-hero__callout {
 }
 body.cs-v2 #main-content .csx-hero h1 {
   color: #FAF7F2 !important;
-  /* Homepage H1 scale, ~35% smaller so the longer headline sits in 3–4 lines */
-  font-size: max(2.25rem, min(calc(min(90vw, 1080px) / 15), calc((100svh - 27rem) / 4.4), 4.9rem)) !important;
+  /* Homepage H1 scale (7rem cap). The height guard only shrinks it on short
+     laptop screens so the 4-line headline and CTAs stay above the fold. */
+  font-size: max(2.25rem, min(calc(min(92vw, 1180px) / 10.5), calc((100svh - 27rem) / 3.4), 7rem)) !important;
   line-height: 0.85 !important;
   letter-spacing: -0.035em !important;
   max-width: 100%; margin: 0 auto;
@@ -162,9 +163,10 @@ body.cs-v2 .csx-list__meta { grid-column: 2; font-size: 15px; color: rgba(44,11,
 body.cs-v2 .csx-list svg { grid-column: 3; grid-row: 1 / span 2; color: #C95336; }
 
 /* ── 5. Podcast carousel (social proof) ───────────────────── */
-body.cs-v2 .csx-pod { padding: clamp(64px, 9vw, 112px) 0; background: #F6EDE6; margin-top: clamp(56px, 8vw, 96px); overflow: hidden; }
+body.cs-v2 .csx-pod { padding: clamp(64px, 9vw, 112px) 0; background: #F6EDE6; overflow: hidden; }
 body.cs-v2 .csx-pod__head { text-align: center; max-width: 40rem; margin: 0 auto clamp(32px, 5vw, 48px); }
 body.cs-v2 #main-content .csx-pod h2 { font-size: clamp(2.5rem, 5vw, 4rem) !important; color: #2C0B19 !important; }
+@media (min-width: 601px) { body.cs-v2 #main-content .csx-pod h2 { white-space: nowrap; max-width: none; } }
 body.cs-v2 .csx-pod__head p { margin-top: 16px !important; font-size: clamp(17px, 1.5vw, 19px); line-height: 1.5; color: rgba(44,11,25,.68); }
 body.cs-v2 .csx-pod__track {
   display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 20px) / 3.4);
