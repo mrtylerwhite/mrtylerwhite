@@ -42,7 +42,7 @@
   <link rel="stylesheet" href="/assets/css/system/scroll-reveal.css?v=db262e9d" />
 
   <!-- Page styles -->
-  <link rel="stylesheet" href="/assets/css/system/pages/prototype-ready.css?v=4f78950d" />
+  <link rel="stylesheet" href="/assets/css/system/pages/prototype-ready.css?v=4f78950e" />
   <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" />
 <!-- partial:head -->
 <style id="page-transitions">
@@ -145,6 +145,12 @@ html.is-portfolio [data-upsell] { display: none !important; }
                 };}
                 vsl(l+'loader.min.js',function(){if(!vli){var vlc=v[c][vl];vli=new vlc();}vli.loadScript(l+'player.min.js',function(){var vec=v[d][ve];t=new vec();t.run(a);});});
             })(window, document, 'Vidalytics', 'vidalytics_embed_QTkZY9dLK_NNSW3z', 'https://fast.vidalytics.com/embeds/BXEZ9jY4/QTkZY9dLK_NNSW3z/');
+            /* Reveal the player (fade in over the ghost loader) once it's actually playing. */
+            (function(){ var box = document.querySelector('.pr-hero__video'), embed = document.getElementById('vidalytics_embed_QTkZY9dLK_NNSW3z');
+              var show = function(){ box.classList.add('is-ready'); };
+              embed.addEventListener('playing', show, { capture: true, once: true });
+              embed.addEventListener('loadeddata', function(){ setTimeout(show, 400); }, { capture: true, once: true });
+              setTimeout(show, 8000); })();
             })();
             </script>
           </div>
@@ -376,7 +382,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
           <p class="ds-eyebrow">WHAT DESIGNERS ARE SAYING</p>
           <h2 style="text-wrap: balance; font-size: clamp(1.5rem, 3vw, 2.5rem);">They came in skeptical. They left with a system.</h2>
         </div>
-        <script>/* Testimonials widget (and its ~300 KB of video thumbnails) loads only when the section nears the screen */(function(){var done=0,el=document.currentScript.nextElementSibling;function go(){if(done)return;done=1;var s=document.createElement("script");s.src="https://widget.senja.io/widget/6c0bd6ba-04e7-43f6-a518-24da94b38d60/platform.js";s.async=true;document.body.appendChild(s);}if(!("IntersectionObserver" in window)||!el){window.addEventListener("load",go,{once:true});return;}var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){io.disconnect();go();}},{rootMargin:"800px 0px"});io.observe(el);})();</script>
+        <script>/* Testimonials widget (and its ~300 KB of video thumbnails) loads only when the section nears the screen */(function(){var done=0,el=document.currentScript.nextElementSibling;function go(){if(done)return;done=1;var s=document.createElement("script");s.src="https://widget.senja.io/widget/6c0bd6ba-04e7-43f6-a518-24da94b38d60/platform.js";s.async=true;document.body.appendChild(s);}if(!("IntersectionObserver" in window)||!el){window.addEventListener("load",go,{once:true});return;}function watch(){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){io.disconnect();go();}},{rootMargin:"800px 0px"});io.observe(el);}if(document.readyState==="complete")watch();else window.addEventListener("load",watch,{once:true});})();</script>
         <div class="senja-embed" data-id="6c0bd6ba-04e7-43f6-a518-24da94b38d60" data-mode="shadow" data-lazyload="false" style="display: block; width: 100%;"></div>
       </div>
     </section>

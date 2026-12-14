@@ -2550,3 +2550,30 @@ body.prototype-ready .pr-hero__video > [id^="vidalytics_embed"] {
   height: 100%;
   padding-top: 0 !important;
 }
+
+/* Ghost loader: a soft shimmer holds the 16:9 slot while the player boots,
+   then the video fades in. The player stays visibility:hidden until it is
+   actually playing, so anything it moves while booting can't count as a
+   layout shift. */
+body.prototype-ready .pr-hero__video {
+  background:
+    linear-gradient(100deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.07) 50%, rgba(255,255,255,0) 70%) 0 0 / 250% 100%,
+    rgba(255,255,255,.04);
+  animation: pr-ghost 1.6s ease-in-out infinite;
+}
+@keyframes pr-ghost { from { background-position: 150% 0, 0 0; } to { background-position: -100% 0, 0 0; } }
+body.prototype-ready .pr-hero__video > [id^="vidalytics_embed"] {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .6s ease, visibility 0s linear .6s;
+}
+body.prototype-ready .pr-hero__video.is-ready { animation: none; background: none; }
+body.prototype-ready .pr-hero__video.is-ready > [id^="vidalytics_embed"] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity .6s ease, visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.prototype-ready .pr-hero__video { animation: none; }
+  body.prototype-ready .pr-hero__video > [id^="vidalytics_embed"] { transition: none; }
+}
