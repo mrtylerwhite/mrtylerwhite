@@ -2537,3 +2537,16 @@ body.page-id-3101 :is(.ds-eyebrow, .pr-eyebrow-light) + :is(h1, h2, h3) {
 body.prototype-ready #page-container .pr-hero__title + .pr-hero__sub {
   margin-top: 0;
 }
+
+/* Hold the hero video box at 16:9 from first paint so the Vidalytics player
+   can't resize it while it boots (was ~0.23 CLS in PageSpeed on mobile). */
+body.prototype-ready .pr-hero__video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+body.prototype-ready .pr-hero__video > [id^="vidalytics_embed"] {
+  position: absolute !important;
+  inset: 0;
+  height: 100%;
+  padding-top: 0 !important;
+}
