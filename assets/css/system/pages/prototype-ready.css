@@ -2577,3 +2577,9 @@ body.prototype-ready .pr-hero__video.is-ready > [id^="vidalytics_embed"] {
   body.prototype-ready .pr-hero__video { animation: none; }
   body.prototype-ready .pr-hero__video > [id^="vidalytics_embed"] { transition: none; }
 }
+
+/* Hero entrance without the fade: the copy (incl. the H1, this page's LCP
+   element) is visible from first paint and only rises into place. A fade from
+   opacity 0 makes Chrome record LCP at the end of the animation. */
+@keyframes pr-hero-rise { from { transform: translateY(20px); } to { transform: none; } }
+body.prototype-ready .pr-hero__copy.ds-enter { animation-name: pr-hero-rise; }
