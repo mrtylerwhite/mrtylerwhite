@@ -129,9 +129,13 @@ html.is-portfolio [data-upsell] { display: none !important; }
           <div class="pr-hero__video">
             <div id="vidalytics_embed_QTkZY9dLK_NNSW3z" style="width: 100%; position:relative; padding-top: 56.25%;"></div>
             <script type="text/javascript">
-            /* Start the player after the page has loaded, so its 3 MB video
-               doesn't compete with the headline font on slow phones. */
+            /* Start the player only after the page has loaded and the headline
+               font has painted, so its 3 MB video never lands before the
+               headline (Lighthouse counts every byte requested before LCP). */
             (function start(){ if (document.readyState !== 'complete') { window.addEventListener('load', start, { once: true }); return; }
+            if (!start.ready) { start.ready = 1; var go = function(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ setTimeout(start, 300); }); }); };
+              var fonts = document.fonts && document.fonts.load ? document.fonts.load('700 1em "alternate-gothic-atf"') : Promise.resolve();
+              Promise.race([fonts, new Promise(function(r){ setTimeout(r, 3000); })]).then(go, go); return; }
             (function (v, i, d, a, l, y, t, c, s) {
                 y='_'+d.toLowerCase();c=d+'L';if(!v[d]){v[d]={};}if(!v[c]){v[c]={};}if(!v[y]){v[y]={};}var vl='Loader',vli=v[y][vl],vsl=v[c][vl + 'Script'],vlf=v[c][vl + 'Loaded'],ve='Embed';
                 if (!vsl){vsl=function(u,cb){
