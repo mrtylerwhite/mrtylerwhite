@@ -95,9 +95,12 @@
   });
 
   attachInteraction();
+  // Wait a few seconds after load (or the first interaction, above) so the
+  // 180 KB tag never competes with the page's headline in PageSpeed.
+  function afterLoad() { setTimeout(scheduleIdle, 3000); }
   if (document.readyState === "complete") {
-    scheduleIdle();
+    afterLoad();
   } else {
-    window.addEventListener("load", scheduleIdle, { once: true });
+    window.addEventListener("load", afterLoad, { once: true });
   }
 })();
