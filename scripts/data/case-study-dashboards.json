@@ -81,7 +81,9 @@
           "Portal launched"
         ],
         "endMain": "+30%",
-        "endBase": "No gate"
+        "endBase": "No gate",
+        "pointUnit": "Index {v}",
+        "baseName": "No gate"
       },
       {
         "tab": "Before / after",
@@ -263,7 +265,8 @@
           "$500K",
           "$750K",
           "$1M"
-        ]
+        ],
+        "pointUnit": "${v}K ARR"
       },
       {
         "tab": "Review time",
@@ -432,7 +435,9 @@
           "Library live"
         ],
         "endMain": "~3 weeks",
-        "endBase": "Months"
+        "endBase": "Months",
+        "pointUnit": "{v} weeks",
+        "baseName": "Blank notebook"
       },
       {
         "tab": "Notebooks",
@@ -595,7 +600,9 @@
           "Guided workflow"
         ],
         "endMain": "~3 days",
-        "endBase": "Weeks"
+        "endBase": "Weeks",
+        "pointUnit": "{v} days",
+        "baseName": "Data science queue"
       },
       {
         "tab": "Time to a model",

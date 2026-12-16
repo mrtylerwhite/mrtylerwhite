@@ -88,7 +88,9 @@ function lineSvg(c, W, H, mobile) {
   const y = (v) => B - ((v - c.ymin) / (c.ymax - c.ymin)) * (B - T);
   const pts = (arr) => arr.map((v, i) => `${i ? "L" : "M"}${f1(x(i))} ${f1(y(v))}`).join(" ");
   const fmt = (v) => (c.tickLabels ? c.tickLabels[c.ticks.indexOf(v)] : c.unit ? c.unit.replace("{v}", v) : String(v));
-  let s = `<svg class="cs-chart2 cs-chart2--${mobile ? "m" : "d"}" viewBox="0 0 ${W} ${H}" fill="none" font-family="Inter, var(--ds-font-body)">`;
+  const pfmt = (v) => (c.pointUnit || "{v}").replace("{v}", v);
+  const tips = c.main.map((v, i) => `${c.xl[i]}|${pfmt(v)}${c.base ? `|${c.baseName || "Without"}: ${pfmt(c.base[i])}` : ""}`).join(";");
+  let s = `<svg class="cs-chart2 cs-chart2--${mobile ? "m" : "d"} cs-line" viewBox="0 0 ${W} ${H}" fill="none" font-family="Inter, var(--ds-font-body)" data-x="${c.main.map((_, i) => f1(x(i))).join(",")}" data-y="${c.main.map((v) => f1(y(v))).join(",")}"${c.base ? ` data-yb="${c.base.map((v) => f1(y(v))).join(",")}"` : ""} data-top="${T}" data-bottom="${B}" data-tips="${esc(tips)}">`;
   const gid = `${c.id}${mobile ? "m" : "d"}`;
   s += `<defs><linearGradient id="${gid}" x1="0" y1="${T}" x2="0" y2="${B}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="var(--ds-color-gold)" stop-opacity=".32"/><stop offset="1" stop-color="var(--ds-color-gold)" stop-opacity="0"/></linearGradient></defs>`;
   // 4 light gridlines, y-axis on the right.
@@ -100,24 +102,28 @@ function lineSvg(c, W, H, mobile) {
     s += `<path d="M${f1(mx)} ${T - 14} V${B}" stroke="rgba(255,255,255,.22)" stroke-dasharray="3 4"/><text x="${f1(mx + 6)}" y="${T - 4}" font-size="11" fill="rgba(255,255,255,.62)">${esc(c.marker[1])}</text>`;
   }
   const main = pts(c.main);
-  s += `<path class="tk-fade" d="${main} L${f1(x(n - 1))} ${B} L${f1(x(0))} ${B} Z" fill="url(#${gid})"/>`;
-  if (c.base) s += `<path class="tk-draw" pathLength="1" d="${pts(c.base)}" stroke="rgba(255,255,255,.35)" stroke-width="1.75" stroke-dasharray="1" stroke-linecap="round"/>`;
-  s += `<path class="tk-draw" pathLength="1" d="${main}" stroke="var(--ds-color-gold)" stroke-width="2.5" stroke-dasharray="1" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s += `<path class="cs-area" d="${main} L${f1(x(n - 1))} ${B} L${f1(x(0))} ${B} Z" fill="url(#${gid})"/>`;
+  if (c.base) s += `<path class="cs-draw cs-draw--base" pathLength="1" d="${pts(c.base)}" stroke="rgba(255,255,255,.35)" stroke-width="1.75" stroke-dasharray="1" stroke-linecap="round"/>`;
+  s += `<path class="cs-draw" pathLength="1" d="${main}" stroke="var(--ds-color-gold)" stroke-width="2.5" stroke-dasharray="1" stroke-linecap="round" stroke-linejoin="round"/>`;
   const ex = x(n - 1), ey = y(c.main[n - 1]);
-  s += `<g class="tk-fade"><circle cx="${f1(ex)}" cy="${f1(ey)}" r="5" fill="var(--ds-dusk-dark-bg)" stroke="var(--ds-color-gold)" stroke-width="2.5"/>`;
+  s += `<g class="cs-ends"><circle class="cs-pop" cx="${f1(ex)}" cy="${f1(ey)}" r="5" fill="var(--ds-dusk-dark-bg)" stroke="var(--ds-color-gold)" stroke-width="2.5"/>`;
   if (c.endMain) s += `<text x="${f1(ex - 10)}" y="${f1(ey - 10)}" text-anchor="end" font-size="12" font-weight="600" fill="var(--ds-color-gold-light)">${esc(c.endMain)}</text>`;
   if (c.base && c.endBase) {
     const by = y(c.base[n - 1]);
     s += `<circle cx="${f1(ex)}" cy="${f1(by)}" r="4" fill="var(--ds-dusk-dark-bg)" stroke="rgba(255,255,255,.45)" stroke-width="2"/><text x="${f1(ex - 10)}" y="${f1(by + 18)}" text-anchor="end" font-size="12" fill="rgba(255,255,255,.55)">${esc(c.endBase)}</text>`;
   }
-  return s + `</g></svg>`;
+  s += `</g>`;
+  // Scrubber: moved by the dashboard script on hover / touch.
+  s += `<g class="cs-scrub" aria-hidden="true"><path class="cs-scrub__line" d="M0 ${T - 6} V${B}" stroke="rgba(255,255,255,.35)"/>${c.base ? `<circle class="cs-scrub__b" r="4" fill="var(--ds-dusk-dark-bg)" stroke="rgba(255,255,255,.6)" stroke-width="2"/>` : ""}<circle class="cs-scrub__m" r="6" fill="var(--ds-color-gold)" stroke="var(--ds-dusk-dark-bg)" stroke-width="2.5"/></g>`;
+  return s + `</svg>`;
 }
 
 function barsSvg(c, W, H, mobile) {
   const L = mobile ? 8 : 12, R = mobile ? 40 : 48, T = 30, B = H - (mobile ? 40 : 34);
   const y = (v) => B - (v / c.ymax) * (B - T);
   const fmt = (v) => (c.unit ? c.unit.replace("{v}", v) : String(v));
-  let s = `<svg class="cs-chart2 cs-chart2--${mobile ? "m" : "d"}" viewBox="0 0 ${W} ${H}" fill="none" font-family="Inter, var(--ds-font-body)">`;
+  let s = `<svg class="cs-chart2 cs-chart2--${mobile ? "m" : "d"} cs-bars" viewBox="0 0 ${W} ${H}" fill="none" font-family="Inter, var(--ds-font-body)">`;
+  let bi = 0;
   const pid = `${c.id}${mobile ? "m" : "d"}h`;
   s += `<defs><pattern id="${pid}" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="7" height="7" fill="rgba(255,255,255,.05)"/><path d="M0 0V7" stroke="rgba(255,255,255,.2)" stroke-width="2.2"/></pattern></defs>`;
   for (const t of c.ticks) s += `<path d="M${L} ${f1(y(t))} H${W - R}" stroke="rgba(255,255,255,.07)"/><text x="${W - R + 8}" y="${f1(y(t) + 4)}" font-size="11" fill="rgba(255,255,255,.45)">${esc(fmt(t))}</text>`;
@@ -132,8 +138,8 @@ function barsSvg(c, W, H, mobile) {
       const top = y(Math.max(b.v, c.ymax * 0.012));
       const h = B - top;
       const solid = b.kind === "solid";
-      s += `<g class="cs-bar"><title>${esc(g.label.replace("|", " "))}: ${esc(b.text)}</title><rect class="tk-fade" x="${f1(bx)}" y="${f1(top)}" width="${f1(bw)}" height="${f1(h)}" rx="${Math.min(8, bw / 4)}" fill="${solid ? "var(--ds-color-gold)" : `url(#${pid})`}"${solid ? "" : ' stroke="rgba(255,255,255,.16)"'}/>`;
-      s += `<text x="${f1(bx + bw / 2)}" y="${f1(top - 8)}" text-anchor="middle" font-size="12" font-weight="600" fill="${solid ? "var(--ds-color-gold-light)" : "rgba(255,255,255,.7)"}">${b.text}</text></g>`;
+      s += `<g class="cs-bar" style="--d:${(0.12 * bi++).toFixed(2)}s" tabindex="0" aria-label="${esc(g.label.replace("|", " "))}: ${b.text}"><rect class="cs-grow" x="${f1(bx)}" y="${f1(top)}" width="${f1(bw)}" height="${f1(h)}" rx="${Math.min(8, bw / 4)}" fill="${solid ? "var(--ds-color-gold)" : `url(#${pid})`}"${solid ? "" : ' stroke="rgba(255,255,255,.16)"'}/>`;
+      s += `<text x="${f1(bx + bw / 2)}" y="${f1(top - 8)}" text-anchor="middle" font-size="12" font-weight="600" class="cs-barval" fill="${solid ? "var(--ds-color-gold-light)" : "rgba(255,255,255,.7)"}">${b.text}</text></g>`;
       bx += bw + gap;
     }
     const [l1, l2] = g.label.split("|");
@@ -152,7 +158,7 @@ function chartPanel(c, i, slug) {
   return `<div class="cs-dash__panel" role="tabpanel" id="${slug}-tab-${i}" aria-labelledby="${slug}-tabbtn-${i}"${i ? " hidden" : ""}>
         <div class="cs-dash__sum"><p class="cs-dash__kicker">${esc(c.kicker)}</p><p class="cs-dash__big">${esc(c.value)}<span>${esc(c.unitLabel || "")}</span></p><p class="cs-dash__range">${esc(c.range)}</p></div>
         ${legend}
-        <div class="cs-dash__plot" role="img" aria-label="${esc(c.alt)}">${svg}</div>
+        <div class="cs-dash__plot" role="img" aria-label="${esc(c.alt)}">${svg}${c.type === "bars" ? "" : `<div class="cs-tip" aria-hidden="true"><b></b><span></span><em></em><small>Illustrative shape</small></div>`}</div>
       </div>`;
 }
 
@@ -161,7 +167,7 @@ export function dashboard(study, stats, spec) {
   const slug = study.slug;
   const tiles = stats.map((t, i) => tile(t, i, { id: `kpi-${i + 1}`, detail: spec.details?.[i] })).join("\n      ");
   const tabs = spec.charts.length > 1
-    ? `<div class="cs-dash__tabs" role="tablist" aria-label="Chart view">${spec.charts.map((c, i) => `<button type="button" role="tab" id="${slug}-tabbtn-${i}" aria-controls="${slug}-tab-${i}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ""}>${esc(c.tab)}</button>`).join("")}</div>`
+    ? `<div class="cs-dash__tabs" role="tablist" aria-label="Chart view">${spec.charts.map((c, i) => `<button type="button" role="tab" id="${slug}-tabbtn-${i}" aria-controls="${slug}-tab-${i}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ""}>${esc(c.tab)}</button>`).join("")}<span class="cs-dash__ind" aria-hidden="true"></span></div>`
     : "";
   return `<figure class="cs-dash" id="results-dashboard" aria-label="${esc(study.client)} results dashboard">
   <div class="cs-dash__frame">
@@ -190,19 +196,42 @@ export function dashboard(study, stats, spec) {
 </figure>`;
 }
 
-// Tabs: arrow keys move between them (WAI-ARIA tabs pattern).
+// Entrance, chart animations, tabs and the line scrubber.
 export const DASH_JS = `<script>
 (function () {
-  // Entrance: tiles rise in and the lines draw once the dashboard is on screen.
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function play(panel) {
+    if (!panel || reduce) return;
+    panel.classList.remove("is-play");
+    void panel.offsetWidth;
+    panel.classList.add("is-play");
+  }
+  var dashes = document.querySelectorAll(".cs-dash");
+  if (!reduce) dashes.forEach(function (d) { d.classList.add("lf-armed", "is-armed"); });
   if ("IntersectionObserver" in window && !reduce) {
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-in");
+        play(e.target.querySelector(".cs-dash__panel:not([hidden])"));
+        io.unobserve(e.target);
+      });
     }, { threshold: 0.12 });
-    document.querySelectorAll(".cs-dash").forEach(function (d) { d.classList.add("lf-armed"); io.observe(d); });
+    dashes.forEach(function (d) { io.observe(d); });
+  } else {
+    dashes.forEach(function (d) { d.classList.add("is-in"); d.querySelectorAll(".cs-dash__panel").forEach(function (p) { p.classList.add("is-play"); }); });
   }
+
+  // Tabs (WAI-ARIA pattern) with a sliding indicator.
   document.querySelectorAll(".cs-dash__tabs").forEach(function (list) {
     var tabs = Array.prototype.slice.call(list.querySelectorAll("[role=tab]"));
+    var ind = list.querySelector(".cs-dash__ind");
+    function move(t) {
+      if (!ind) return;
+      ind.style.width = t.offsetWidth + "px";
+      ind.style.transform = "translateX(" + (t.offsetLeft - 3) + "px)";
+    }
+    list.classList.add("has-ind");
     function pick(t, focus) {
       tabs.forEach(function (x) {
         var on = x === t;
@@ -210,15 +239,59 @@ export const DASH_JS = `<script>
         x.tabIndex = on ? 0 : -1;
         document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
       });
+      move(t);
+      play(document.getElementById(t.getAttribute("aria-controls")));
       if (focus) t.focus();
     }
     tabs.forEach(function (t, i) {
-      t.addEventListener("click", function () { pick(t); });
+      t.addEventListener("click", function () { if (t.getAttribute("aria-selected") !== "true") pick(t); });
       t.addEventListener("keydown", function (e) {
         var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
         if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
       });
     });
+    var sel = list.querySelector("[aria-selected=true]");
+    requestAnimationFrame(function () { list.classList.add("no-anim"); move(sel); requestAnimationFrame(function () { list.classList.remove("no-anim"); }); });
+    window.addEventListener("resize", function () { move(list.querySelector("[aria-selected=true]")); });
+  });
+
+  // Line scrubber: nearest point follows the pointer, with a tooltip.
+  document.querySelectorAll(".cs-dash__plot").forEach(function (plot) {
+    var tip = plot.querySelector(".cs-tip");
+    if (!tip) return;
+    function svg() {
+      var all = plot.querySelectorAll("svg.cs-line");
+      for (var k = 0; k < all.length; k++) if (all[k].getBoundingClientRect().width) return all[k];
+    }
+    function nums(el, a) { return (el.getAttribute(a) || "").split(",").map(Number); }
+    function at(e) {
+      var s = svg(); if (!s) return;
+      var r = s.getBoundingClientRect(), vb = s.viewBox.baseVal, k = r.width / vb.width;
+      var xs = nums(s, "data-x"), ys = nums(s, "data-y"), yb = s.hasAttribute("data-yb") ? nums(s, "data-yb") : null;
+      var px = (e.clientX - r.left) / k, i = 0;
+      for (var j = 1; j < xs.length; j++) if (Math.abs(xs[j] - px) < Math.abs(xs[i] - px)) i = j;
+      var g = s.querySelector(".cs-scrub");
+      g.setAttribute("transform", "translate(" + xs[i] + " 0)");
+      g.querySelector(".cs-scrub__m").setAttribute("cy", ys[i]);
+      if (yb) g.querySelector(".cs-scrub__b").setAttribute("cy", yb[i]);
+      s.classList.add("is-scrub");
+      var t = s.getAttribute("data-tips").split(";")[i].split("|");
+      tip.querySelector("b").textContent = t[1];
+      tip.querySelector("span").textContent = t[0];
+      tip.querySelector("em").textContent = t[2] || "";
+      var pr = plot.getBoundingClientRect();
+      var left = r.left - pr.left + xs[i] * k, top = r.top - pr.top + ys[i] * k;
+      tip.style.left = Math.max(70, Math.min(pr.width - 70, left)) + "px";
+      tip.style.top = top + "px";
+      tip.classList.add("is-on");
+    }
+    function off() {
+      var s = svg(); if (s) s.classList.remove("is-scrub");
+      tip.classList.remove("is-on");
+    }
+    plot.addEventListener("pointermove", at);
+    plot.addEventListener("pointerdown", at);
+    plot.addEventListener("pointerleave", off);
   });
 })();
 </script>

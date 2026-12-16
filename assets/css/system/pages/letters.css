@@ -2286,7 +2286,7 @@ img.letters-feature__art {
 /* KPI tiles: the dashboard teaser under the hero (and the tile row inside the results dashboard). */
 .cs-kpis {
   margin: 40px calc(50% - min(50vw - 24px, 560px)) 0;
-  padding: 6px;
+  padding: 12px;
   border-radius: var(--ds-radius-xl);
   background: var(--ds-color-dark);
   color: var(--ds-dusk-dark-fg);
@@ -2300,7 +2300,7 @@ img.letters-feature__art {
   --cs-ring: inset 0 0 0 1px rgb(255 255 255 / .09), inset 0 1px 0 rgb(255 255 255 / .07);
   --cs-card: linear-gradient(180deg, rgb(255 255 255 / .085), rgb(255 255 255 / .045)), var(--ds-dusk-dark-bg);
 }
-.cs-kpis__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px 12px; }
+.cs-kpis__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px 16px; }
 #page-container .cs-kpis__title { margin: 0; padding: 0; display: inline-flex; align-items: center; gap: 10px; font: 500 14px/1 var(--ds-font-body); color: var(--ds-dusk-dark-fg); }
 .cs-kpis__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ds-color-gold); box-shadow: 0 0 0 4px var(--ds-color-gold-soft); }
 #page-container .cs-kpis__more { display: inline-flex; align-items: center; gap: 6px; font: 500 13px/1 var(--ds-font-body); color: var(--ds-dusk-dark-muted); text-decoration: none; }
@@ -2317,8 +2317,9 @@ img.letters-feature__art {
   box-shadow: var(--cs-ring), var(--cs-elev-1);
   color: inherit;
   text-decoration: none !important;
-  transition: background .2s ease, box-shadow .2s ease;
+  transition: background .25s ease, box-shadow .25s ease, transform .3s cubic-bezier(.2,.8,.2,1);
 }
+.cs-kpi:hover { transform: translateY(-2px); }
 a.cs-kpi:hover { background: linear-gradient(180deg, rgb(255 255 255 / .11), rgb(255 255 255 / .06)), var(--ds-dusk-dark-bg); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16), inset 0 1px 0 rgb(255 255 255 / .09), var(--cs-elev-1); }
 a.cs-kpi:focus-visible { outline: 2px solid var(--ds-color-gold); outline-offset: 2px; }
 .cs-kpi__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
@@ -2970,12 +2971,12 @@ html.is-reader .aud-cold { display: none !important; }
 
 /* Results dashboard: the full version of the KPI teaser, inside the Results section. */
 .cs-dash { margin: 36px calc(50% - min(50vw - 24px, 560px)) 44px !important; scroll-margin-top: 96px; }
-.cs-dash__frame { padding: 8px; border-radius: var(--ds-radius-xl); background: var(--ds-color-dark); color: var(--ds-dusk-dark-fg); box-shadow: var(--cs-elev-frame); }
-.cs-dash__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 16px 18px; }
+.cs-dash__frame { padding: 16px; border-radius: var(--ds-radius-xl); background: var(--ds-color-dark); color: var(--ds-dusk-dark-fg); box-shadow: var(--cs-elev-frame); }
+.cs-dash__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 10px 20px; }
 #page-container .cs-dash p { margin: 0; padding: 0; color: inherit; }
 #page-container .cs-dash .cs-dash__title { font: 600 20px/1.2 var(--ds-font-body); letter-spacing: -0.01em; color: var(--ds-dusk-dark-fg); }
 #page-container .cs-dash .cs-dash__sub { margin-top: 4px; font: 400 14px/1.4 var(--ds-font-body); color: var(--ds-dusk-dark-muted); }
-.cs-dash__pill { flex: none; display: inline-flex; align-items: center; gap: 10px; height: 34px; padding: 0 14px; border-radius: 999px; box-shadow: var(--cs-ring), var(--cs-elev-btn); background: var(--cs-card); font: 500 13px/1 var(--ds-font-body); color: var(--ds-dusk-dark-fg); }
+.cs-dash__pill { flex: none; display: inline-flex; align-items: center; gap: 10px; height: 34px; padding: 0 14px; border-radius: 999px; box-shadow: var(--cs-ring), var(--cs-elev-btn); background: linear-gradient(180deg, rgb(255 255 255 / .1), rgb(255 255 255 / .06)), var(--ds-dusk-dark-bg); font: 500 13px/1 var(--ds-font-body); color: var(--ds-dusk-dark-fg); }
 .cs-dash .cs-kpi { scroll-margin-top: 120px; }
 .cs-dash .cs-kpi:target { box-shadow: inset 0 0 0 1px var(--ds-color-gold); animation: cs-kpi-flash 1.6s ease-out; }
 @keyframes cs-kpi-flash { from { background: var(--ds-color-gold-soft); } }
@@ -2983,7 +2984,7 @@ html.is-reader .aud-cold { display: none !important; }
 .cs-dash__main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px; margin-top: 8px; }
 .cs-dash__card { border-radius: var(--ds-radius-lg); background: var(--cs-card); box-shadow: var(--cs-ring), var(--cs-elev-1); padding: 18px; }
 .cs-dash__chart { position: relative; padding: 18px 18px 10px; }
-.cs-dash__tabs { position: absolute; top: 16px; right: 16px; display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--ds-color-dark); box-shadow: inset 0 1px 2px rgb(0 0 0 / .4), inset 0 0 0 1px rgb(255 255 255 / .07); }
+.cs-dash__tabs { position: absolute; top: 16px; right: 16px; display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1), inset 0 1px 0 rgb(255 255 255 / .06), var(--cs-elev-btn); }
 .cs-dash__tabs button { height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--ds-dusk-dark-muted); font: 500 13px/1 var(--ds-font-body); cursor: pointer; transition: background .2s ease, color .2s ease; }
 .cs-dash__tabs button:hover { color: var(--ds-dusk-dark-fg); }
 .cs-dash__tabs button[aria-selected="true"] { background: var(--ds-color-gold); color: var(--ds-dusk-dark-fg); box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), var(--cs-elev-btn); }
@@ -3005,7 +3006,7 @@ html.is-reader .aud-cold { display: none !important; }
 #page-container .cs-dash .cs-dash__cardtitle { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font: 600 15px/1.3 var(--ds-font-body); color: var(--ds-dusk-dark-fg); }
 .cs-dash__cardtitle svg { width: 16px; height: 16px; color: var(--ds-color-gold-light); }
 #page-container .cs-dash__ledger ul { margin: 0 !important; padding: 0 !important; list-style: none; display: grid; gap: 6px; }
-#page-container .cs-dash__ledger li { display: flex; align-items: center; gap: 10px; margin: 0 !important; padding: 11px 12px !important; border-radius: 12px; background: var(--ds-color-dark); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .07), var(--cs-elev-btn); font: 500 14px/1.3 var(--ds-font-body) !important; color: var(--ds-dusk-dark-fg) !important; list-style: none; }
+#page-container .cs-dash__ledger li { display: flex; align-items: center; gap: 10px; margin: 0 !important; padding: 11px 12px !important; border-radius: 12px; background: linear-gradient(180deg, rgb(255 255 255 / .09), rgb(255 255 255 / .055)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1), inset 0 1px 0 rgb(255 255 255 / .08), var(--cs-elev-btn); transition: transform .25s cubic-bezier(.2,.8,.2,1), background .25s ease, box-shadow .25s ease; font: 500 14px/1.3 var(--ds-font-body) !important; color: var(--ds-dusk-dark-fg) !important; list-style: none; }
 #page-container .cs-dash__ledger li::before { content: none !important; display: none !important; }
 .cs-dash__ledger li span { flex: 1; min-width: 0; }
 .cs-dash__check { flex: none; width: 16px; height: 16px; padding: 3px; border-radius: 50%; background: var(--ds-color-gold-soft); color: var(--ds-color-gold-light); box-sizing: content-box; }
@@ -3034,3 +3035,61 @@ html.is-reader .aud-cold { display: none !important; }
   .cs-dash__chart { padding: 14px 12px 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .lf-armed .cs-dash__kpis > *, .lf-armed .cs-dash__main > *, .lf-armed .cs-dash__foot > * { opacity: 1; transform: none; transition: none; } }
+
+/* Dashboard motion: charts draw in on scroll and replay on tab switch. Only armed when JS runs. */
+.cs-dash__tabs { isolation: isolate; z-index: 3; }
+.cs-dash__tabs.has-ind button[aria-selected="true"] { background: transparent; box-shadow: none; }
+.cs-dash__ind { position: absolute; z-index: -1; top: 3px; left: 3px; height: 28px; width: 0; border-radius: 999px; background: var(--ds-color-gold); box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), var(--cs-elev-btn); transition: transform .45s cubic-bezier(.3,1.3,.5,1), width .45s cubic-bezier(.3,1.3,.5,1); }
+.cs-dash__tabs:not(.has-ind) .cs-dash__ind, .cs-dash__tabs.no-anim .cs-dash__ind { transition: none; }
+.cs-dash__tabs:not(.has-ind) .cs-dash__ind { display: none; }
+.cs-dash.is-armed .cs-draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.cs-dash.is-armed .cs-area, .cs-dash.is-armed .cs-ends, .cs-dash.is-armed .cs-barval { opacity: 0; }
+.cs-dash.is-armed .cs-grow { transform: scaleY(0); }
+.cs-grow, .cs-pop { transform-box: fill-box; }
+.cs-grow { transform-origin: 50% 100%; }
+.cs-pop { transform-origin: 50% 50%; }
+.cs-dash.is-armed .is-play .cs-draw { animation: cs-draw 1.5s cubic-bezier(.65,0,.35,1) .15s forwards; }
+.cs-dash.is-armed .is-play .cs-draw--base { animation-delay: 0s; animation-duration: 1.2s; }
+.cs-dash.is-armed .is-play .cs-area { animation: cs-fade .9s ease .8s forwards; }
+.cs-dash.is-armed .is-play .cs-ends { animation: cs-fade .4s ease 1.45s forwards; }
+.cs-dash.is-armed .is-play .cs-pop { animation: cs-pop .55s cubic-bezier(.3,1.6,.5,1) 1.45s both; }
+.cs-dash.is-armed .is-play .cs-grow { animation: cs-grow .9s cubic-bezier(.2,.9,.25,1.05) calc(var(--d, 0s) + .1s) forwards; }
+.cs-dash.is-armed .is-play .cs-barval { animation: cs-fade .4s ease calc(var(--d, 0s) + .75s) forwards; }
+@keyframes cs-draw { to { stroke-dashoffset: 0; } }
+@keyframes cs-fade { to { opacity: 1; } }
+@keyframes cs-pop { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes cs-grow { to { transform: scaleY(1); } }
+.cs-dash.is-armed .is-play .cs-dash__sum, .cs-dash.is-armed .is-play .cs-dash__legend { animation: cs-rise .5s cubic-bezier(.2,.8,.2,1) both; }
+.cs-dash.is-armed .is-play .cs-dash__legend { animation-delay: .08s; }
+@keyframes cs-rise { from { opacity: 0; transform: translateY(6px); } }
+/* Interactions */
+.cs-dash__plot { position: relative; touch-action: pan-y; }
+.cs-scrub { opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+.cs-scrub circle { transition: cy .18s cubic-bezier(.2,.8,.2,1); }
+.cs-line .cs-scrub { transition: opacity .2s ease, transform .18s cubic-bezier(.2,.8,.2,1); }
+.cs-line.is-scrub .cs-scrub { opacity: 1; }
+.cs-line.is-scrub .cs-ends { opacity: .35 !important; transition: opacity .2s ease; }
+.cs-tip { position: absolute; z-index: 2; left: 0; top: 0; display: grid; gap: 2px; min-width: 120px; padding: 9px 12px 10px; border-radius: 12px; background: linear-gradient(180deg, rgb(255 255 255 / .14), rgb(255 255 255 / .09)), var(--ds-dusk-dark-bg); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .14), var(--cs-elev-1); pointer-events: none; opacity: 0; transform: translate(-50%, calc(-100% - 16px)) scale(.96); transition: opacity .18s ease, transform .18s ease, left .18s cubic-bezier(.2,.8,.2,1), top .18s cubic-bezier(.2,.8,.2,1); }
+.cs-tip.is-on { opacity: 1; transform: translate(-50%, calc(-100% - 18px)) scale(1); }
+.cs-tip b { font: 600 15px/1.2 var(--ds-font-body); color: var(--ds-dusk-dark-fg); }
+.cs-tip span, .cs-tip em { font: 400 12px/1.35 var(--ds-font-body); font-style: normal; color: rgb(255 255 255 / .66); }
+.cs-tip em:empty { display: none; }
+.cs-tip small { margin-top: 3px; font: 500 10.5px/1 var(--ds-font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--ds-color-gold-light); opacity: .8; }
+.cs-bar { cursor: default; outline: none; }
+.cs-bar rect { transition: filter .25s ease; }
+.cs-bars .cs-bar { transition: opacity .25s ease; }
+.cs-bars:hover .cs-bar:not(:hover), .cs-bars:focus-within .cs-bar:not(:focus) { opacity: .4; }
+.cs-bar:hover rect, .cs-bar:focus rect { filter: brightness(1.18); }
+#page-container .cs-dash__ledger li:hover { transform: translateX(3px); background: linear-gradient(180deg, rgb(255 255 255 / .12), rgb(255 255 255 / .075)); }
+.cs-dash__check { transition: background .25s ease, color .25s ease; }
+#page-container .cs-dash__ledger li:hover .cs-dash__check { background: var(--ds-color-gold); color: var(--ds-dusk-dark-fg); }
+.cs-dash__insight, .cs-dash__card { transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease; }
+.cs-dash__insight:hover { transform: translateY(-2px); }
+@media (max-width: 720px) {
+  .cs-kpis { padding: 10px; }
+  .cs-dash__frame { padding: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-kpi:hover, .cs-dash__insight:hover, #page-container .cs-dash__ledger li:hover { transform: none; }
+  .cs-dash__ind, .cs-tip, .cs-scrub, .cs-scrub circle { transition: none; }
+}
