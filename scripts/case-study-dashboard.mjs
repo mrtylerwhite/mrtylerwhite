@@ -1,4 +1,5 @@
 // Case study KPI tiles (top of the page) and the results dashboard (in the Results section).
+// Light theme by default; set "theme": "dark" in a dashboard spec for the burgundy version.
 // Tiles come from the study's `stats` front matter: "value|label|icon|trend:chip".
 // The dashboard comes from scripts/data/case-study-dashboards.json, keyed by slug.
 // Real numbers only in tiles. Chart shapes between real endpoints are labeled illustrative.
@@ -63,7 +64,7 @@ function tile(t, i, { href, detail, id } = {}) {
 export function kpiStrip(stats, hasDashboard, theme) {
   if (!stats.length) return "";
   const n = Math.min(stats.length, 4);
-  return `<section class="cs-kpis cs-kpis--${n}${theme === "light" ? " cs-light" : ""}" aria-label="Results at a glance">
+  return `<section class="cs-kpis cs-kpis--${n}${theme === "dark" ? "" : " cs-light"}" aria-label="Results at a glance">
     <div class="cs-kpis__bar"><p class="cs-kpis__title"><span class="cs-kpis__dot" aria-hidden="true"></span>Results at a glance</p>${hasDashboard ? `<a class="cs-kpis__more" href="#results-dashboard" data-track-event="case_study_kpi_click">Full breakdown${icon("down")}</a>` : ""}</div>
     <div class="cs-kpis__grid">
     ${stats.map((t, i) => tile(t, i, hasDashboard ? { href: `#kpi-${i + 1}` } : {})).join("\n    ")}
@@ -169,7 +170,7 @@ export function dashboard(study, stats, spec) {
   const tabs = spec.charts.length > 1
     ? `<div class="cs-dash__tabs" role="tablist" aria-label="Chart view">${spec.charts.map((c, i) => `<button type="button" role="tab" id="${slug}-tabbtn-${i}" aria-controls="${slug}-tab-${i}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ""}>${esc(c.tab)}</button>`).join("")}<span class="cs-dash__ind" aria-hidden="true"></span></div>`
     : "";
-  return `<figure class="cs-dash${spec.theme === "light" ? " cs-light" : ""}" id="results-dashboard" aria-label="${esc(study.client)} results dashboard">
+  return `<figure class="cs-dash${spec.theme === "dark" ? "" : " cs-light"}" id="results-dashboard" aria-label="${esc(study.client)} results dashboard">
   <div class="cs-dash__frame">
     <div class="cs-dash__head">
       <div><p class="cs-dash__title">${esc(spec.title)}</p><p class="cs-dash__sub">${esc(spec.sub)}</p></div>
