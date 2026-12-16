@@ -12,7 +12,7 @@ role: "Director of Product Design"
 focus: "Prebuilt ML workflows"
 heroVideo: "/assets/images/case-studies/kepler-gen/gen-e2e.mp4"
 poster: "/assets/images/case-studies/kepler-gen/gen-predict.webp"
-stats: "Weeks → days|Typical ML project time|timer|down:Project time ;; 0|Lines of code asked of analysts|code ;; 2|Research tracks: analysts and data scientists|search"
+stats: "Weeks → days|Typical ML project time|timer|down:Project time ;; 0|Lines of code asked of analysts|code ;; 30–40|People interviewed, analysts and data scientists|search"
 cta: "case-study"
 ---
 
@@ -40,7 +40,7 @@ The goal: analysts run routine models without waiting on data science.
 
 ## What we found
 
-We ran two research tracks in parallel.
+We ran two research tracks in parallel and talked to 30 to 40 people across them.
 
 - **Business analysts:** how they actually made decisions. They spent days waiting on models they couldn't run.
 - **Data scientists:** how their internal tools worked, which technical parts could be simplified for analysts, and what had to stay intact for the experts.
@@ -54,6 +54,8 @@ The phrase that came up most: "I just need the output. I don't need to understan
 ## The decision
 
 Productize the existing internal ML pipelines into one linear, guided workflow.
+
+We also looked at progressive disclosure: one screen that reveals more settings as you need them. It put too much in front of people who were new to ML. It also had no good place for the waiting. Training and processing could take hours, and a linear flow gives each wait a step of its own.
 
 Show analysts only the inputs that change the outcome. Let the platform handle training, validation and deployment.
 

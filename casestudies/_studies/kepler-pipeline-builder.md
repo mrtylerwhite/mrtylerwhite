@@ -39,13 +39,21 @@ The data scientists were good. The way the team worked just never saved what the
 
 ## What we found
 
-We sat with the data science team and watched them work. Three things stood out.
+I interviewed the internal data science team about every tool they used, then sat with them and watched them work. Three things stood out.
 
 - Every experiment lived in its own notebook.
 - There was no way to compare experiments side by side.
 - There was no record of what had already been tried, so client changes meant starting over.
 
 So the goal was to give experiments a structure that's visual, labeled and reusable, without changing how a data scientist thinks through a model.
+
+## Options we weighed
+
+We had two concepts on the table. A form-based UI: pick a model, fill in the settings, run it. And a node canvas: drag out blocks and wire them together.
+
+The interviews pointed at the canvas. Experiments are exploratory. A data scientist tries something, looks at the result, changes one piece and tries again. A form assumes you already know where you're going. A canvas works more like a painter's, where the picture comes together as you work.
+
+We prototyped both and ran usability tests with the team. The canvas won.
 
 <!-- loop:3 -->
 
@@ -84,6 +92,8 @@ We built it in stages: the block concept, wireframes and small proof-of-concept 
 ![Saving a configured block to the project library, then grouping two blocks](/assets/images/case-studies/kepler/kepler-reuse.mp4 "<b>Solved once, reused after.</b> A configured block saves to the Project library for every pipeline in the project. Related steps group together.")
 
 ![A 40-block experiment: clicking blocks updates the properties panel, a block is moved, then the pipeline runs branch by branch](/assets/images/case-studies/kepler/kepler-lab.mp4 "<b>At full size.</b> A real experiment runs 40 blocks or more: several sources, shared prep, models compared side by side. Click any block and the right panel shows its inputs. Independent branches run at the same time.")
+
+The data scientists pushed back at first. A visual tool for work they'd always done in code felt like a step backwards. So I brought them into the build. They reviewed blocks, tested early versions and told us what was missing. Once they'd shaped it, they felt heard, and they were bought in.
 
 After six months the team was using it on client work. It wasn't fully polished. On a client-services budget, internal tools rarely get that time.
 

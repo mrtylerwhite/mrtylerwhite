@@ -350,7 +350,7 @@
       ]
     },
     "insight": "Compliance teams acted on the output because it showed its work. Every release came with a tour, so people found the new features.",
-    "note": "$1.1M ARR in year one, 8 months to production and the 20 to 30% adoption lift are reported results. The ARR curve between them is drawn, and \"days\" is drawn as two working days."
+    "note": "$1.1M ARR in year one and 8 months to production are reported results. The 20 to 30% adoption lift came from Google Analytics, our only tracking at the time. The ARR curve between the endpoints is drawn, and \"days\" is drawn as two working days."
   },
   "kepler-pipeline-builder": {
     "title": "Pipeline builder results",
@@ -516,7 +516,7 @@
       ]
     },
     "insight": "Every solved problem became a block, so each new project started further ahead than the last.",
-    "note": "Months before and weeks after, plus 30 to 40 notebooks per experiment, are from the project. The project-by-project curve is drawn to show the shape."
+    "note": "Months to weeks is how the team described the change after using the builder on client work. It wasn't tracked. The 30 to 40 notebooks per experiment came from watching the team work, and the project-by-project curve is drawn to show the shape."
   },
   "keplers-prebuilt-workflows": {
     "title": "Guided workflow results",
@@ -525,7 +525,7 @@
     "details": [
       "Analysts ran routine models on their own, so typical projects stopped waiting in the data science queue.",
       "Every screen had to be answerable by an analyst with no ML background.",
-      "Analysts and data scientists, researched in parallel."
+      "Analysts and data scientists, in two research tracks run in parallel."
     ],
     "charts": [
       {

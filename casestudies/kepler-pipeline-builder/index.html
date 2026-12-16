@@ -138,7 +138,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
       <h1 class="letter__title ds-enter ds-enter-d1">Months to weeks: the pipeline builder that made ML work reusable</h1>
       <p class="letter__subtitle ds-enter ds-enter-d1">Every client project rebuilt what the last one had already solved. Data scientists juggled 30 to 40 duplicate notebooks with no way to compare, name or reuse their work.</p>
       <dl class="cs-meta ds-enter ds-enter-d2">
-        <div><dt>Client</dt><dd>Stradigi AI<span>ML agency turned product company</span></dd></div><div><dt>Role</dt><dd>Lead Product &amp; Motion Design</dd></div><div><dt>Focus</dt><dd>Internal pipeline builder</dd></div><div><dt>Read</dt><dd>4 min</dd></div>
+        <div><dt>Client</dt><dd>Stradigi AI<span>ML agency turned product company</span></dd></div><div><dt>Role</dt><dd>Lead Product &amp; Motion Design</dd></div><div><dt>Focus</dt><dd>Internal pipeline builder</dd></div><div><dt>Read</dt><dd>5 min</dd></div>
       </dl>
     </header>
     <figure class="cs-hero">
@@ -183,18 +183,22 @@ html.is-portfolio [data-upsell] { display: none !important; }
 <p>The data scientists were good. The way the team worked just never saved what they&#39;d already solved for the next project.</p>
 <p class="cs-loop-step"><span>02</span> Prove it&#8217;s worth hitting</p>
 <h2 id="what-we-found">What we found</h2>
-<p>We sat with the data science team and watched them work. Three things stood out.</p>
+<p>I interviewed the internal data science team about every tool they used, then sat with them and watched them work. Three things stood out.</p>
 <ul>
 <li>Every experiment lived in its own notebook.</li>
 <li>There was no way to compare experiments side by side.</li>
 <li>There was no record of what had already been tried, so client changes meant starting over.</li>
 </ul>
 <p>So the goal was to give experiments a structure that&#39;s visual, labeled and reusable, without changing how a data scientist thinks through a model.</p>
-<p class="cs-loop-step"><span>03</span> Build toward it</p>
 <aside class="letter-offer" aria-label="Get the 15 Minute Case Study">
   <div class="letter-offer__lead"><img class="letter-offer__icon" src="/assets/images/roi-case-study-template/claude-icon.svg" alt="" width="48" height="48" /><p class="letter-offer__text"><span class="letter-offer__eyebrow">Free Claude Skill</span> Turn your last project into a case study that shows what it was worth, in 15 minutes.</p></div>
   <a class="letter-offer__btn" href="/roi-case-study-template/" data-track-event="letters_offer_click" data-track-location="early_case-study">Get the 15 Minute Case Study &rarr;</a>
 </aside>
+<h2 id="options-we-weighed">Options we weighed</h2>
+<p>We had two concepts on the table. A form-based UI: pick a model, fill in the settings, run it. And a node canvas: drag out blocks and wire them together.</p>
+<p>The interviews pointed at the canvas. Experiments are exploratory. A data scientist tries something, looks at the result, changes one piece and tries again. A form assumes you already know where you&#39;re going. A canvas works more like a painter&#39;s, where the picture comes together as you work.</p>
+<p>We prototyped both and ran usability tests with the team. The canvas won.</p>
+<p class="cs-loop-step"><span>03</span> Build toward it</p>
 <h2 id="the-decision">The decision</h2>
 <p>Build on an open-source, node-based framework and customize it, instead of building the engine from scratch.</p>
 <p>The core idea was <strong>blocks</strong>: snippets of code saved as reusable nodes. Data scientists connect blocks the same way they already reasoned through a notebook. Each block is saved and shareable, so the code doesn&#39;t disappear into a one-off script.</p>
@@ -216,6 +220,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
 <p><strong>A process around the tool.</strong> When a client raised a problem, the team checked the library first, reused anything already solved, and only wrote new code for problems nobody had solved yet. That new code became a new block, so the library grew with every project. A companion dashboard showed experiment results and model performance without leaving the workflow.</p>
 <figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler/kepler-reuse.mp4?v=58d82b9a" poster="/assets/images/case-studies/kepler/kepler-reuse.webp?v=42cb0d4b" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="Saving a configured block to the project library, then grouping two blocks"></video></span><span class="cs-cap"><b>Solved once, reused after.</b> A configured block saves to the Project library for every pipeline in the project. Related steps group together.</span></span><!--/shot--></figure>
 <figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler/kepler-lab.mp4?v=c3c5640e" poster="/assets/images/case-studies/kepler/kepler-lab.webp?v=a696d962" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="A 40-block experiment: clicking blocks updates the properties panel, a block is moved, then the pipeline runs branch by branch"></video></span><span class="cs-cap"><b>At full size.</b> A real experiment runs 40 blocks or more: several sources, shared prep, models compared side by side. Click any block and the right panel shows its inputs. Independent branches run at the same time.</span></span><!--/shot--></figure>
+<p>The data scientists pushed back at first. A visual tool for work they&#39;d always done in code felt like a step backwards. So I brought them into the build. They reviewed blocks, tested early versions and told us what was missing. Once they&#39;d shaped it, they felt heard, and they were bought in.</p>
 <p>After six months the team was using it on client work. It wasn&#39;t fully polished. On a client-services budget, internal tools rarely get that time.</p>
 <p class="cs-loop-step"><span>04</span> Check your aim</p>
 <h2 id="what-id-do-differently">What I&#39;d do differently</h2>
@@ -271,7 +276,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
     </div>
     <div class="cs-dash__foot">
       <div class="cs-dash__insight"><p class="cs-dash__badge"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Insight</p><p>Every solved problem became a block, so each new project started further ahead than the last.</p></div>
-      <div class="cs-dash__card cs-dash__notecard"><p class="cs-dash__cardtitle"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>How to read this</p><p>Months before and weeks after, plus 30 to 40 notebooks per experiment, are from the project. The project-by-project curve is drawn to show the shape.</p></div>
+      <div class="cs-dash__card cs-dash__notecard"><p class="cs-dash__cardtitle"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>How to read this</p><p>Months to weeks is how the team described the change after using the builder on client work. It wasn't tracked. The 30 to 40 notebooks per experiment came from watching the team work, and the project-by-project curve is drawn to show the shape.</p></div>
     </div>
   </div>
 </figure>

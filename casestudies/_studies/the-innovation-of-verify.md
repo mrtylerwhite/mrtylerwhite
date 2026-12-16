@@ -45,7 +45,7 @@ The video above shows the full flow: upload the approved Source and the New artw
 
 ## What we found
 
-We talked directly with pharmaceutical regulatory and compliance teams. Three findings shaped the product.
+I sat down with five to seven reviewers from pharmaceutical regulatory and compliance teams. Three findings shaped the product.
 
 1. **Reviewers compared documents side by side by hand,** sometimes for hours, because nothing did it for them.
 2. **Compliance teams had to trust the output before acting on it.** The tool had to show its work: flag each difference and label what kind it was, so reviewers knew what to look at first.
@@ -95,6 +95,8 @@ Before Verify, releases went out with a changelog and not much else.
 I set up a release strategy in Chameleon and owned it. Every release opened with an in-app announcement, then an in-context tour at the exact spot the feature lived: a beacon on the new setting and one or two tips. Each tour covered only the feature that changed.
 
 Each release lifted adoption of the new feature 20 to 30% over our baseline.
+
+Measuring that was rough at first. Google Analytics was the only tracking we had, and it couldn't see much of what people did inside the product. So I made the case for a proper product analytics tool, so every release could be tracked against the one before it.
 
 ![An in-context tour on the Prep step points to Full Page Graphics Compare, then the Inspect button, then Difference Types on the results](/assets/images/case-studies/verify/verify-tour.mp4 "<b>In context.</b> A beacon marks the new setting. Two tips explain it when you get there, then close.")
 
