@@ -3151,3 +3151,6 @@ html.is-reader .aud-cold { display: none !important; }
 .cs-light .cs-dash__ind { background: #fff; box-shadow: 0 0 0 1px rgb(24 24 27 / .06), 0 1px 2px rgb(0 0 0 / .06), 0 4px 10px -4px rgb(0 0 0 / .12); }
 .cs-light .cs-dash__tabs button[aria-selected="true"], .cs-light .cs-dash__tabs.has-ind button[aria-selected="true"] { color: #18181B; }
 .cs-light .cs-dash__tabs:not(.has-ind) button[aria-selected="true"] { background: #fff; }
+/* Light: brand copper only on the status dot and the KPI icons. */
+.cs-light .cs-kpis__dot { background: var(--ds-color-gold); box-shadow: 0 0 0 4px var(--ds-color-gold-soft); }
+.cs-light .cs-kpi__icon { color: var(--ds-color-gold-deep); }
