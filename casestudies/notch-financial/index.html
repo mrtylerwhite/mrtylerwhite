@@ -138,7 +138,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
       <h1 class="letter__title ds-enter ds-enter-d1">Cash flow, unstuck: the product decision behind a 30% jump in payment method capture</h1>
       <p class="letter__subtitle ds-enter ds-enter-d1">Notch had automation in place, but suppliers were still getting paid late. The fix was a rule the product had never enforced.</p>
       <dl class="cs-meta ds-enter ds-enter-d2">
-        <div><dt>Client</dt><dd>Notch Financial<span>B2B AR/AP automation platform</span></dd></div><div><dt>Role</dt><dd>Design Lead, PM &amp; Motion Design</dd></div><div><dt>Focus</dt><dd>Customer portal</dd></div><div><dt>Read</dt><dd>5 min</dd></div>
+        <div><dt>Client</dt><dd>Notch Financial<span>B2B AR/AP automation platform</span></dd></div><div><dt>Role</dt><dd>Design Lead, PM &amp; Motion Design</dd></div><div><dt>Focus</dt><dd>Customer portal</dd></div><div><dt>Read</dt><dd>6 min</dd></div>
       </dl>
     </header>
     <figure class="cs-hero">
@@ -187,17 +187,26 @@ html.is-portfolio [data-upsell] { display: none !important; }
 <p>I joined as the design lead. The head of product quit my first week, so I took on the PM role too.</p>
 <p class="cs-loop-step"><span>02</span> Prove it&#8217;s worth hitting</p>
 <h2 id="what-we-found">What we found</h2>
-<p>We interviewed suppliers and went through support tickets to see why payments stayed late with automation in place. Three patterns pointed at the same gap.</p>
+<p>I interviewed seven to ten suppliers and went through support tickets to see why payments stayed late with automation in place. One thing came up in almost every conversation: suppliers were busy, and most of them did more than one job. Whatever they did in Notch had to pay off fast.</p>
+<p>Three patterns pointed at the same gap.</p>
 <ul>
 <li><strong>No gate.</strong> Customers could use the product without ever committing to pay.</li>
 <li><strong>No digital method on file.</strong> Most customers had only ever paid by check, so suppliers had nothing to charge even when they wanted to.</li>
 <li><strong>No enforcement.</strong> Automation handled invoicing. Nothing on the product side asked the customer for commitment.</li>
 </ul>
-<p class="cs-loop-step"><span>03</span> Build toward it</p>
 <aside class="letter-offer" aria-label="Get the 15 Minute Case Study">
   <div class="letter-offer__lead"><img class="letter-offer__icon" src="/assets/images/roi-case-study-template/claude-icon.svg" alt="" width="48" height="48" /><p class="letter-offer__text"><span class="letter-offer__eyebrow">Free Claude Skill</span> Turn your last project into a case study that shows what it was worth, in 15 minutes.</p></div>
   <a class="letter-offer__btn" href="/roi-case-study-template/" data-track-event="letters_offer_click" data-track-location="early_case-study">Get the 15 Minute Case Study &rarr;</a>
 </aside>
+<h2 id="options-we-weighed">Options we weighed</h2>
+<p>We had three paths, and we weighed each one against the cost to build.</p>
+<ol>
+<li><strong>Keep chasing.</strong> Leave the product as it was and keep following up on old invoices by email. Cheapest to build, and it was the friction we were trying to remove.</li>
+<li><strong>A soft gate.</strong> Keep the portal open and lock only certain data until a customer added a payment method. Less friction up front, but the ask would be easy to skip.</li>
+<li><strong>A gate up front.</strong> Make the payment method the first step. The incentive was the portal itself: every invoice from every supplier in one place.</li>
+</ol>
+<p>I argued for the gate up front. Putting the ask first, with a clear reason to say yes, was the version most likely to convert.</p>
+<p class="cs-loop-step"><span>03</span> Build toward it</p>
 <h2 id="the-decision">The decision</h2>
 <p>Customers could no longer view their invoices without registering a payment method first.</p>
 <p>Notch already had the automation. The rule closed the gap that let customers skip it.</p>
@@ -221,12 +230,14 @@ html.is-portfolio [data-upsell] { display: none !important; }
 <figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/notch/autopay-toggle.mp4?v=bfd4fd64" poster="/assets/images/case-studies/notch/autopay-toggle.webp?v=f55ff568" width="2880" height="1800" autoplay muted loop playsinline preload="metadata" aria-label="Supplier turning on AutoPay for a customer, with the preferred card preselected"></video></span><span class="cs-cap"><b>Step 5 · AutoPay.</b> The supplier flips one toggle. The customer&#39;s preferred method is already selected.</span></span><!--/shot--></figure>
 <p>I rebuilt both sides as a working prototype: the supplier dashboard and the customer portal share one state, so an invite sent on one side lands in the inbox on the other, and a card added by the customer shows up on the supplier&#39;s list.</p>
 <p>The invite, the email and the registration page all had to enforce the same rule, or customers would find a way around it. I worked with product, engineering and go-to-market to ship it everywhere at once. Before launch, support and customer success got the reasoning and a ready answer, so customers who pushed back heard a clear explanation.</p>
+<p>Some suppliers pushed back too. They didn&#39;t want anything standing between their customers and their invoices. We took the expert position: we led with the outcome and recommended the rule instead of offering it as a setting. Suppliers who still didn&#39;t want it stayed out of the rollout, and we showed them the results from the suppliers who opted in.</p>
 <p class="cs-loop-step"><span>04</span> Check your aim</p>
 <h2 id="what-id-do-differently">What I&#39;d do differently</h2>
 <p>I&#39;d put a support-ticket and complaint metric in place before launch, not after. A rule that adds friction on purpose needs a counter-metric from day one. Without it, we couldn&#39;t tell if the gate fixed the problem or just pushed it into the support queue.</p>
 <p class="cs-loop-step"><span>05</span> Did you hit it?</p>
 <h2 id="results">Results</h2>
 <p>Same customer list, after. Cards on file and AutoPay on, so new invoices collect themselves.</p>
+<p><strong>How we measured it.</strong> Over the first two months, we tracked portal invites sent against logins and payment methods collected. The portal was new, so there was no earlier number to beat. I set our target from desk research on similar strategies and used that benchmark as the north star.</p>
 <figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/notch/supplier-customers-after.mp4?v=d7692d9c" poster="/assets/images/case-studies/notch/supplier-customers-after.webp?v=1840bc70" width="2880" height="1800" autoplay muted loop playsinline preload="metadata" aria-label="The supplier&#39;s customer list after rollout, with payment methods and AutoPay on file"></video></span><span class="cs-cap"><b>After.</b> Filtered to AutoPay on: new invoices now collect without a follow-up.</span></span><!--/shot--></figure>
 <figure class="cs-dash cs-light" id="results-dashboard" aria-label="Notch Financial results dashboard">
   <div class="cs-dash__frame">

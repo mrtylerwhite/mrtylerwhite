@@ -47,11 +47,23 @@ I joined as the design lead. The head of product quit my first week, so I took o
 
 ## What we found
 
-We interviewed suppliers and went through support tickets to see why payments stayed late with automation in place. Three patterns pointed at the same gap.
+I interviewed seven to ten suppliers and went through support tickets to see why payments stayed late with automation in place. One thing came up in almost every conversation: suppliers were busy, and most of them did more than one job. Whatever they did in Notch had to pay off fast.
+
+Three patterns pointed at the same gap.
 
 - **No gate.** Customers could use the product without ever committing to pay.
 - **No digital method on file.** Most customers had only ever paid by check, so suppliers had nothing to charge even when they wanted to.
 - **No enforcement.** Automation handled invoicing. Nothing on the product side asked the customer for commitment.
+
+## Options we weighed
+
+We had three paths, and we weighed each one against the cost to build.
+
+1. **Keep chasing.** Leave the product as it was and keep following up on old invoices by email. Cheapest to build, and it was the friction we were trying to remove.
+2. **A soft gate.** Keep the portal open and lock only certain data until a customer added a payment method. Less friction up front, but the ask would be easy to skip.
+3. **A gate up front.** Make the payment method the first step. The incentive was the portal itself: every invoice from every supplier in one place.
+
+I argued for the gate up front. Putting the ask first, with a clear reason to say yes, was the version most likely to convert.
 
 <!-- loop:3 -->
 
@@ -95,6 +107,8 @@ I rebuilt both sides as a working prototype: the supplier dashboard and the cust
 
 The invite, the email and the registration page all had to enforce the same rule, or customers would find a way around it. I worked with product, engineering and go-to-market to ship it everywhere at once. Before launch, support and customer success got the reasoning and a ready answer, so customers who pushed back heard a clear explanation.
 
+Some suppliers pushed back too. They didn't want anything standing between their customers and their invoices. We took the expert position: we led with the outcome and recommended the rule instead of offering it as a setting. Suppliers who still didn't want it stayed out of the rollout, and we showed them the results from the suppliers who opted in.
+
 <!-- loop:4 -->
 
 ## What I'd do differently
@@ -106,6 +120,8 @@ I'd put a support-ticket and complaint metric in place before launch, not after.
 ## Results
 
 Same customer list, after. Cards on file and AutoPay on, so new invoices collect themselves.
+
+**How we measured it.** Over the first two months, we tracked portal invites sent against logins and payment methods collected. The portal was new, so there was no earlier number to beat. I set our target from desk research on similar strategies and used that benchmark as the north star.
 
 ![The supplier's customer list after rollout, with payment methods and AutoPay on file](/assets/images/case-studies/notch/supplier-customers-after.mp4 "<b>After.</b> Filtered to AutoPay on: new invoices now collect without a follow-up.")
 
