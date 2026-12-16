@@ -85,8 +85,6 @@ We built it in stages: the block concept, wireframes and small proof-of-concept 
 
 ![A 40-block experiment: clicking blocks updates the properties panel, a block is moved, then the pipeline runs branch by branch](/assets/images/case-studies/kepler/kepler-lab.mp4 "<b>At full size.</b> A real experiment runs 40 blocks or more: several sources, shared prep, models compared side by side. Click any block and the right panel shows its inputs. Independent branches run at the same time.")
 
-[Try the interactive prototype](/prototypes/kepler/)
-
 After six months the team was using it on client work. It wasn't fully polished. On a client-services budget, internal tools rarely get that time.
 
 <!-- loop:4 -->

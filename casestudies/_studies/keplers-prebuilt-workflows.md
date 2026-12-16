@@ -92,8 +92,6 @@ A linear flow that takes an analyst through importing data, training, improving 
 
 ![Deploying the best model, scoring a new file of customers, and the API details for developers](/assets/images/case-studies/kepler-gen/gen-predict.mp4 "<b>From model to answer.</b> Deploy, drop in new customers, get a ranked list of who's likely to churn and why. Developers get the same model through the API.")
 
-[Try the interactive prototype](/prototypes/kepler-generator/)
-
 <!-- loop:5 -->
 
 ## Results

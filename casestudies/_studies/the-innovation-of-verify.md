@@ -116,8 +116,6 @@ Both shipped as one loop: an inspector flags a word, an admin approves it into a
 
 ![Re-running the inspection with the OZO dictionary: brand words are no longer flagged](/assets/images/case-studies/verify/verify-reinspect.mp4 "<b>Re-inspect.</b> With the OZO dictionary selected, the brand words drop out. Only real errors are left.")
 
-[Try the interactive prototype](/prototypes/verify/)
-
 <!-- loop:5 -->
 
 ## Results
