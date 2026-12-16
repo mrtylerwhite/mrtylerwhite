@@ -5322,3 +5322,16 @@ a.cs-light .cs-kpi:hover, .cs-light a.cs-kpi:hover { background: linear-gradient
   #page-container .cs__body .cs-tldr__item > p:not(.cs-k) { font-size: 16px; }
   #page-container .cs__body .cs-tldr__item:not(:last-child)::after { top: auto; bottom: -16px; right: 50%; margin: 0 -11px 0 0; transform: rotate(90deg); }
 }
+/* Results dashboard: "how we measured" card, used in place of a chart when there's no honest time series. */
+.cs-dash__method { display: flex; flex-direction: column; gap: 18px; }
+#page-container .cs-dash .cs-dash__steps { position: relative; display: grid; gap: 8px; margin: 0 !important; padding: 0 !important; list-style: none; counter-reset: none; }
+#page-container .cs-dash .cs-dash__steps li { display: flex; align-items: center; gap: 14px; margin: 0 !important; padding: 14px 16px !important; border-radius: 12px; background: #FFFEFD; box-shadow: inset 0 0 0 1px rgb(24 24 27 / .06), var(--cs-elev-btn); list-style: none; }
+#page-container .cs-dash .cs-dash__steps li::before { content: none !important; display: none !important; }
+.cs-dash__stepn { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ds-color-gold-soft); color: var(--ds-color-gold-deep); font: 600 13px/1 var(--ds-font-body); }
+.cs-dash__steps li > span:last-child { display: grid; gap: 2px; }
+.cs-dash__steps b { font: 600 15px/1.3 var(--ds-font-body); color: var(--cs-fg); }
+.cs-dash__steps em { font: 400 13.5px/1.45 var(--ds-font-body); font-style: normal; color: var(--cs-muted); }
+.cs-dash__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: auto; }
+.cs-dash__facts > div { padding: 12px 14px; border-radius: 12px; background: rgb(var(--cs-ink) / .03); box-shadow: inset 0 0 0 1px rgb(var(--cs-ink) / .05); }
+#page-container .cs-dash .cs-dash__facts p:not(.cs-dash__kicker) { margin-top: 4px; font: 500 14px/1.4 var(--ds-font-body); color: var(--cs-fg); }
+@media (max-width: 720px) { .cs-dash__facts { grid-template-columns: 1fr; } }

@@ -9,158 +9,6 @@
       "From moving payments from Stripe to Adyen in the same cycle.",
       "The invite, the email and sign-up all enforce the same rule, so there's no way around it."
     ],
-    "charts": [
-      {
-        "tab": "Capture",
-        "type": "line",
-        "id": "dn1",
-        "kicker": "Payment method capture",
-        "value": "+30%",
-        "unitLabel": "",
-        "range": "Indexed to the month before launch",
-        "legend": [
-          [
-            "solid",
-            "With the access rule"
-          ],
-          [
-            "muted",
-            "Without it"
-          ]
-        ],
-        "alt": "Payment method capture is flat for four months, then climbs to 30% above the pre-launch level after the portal launches. Without the rule it stays flat.",
-        "main": [
-          100,
-          101,
-          100,
-          102,
-          101,
-          108,
-          117,
-          125,
-          130
-        ],
-        "base": [
-          100,
-          101,
-          100,
-          102,
-          101,
-          101,
-          102,
-          101,
-          102
-        ],
-        "xl": [
-          "Month 1",
-          "Month 2",
-          "Month 3",
-          "Month 4",
-          "Month 5",
-          "Month 6",
-          "Month 7",
-          "Month 8",
-          "Month 9"
-        ],
-        "xshow": [
-          0,
-          4,
-          8
-        ],
-        "ymin": 90,
-        "ymax": 135,
-        "ticks": [
-          90,
-          100,
-          110,
-          120,
-          130
-        ],
-        "marker": [
-          4,
-          "Portal launched"
-        ],
-        "endMain": "+30%",
-        "endBase": "No gate",
-        "pointUnit": "Index {v}",
-        "baseName": "No gate"
-      },
-      {
-        "tab": "Before / after",
-        "type": "bars",
-        "id": "dn2",
-        "kicker": "Before and after",
-        "value": "3",
-        "unitLabel": " numbers moved",
-        "range": "Indexed to 100 before launch",
-        "legend": [
-          [
-            "solid",
-            "After"
-          ],
-          [
-            "hatch",
-            "Before"
-          ]
-        ],
-        "alt": "Indexed to 100 before launch: payment method capture rose to 130, cash flow predictability to 125, and transaction cost fell to about 85.",
-        "ymax": 140,
-        "ticks": [
-          0,
-          35,
-          70,
-          105,
-          140
-        ],
-        "groups": [
-          {
-            "label": "Capture|payment methods",
-            "bars": [
-              {
-                "v": 100,
-                "kind": "hatch",
-                "text": "100"
-              },
-              {
-                "v": 130,
-                "kind": "solid",
-                "text": "130"
-              }
-            ]
-          },
-          {
-            "label": "Predictability|cash flow",
-            "bars": [
-              {
-                "v": 100,
-                "kind": "hatch",
-                "text": "100"
-              },
-              {
-                "v": 125,
-                "kind": "solid",
-                "text": "125"
-              }
-            ]
-          },
-          {
-            "label": "Cost|per transaction",
-            "bars": [
-              {
-                "v": 100,
-                "kind": "hatch",
-                "text": "100"
-              },
-              {
-                "v": 85,
-                "kind": "solid",
-                "text": "~85"
-              }
-            ]
-          }
-        ]
-      }
-    ],
     "ledger": {
       "title": "What shipped",
       "items": [
@@ -187,7 +35,41 @@
       ]
     },
     "insight": "Notch already had the automation. One access rule got customers to use it.",
-    "note": "The +30%, +25% and 10 to 20% are reported results. The month-by-month curve is drawn to show the shape, and transaction cost uses the midpoint of the drop."
+    "note": "The +30%, +25% and 10 to 20% are reported results. Capture was tracked from invites sent to payment methods collected over the first two months. The portal was new, so there was no earlier number, and the target came from benchmarks.",
+    "method": {
+      "kicker": "Payment method capture",
+      "value": "+30%",
+      "unitLabel": "",
+      "range": "First two months after launch",
+      "steps": [
+        [
+          "Portal invites sent",
+          "Suppliers invite customers with no payment method on file"
+        ],
+        [
+          "Customer logins",
+          "Customers land in the portal from the branded invite"
+        ],
+        [
+          "Payment methods collected",
+          "A card or bank account on file, required before invoices show"
+        ]
+      ],
+      "facts": [
+        [
+          "Window",
+          "First two months"
+        ],
+        [
+          "Baseline",
+          "None. The portal was new"
+        ],
+        [
+          "Target",
+          "Benchmark from desk research on similar strategies"
+        ]
+      ]
+    }
   },
   "the-innovation-of-verify": {
     "title": "Verify results",

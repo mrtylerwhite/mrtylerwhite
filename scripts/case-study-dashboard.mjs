@@ -163,10 +163,20 @@ function chartPanel(c, i, slug) {
       </div>`;
 }
 
+// When there's no honest time series, show how the number was measured instead of a chart.
+function methodCard(m) {
+  return `<div class="cs-dash__card cs-dash__method">
+        <div class="cs-dash__sum"><p class="cs-dash__kicker">${esc(m.kicker)}</p><p class="cs-dash__big">${esc(m.value)}<span>${esc(m.unitLabel || "")}</span></p><p class="cs-dash__range">${esc(m.range)}</p></div>
+        <ol class="cs-dash__steps">${m.steps.map(([name, sub], i) => `<li><span class="cs-dash__stepn">${i + 1}</span><span><b>${esc(name)}</b><em>${esc(sub)}</em></span></li>`).join("")}</ol>
+        <div class="cs-dash__facts">${m.facts.map(([k, v]) => `<div><p class="cs-dash__kicker">${esc(k)}</p><p>${esc(v)}</p></div>`).join("")}</div>
+      </div>`;
+}
+
 export function dashboard(study, stats, spec) {
   if (!spec) return "";
   const slug = study.slug;
   const tiles = stats.map((t, i) => tile(t, i, { id: `kpi-${i + 1}`, detail: spec.details?.[i] })).join("\n      ");
+  spec.charts = spec.charts || [];
   const tabs = spec.charts.length > 1
     ? `<div class="cs-dash__tabs" role="tablist" aria-label="Chart view">${spec.charts.map((c, i) => `<button type="button" role="tab" id="${slug}-tabbtn-${i}" aria-controls="${slug}-tab-${i}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ""}>${esc(c.tab)}</button>`).join("")}<span class="cs-dash__ind" aria-hidden="true"></span></div>`
     : "";
@@ -180,10 +190,10 @@ export function dashboard(study, stats, spec) {
       ${tiles}
     </div>
     <div class="cs-dash__main">
-      <div class="cs-dash__card cs-dash__chart">
+      ${spec.method ? methodCard(spec.method) : `<div class="cs-dash__card cs-dash__chart">
         ${tabs}
         ${spec.charts.map((c, i) => chartPanel(c, i, slug)).join("\n        ")}
-      </div>
+      </div>`}
       <div class="cs-dash__card cs-dash__ledger">
         <p class="cs-dash__cardtitle">${esc(spec.ledger.title)}</p>
         <ul>${spec.ledger.items.map(([name, tag]) => `<li>${icon("check", "cs-dash__check")}<span>${esc(name)}</span>${tag ? `<em>${esc(tag)}</em>` : ""}</li>`).join("")}</ul>
