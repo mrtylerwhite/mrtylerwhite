@@ -99,7 +99,7 @@ function lineSvg(c, W, H, mobile) {
   for (const i of show) s += `<text x="${f1(x(i))}" y="${H - 8}" font-size="11" text-anchor="${i === 0 ? "start" : i === n - 1 ? "end" : "middle"}" fill="rgba(255,255,255,.45)">${esc(c.xl[i])}</text>`;
   if (c.marker) {
     const mx = x(c.marker[0]);
-    s += `<path d="M${f1(mx)} ${T - 14} V${B}" stroke="rgba(255,255,255,.22)" stroke-dasharray="3 4"/><text x="${f1(mx + 6)}" y="${T - 4}" font-size="11" fill="rgba(255,255,255,.62)">${esc(c.marker[1])}</text>`;
+    s += `<path d="M${f1(mx)} ${T - 14} V${B}" stroke="rgba(255,255,255,.22)" stroke-dasharray="3 4"/><text x="${f1(c.marker[0] / (n - 1) > 0.55 ? mx - 6 : mx + 6)}" y="${T - 4}" font-size="11" text-anchor="${c.marker[0] / (n - 1) > 0.55 ? "end" : "start"}" fill="rgba(255,255,255,.62)">${esc(c.marker[1])}</text>`;
   }
   const main = pts(c.main);
   s += `<path class="cs-area" d="${main} L${f1(x(n - 1))} ${B} L${f1(x(0))} ${B} Z" fill="url(#${gid})"/>`;
@@ -252,7 +252,12 @@ export const DASH_JS = `<script>
     });
     var sel = list.querySelector("[aria-selected=true]");
     requestAnimationFrame(function () { list.classList.add("no-anim"); move(sel); requestAnimationFrame(function () { list.classList.remove("no-anim"); }); });
-    window.addEventListener("resize", function () { move(list.querySelector("[aria-selected=true]")); });
+    // Re-measure whenever the tabs change size: late CSS, web fonts, rotation.
+    function remeasure() { move(list.querySelector("[aria-selected=true]")); }
+    if ("ResizeObserver" in window) new ResizeObserver(remeasure).observe(list);
+    window.addEventListener("resize", remeasure);
+    window.addEventListener("load", remeasure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
   });
 
   // Line scrubber: nearest point follows the pointer, with a tooltip.
