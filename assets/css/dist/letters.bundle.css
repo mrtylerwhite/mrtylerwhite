@@ -5236,3 +5236,12 @@ html.is-reader .aud-cold { display: none !important; }
 #page-container .cs-light .cs-dash__ledger li { background: #fff; box-shadow: inset 0 0 0 1px rgb(24 24 27 / .06), var(--cs-elev-btn); }
 #page-container .cs-light .cs-dash__ledger li:hover { background: #fff; box-shadow: inset 0 0 0 1px rgb(24 24 27 / .1), var(--cs-elev-1); }
 .cs-light .cs-dash__ledger em { background: rgb(24 24 27 / .05); }
+/* Light: pills and the toggle are white with a hairline border (iOS segmented style). */
+.cs-light .cs-kpi__chip, .cs-light .cs-kpi__chip:not(.cs-kpi__chip--up):not(.cs-kpi__chip--down) { background: #fff; color: #27272A; box-shadow: inset 0 0 0 1px rgb(24 24 27 / .08), 0 1px 2px rgb(0 0 0 / .04); }
+.cs-light .cs-dash__pill { background: #fff; box-shadow: inset 0 0 0 1px rgb(24 24 27 / .08), var(--cs-elev-btn); }
+.cs-light .cs-dash__ledger em { background: #FAFAFA; box-shadow: inset 0 0 0 1px rgb(24 24 27 / .07); color: #52525B; }
+.cs-light .cs-kpi__go { background: #fff; box-shadow: inset 0 0 0 1px rgb(24 24 27 / .08), var(--cs-elev-btn); }
+.cs-light .cs-dash__tabs { background: #F4F4F5; box-shadow: inset 0 0 0 1px rgb(24 24 27 / .06); }
+.cs-light .cs-dash__ind { background: #fff; box-shadow: 0 0 0 1px rgb(24 24 27 / .06), 0 1px 2px rgb(0 0 0 / .06), 0 4px 10px -4px rgb(0 0 0 / .12); }
+.cs-light .cs-dash__tabs button[aria-selected="true"], .cs-light .cs-dash__tabs.has-ind button[aria-selected="true"] { color: #18181B; }
+.cs-light .cs-dash__tabs:not(.has-ind) button[aria-selected="true"] { background: #fff; }
