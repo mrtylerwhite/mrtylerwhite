@@ -2203,7 +2203,7 @@ ${studyBodyHtml}
       <img class="letter__avatar letter__avatar--lg" src="${AUTHOR_IMG}" alt="" width="64" height="64" loading="lazy" />
       <div>
         <p class="letter__author-name">Tyler White</p>
-        <p class="letter__author-bio">Director of Product Design. 16 years in B2B SaaS, writing about how design decisions turn into revenue, retention and the seat at the table. Creator of Builder Kickoff™.</p>
+        <p class="letter__author-bio">Product designer. 16 years in B2B SaaS, writing about how design decisions turn into revenue, retention and the seat at the table. Creator of Builder Kickoff™.</p>
       </div>
     </footer>
   </article>
