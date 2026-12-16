@@ -2085,6 +2085,14 @@ function renderStudyBody(study) {
     const label = ns.map((k) => `<span>${String(k).padStart(2, "0")}</span> ${LOOP_STEPS[k - 1]}`).join(" &middot; ");
     return `<p class="cs-loop-step">${label}</p>\n<h2 id="${id}"`;
   });
+  // TL;DR: problem → decision → impact, with icons; numbers in the impact get emphasis.
+  html = html.replace(/<div class="cs-tldr">([\s\S]*?)<\/div>\s*<\/div>/, (mm) => mm
+    .replace('<div class="cs-tldr">', '<div class="cs-tldr" role="list">')
+    .replace(/<div><p class="cs-k">([^<]+)<\/p>/g, (m2, label) => {
+      const key = /impact/i.test(label) ? "impact" : /decision/i.test(label) ? "decision" : "problem";
+      return `<div class="cs-tldr__item cs-tldr__item--${key}" role="listitem"><p class="cs-k">${TLDR_ICONS[key]}${label}</p>`;
+    })
+    .replace(/(cs-tldr__item--impact[\s\S]*?<p>)([\s\S]*?)(<\/p>)/, (m3, a, txt, c) => a + txt.replace(/((?:[+$]|&lt;)?\d[\d.,]*(?:\s?(?:to|–|-)\s?\d[\d.,]*)?(?:%|M| ?minutes?\b| ?min\b| ?months?\b| ?weeks?\b| ?days?\b)?(?: ARR)?)/g, "<strong>$1</strong>") + c));
   // Charts: <!-- cs-chart:name --> pulls from scripts/data/case-study-charts.json (python3 scripts/build-case-study-charts.py).
   html = html.replace(/<!--\s*cs-chart:([a-z0-9-]+)\s*-->/g, (mm, name) => CS_CHARTS[name] || "");
   html = html.replace(/(?:<p>)?<!--\s*cs-dashboard\s*-->(?:<\/p>)?/g, () => dashboard(study, study.stats, CS_DASHBOARDS[study.slug]));
@@ -2097,6 +2105,11 @@ function renderStudyBody(study) {
   html = html.replace(/<h2 /g, (mm) => (++n === 3 ? `${earlyOfferBlock(study)}\n<h2 ` : mm));
   return `${html}\n${ctaBlock(study.cta)}`;
 }
+const TLDR_ICONS = {
+  problem: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>',
+  decision: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/></svg>',
+  impact: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
+};
 const LOOP_STEPS = ["Find the target", "Prove it&#8217;s worth hitting", "Build toward it", "Check your aim", "Did you hit it?"];
 const CS_CHARTS_FILE = path.join(ROOT, "scripts", "data", "case-study-charts.json");
 const CS_CHARTS = fs.existsSync(CS_CHARTS_FILE) ? JSON.parse(fs.readFileSync(CS_CHARTS_FILE, "utf8")) : {};

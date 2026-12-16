@@ -3171,3 +3171,49 @@ a.cs-light .cs-kpi:hover, .cs-light a.cs-kpi:hover { background: linear-gradient
 .cs-light .cs-kpi__go { background: #FFFEFD; color: var(--ds-color-gold-deep); }
 .cs-light a.cs-kpi:hover .cs-kpi__go { background: var(--ds-color-gold-deep); color: #fff; box-shadow: var(--cs-elev-btn); }
 @media (hover: none) { .cs-light a.cs-kpi:hover .cs-kpi__go { background: #FFFEFD; color: var(--ds-color-gold-deep); transform: none; } .cs-kpi:hover { transform: none; } }
+/* TL;DR: problem → decision → impact. Same light analytics frame as the KPI strip; elevated tiles get lighter. */
+#page-container .cs__body .cs-tldr {
+  position: relative;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+  margin: 8px calc(50% - min(50vw - 24px, 560px)) 40px;
+  padding: 12px;
+  border-radius: var(--ds-radius-xl);
+  background: #F5F1EE;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 2px 4px rgb(0 0 0 / .03), 0 32px 64px -23px rgb(0 0 0 / .14);
+}
+#page-container .cs__body .cs-tldr__item {
+  position: relative;
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 22px 22px 24px;
+  border-radius: var(--ds-radius-lg);
+  background: linear-gradient(180deg, #FFFEFD, #FFFBF8);
+  box-shadow: inset 0 0 0 1px rgb(24 24 27 / .06), inset 0 1px 0 #fff, 0 1px 2px rgb(0 0 0 / .04), 0 15px 38px -14px rgb(0 0 0 / .12);
+}
+/* Chevrons between the steps */
+#page-container .cs__body .cs-tldr__item:not(:last-child)::after {
+  content: ""; position: absolute; z-index: 2; top: 50%; right: -15px; width: 22px; height: 22px; margin-top: -11px;
+  border-radius: 50%;
+  background: #FFFEFD url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C95336' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / 14px no-repeat;
+  box-shadow: inset 0 0 0 1px rgb(24 24 27 / .08), 0 1px 2px rgb(0 0 0 / .05), 0 5px 12px -4px rgb(0 0 0 / .1);
+}
+#page-container .cs__body .cs-tldr .cs-k {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 0;
+  font: 600 11px/1.4 var(--ds-font-body); letter-spacing: .12em; text-transform: uppercase; color: #71717A;
+}
+#page-container .cs__body .cs-tldr .cs-k svg { flex: none; width: 15px; height: 15px; color: var(--ds-color-gold-deep); }
+#page-container .cs__body .cs-tldr__item > p:not(.cs-k) {
+  margin: 0; padding: 0;
+  font: 500 17px/1.45 var(--ds-font-body); letter-spacing: -0.01em; color: #18181B; text-wrap: pretty;
+}
+/* Impact: the payoff, in the flat near-black of the Insight block */
+#page-container .cs__body .cs-tldr__item--impact { background: #18181B; box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 15px 38px -14px rgb(0 0 0 / .3); }
+#page-container .cs__body .cs-tldr__item--impact .cs-k { color: rgb(255 255 255 / .62); }
+#page-container .cs__body .cs-tldr__item--impact .cs-k svg { color: var(--ds-color-gold-light); }
+#page-container .cs__body .cs-tldr__item--impact > p:not(.cs-k) { color: rgb(255 255 255 / .86); }
+#page-container .cs__body .cs-tldr__item--impact strong { color: #fff; font-weight: 700; }
+@media (max-width: 720px) {
+  #page-container .cs__body .cs-tldr { grid-template-columns: 1fr; gap: 10px; margin-left: -8px; margin-right: -8px; padding: 10px; border-radius: var(--ds-radius-lg); }
+  #page-container .cs__body .cs-tldr__item { padding: 18px 18px 20px; gap: 10px; }
+  #page-container .cs__body .cs-tldr__item > p:not(.cs-k) { font-size: 16px; }
+  #page-container .cs__body .cs-tldr__item:not(:last-child)::after { top: auto; bottom: -16px; right: 50%; margin: 0 -11px 0 0; transform: rotate(90deg); }
+}
