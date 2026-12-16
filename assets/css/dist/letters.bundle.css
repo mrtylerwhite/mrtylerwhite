@@ -5248,3 +5248,20 @@ html.is-reader .aud-cold { display: none !important; }
 /* Light: brand copper only on the status dot and the KPI icons. */
 .cs-light .cs-kpis__dot { background: var(--ds-color-gold); box-shadow: 0 0 0 4px var(--ds-color-gold-soft); }
 .cs-light .cs-kpi__icon { color: var(--ds-color-gold-deep); }
+/* Light: a touch of the page's warm hue, so surfaces aren't pure white but stay lighter than the page. */
+.cs-kpis.cs-light, .cs-dash.cs-light {
+  --cs-frame: #F5F1EE;
+  --cs-base: #FFFDFB;
+  --cs-card: linear-gradient(180deg, #FFFEFD, #FFFBF8);
+  --cs-ring: inset 0 0 0 1px rgb(var(--cs-ink) / .06), inset 0 1px 0 #fff;
+}
+.cs-light .cs-dash__ledger { background: linear-gradient(180deg, #FCF8F5, #FAF5F2); }
+#page-container .cs-light .cs-dash__ledger li, #page-container .cs-light .cs-dash__ledger li:hover { background: #FFFEFD; }
+.cs-light .cs-kpi__chip, .cs-light .cs-kpi__chip:not(.cs-kpi__chip--up):not(.cs-kpi__chip--down), .cs-light .cs-dash__pill, .cs-light .cs-dash__ind { background: #FFFEFD; }
+.cs-light .cs-dash__tabs { background: #F3EEEA; }
+.cs-light .cs-dash__ledger em { background: #FCF8F5; }
+/* Light hover: lift with a bigger shadow, never go darker. Arrow is brand copper; on hover it fills copper. */
+a.cs-light .cs-kpi:hover, .cs-light a.cs-kpi:hover { background: linear-gradient(180deg, #FFFFFF, #FFFCFA); box-shadow: inset 0 0 0 1px rgb(var(--cs-ink) / .08), inset 0 1px 0 #fff, 0 2px 4px rgb(0 0 0 / .04), 0 22px 44px -16px rgb(0 0 0 / .16); }
+.cs-light .cs-kpi__go { background: #FFFEFD; color: var(--ds-color-gold-deep); }
+.cs-light a.cs-kpi:hover .cs-kpi__go { background: var(--ds-color-gold-deep); color: #fff; box-shadow: var(--cs-elev-btn); }
+@media (hover: none) { .cs-light a.cs-kpi:hover .cs-kpi__go { background: #FFFEFD; color: var(--ds-color-gold-deep); transform: none; } .cs-kpi:hover { transform: none; } }
