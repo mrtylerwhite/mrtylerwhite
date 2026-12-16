@@ -179,8 +179,8 @@
   --ds-tracking-body-sm: 0.0107em;
 
   /* Rhythm: eyebrow → title → subtitle → CTA */
-  --ds-gap-eyebrow: 20px;
-  --ds-gap-eyebrow-sm: 12px;
+  --ds-gap-eyebrow: 10px; /* halved Dec 2026 */
+  --ds-gap-eyebrow-sm: 6px; /* halved Dec 2026 */
   --ds-gap-title: 16px;
   --ds-gap-subtitle: 32px;
 
@@ -716,6 +716,17 @@ body.et_pb_pagebuilder_layout,
   text-shadow: none !important;
   line-height: var(--ds-leading-eyebrow) !important;
 }
+
+/* Eyebrow → title spacing, halved site-wide (Dec 2026). The title's own top margin goes to 0
+   and the eyebrow carries the (halved) gap. :is(#x, body) lifts specificity above page styles,
+   whether or not the page has #page-container. */
+:is(#page-container, #main-content, body) :is(.ds-eyebrow, .ds-card__eyebrow, .home-hub__eyebrow, .home-bento__eyebrow, .csx-about__eyebrow, .rcst-eyebrow, .cs__eyebrow, .cs-loop-step).ds-gap-x + :is(h1, h2, h3, h4),
+:is(#page-container, #main-content, body) :is(.ds-eyebrow, .ds-card__eyebrow, .home-hub__eyebrow, .home-bento__eyebrow, .csx-about__eyebrow, .rcst-eyebrow, .cs__eyebrow, .cs-loop-step) + :is(h1, h2, h3, h4):is(h1, h2, h3, h4) { margin-top: 0 !important; }
+:is(#page-container, #main-content, body) :is(.ds-eyebrow, .home-hub__eyebrow, .rcst-eyebrow):is(.ds-eyebrow, .home-hub__eyebrow, .rcst-eyebrow):not(.x-none) { margin-bottom: 10px !important; }
+:is(#page-container, #main-content, body) :is(.ds-card__eyebrow, .home-bento__eyebrow, .cs__eyebrow):is(.ds-card__eyebrow, .home-bento__eyebrow, .cs__eyebrow):not(.x-none) { margin-bottom: 6px !important; }
+:is(#page-container, #main-content, body) .csx-about__eyebrow.csx-about__eyebrow:not(.x-none) { margin-bottom: 7px !important; }
+:is(#page-container, #main-content, body) .cs__body .cs-loop-step.cs-loop-step { margin-bottom: 25px !important; }
+@media (max-width: 720px) { :is(#page-container, #main-content, body) .cs__body .cs-loop-step.cs-loop-step { margin-bottom: 19px !important; } }
 
 /* ----- assets/css/system/content-rhythm.css ----- */
 /*

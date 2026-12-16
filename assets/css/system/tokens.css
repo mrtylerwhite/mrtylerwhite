@@ -131,8 +131,8 @@
   --ds-tracking-body-sm: 0.0107em;
 
   /* Rhythm: eyebrow → title → subtitle → CTA */
-  --ds-gap-eyebrow: 20px;
-  --ds-gap-eyebrow-sm: 12px;
+  --ds-gap-eyebrow: 10px; /* halved Dec 2026 */
+  --ds-gap-eyebrow-sm: 6px; /* halved Dec 2026 */
   --ds-gap-title: 16px;
   --ds-gap-subtitle: 32px;
 
