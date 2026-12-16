@@ -2088,7 +2088,7 @@ function renderStudyBody(study) {
   // Charts: <!-- cs-chart:name --> pulls from scripts/data/case-study-charts.json (python3 scripts/build-case-study-charts.py).
   html = html.replace(/<!--\s*cs-chart:([a-z0-9-]+)\s*-->/g, (mm, name) => CS_CHARTS[name] || "");
   html = html.replace(/(?:<p>)?<!--\s*cs-dashboard\s*-->(?:<\/p>)?/g, () => dashboard(study, study.stats, CS_DASHBOARDS[study.slug]));
-  if (Object.keys(loopLinks).length) {
+  if (false && Object.keys(loopLinks).length) { // "Built with the Builder Loop" strip: removed Dec 2026
     const items = [1, 2, 3, 4, 5].filter((k) => loopLinks[k]).map((k) => `<li><a href="#${loopLinks[k]}"><span>${String(k).padStart(2, "0")}</span>${LOOP_STEPS[k - 1]}</a></li>`).join("");
     html = `<nav class="cs-loop" aria-label="How this case study runs the Builder Loop"><p class="cs-loop__label">Built with the Builder Loop</p><ol>${items}</ol></nav>\n${html}`;
   }
