@@ -12,7 +12,7 @@ role: "Director of Product Design"
 focus: "Prebuilt ML workflows"
 heroVideo: "/assets/images/case-studies/kepler-gen/gen-e2e.mp4"
 poster: "/assets/images/case-studies/kepler-gen/gen-predict.webp"
-stats: "Weeks → days|Typical ML project time ;; 0|Lines of code asked of analysts ;; 2|Research tracks: analysts and data scientists"
+stats: "Weeks → days|Typical ML project time|timer|down:Project time ;; 0|Lines of code asked of analysts|code ;; 2|Research tracks: analysts and data scientists|search"
 cta: "case-study"
 ---
 
@@ -96,13 +96,7 @@ A linear flow that takes an analyst through importing data, training, improving 
 
 ## Results
 
-<!-- cs-chart:keplers-prebuilt-workflows-1 -->
-
-- **Project time cut from weeks to a few days** in typical cases.
-- **Analysts ran models on their own,** without waiting on data science for routine work.
-- **Data science got its time back** for the problems that actually needed it.
-
-<!-- cs-chart:keplers-prebuilt-workflows-2 -->
+<!-- cs-dashboard -->
 
 ## What I learned
 

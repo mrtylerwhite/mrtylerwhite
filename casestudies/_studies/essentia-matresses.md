@@ -11,7 +11,7 @@ clientDesc: "Natural latex mattresses"
 role: "UI/UX Designer"
 focus: "Product design, UI, motion"
 heroImage: "/wp-content/uploads/2020/11/feature-screen.webp"
-stats: "1|Question set every consultation follows ;; 3|Inputs: sleep position, firmness, health ;; Every store|Same guided experience"
+stats: "1|Question set every consultation follows|checks ;; 3|Inputs: sleep position, firmness, health|sliders ;; Every store|Same guided experience|store"
 note: "An earlier client project. It's here for the service design and in-store UX. I don't have post-launch sales data for it."
 cta: "case-study"
 ---

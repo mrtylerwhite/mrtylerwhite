@@ -1,0 +1,684 @@
+{
+  "notch-financial": {
+    "title": "Customer portal results",
+    "sub": "Notch Financial · after the payment method rule shipped",
+    "pill": "After launch",
+    "details": [
+      "Customers with a card or bank account on file, once the portal required one before showing invoices.",
+      "Fewer outstanding invoices and fewer manual follow-ups for suppliers.",
+      "From moving payments from Stripe to Adyen in the same cycle.",
+      "The invite, the email and sign-up all enforce the same rule, so there's no way around it."
+    ],
+    "charts": [
+      {
+        "tab": "Capture",
+        "type": "line",
+        "id": "dn1",
+        "kicker": "Payment method capture",
+        "value": "+30%",
+        "unitLabel": "",
+        "range": "Indexed to the month before launch",
+        "legend": [
+          [
+            "solid",
+            "With the access rule"
+          ],
+          [
+            "muted",
+            "Without it"
+          ]
+        ],
+        "alt": "Payment method capture is flat for four months, then climbs to 30% above the pre-launch level after the portal launches. Without the rule it stays flat.",
+        "main": [
+          100,
+          101,
+          100,
+          102,
+          101,
+          108,
+          117,
+          125,
+          130
+        ],
+        "base": [
+          100,
+          101,
+          100,
+          102,
+          101,
+          101,
+          102,
+          101,
+          102
+        ],
+        "xl": [
+          "Month 1",
+          "Month 2",
+          "Month 3",
+          "Month 4",
+          "Month 5",
+          "Month 6",
+          "Month 7",
+          "Month 8",
+          "Month 9"
+        ],
+        "xshow": [
+          0,
+          4,
+          8
+        ],
+        "ymin": 90,
+        "ymax": 135,
+        "ticks": [
+          90,
+          100,
+          110,
+          120,
+          130
+        ],
+        "marker": [
+          4,
+          "Portal launched"
+        ],
+        "endMain": "+30%",
+        "endBase": "No gate"
+      },
+      {
+        "tab": "Before / after",
+        "type": "bars",
+        "id": "dn2",
+        "kicker": "Three numbers, one cycle",
+        "value": "3",
+        "unitLabel": " moved",
+        "range": "Indexed to 100 before launch",
+        "legend": [
+          [
+            "solid",
+            "After"
+          ],
+          [
+            "hatch",
+            "Before"
+          ]
+        ],
+        "alt": "Indexed to 100 before launch: payment method capture rose to 130, cash flow predictability to 125, and transaction cost fell to about 85.",
+        "ymax": 140,
+        "ticks": [
+          0,
+          35,
+          70,
+          105,
+          140
+        ],
+        "groups": [
+          {
+            "label": "Capture|payment methods",
+            "bars": [
+              {
+                "v": 100,
+                "kind": "hatch",
+                "text": "100"
+              },
+              {
+                "v": 130,
+                "kind": "solid",
+                "text": "130"
+              }
+            ]
+          },
+          {
+            "label": "Predictability|cash flow",
+            "bars": [
+              {
+                "v": 100,
+                "kind": "hatch",
+                "text": "100"
+              },
+              {
+                "v": 125,
+                "kind": "solid",
+                "text": "125"
+              }
+            ]
+          },
+          {
+            "label": "Cost|per transaction",
+            "bars": [
+              {
+                "v": 100,
+                "kind": "hatch",
+                "text": "100"
+              },
+              {
+                "v": 85,
+                "kind": "solid",
+                "text": "~85"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "ledger": {
+      "title": "What shipped",
+      "items": [
+        [
+          "Branded invite",
+          "Supplier"
+        ],
+        [
+          "Welcome email",
+          "Customer"
+        ],
+        [
+          "Payment method required",
+          "The rule"
+        ],
+        [
+          "Shared wallet",
+          "Customer"
+        ],
+        [
+          "One-toggle AutoPay",
+          "Supplier"
+        ]
+      ]
+    },
+    "insight": "Notch already had the automation. One access rule is what got customers to use it.",
+    "note": "The +30%, +25% and 10 to 20% are reported results. The month-by-month curve is drawn to show the shape, and transaction cost uses the midpoint of the drop."
+  },
+  "the-innovation-of-verify": {
+    "title": "Verify results",
+    "sub": "GlobalVision · new product line, year one",
+    "pill": "Year one",
+    "details": [
+      "Recurring revenue from a product line that didn't exist the year before.",
+      "Adoption of each new feature over our baseline, from in-app announcements and in-context tours.",
+      "Average time to review one document, down from days of manual proofreading.",
+      "From the first wireframes to a production release."
+    ],
+    "charts": [
+      {
+        "tab": "ARR",
+        "type": "line",
+        "id": "dv1",
+        "kicker": "Annual recurring revenue",
+        "value": "$1.1M",
+        "unitLabel": "",
+        "range": "Year one, by month",
+        "alt": "Verify's ARR grows from zero to 1.1 million dollars over twelve months, with the production release at month eight.",
+        "main": [
+          0,
+          40,
+          95,
+          160,
+          235,
+          320,
+          415,
+          515,
+          615,
+          720,
+          830,
+          960,
+          1100
+        ],
+        "xl": [
+          "Month 0",
+          "Month 1",
+          "Month 2",
+          "Month 3",
+          "Month 4",
+          "Month 5",
+          "Month 6",
+          "Month 7",
+          "Month 8",
+          "Month 9",
+          "Month 10",
+          "Month 11",
+          "Month 12"
+        ],
+        "xshow": [
+          0,
+          4,
+          8,
+          12
+        ],
+        "ymin": 0,
+        "ymax": 1150,
+        "ticks": [
+          0,
+          250,
+          500,
+          750,
+          1000
+        ],
+        "marker": [
+          8,
+          "In production"
+        ],
+        "endMain": "$1.1M ARR",
+        "tickLabels": [
+          "$0",
+          "$250K",
+          "$500K",
+          "$750K",
+          "$1M"
+        ]
+      },
+      {
+        "tab": "Review time",
+        "type": "bars",
+        "id": "dv2",
+        "kicker": "Average review time",
+        "value": "<10 min",
+        "unitLabel": " per document",
+        "range": "Manual proofreading vs Verify",
+        "legend": [
+          [
+            "solid",
+            "Verify"
+          ],
+          [
+            "hatch",
+            "Manual proofreading"
+          ]
+        ],
+        "alt": "Reviewing one document took days by hand and under 10 minutes with Verify.",
+        "ymax": 48,
+        "ticks": [
+          0,
+          12,
+          24,
+          36,
+          48
+        ],
+        "unit": "{v}h",
+        "groups": [
+          {
+            "label": "Manual|proofreading",
+            "bars": [
+              {
+                "v": 48,
+                "kind": "hatch",
+                "text": "Days"
+              }
+            ]
+          },
+          {
+            "label": "Verify|automated compare",
+            "bars": [
+              {
+                "v": 0.17,
+                "kind": "solid",
+                "text": "&lt;10 min"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "ledger": {
+      "title": "What shipped",
+      "items": [
+        [
+          "Linear inspection flow",
+          "Core"
+        ],
+        [
+          "Prep step",
+          "Core"
+        ],
+        [
+          "Automated graphics compare",
+          "Rebuilt"
+        ],
+        [
+          "Difference Types",
+          "Core"
+        ],
+        [
+          "Annotated report",
+          "Hand-off"
+        ],
+        [
+          "Release tours in Chameleon",
+          "Launch"
+        ]
+      ]
+    },
+    "insight": "Compliance teams acted on the output because it showed its work. Every release came with a tour, so people found the new features.",
+    "note": "$1.1M ARR in year one, 8 months to production and the 20 to 30% adoption lift are reported results. The ARR curve between them is drawn, and \"days\" is drawn as two working days."
+  },
+  "kepler-pipeline-builder": {
+    "title": "Pipeline builder results",
+    "sub": "Stradigi AI · internal tool for the data science team",
+    "pill": "After the block library",
+    "details": [
+      "Work started from a library of validated blocks instead of a blank notebook, with less custom code per project.",
+      "Copies of the same model a data scientist kept open, before the builder. After, one pipeline.",
+      "From the first block concept to a tool the team used on client work.",
+      "Data science, design and development, testing every block together."
+    ],
+    "charts": [
+      {
+        "tab": "Delivery time",
+        "type": "line",
+        "id": "dk1",
+        "kicker": "Weeks to deliver a client project",
+        "value": "Months → weeks",
+        "unitLabel": "",
+        "range": "Project by project",
+        "legend": [
+          [
+            "solid",
+            "Starting from saved blocks"
+          ],
+          [
+            "muted",
+            "Starting from a blank notebook"
+          ]
+        ],
+        "alt": "Client projects took months. After the block library went live, each project took less time, ending around three weeks.",
+        "main": [
+          14,
+          15,
+          13,
+          14,
+          10,
+          7,
+          5,
+          4,
+          3
+        ],
+        "base": [
+          14,
+          15,
+          13,
+          14,
+          14,
+          15,
+          13,
+          14,
+          14
+        ],
+        "xl": [
+          "Project 1",
+          "Project 2",
+          "Project 3",
+          "Project 4",
+          "Project 5",
+          "Project 6",
+          "Project 7",
+          "Project 8",
+          "Project 9"
+        ],
+        "xshow": [
+          0,
+          3,
+          8
+        ],
+        "ymin": 0,
+        "ymax": 16,
+        "ticks": [
+          0,
+          4,
+          8,
+          12,
+          16
+        ],
+        "unit": "{v}w",
+        "marker": [
+          3,
+          "Library live"
+        ],
+        "endMain": "~3 weeks",
+        "endBase": "Months"
+      },
+      {
+        "tab": "Notebooks",
+        "type": "bars",
+        "id": "dk2",
+        "kicker": "Notebooks per experiment",
+        "value": "30–40 → 1",
+        "unitLabel": "",
+        "range": "Before and after the builder",
+        "legend": [
+          [
+            "solid",
+            "One block pipeline"
+          ],
+          [
+            "hatch",
+            "Duplicate notebooks"
+          ]
+        ],
+        "alt": "Before, an experiment meant 30 to 40 duplicate notebooks. After, one block pipeline.",
+        "ymax": 40,
+        "ticks": [
+          0,
+          10,
+          20,
+          30,
+          40
+        ],
+        "groups": [
+          {
+            "label": "Before|one-off notebooks",
+            "bars": [
+              {
+                "v": 35,
+                "kind": "hatch",
+                "text": "30&ndash;40"
+              }
+            ]
+          },
+          {
+            "label": "After|block pipeline",
+            "bars": [
+              {
+                "v": 1,
+                "kind": "solid",
+                "text": "1"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "ledger": {
+      "title": "What shipped",
+      "items": [
+        [
+          "Reusable block library",
+          "Core"
+        ],
+        [
+          "Data import and cleaning",
+          "First"
+        ],
+        [
+          "Connection rules",
+          "Trust"
+        ],
+        [
+          "Run validation and status",
+          "Trust"
+        ],
+        [
+          "Results dashboard",
+          "Companion"
+        ]
+      ]
+    },
+    "insight": "Every solved problem became a block, so each new project started further ahead than the last.",
+    "note": "Months before and weeks after, plus 30 to 40 notebooks per experiment, are from the project. The project-by-project curve is drawn to show the shape."
+  },
+  "keplers-prebuilt-workflows": {
+    "title": "Guided workflow results",
+    "sub": "Kepler · machine learning for business analysts",
+    "pill": "After launch",
+    "details": [
+      "Analysts ran routine models on their own, so typical projects stopped waiting in the data science queue.",
+      "Every screen had to be answerable by an analyst with no ML background.",
+      "Analysts and data scientists, researched in parallel."
+    ],
+    "charts": [
+      {
+        "tab": "Wait time",
+        "type": "line",
+        "id": "dp1",
+        "kicker": "Days an analyst waits for a model",
+        "value": "Weeks → days",
+        "unitLabel": "",
+        "range": "Routine models, month by month",
+        "legend": [
+          [
+            "solid",
+            "Self-serve workflow"
+          ],
+          [
+            "muted",
+            "Queue for data science"
+          ]
+        ],
+        "alt": "Analysts waited about two weeks for a routine model. After the guided workflow, the wait drops to about three days.",
+        "main": [
+          14,
+          15,
+          14,
+          13,
+          8,
+          5,
+          3,
+          3,
+          3
+        ],
+        "base": [
+          14,
+          15,
+          14,
+          13,
+          14,
+          15,
+          14,
+          13,
+          14
+        ],
+        "xl": [
+          "Month 1",
+          "Month 2",
+          "Month 3",
+          "Month 4",
+          "Month 5",
+          "Month 6",
+          "Month 7",
+          "Month 8",
+          "Month 9"
+        ],
+        "xshow": [
+          0,
+          3,
+          8
+        ],
+        "ymin": 0,
+        "ymax": 16,
+        "ticks": [
+          0,
+          4,
+          8,
+          12,
+          16
+        ],
+        "unit": "{v}d",
+        "marker": [
+          3,
+          "Guided workflow"
+        ],
+        "endMain": "~3 days",
+        "endBase": "Weeks"
+      },
+      {
+        "tab": "Time to a model",
+        "type": "bars",
+        "id": "dp2",
+        "kicker": "Time to a trained model",
+        "value": "~3 days",
+        "unitLabel": "",
+        "range": "Same routine model, two ways to get it",
+        "legend": [
+          [
+            "solid",
+            "Analyst runs it"
+          ],
+          [
+            "hatch",
+            "Waits on data science"
+          ]
+        ],
+        "alt": "A routine model took about two weeks through data science and about three days when the analyst ran it.",
+        "ymax": 16,
+        "ticks": [
+          0,
+          4,
+          8,
+          12,
+          16
+        ],
+        "unit": "{v}d",
+        "groups": [
+          {
+            "label": "Before|ask data science",
+            "bars": [
+              {
+                "v": 14,
+                "kind": "hatch",
+                "text": "~2 wks"
+              }
+            ]
+          },
+          {
+            "label": "After|guided workflow",
+            "bars": [
+              {
+                "v": 3,
+                "kind": "solid",
+                "text": "~3 days"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "ledger": {
+      "title": "What shipped",
+      "items": [
+        [
+          "Start from a question",
+          "Step 1"
+        ],
+        [
+          "Data check that explains itself",
+          "Step 2"
+        ],
+        [
+          "Pick a target",
+          "Step 3"
+        ],
+        [
+          "Credit budget",
+          "Step 4"
+        ],
+        [
+          "Training status and alerts",
+          "Waiting"
+        ],
+        [
+          "Deploy and API",
+          "Output"
+        ]
+      ]
+    },
+    "insight": "Analysts wanted the answer. The workflow hid every step that didn't change it.",
+    "note": "Weeks before and a few days after are from the project. Two weeks stands in for \"weeks\" and three days for \"a few days\". The monthly curve is drawn to show the shape."
+  }
+}

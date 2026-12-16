@@ -12,7 +12,7 @@ role: "Founding Product Designer"
 focus: "Verify, 0 to 1"
 heroVideo: "/assets/images/case-studies/verify/verify-e2e.mp4"
 poster: "/assets/images/case-studies/verify/verify-e2e.webp"
-stats: "$1.1M ARR|New product line, year one ;; +20–30%|Feature adoption vs baseline, per release ;; Days → <10 min|Average document review time ;; 8 months|To a production release"
+stats: "$1.1M|ARR from a new product line|dollar|up:Year one ;; +20–30%|Feature adoption vs baseline|click|up:Per release ;; <10 min|Average document review time|timer|down:From days ;; 8 months|To a production release|calendar"
 cta: "case-study"
 ---
 
@@ -120,14 +120,7 @@ Both shipped as one loop: an inspector flags a word, an admin approves it into a
 
 ## Results
 
-<!-- cs-chart:the-innovation-of-verify-1 -->
-
-- **Review time cut from days to under 10 minutes** on average.
-- **Production release in 8 months.**
-- **GlobalVision reached $1.1M ARR in year one** on a product line that didn't exist the year before.
-- **Every feature release lifted adoption 20 to 30% over baseline,** through in-app announcements and in-context tours.
-
-<!-- cs-chart:the-innovation-of-verify-2 -->
+<!-- cs-dashboard -->
 
 ## What I learned
 

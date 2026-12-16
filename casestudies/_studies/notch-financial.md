@@ -13,7 +13,7 @@ focus: "Customer portal"
 heroVideo: "/wp-content/uploads/2024/08/Payment-Portal-Jul3-optimized.mp4"
 heroCredit: "Promo video: I designed and animated it."
 poster: "/wp-content/uploads/2024/08/Case-Study-Copy-6-1.jpg"
-stats: "+30%|Payment method capture ;; +25%|Cash flow predictability ;; 10–20%|Lower transaction costs ;; 3|Functions shipping one rule"
+stats: "+30%|Payment method capture|credit-card|up:After launch ;; +25%|Cash flow predictability|trending-up|up:For suppliers ;; 10–20%|Lower transaction costs|receipt|down:Per transaction ;; 3|Functions shipping one rule|layers"
 cta: "case-study"
 ---
 
@@ -109,13 +109,7 @@ Same customer list, after. Cards on file and AutoPay on, so new invoices collect
 
 ![The supplier's customer list after rollout, with payment methods and AutoPay on file](/assets/images/case-studies/notch/supplier-customers-after.mp4 "<b>After.</b> Filtered to AutoPay on: new invoices now collect without a follow-up.")
 
-<!-- cs-chart:notch-financial-1 -->
-
-- **Payment method capture up 30%** after the portal launched.
-- **Cash flow predictability up 25%** for suppliers, with fewer outstanding invoices and fewer manual follow-ups.
-- **Transaction costs down 10 to 20%** from moving payment infrastructure from Stripe to Adyen in the same cycle.
-
-<!-- cs-chart:notch-financial-2 -->
+<!-- cs-dashboard -->
 
 ## What I learned
 

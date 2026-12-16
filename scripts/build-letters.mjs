@@ -60,6 +60,7 @@ import { fileURLToPath } from "url";
 import crypto from "crypto";
 import { marked } from "marked";
 import { LEAD_MAGNETS, DEFAULT_LEAD_MAGNET } from "./lead-magnets.mjs";
+import { parseStat, kpiStrip, dashboard, loadDashboards, DASH_JS } from "./case-study-dashboard.mjs";
 
 // Cache-busting: Vercel serves CSS/JS with max-age=86400, so an unchanged URL keeps
 // browsers on a stale file for up to a day. Append a short content hash instead,
@@ -2009,7 +2010,8 @@ registerSitemap("sitemap_index.xml");
 //   order, slug, title, seoTitle, description, eyebrow, subtitle,
 //   client, clientDesc, role, focus,
 //   heroVideo + poster  |  heroImage
-//   stats   "value|label ;; value|label"  (real numbers only)
+//   stats   "value|label|icon|up:chip ;; ..."  (real numbers only; icon and chip optional)
+//   Results dashboard: <!-- cs-dashboard --> in the body, spec in scripts/data/case-study-dashboards.json
 //   note    optional context callout (older projects, missing data)
 //   cta     case-study | builder-kickoff
 //   titleSuffix  true = append " | Tyler White" to <title> (off by default, same as letters)
@@ -2030,10 +2032,7 @@ function parseStudy(file) {
   if (!(meta.cta in CTAS)) throw new Error(`${meta.slug}: unknown cta "${meta.cta}"`);
   meta.order = Number(meta.order || 99);
   meta.seoTitle = meta.seoTitle || meta.title;
-  meta.stats = (meta.stats || "").split(";;").map((s) => s.trim()).filter(Boolean).map((s) => {
-    const [value, label] = s.split("|").map((x) => x.trim());
-    return { value, label };
-  });
+  meta.stats = (meta.stats || "").split(";;").map((s) => s.trim()).filter(Boolean).map(parseStat);
   meta.body = m[2];
   meta.words = m[2].split(/\s+/).filter(Boolean).length;
   meta.readMins = Math.max(1, Math.round(meta.words / 230));
@@ -2088,6 +2087,7 @@ function renderStudyBody(study) {
   });
   // Charts: <!-- cs-chart:name --> pulls from scripts/data/case-study-charts.json (python3 scripts/build-case-study-charts.py).
   html = html.replace(/<!--\s*cs-chart:([a-z0-9-]+)\s*-->/g, (mm, name) => CS_CHARTS[name] || "");
+  html = html.replace(/(?:<p>)?<!--\s*cs-dashboard\s*-->(?:<\/p>)?/g, () => dashboard(study, study.stats, CS_DASHBOARDS[study.slug]));
   if (Object.keys(loopLinks).length) {
     const items = [1, 2, 3, 4, 5].filter((k) => loopLinks[k]).map((k) => `<li><a href="#${loopLinks[k]}"><span>${String(k).padStart(2, "0")}</span>${LOOP_STEPS[k - 1]}</a></li>`).join("");
     html = `<nav class="cs-loop" aria-label="How this case study runs the Builder Loop"><p class="cs-loop__label">Built with the Builder Loop</p><ol>${items}</ol></nav>\n${html}`;
@@ -2100,6 +2100,7 @@ function renderStudyBody(study) {
 const LOOP_STEPS = ["Find the target", "Prove it&#8217;s worth hitting", "Build toward it", "Check your aim", "Did you hit it?"];
 const CS_CHARTS_FILE = path.join(ROOT, "scripts", "data", "case-study-charts.json");
 const CS_CHARTS = fs.existsSync(CS_CHARTS_FILE) ? JSON.parse(fs.readFileSync(CS_CHARTS_FILE, "utf8")) : {};
+const CS_DASHBOARDS = loadDashboards(ROOT);
 
 function studyHero(study) {
   if (study.heroVideo) {
@@ -2157,11 +2158,7 @@ function studyPage(study, more) {
     ["Focus", esc(study.focus || "")],
     ["Read", `${study.readMins} min`],
   ].filter(([, v]) => v);
-  const stats = study.stats.length
-    ? `<section class="cs-stats cs-stats--${Math.min(study.stats.length, 4)}" aria-label="Results at a glance">
-        ${study.stats.map((s) => `<div class="cs-stat"><p class="cs-stat__value">${esc(s.value)}</p><p class="cs-stat__label">${esc(s.label)}</p></div>`).join("")}
-      </section>`
-    : "";
+  const stats = kpiStrip(study.stats, /<!--\s*cs-dashboard\s*-->/.test(study.body) && !!CS_DASHBOARDS[study.slug]);
 
   return `${headCommon({
     title: String(study.titleSuffix) === "true" ? `${study.seoTitle} | Tyler White` : study.seoTitle,
@@ -2218,7 +2215,7 @@ ${studyBodyHtml}
   });
 })();
 </script>
-${studyBodyHtml.includes("cs-chart") ? `<script src="${asset("/assets/js/letter-figures.js")}" defer></script>\n` : ""}${studyBodyHtml.includes("cs-clip") ? CS_CLIP_JS : ""}${shellClose}`;
+${studyBodyHtml.includes("cs-chart") ? `<script src="${asset("/assets/js/letter-figures.js")}" defer></script>\n` : ""}${studyBodyHtml.includes("cs-dash") ? DASH_JS : ""}${studyBodyHtml.includes("cs-clip") ? CS_CLIP_JS : ""}${shellClose}`;
 }
 
 if (fs.existsSync(STUDIES_DIR)) {

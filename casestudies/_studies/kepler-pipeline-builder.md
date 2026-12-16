@@ -13,7 +13,7 @@ focus: "Internal pipeline builder"
 heroVideo: "/wp-content/uploads/2022/11/TylerWhite-KeplerTeaser-optimized.mp4"
 heroCredit: "Promo video: I designed and animated it."
 poster: "/wp-content/uploads/2023/11/Screenshot-2023-11-30-at-10.31.29-AM.png"
-stats: "Months → weeks|Client delivery time ;; 30–40|Duplicate notebooks per experiment, before ;; 6 months|To ship the first version ;; 3 teams|Data science, design and dev"
+stats: "Months → weeks|Client delivery time|rocket|down:Delivery time ;; 30–40|Duplicate notebooks per experiment, before|files ;; 6 months|To ship the first version|calendar ;; 3 teams|Data science, design and dev|users"
 cta: "case-study"
 ---
 
@@ -97,13 +97,7 @@ I'd validate every block with the data science team before shipping it. The feat
 
 ## Results
 
-<!-- cs-chart:kepler-pipeline-builder-1 -->
-
-- **Client project timelines dropped from months to weeks.** Work started from a library of validated blocks instead of a blank notebook.
-- **Less custom code per project,** helped by importing an open-source code library into the builder.
-- **Every solved problem became a block,** so each new project started further ahead than the last.
-
-<!-- cs-chart:kepler-pipeline-builder-2 -->
+<!-- cs-dashboard -->
 
 ## What I learned
 
