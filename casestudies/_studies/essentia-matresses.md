@@ -22,7 +22,7 @@ cta: "case-study"
 
 Essentia makes mattresses from natural materials, with a layered sleep system that's hard to explain in a few minutes on a showroom floor.
 
-The sales process worked. It didn't scale. A great consultation depended on a great salesperson, and Essentia needed every store to sell like its best reps without every rep being an expert.
+The sales process worked when a great salesperson ran it. Essentia needed every store to sell like its best reps without every rep being an expert.
 
 ![Essentia in-store experience](/wp-content/uploads/2020/11/tile-essensia.webp)
 
@@ -53,6 +53,6 @@ Every consultation follows the same path, whoever is running it.
 
 ## What I'd measure today
 
-Close rate per store and per rep, before and after rollout, plus average order value. The whole point was consistency, so the gap between the best and worst stores is the number that would prove it.
+Close rate per store and per rep, before and after rollout, plus average order value. The goal was consistency, so the number to watch is the gap between the best and worst stores.
 
 <!-- cs-chart:essentia-matresses-readout -->

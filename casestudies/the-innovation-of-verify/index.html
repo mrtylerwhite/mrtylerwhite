@@ -162,11 +162,11 @@ html.is-portfolio [data-upsell] { display: none !important; }
 <h2 id="the-real-constraint">The real constraint</h2>
 <p>Pharmaceutical documents move through several review stages: Regulatory Affairs, Compliance and outside authorities.</p>
 <p>Before Verify, that review was manual proofreading across departments. Every revision added review time, invited human error and pushed the release. As volume grew, release timelines stretched from hours into days. Teams couldn&#39;t scale quality control without adding headcount or accepting risk.</p>
-<p>The problem wasn&#39;t accuracy. It was speed, trust and scale.</p>
+<p>Reviewers caught the errors. They couldn&#39;t keep up with the volume.</p>
 <h2 id="my-role">My role</h2>
 <p>Verify was a new product line, and I was its founding product designer. That meant defining how document inspection would be automated in a regulated environment: shaping the inspection workflow, deciding where automation could safely replace manual review, and validating that results met the trust bar of compliance and regulatory teams.</p>
 <p>It also meant owning what happened after we shipped. There was no release strategy, so new features landed quietly and most users never found them. I took that on too.</p>
-<p>The hero video above is the whole job in one take: upload the approved Source and the New artwork, set up the inspection, review what changed, and export a marked-up PDF.</p>
+<p>The video above shows the full flow: upload the approved Source and the New artwork, set up the inspection, review what changed, and export a marked-up PDF.</p>
 <p class="cs-loop-step"><span>02</span> Prove it&#8217;s worth hitting</p>
 <aside class="letter-offer" aria-label="Get the 15 Minute Case Study">
   <div class="letter-offer__lead"><img class="letter-offer__icon" src="/assets/images/roi-case-study-template/claude-icon.svg" alt="" width="48" height="48" /><p class="letter-offer__text"><span class="letter-offer__eyebrow">Free Claude Skill</span> Turn your last project into a case study that shows what it was worth, in 15 minutes.</p></div>
@@ -175,8 +175,8 @@ html.is-portfolio [data-upsell] { display: none !important; }
 <h2 id="what-we-found">What we found</h2>
 <p>We talked directly with pharmaceutical regulatory and compliance teams. Three findings shaped the product.</p>
 <ol>
-<li><strong>Reviewers compared documents side by side by hand,</strong> sometimes for hours. The bottleneck was tooling.</li>
-<li><strong>Compliance teams had to trust the output before acting on it.</strong> The tool had to show its work: not just flag differences, but categorize them so reviewers could prioritize.</li>
+<li><strong>Reviewers compared documents side by side by hand,</strong> sometimes for hours, because nothing did it for them.</li>
+<li><strong>Compliance teams had to trust the output before acting on it.</strong> The tool had to show its work: flag each difference and label what kind it was, so reviewers knew what to look at first.</li>
 <li><strong>&quot;Just make the software do it for me&quot;</strong> came up again and again. Reviewers didn&#39;t want to match graphics manually at all.</li>
 </ol>
 <figure class="cs-media"><img src="/wp-content/uploads/2023/11/Rectangle-36-2.png" alt="An in-app prompt inviting Verify users to a paid interview session" width="1650" height="900" style="max-width:1650px" loading="lazy" decoding="async" /></figure>
@@ -187,7 +187,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
 <figure class="cs-media"><img src="/wp-content/uploads/2023/11/Rectangle-36-1.webp" alt="First version: drawing and pairing graphic zones by hand" width="1650" height="858" style="max-width:1650px" loading="lazy" decoding="async" /></figure>
 <p>The feedback was blunt: just make the software do it. So we scrapped the shipped feature and rebuilt it as fully automated matching that hands users the results directly.</p>
 <figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/verify/verify-compare.mp4?v=521d492c" poster="/assets/images/case-studies/verify/verify-compare.webp?v=00c8589c" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="Comparison results: the removed GF badge is matched and flagged on both files, then content changes are filtered by type"></video></span><span class="cs-cap"><b>Rebuilt.</b> Graphics compare finds and pairs every graphic on its own. A removed badge shows on both files. Every difference gets a type, so reviewers filter straight to content changes.</span></span><!--/shot--></figure>
-<p>That reversal set the rules for everything after it.</p>
+<p>Every feature after that followed three rules.</p>
 <div class="cs-principles">
 <div><p class="cs-k"><span>01</span>The software does the work</p><p>If a reviewer has to match or compare by hand, the feature isn't done.</p></div>
 <div><p class="cs-k"><span>02</span>Show the work</p><p>Every flagged difference is typed and tied to its spot on the document, so compliance can act on it.</p></div>
@@ -199,16 +199,16 @@ html.is-portfolio [data-upsell] { display: none !important; }
 <li><strong>A linear inspection flow</strong> that guides users through each stage.</li>
 <li><strong>A Prep step</strong> that asks what the reviewer cares about, so results only highlight relevant errors.</li>
 <li><strong>Difference Types,</strong> tags on every flagged difference that give reviewers the context to move faster.</li>
-<li><strong>An annotated report,</strong> so the review ends in a document compliance can sign, not a screen someone has to describe.</li>
+<li><strong>An annotated report,</strong> so the review ends in a document compliance can sign off on.</li>
 </ul>
 <figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/verify/verify-report.mp4?v=60e7cd5e" poster="/assets/images/case-studies/verify/verify-report.webp?v=c35fe827" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="Creating a report: append a summary, then the annotated PDF with numbered results"></video></span><span class="cs-cap"><b>The hand-off.</b> Every result and comment that wasn&#39;t discarded lands on the artwork, numbered, with a summary page in front.</span></span><!--/shot--></figure>
 <p>Behind it: double diamond to define the problem, several rounds of wireframes, Figma prototypes, small proofs of concept, and validation of every feature with end users.</p>
 <figure class="cs-media"><img src="/wp-content/uploads/2023/11/Frame-282-2.webp" alt="Wireflow of the OCR and inspection flow with sticky-note questions on every edge case" width="2553" height="1499" style="max-width:2553px" loading="lazy" decoding="async" /></figure>
 <h2 id="launching-every-feature-in-context">Launching every feature in context</h2>
-<p>A feature nobody finds didn&#39;t ship. Before Verify, releases went out with a changelog and not much else.</p>
-<p>I set up a release strategy in Chameleon and owned it. Every release opened with an in-app announcement, then an in-context tour at the exact spot the feature lived: a beacon on the new setting, one or two tips, and out of the way. No product tour of everything. Just the one thing that changed, where it changed.</p>
+<p>Before Verify, releases went out with a changelog and not much else.</p>
+<p>I set up a release strategy in Chameleon and owned it. Every release opened with an in-app announcement, then an in-context tour at the exact spot the feature lived: a beacon on the new setting and one or two tips. Each tour covered only the feature that changed.</p>
 <p>Each release lifted adoption of the new feature 20 to 30% over our baseline.</p>
-<figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/verify/verify-tour.mp4?v=3d1dfd7c" poster="/assets/images/case-studies/verify/verify-tour.webp?v=f3b78c89" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="An in-context tour on the Prep step points to Full Page Graphics Compare, then the Inspect button, then Difference Types on the results"></video></span><span class="cs-cap"><b>In context.</b> A beacon marks the new setting. Two tips explain it at the moment you need it, then get out of the way.</span></span><!--/shot--></figure>
+<figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/verify/verify-tour.mp4?v=3d1dfd7c" poster="/assets/images/case-studies/verify/verify-tour.webp?v=f3b78c89" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="An in-context tour on the Prep step points to Full Page Graphics Compare, then the Inspect button, then Difference Types on the results"></video></span><span class="cs-cap"><b>In context.</b> A beacon marks the new setting. Two tips explain it when you get there, then close.</span></span><!--/shot--></figure>
 <h2 id="after-launch-one-file-one-dictionary">After launch: one file, one dictionary</h2>
 <p>Once comparisons worked, customers asked for two things. Check a single file without uploading a second one to compare against. And stop flagging their own brand names as spelling errors on every run.</p>
 <p>Both shipped as one loop: an inspector flags a word, an admin approves it into a shared dictionary, and the next inspection stays clean. I rebuilt the loop as a working prototype from the original design files.</p>
@@ -271,8 +271,8 @@ html.is-portfolio [data-upsell] { display: none !important; }
 
 <h2 id="what-i-learned">What I learned</h2>
 <p>The most important design decision was making the output trustworthy enough for compliance teams to act on.</p>
-<p>Being willing to scrap a shipped feature is what made the product credible in a regulated environment.</p>
-<p>And shipping isn&#39;t the finish line. Designing how a feature gets discovered is part of designing the feature.</p>
+<p>Scrapping a feature we&#39;d already shipped is what earned trust in a regulated environment.</p>
+<p>How people find a feature is part of the feature. I plan the launch while I design it.</p>
 
 <aside class="letter-cta letter-cta--art" aria-label="Get the 15 Minute Case Study">
   <div class="letter-cta__text">

@@ -31,7 +31,7 @@ Pharmaceutical documents move through several review stages: Regulatory Affairs,
 
 Before Verify, that review was manual proofreading across departments. Every revision added review time, invited human error and pushed the release. As volume grew, release timelines stretched from hours into days. Teams couldn't scale quality control without adding headcount or accepting risk.
 
-The problem wasn't accuracy. It was speed, trust and scale.
+Reviewers caught the errors. They couldn't keep up with the volume.
 
 ## My role
 
@@ -39,7 +39,7 @@ Verify was a new product line, and I was its founding product designer. That mea
 
 It also meant owning what happened after we shipped. There was no release strategy, so new features landed quietly and most users never found them. I took that on too.
 
-The hero video above is the whole job in one take: upload the approved Source and the New artwork, set up the inspection, review what changed, and export a marked-up PDF.
+The video above shows the full flow: upload the approved Source and the New artwork, set up the inspection, review what changed, and export a marked-up PDF.
 
 <!-- loop:2 -->
 
@@ -47,11 +47,11 @@ The hero video above is the whole job in one take: upload the approved Source an
 
 We talked directly with pharmaceutical regulatory and compliance teams. Three findings shaped the product.
 
-1. **Reviewers compared documents side by side by hand,** sometimes for hours. The bottleneck was tooling.
-2. **Compliance teams had to trust the output before acting on it.** The tool had to show its work: not just flag differences, but categorize them so reviewers could prioritize.
+1. **Reviewers compared documents side by side by hand,** sometimes for hours, because nothing did it for them.
+2. **Compliance teams had to trust the output before acting on it.** The tool had to show its work: flag each difference and label what kind it was, so reviewers knew what to look at first.
 3. **"Just make the software do it for me"** came up again and again. Reviewers didn't want to match graphics manually at all.
 
-![An in-app prompt inviting Verify users to a paid interview session](/wp-content/uploads/2023/11/Rectangle-36-2.png "<b>Research, recruited in the product.</b> An in-app prompt offered a paid session to the people using Verify every day, so we heard from real reviewers, not just buyers.")
+![An in-app prompt inviting Verify users to a paid interview session](/wp-content/uploads/2023/11/Rectangle-36-2.png "<b>Research, recruited in the product.</b> An in-app prompt offered a paid session to the reviewers using Verify every day.")
 
 <!-- loop:3,4 -->
 
@@ -61,13 +61,13 @@ Graphic inspection is a major use case. Documents come in different shapes and s
 
 Our first version shipped a manual tool for it. Depending on the user's comfort with software, it became a major source of frustration.
 
-![First version: drawing and pairing graphic zones by hand](/wp-content/uploads/2023/11/Rectangle-36-1.webp "<b>Version one.</b> Reviewers drew and paired every graphic zone themselves. Depending on their comfort with software, it was slow or it was a wall.")
+![First version: drawing and pairing graphic zones by hand](/wp-content/uploads/2023/11/Rectangle-36-1.webp "<b>Version one.</b> Reviewers drew and paired every graphic zone themselves. Depending on their comfort with software, it was slow or impossible to use.")
 
 The feedback was blunt: just make the software do it. So we scrapped the shipped feature and rebuilt it as fully automated matching that hands users the results directly.
 
 ![Comparison results: the removed GF badge is matched and flagged on both files, then content changes are filtered by type](/assets/images/case-studies/verify/verify-compare.mp4 "<b>Rebuilt.</b> Graphics compare finds and pairs every graphic on its own. A removed badge shows on both files. Every difference gets a type, so reviewers filter straight to content changes.")
 
-That reversal set the rules for everything after it.
+Every feature after that followed three rules.
 
 <div class="cs-principles">
 <div><p class="cs-k"><span>01</span>The software does the work</p><p>If a reviewer has to match or compare by hand, the feature isn't done.</p></div>
@@ -80,23 +80,23 @@ That reversal set the rules for everything after it.
 - **A linear inspection flow** that guides users through each stage.
 - **A Prep step** that asks what the reviewer cares about, so results only highlight relevant errors.
 - **Difference Types,** tags on every flagged difference that give reviewers the context to move faster.
-- **An annotated report,** so the review ends in a document compliance can sign, not a screen someone has to describe.
+- **An annotated report,** so the review ends in a document compliance can sign off on.
 
 ![Creating a report: append a summary, then the annotated PDF with numbered results](/assets/images/case-studies/verify/verify-report.mp4 "<b>The hand-off.</b> Every result and comment that wasn't discarded lands on the artwork, numbered, with a summary page in front.")
 
 Behind it: double diamond to define the problem, several rounds of wireframes, Figma prototypes, small proofs of concept, and validation of every feature with end users.
 
-![Wireflow of the OCR and inspection flow with sticky-note questions on every edge case](/wp-content/uploads/2023/11/Frame-282-2.webp "<b>Wireflows first.</b> Every edge case got a sticky before it got pixels: missing text layers, OCR timeouts, errors, what happens when a selection fails.")
+![Wireflow of the OCR and inspection flow with sticky-note questions on every edge case](/wp-content/uploads/2023/11/Frame-282-2.webp "<b>Wireflows first.</b> Every edge case got a sticky note before any UI: missing text layers, OCR timeouts, errors, what happens when a selection fails.")
 
 ## Launching every feature in context
 
-A feature nobody finds didn't ship. Before Verify, releases went out with a changelog and not much else.
+Before Verify, releases went out with a changelog and not much else.
 
-I set up a release strategy in Chameleon and owned it. Every release opened with an in-app announcement, then an in-context tour at the exact spot the feature lived: a beacon on the new setting, one or two tips, and out of the way. No product tour of everything. Just the one thing that changed, where it changed.
+I set up a release strategy in Chameleon and owned it. Every release opened with an in-app announcement, then an in-context tour at the exact spot the feature lived: a beacon on the new setting and one or two tips. Each tour covered only the feature that changed.
 
 Each release lifted adoption of the new feature 20 to 30% over our baseline.
 
-![An in-context tour on the Prep step points to Full Page Graphics Compare, then the Inspect button, then Difference Types on the results](/assets/images/case-studies/verify/verify-tour.mp4 "<b>In context.</b> A beacon marks the new setting. Two tips explain it at the moment you need it, then get out of the way.")
+![An in-context tour on the Prep step points to Full Page Graphics Compare, then the Inspect button, then Difference Types on the results](/assets/images/case-studies/verify/verify-tour.mp4 "<b>In context.</b> A beacon marks the new setting. Two tips explain it when you get there, then close.")
 
 ## After launch: one file, one dictionary
 
@@ -135,6 +135,6 @@ Both shipped as one loop: an inspector flags a word, an admin approves it into a
 
 The most important design decision was making the output trustworthy enough for compliance teams to act on.
 
-Being willing to scrap a shipped feature is what made the product credible in a regulated environment.
+Scrapping a feature we'd already shipped is what earned trust in a regulated environment.
 
-And shipping isn't the finish line. Designing how a feature gets discovered is part of designing the feature.
+How people find a feature is part of the feature. I plan the launch while I design it.

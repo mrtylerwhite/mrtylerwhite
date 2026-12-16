@@ -161,19 +161,18 @@ html.is-portfolio [data-upsell] { display: none !important; }
 <p class="cs-loop-step"><span>01</span> Find the target</p>
 <h2 id="the-real-cost-of-rebuilding">The real cost of rebuilding</h2>
 <p>Stradigi AI was an ML agency. A dedicated team building custom AI for outside clients, one contract at a time.</p>
-<p>Every project looked different. Underneath, most of them weren&#39;t. Same kinds of models, same kinds of data problems, solved from scratch every time, because nothing from the last project was built to be reused.</p>
+<p>Every project looked different, but most used the same kinds of models and hit the same data problems. The team solved them from scratch every time, because nothing from the last project was built to be reused.</p>
 <p>You could see the cost on the data scientists&#39; screens. A typical project meant 30 to 40 open Jupyter notebooks, each a slightly different version of the same model. No naming convention. No record of what had been tried. When a client came back with changes, the team often started over.</p>
-<p>That wasn&#39;t a talent problem. The data scientists were good. It was structural: nothing about how the team worked made yesterday&#39;s solved problem available to tomorrow&#39;s project.</p>
-<p>This was not a hiring problem. It was a reuse problem.</p>
+<p>The data scientists were good. The way the team worked just never saved what they&#39;d already solved for the next project.</p>
 <p class="cs-loop-step"><span>02</span> Prove it&#8217;s worth hitting</p>
 <h2 id="what-we-found">What we found</h2>
-<p>We sat with the data science team and watched them work instead of asking them to describe it. Three things stood out.</p>
+<p>We sat with the data science team and watched them work. Three things stood out.</p>
 <ul>
 <li>Every experiment lived in its own notebook.</li>
 <li>There was no way to compare experiments side by side.</li>
 <li>There was no record of what had already been tried, so client changes meant starting over.</li>
 </ul>
-<p>The goal became clear. Give experiments a structure: visual, labeled and reusable, without changing how a data scientist thinks through a model.</p>
+<p>So the goal was to give experiments a structure that&#39;s visual, labeled and reusable, without changing how a data scientist thinks through a model.</p>
 <p class="cs-loop-step"><span>03</span> Build toward it</p>
 <aside class="letter-offer" aria-label="Get the 15 Minute Case Study">
   <div class="letter-offer__lead"><img class="letter-offer__icon" src="/assets/images/roi-case-study-template/claude-icon.svg" alt="" width="48" height="48" /><p class="letter-offer__text"><span class="letter-offer__eyebrow">Free Claude Skill</span> Turn your last project into a case study that shows what it was worth, in 15 minutes.</p></div>
@@ -181,11 +180,11 @@ html.is-portfolio [data-upsell] { display: none !important; }
 </aside>
 <h2 id="the-decision">The decision</h2>
 <p>Build on an open-source, node-based framework and customize it, instead of building the engine from scratch.</p>
-<p>The core idea was <strong>blocks</strong>: snippets of code saved as reusable nodes. Data scientists connect blocks the same way they already reasoned through a notebook. The difference is that each block is now a saved, shareable unit instead of a line buried in a one-off script.</p>
-<p>Three principles kept the builder useful instead of just visual.</p>
+<p>The core idea was <strong>blocks</strong>: snippets of code saved as reusable nodes. Data scientists connect blocks the same way they already reasoned through a notebook. Each block is saved and shareable, so the code doesn&#39;t disappear into a one-off script.</p>
+<p>Three principles guided the builder.</p>
 <div class="cs-principles">
 <div><p class="cs-k"><span>01</span>Keep how they think</p><p>Blocks connect in the same order a data scientist reasons through a notebook. No new mental model.</p></div>
-<div><p class="cs-k"><span>02</span>Fail loudly</p><p>A wrong connection says why and what to add, instead of breaking quietly at run time.</p></div>
+<div><p class="cs-k"><span>02</span>Fail loudly</p><p>A wrong connection says why and what to add, before anything runs.</p></div>
 <div><p class="cs-k"><span>03</span>Solve once</p><p>New code becomes a block in the library, so each project starts further ahead than the last.</p></div>
 </div>
 
@@ -195,16 +194,16 @@ html.is-portfolio [data-upsell] { display: none !important; }
 <p>We built it in stages: the block concept, wireframes and small proof-of-concept builds, usability tests with the data science team, then iteration on what they told us.</p>
 <p><strong>Data import and cleaning came first.</strong> It&#39;s the messiest part of any experiment, because data rarely arrives clean. We shipped a way to visualize incoming data, a table view to inspect it, and cleaning tools that work without leaving the pipeline.</p>
 <figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler/kepler-viz.mp4?v=b5e53a3d" poster="/assets/images/case-studies/kepler/kepler-viz.webp?v=e0f1ccaf" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="Visualizing the raw data with missing values in red, then the cleaned output with none"></video></span><span class="cs-cap"><b>See the data.</b> Every column gets a histogram. Missing values show in red on the raw data, and disappear once a cleaning block runs upstream.</span></span><!--/shot--></figure>
-<p><strong>Then blocks created a new problem.</strong> People liked snapping blocks together. They hated debugging pipelines when blocks were connected wrong. So we built logic into the blocks and added visual cues for which blocks can connect to which. A bad connection now fails loudly instead of silently. That one change turned a fun but fragile interaction into one people trusted with real projects.</p>
-<figure class="cs-media cs-media--grid cs-media--2"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler/kepler-connect.mp4?v=72b9d89f" poster="/assets/images/case-studies/kepler/kepler-connect.webp?v=3ccf7724" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="A random forest refuses a dataframe input, a train/test split block is added, and the connection works"></video></span><span class="cs-cap"><b>Connections that fail loudly.</b> While you drag, every dot that can take the connection lights up blue and the rest go red. A bad drop says what the block needs and what to add between them.</span></span><!--/shot--> <span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler/kepler-run.mp4?v=b7ea5c57" poster="/assets/images/case-studies/kepler/kepler-run.webp?v=688e6b66" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="A run stops on a missing setting, the field is fixed, then every block runs with live status"></video></span><span class="cs-cap"><b>Runs that explain themselves.</b> Validation catches a missing setting before anything runs. Then each block shows its status as the pipeline executes.</span></span><!--/shot--></figure>
-<p><strong>A process around the tool.</strong> When a client raised a problem, the team checked the library first, reused anything already solved, and only wrote new code for genuinely new problems. That new code became a new block, so the library compounded with every project. A companion dashboard showed experiment results and model performance without leaving the workflow.</p>
+<p><strong>Then blocks created a new problem.</strong> People liked snapping blocks together. They hated debugging pipelines when blocks were connected wrong. So we built logic into the blocks and added visual cues for which blocks can connect to which. A bad connection now shows an error the moment you make it. After that change, the team trusted the builder with real client projects.</p>
+<figure class="cs-media cs-media--grid cs-media--2"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler/kepler-connect.mp4?v=72b9d89f" poster="/assets/images/case-studies/kepler/kepler-connect.webp?v=3ccf7724" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="A random forest refuses a dataframe input, a train/test split block is added, and the connection works"></video></span><span class="cs-cap"><b>Connections that fail loudly.</b> While you drag, every dot that can take the connection lights up blue and the rest go red. A bad drop says what the block needs and what to add between them.</span></span><!--/shot--> <span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler/kepler-run.mp4?v=b7ea5c57" poster="/assets/images/case-studies/kepler/kepler-run.webp?v=688e6b66" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="A run stops on a missing setting, the field is fixed, then every block runs with live status"></video></span><span class="cs-cap"><b>Live run status.</b> Validation catches a missing setting before anything runs. Then each block shows its status as the pipeline executes.</span></span><!--/shot--></figure>
+<p><strong>A process around the tool.</strong> When a client raised a problem, the team checked the library first, reused anything already solved, and only wrote new code for problems nobody had solved yet. That new code became a new block, so the library grew with every project. A companion dashboard showed experiment results and model performance without leaving the workflow.</p>
 <figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler/kepler-reuse.mp4?v=58d82b9a" poster="/assets/images/case-studies/kepler/kepler-reuse.webp?v=42cb0d4b" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="Saving a configured block to the project library, then grouping two blocks"></video></span><span class="cs-cap"><b>Solved once, reused after.</b> A configured block saves to the Project library for every pipeline in the project. Related steps group together.</span></span><!--/shot--></figure>
-<figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler/kepler-lab.mp4?v=c3c5640e" poster="/assets/images/case-studies/kepler/kepler-lab.webp?v=a696d962" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="A 40-block experiment: clicking blocks updates the properties panel, a block is moved, then the pipeline runs branch by branch"></video></span><span class="cs-cap"><b>Made to be played with.</b> A real experiment runs 40 blocks or more: several sources, shared prep, models compared side by side. Click any block and the right panel shows its inputs. Independent branches run at the same time.</span></span><!--/shot--></figure>
+<figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler/kepler-lab.mp4?v=c3c5640e" poster="/assets/images/case-studies/kepler/kepler-lab.webp?v=a696d962" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="A 40-block experiment: clicking blocks updates the properties panel, a block is moved, then the pipeline runs branch by branch"></video></span><span class="cs-cap"><b>At full size.</b> A real experiment runs 40 blocks or more: several sources, shared prep, models compared side by side. Click any block and the right panel shows its inputs. Independent branches run at the same time.</span></span><!--/shot--></figure>
 <p class="cs-linkout"><a class="cs-linkout__btn" data-track-event="case_study_link_click" href="/prototypes/kepler/">Try the interactive prototype <span aria-hidden="true">&rarr;</span></a></p>
-<p>After six months we had a genuinely useful internal tool. Not fully polished, which is the tradeoff every internal product makes against a client-services budget.</p>
+<p>After six months the team was using it on client work. It wasn&#39;t fully polished. On a client-services budget, internal tools rarely get that time.</p>
 <p class="cs-loop-step"><span>04</span> Check your aim</p>
 <h2 id="what-id-do-differently">What I&#39;d do differently</h2>
-<p>I&#39;d validate every block with the data science team before shipping it. The features that stuck were the ones we tested with them. The ones we skipped that step on got the lowest adoption, no matter how useful they looked on paper.</p>
+<p>I&#39;d validate every block with the data science team before shipping it. The features that stuck were the ones we tested with them. The ones we skipped that step on got the lowest adoption.</p>
 <p class="cs-loop-step"><span>05</span> Did you hit it?</p>
 <h2 id="results">Results</h2>
 <figure class="letter-fig cs-chart">
@@ -255,7 +254,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
 </figure>
 
 <h2 id="what-i-learned">What I learned</h2>
-<p>Data scientists are power users with strong opinions about their workflow. The design work here was less about a new interface and more about noticing which parts of their process to keep exactly as they were, then making those parts reusable.</p>
+<p>Data scientists are power users with strong opinions about their workflow. Most of the design work was figuring out which parts of their process to leave alone, then making those parts reusable.</p>
 
 <aside class="letter-cta letter-cta--art" aria-label="Get the 15 Minute Case Study">
   <div class="letter-cta__text">

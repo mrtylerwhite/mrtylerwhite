@@ -159,9 +159,8 @@ html.is-portfolio [data-upsell] { display: none !important; }
 
 <p class="cs-loop-step"><span>01</span> Find the target</p>
 <h2 id="the-real-constraint">The real constraint</h2>
-<p>Kepler sat inside an organization with strong data science. Access to models wasn&#39;t the problem. Who could actually use them was.</p>
+<p>Kepler sat inside an organization with strong data science. The models were there. Only data scientists could run them.</p>
 <p>Business analysts were expected to drive decisions with data. The tools required programming, long setup and constant help from data scientists. As demand for insights grew, data science became the bottleneck, and analysts waited days or weeks for a model to be trained, adjusted or rerun.</p>
-<p>This was not a tooling gap. It was an access bottleneck.</p>
 <h2 id="my-role">My role</h2>
 <p>As Director of Product Design, I owned the decision to open machine learning workflows to non-technical users without giving up rigor or trust. That meant turning internal data science tools into a guided system analysts could run on their own: the workflow structure, which decisions needed user input, and what complexity to remove.</p>
 <p>The goal: analysts run routine models without waiting on data science.</p>
@@ -173,7 +172,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
 <h2 id="what-we-found">What we found</h2>
 <p>We ran two research tracks in parallel.</p>
 <ul>
-<li><strong>Business analysts:</strong> how they actually made decisions. They spent days waiting on models they couldn&#39;t run. The bottleneck was access.</li>
+<li><strong>Business analysts:</strong> how they actually made decisions. They spent days waiting on models they couldn&#39;t run.</li>
 <li><strong>Data scientists:</strong> how their internal tools worked, which technical parts could be simplified for analysts, and what had to stay intact for the experts.</li>
 </ul>
 <p>The phrase that came up most: &quot;I just need the output. I don&#39;t need to understand how it works.&quot;</p>
@@ -181,18 +180,18 @@ html.is-portfolio [data-upsell] { display: none !important; }
 <p class="cs-loop-step"><span>03</span> Build toward it</p>
 <h2 id="the-decision">The decision</h2>
 <p>Productize the existing internal ML pipelines into one linear, guided workflow.</p>
-<p>Show analysts only the inputs that change the outcome. Let the platform handle training, validation and deployment. Machine learning moved from a specialist task to an operational one.</p>
+<p>Show analysts only the inputs that change the outcome. Let the platform handle training, validation and deployment.</p>
 <p>The design rule that followed: <strong>every screen had to be answerable by an analyst with no ML background.</strong> If a step needed technical knowledge, we automated it or removed it.</p>
-<p>Three principles kept every screen honest to that rule.</p>
+<p>Three principles came out of that rule.</p>
 <div class="cs-principles">
-<div><p class="cs-k"><span>01</span>Start with the question</p><p>Analysts pick what they want to know, like "which customers will churn", not an algorithm. The workflow follows from the question.</p></div>
-<div><p class="cs-k"><span>02</span>Hide the machinery</p><p>Splits, missing values, encoding and tuning happen behind the scenes. Kepler says what it handled, then gets out of the way.</p></div>
+<div><p class="cs-k"><span>01</span>Start with the question</p><p>Analysts pick a question, like "which customers will churn". The workflow follows from there, and they never have to pick an algorithm.</p></div>
+<div><p class="cs-k"><span>02</span>Hide the machinery</p><p>Splits, missing values, encoding and tuning happen behind the scenes. Kepler tells them what it handled.</p></div>
 <div><p class="cs-k"><span>03</span>Never leave them guessing</p><p>Every wait says what's happening, every limit says why, and the product tells you when it's done.</p></div>
 </div>
 
 <figure class="cs-media"><img src="/assets/images/case-studies/kepler-gen/figma-flow.webp" alt="The original Figma flow: task, data, target, budget, training, best model, deploy, predict and API" width="2400" height="1038" style="max-width:2400px" loading="lazy" decoding="async" /></figure>
 <p>I rebuilt the flow as a working prototype from the original Figma files, in the original Kepler style, with real data in place of placeholder copy. The clips below are from it.</p>
-<figure class="cs-media cs-media--grid cs-media--2"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler-gen/gen-data.mp4?v=17242b99" poster="/assets/images/case-studies/kepler-gen/gen-data.webp?v=7c7530a4" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="Picking a tabular classification workflow, then a dataset; files that can&#39;t be used explain why"></video></span><span class="cs-cap"><b>Question, then data.</b> Pick the question you&#39;re asking, then a dataset. Files Kepler can&#39;t use say why, instead of failing three steps later.</span></span><!--/shot--> <span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler-gen/gen-target.mp4?v=c3636345" poster="/assets/images/case-studies/kepler-gen/gen-target.webp?v=7beb5df9" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="Choosing churned as the target; the ID column is left out and missing values are explained"></video></span><span class="cs-cap"><b>One decision that matters.</b> Choose what to predict. Kepler picks the columns to learn from, leaves out IDs, and explains missing values instead of asking you to clean them.</span></span><!--/shot--></figure>
+<figure class="cs-media cs-media--grid cs-media--2"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler-gen/gen-data.mp4?v=17242b99" poster="/assets/images/case-studies/kepler-gen/gen-data.webp?v=7c7530a4" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="Picking a tabular classification workflow, then a dataset; files that can&#39;t be used explain why"></video></span><span class="cs-cap"><b>Question, then data.</b> Pick the question you&#39;re asking, then a dataset. Files Kepler can&#39;t use say why, instead of failing three steps later.</span></span><!--/shot--> <span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler-gen/gen-target.mp4?v=c3636345" poster="/assets/images/case-studies/kepler-gen/gen-target.webp?v=7beb5df9" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="Choosing churned as the target; the ID column is left out and missing values are explained"></video></span><span class="cs-cap"><b>Pick a target.</b> Choose what to predict. Kepler picks the columns to learn from, leaves out IDs, and explains missing values instead of asking you to clean them.</span></span><!--/shot--></figure>
 <p class="cs-loop-step"><span>04</span> Check your aim</p>
 <h2 id="the-hard-part-waiting">The hard part: waiting</h2>
 <p>Training a model on a large dataset could take hours. That was the biggest pain point in testing, and we handled it two ways.</p>
@@ -200,8 +199,8 @@ html.is-portfolio [data-upsell] { display: none !important; }
 <li><strong>A transparent loading screen</strong> that says what&#39;s happening at each step, so a long wait doesn&#39;t feel like a frozen product.</li>
 <li><strong>Notifications, in-app and by email,</strong> when a model finishes training, so analysts can get on with other work instead of watching a progress bar.</li>
 </ol>
-<figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler-gen/gen-budget.mp4?v=00ba4c08" poster="/assets/images/case-studies/kepler-gen/gen-budget.webp?v=4b715023" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="Setting a credit budget on a gauge while expected accuracy and time update"></video></span><span class="cs-cap"><b>A budget, not hyperparameters.</b> Analysts decide how much to spend. Expected accuracy and time update as they drag, so the trade-off is visible before anything runs.</span></span><!--/shot--></figure>
-<figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler-gen/gen-train.mp4?v=fb0bc4f0" poster="/assets/images/case-studies/kepler-gen/gen-train.webp?v=18f75178" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="Training runs step by step with live model progress, then a notification says the model is ready and the best one is marked"></video></span><span class="cs-cap"><b>A wait that explains itself.</b> Each phase is named as it runs, models fill in live, credits tick down. When it&#39;s done, a notification and an email say so, and the best model is marked.</span></span><!--/shot--></figure>
+<figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler-gen/gen-budget.mp4?v=00ba4c08" poster="/assets/images/case-studies/kepler-gen/gen-budget.webp?v=4b715023" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="Setting a credit budget on a gauge while expected accuracy and time update"></video></span><span class="cs-cap"><b>Set a budget.</b> Analysts decide how much to spend. Expected accuracy and time update as they drag, so the trade-off is visible before anything runs.</span></span><!--/shot--></figure>
+<figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler-gen/gen-train.mp4?v=fb0bc4f0" poster="/assets/images/case-studies/kepler-gen/gen-train.webp?v=18f75178" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="Training runs step by step with live model progress, then a notification says the model is ready and the best one is marked"></video></span><span class="cs-cap"><b>Training, step by step.</b> Each phase is named as it runs, models fill in live, credits tick down. When it&#39;s done, a notification and an email say so, and the best model is marked.</span></span><!--/shot--></figure>
 <h2 id="what-shipped">What shipped</h2>
 <p>A linear flow that takes an analyst through importing data, training, improving and deploying a model. Each stage is explained as they go, so they finish the process and understand what they did.</p>
 <figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/kepler-gen/gen-predict.mp4?v=64cb7936" poster="/assets/images/case-studies/kepler-gen/gen-predict.webp?v=b0e8f095" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="Deploying the best model, scoring a new file of customers, and the API details for developers"></video></span><span class="cs-cap"><b>From model to answer.</b> Deploy, drop in new customers, get a ranked list of who&#39;s likely to churn and why. Developers get the same model through the API.</span></span><!--/shot--></figure>
@@ -256,7 +255,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
 </figure>
 
 <h2 id="what-i-learned">What I learned</h2>
-<p>Analysts needed to drive outcomes, not understand models. The best design decision was deciding what to hide.</p>
+<p>Analysts wanted the answer. They didn&#39;t need to see how the model got there, so the biggest design call was what to hide.</p>
 
 <aside class="letter-cta letter-cta--art" aria-label="Get the 15 Minute Case Study">
   <div class="letter-cta__text">

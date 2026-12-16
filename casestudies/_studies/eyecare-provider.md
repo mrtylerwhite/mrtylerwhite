@@ -22,11 +22,11 @@ cta: "case-study"
 
 Eyelation had spent 10+ years placing prescription eyewear kiosks across the US. Eye care providers (ECPs) wanted the benefits of e-commerce. None of them wanted to build and run their own platform.
 
-The CEO's brief was clear:
+The CEO's brief:
 
 > "I do not want to displace eye care providers. I want to help eye care providers capture sales from every one of their patients."
 
-So the product couldn't compete with the ECP. It had to work for them.
+So the product had to work for the ECP and never compete with them.
 
 <!-- loop:3 -->
 
@@ -58,7 +58,7 @@ ECP patients span every age. We branded and designed the storefront for 25 to 35
 
 A custom CMS connected to the Magento storefront. Providers upload patient lists, send branded invites and track orders without technical help.
 
-The bar: running an online eyewear store should feel as simple as managing a contact list.
+Our goal was for running an online eyewear store to feel as simple as managing a contact list.
 
 ![Provider admin panel](/wp-content/uploads/2020/10/ecp-panel-admin.png)
 ![Admin order management](/wp-content/uploads/2020/10/ecp-admin-2.jpg)
@@ -69,6 +69,6 @@ The bar: running an online eyewear store should feel as simple as managing a con
 
 ## What I'd measure today
 
-If I ran this now, I'd set the success metrics before launch: share of invited patients who order, repeat order rate, and revenue per participating practice. Without those, the design can look finished and still tell you nothing about whether it worked.
+If I ran this now, I'd set the success metrics before launch: share of invited patients who order, repeat order rate, and revenue per participating practice. Without them, there's no way to tell if the design worked.
 
 <!-- cs-chart:eyecare-provider-readout -->
