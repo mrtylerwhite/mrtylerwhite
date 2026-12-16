@@ -87,9 +87,9 @@
         "tab": "Before / after",
         "type": "bars",
         "id": "dn2",
-        "kicker": "Three numbers, one cycle",
+        "kicker": "Before and after",
         "value": "3",
-        "unitLabel": " moved",
+        "unitLabel": " numbers moved",
         "range": "Indexed to 100 before launch",
         "legend": [
           [
@@ -184,7 +184,7 @@
         ]
       ]
     },
-    "insight": "Notch already had the automation. One access rule is what got customers to use it.",
+    "insight": "Notch already had the automation. One access rule got customers to use it.",
     "note": "The +30%, +25% and 10 to 20% are reported results. The month-by-month curve is drawn to show the shape, and transaction cost uses the midpoint of the drop."
   },
   "the-innovation-of-verify": {
@@ -357,7 +357,7 @@
       "Work started from a library of validated blocks instead of a blank notebook, with less custom code per project.",
       "Copies of the same model a data scientist kept open, before the builder. After, one pipeline.",
       "From the first block concept to a tool the team used on client work.",
-      "Data science, design and development, testing every block together."
+      "Data science, design and development, building one tool."
     ],
     "charts": [
       {
@@ -657,7 +657,7 @@
           "Step 1"
         ],
         [
-          "Data check that explains itself",
+          "Data check",
           "Step 2"
         ],
         [
