@@ -2158,7 +2158,7 @@ function studyPage(study, more) {
     ["Focus", esc(study.focus || "")],
     ["Read", `${study.readMins} min`],
   ].filter(([, v]) => v);
-  const stats = kpiStrip(study.stats, /<!--\s*cs-dashboard\s*-->/.test(study.body) && !!CS_DASHBOARDS[study.slug]);
+  const stats = kpiStrip(study.stats, /<!--\s*cs-dashboard\s*-->/.test(study.body) && !!CS_DASHBOARDS[study.slug], CS_DASHBOARDS[study.slug]?.theme);
 
   return `${headCommon({
     title: String(study.titleSuffix) === "true" ? `${study.seoTitle} | Tyler White` : study.seoTitle,

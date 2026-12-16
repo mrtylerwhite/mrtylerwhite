@@ -60,10 +60,10 @@ function tile(t, i, { href, detail, id } = {}) {
 }
 
 // Top of the page: the teaser.
-export function kpiStrip(stats, hasDashboard) {
+export function kpiStrip(stats, hasDashboard, theme) {
   if (!stats.length) return "";
   const n = Math.min(stats.length, 4);
-  return `<section class="cs-kpis cs-kpis--${n}" aria-label="Results at a glance">
+  return `<section class="cs-kpis cs-kpis--${n}${theme === "light" ? " cs-light" : ""}" aria-label="Results at a glance">
     <div class="cs-kpis__bar"><p class="cs-kpis__title"><span class="cs-kpis__dot" aria-hidden="true"></span>Results at a glance</p>${hasDashboard ? `<a class="cs-kpis__more" href="#results-dashboard" data-track-event="case_study_kpi_click">Full breakdown${icon("down")}</a>` : ""}</div>
     <div class="cs-kpis__grid">
     ${stats.map((t, i) => tile(t, i, hasDashboard ? { href: `#kpi-${i + 1}` } : {})).join("\n    ")}
@@ -77,7 +77,7 @@ const f1 = (v) => (Math.round(v * 10) / 10).toString();
 // SVG presentation attributes can't read CSS variables, so move var() colours into style="".
 const cssVars = (svg) => svg.replace(/<([a-zA-Z]+)((?:\s+[\w:-]+="[^"]*")*)\s*(\/?)>/g, (m, tag, attrs, close) => {
   const moved = [];
-  const kept = attrs.replace(/\s+(fill|stroke|stop-color)="(var\([^"]+\))"/g, (mm, k, v) => { moved.push(`${k}:${v}`); return ""; });
+  const kept = attrs.replace(/\s+(fill|stroke|stop-color)="([^"]*var\([^"]+)"/g, (mm, k, v) => { moved.push(`${k}:${v}`); return ""; });
   return moved.length ? `<${tag}${kept} style="${moved.join(";")}"${close ? " /" : ""}>` : m;
 });
 
@@ -94,27 +94,27 @@ function lineSvg(c, W, H, mobile) {
   const gid = `${c.id}${mobile ? "m" : "d"}`;
   s += `<defs><linearGradient id="${gid}" x1="0" y1="${T}" x2="0" y2="${B}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="var(--ds-color-gold)" stop-opacity=".32"/><stop offset="1" stop-color="var(--ds-color-gold)" stop-opacity="0"/></linearGradient></defs>`;
   // 4 light gridlines, y-axis on the right.
-  for (const t of c.ticks) s += `<path d="M${L} ${f1(y(t))} H${W - R}" stroke="rgba(255,255,255,.07)"/><text x="${W - R + 8}" y="${f1(y(t) + 4)}" font-size="11" fill="rgba(255,255,255,.45)">${esc(fmt(t))}</text>`;
+  for (const t of c.ticks) s += `<path d="M${L} ${f1(y(t))} H${W - R}" stroke="rgb(var(--cs-ink) / .07)"/><text x="${W - R + 8}" y="${f1(y(t) + 4)}" font-size="11" fill="rgb(var(--cs-ink) / .45)">${esc(fmt(t))}</text>`;
   const show = mobile ? [0, Math.floor((n - 1) / 2), n - 1] : c.xshow || c.xl.map((_, i) => i);
-  for (const i of show) s += `<text x="${f1(x(i))}" y="${H - 8}" font-size="11" text-anchor="${i === 0 ? "start" : i === n - 1 ? "end" : "middle"}" fill="rgba(255,255,255,.45)">${esc(c.xl[i])}</text>`;
+  for (const i of show) s += `<text x="${f1(x(i))}" y="${H - 8}" font-size="11" text-anchor="${i === 0 ? "start" : i === n - 1 ? "end" : "middle"}" fill="rgb(var(--cs-ink) / .45)">${esc(c.xl[i])}</text>`;
   if (c.marker) {
     const mx = x(c.marker[0]);
-    s += `<path d="M${f1(mx)} ${T - 14} V${B}" stroke="rgba(255,255,255,.22)" stroke-dasharray="3 4"/><text x="${f1(c.marker[0] / (n - 1) > 0.55 ? mx - 6 : mx + 6)}" y="${T - 4}" font-size="11" text-anchor="${c.marker[0] / (n - 1) > 0.55 ? "end" : "start"}" fill="rgba(255,255,255,.62)">${esc(c.marker[1])}</text>`;
+    s += `<path d="M${f1(mx)} ${T - 14} V${B}" stroke="rgb(var(--cs-ink) / .22)" stroke-dasharray="3 4"/><text x="${f1(c.marker[0] / (n - 1) > 0.55 ? mx - 6 : mx + 6)}" y="${T - 4}" font-size="11" text-anchor="${c.marker[0] / (n - 1) > 0.55 ? "end" : "start"}" fill="rgb(var(--cs-ink) / .62)">${esc(c.marker[1])}</text>`;
   }
   const main = pts(c.main);
   s += `<path class="cs-area" d="${main} L${f1(x(n - 1))} ${B} L${f1(x(0))} ${B} Z" fill="url(#${gid})"/>`;
-  if (c.base) s += `<path class="cs-draw cs-draw--base" pathLength="1" d="${pts(c.base)}" stroke="rgba(255,255,255,.35)" stroke-width="1.75" stroke-dasharray="1" stroke-linecap="round"/>`;
+  if (c.base) s += `<path class="cs-draw cs-draw--base" pathLength="1" d="${pts(c.base)}" stroke="rgb(var(--cs-ink) / .35)" stroke-width="1.75" stroke-dasharray="1" stroke-linecap="round"/>`;
   s += `<path class="cs-draw" pathLength="1" d="${main}" stroke="var(--ds-color-gold)" stroke-width="2.5" stroke-dasharray="1" stroke-linecap="round" stroke-linejoin="round"/>`;
   const ex = x(n - 1), ey = y(c.main[n - 1]);
-  s += `<g class="cs-ends"><circle class="cs-pop" cx="${f1(ex)}" cy="${f1(ey)}" r="5" fill="var(--ds-dusk-dark-bg)" stroke="var(--ds-color-gold)" stroke-width="2.5"/>`;
-  if (c.endMain) s += `<text x="${f1(ex - 10)}" y="${f1(ey - 10)}" text-anchor="end" font-size="12" font-weight="600" fill="var(--ds-color-gold-light)">${esc(c.endMain)}</text>`;
+  s += `<g class="cs-ends"><circle class="cs-pop" cx="${f1(ex)}" cy="${f1(ey)}" r="5" fill="var(--cs-base)" stroke="var(--ds-color-gold)" stroke-width="2.5"/>`;
+  if (c.endMain) s += `<text x="${f1(ex - 10)}" y="${f1(ey - 10)}" text-anchor="end" font-size="12" font-weight="600" fill="var(--cs-accent-text)">${esc(c.endMain)}</text>`;
   if (c.base && c.endBase) {
     const by = y(c.base[n - 1]);
-    s += `<circle cx="${f1(ex)}" cy="${f1(by)}" r="4" fill="var(--ds-dusk-dark-bg)" stroke="rgba(255,255,255,.45)" stroke-width="2"/><text x="${f1(ex - 10)}" y="${f1(by + 18)}" text-anchor="end" font-size="12" fill="rgba(255,255,255,.55)">${esc(c.endBase)}</text>`;
+    s += `<circle cx="${f1(ex)}" cy="${f1(by)}" r="4" fill="var(--cs-base)" stroke="rgb(var(--cs-ink) / .45)" stroke-width="2"/><text x="${f1(ex - 10)}" y="${f1(by + 18)}" text-anchor="end" font-size="12" fill="rgb(var(--cs-ink) / .55)">${esc(c.endBase)}</text>`;
   }
   s += `</g>`;
   // Scrubber: moved by the dashboard script on hover / touch.
-  s += `<g class="cs-scrub" aria-hidden="true"><path class="cs-scrub__line" d="M0 ${T - 6} V${B}" stroke="rgba(255,255,255,.35)"/>${c.base ? `<circle class="cs-scrub__b" r="4" fill="var(--ds-dusk-dark-bg)" stroke="rgba(255,255,255,.6)" stroke-width="2"/>` : ""}<circle class="cs-scrub__m" r="6" fill="var(--ds-color-gold)" stroke="var(--ds-dusk-dark-bg)" stroke-width="2.5"/></g>`;
+  s += `<g class="cs-scrub" aria-hidden="true"><path class="cs-scrub__line" d="M0 ${T - 6} V${B}" stroke="rgb(var(--cs-ink) / .35)"/>${c.base ? `<circle class="cs-scrub__b" r="4" fill="var(--cs-base)" stroke="rgb(var(--cs-ink) / .6)" stroke-width="2"/>` : ""}<circle class="cs-scrub__m" r="6" fill="var(--ds-color-gold)" stroke="var(--cs-base)" stroke-width="2.5"/></g>`;
   return s + `</svg>`;
 }
 
@@ -125,8 +125,8 @@ function barsSvg(c, W, H, mobile) {
   let s = `<svg class="cs-chart2 cs-chart2--${mobile ? "m" : "d"} cs-bars" viewBox="0 0 ${W} ${H}" fill="none" font-family="Inter, var(--ds-font-body)">`;
   let bi = 0;
   const pid = `${c.id}${mobile ? "m" : "d"}h`;
-  s += `<defs><pattern id="${pid}" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="7" height="7" fill="rgba(255,255,255,.05)"/><path d="M0 0V7" stroke="rgba(255,255,255,.2)" stroke-width="2.2"/></pattern></defs>`;
-  for (const t of c.ticks) s += `<path d="M${L} ${f1(y(t))} H${W - R}" stroke="rgba(255,255,255,.07)"/><text x="${W - R + 8}" y="${f1(y(t) + 4)}" font-size="11" fill="rgba(255,255,255,.45)">${esc(fmt(t))}</text>`;
+  s += `<defs><pattern id="${pid}" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="7" height="7" fill="rgb(var(--cs-ink) / .05)"/><path d="M0 0V7" stroke="rgb(var(--cs-ink) / .2)" stroke-width="2.2"/></pattern></defs>`;
+  for (const t of c.ticks) s += `<path d="M${L} ${f1(y(t))} H${W - R}" stroke="rgb(var(--cs-ink) / .07)"/><text x="${W - R + 8}" y="${f1(y(t) + 4)}" font-size="11" fill="rgb(var(--cs-ink) / .45)">${esc(fmt(t))}</text>`;
   const gw = (W - L - R) / c.groups.length;
   c.groups.forEach((g, gi) => {
     const bars = g.bars;
@@ -138,14 +138,14 @@ function barsSvg(c, W, H, mobile) {
       const top = y(Math.max(b.v, c.ymax * 0.012));
       const h = B - top;
       const solid = b.kind === "solid";
-      s += `<g class="cs-bar" style="--d:${(0.12 * bi++).toFixed(2)}s" tabindex="0" aria-label="${esc(g.label.replace("|", " "))}: ${b.text}"><rect class="cs-grow" x="${f1(bx)}" y="${f1(top)}" width="${f1(bw)}" height="${f1(h)}" rx="${Math.min(8, bw / 4)}" fill="${solid ? "var(--ds-color-gold)" : `url(#${pid})`}"${solid ? "" : ' stroke="rgba(255,255,255,.16)"'}/>`;
-      s += `<text x="${f1(bx + bw / 2)}" y="${f1(top - 8)}" text-anchor="middle" font-size="12" font-weight="600" class="cs-barval" fill="${solid ? "var(--ds-color-gold-light)" : "rgba(255,255,255,.7)"}">${b.text}</text></g>`;
+      s += `<g class="cs-bar" style="--d:${(0.12 * bi++).toFixed(2)}s" tabindex="0" aria-label="${esc(g.label.replace("|", " "))}: ${b.text}"><rect class="cs-grow" x="${f1(bx)}" y="${f1(top)}" width="${f1(bw)}" height="${f1(h)}" rx="${Math.min(8, bw / 4)}" fill="${solid ? "var(--ds-color-gold)" : `url(#${pid})`}"${solid ? "" : ' stroke="rgb(var(--cs-ink) / .16)"'}/>`;
+      s += `<text x="${f1(bx + bw / 2)}" y="${f1(top - 8)}" text-anchor="middle" font-size="12" font-weight="600" class="cs-barval" fill="${solid ? "var(--cs-accent-text)" : "rgb(var(--cs-ink) / .7)"}">${b.text}</text></g>`;
       bx += bw + gap;
     }
     const [l1, l2] = g.label.split("|");
     const cx = L + gi * gw + gw / 2;
-    s += `<text x="${f1(cx)}" y="${B + 18}" text-anchor="middle" font-size="12" fill="rgba(255,255,255,.62)">${esc(l1)}</text>`;
-    if (l2) s += `<text x="${f1(cx)}" y="${B + 32}" text-anchor="middle" font-size="11" fill="rgba(255,255,255,.4)">${esc(l2)}</text>`;
+    s += `<text x="${f1(cx)}" y="${B + 18}" text-anchor="middle" font-size="12" fill="rgb(var(--cs-ink) / .62)">${esc(l1)}</text>`;
+    if (l2) s += `<text x="${f1(cx)}" y="${B + 32}" text-anchor="middle" font-size="11" fill="rgb(var(--cs-ink) / .4)">${esc(l2)}</text>`;
   });
   return s + `</svg>`;
 }
@@ -169,7 +169,7 @@ export function dashboard(study, stats, spec) {
   const tabs = spec.charts.length > 1
     ? `<div class="cs-dash__tabs" role="tablist" aria-label="Chart view">${spec.charts.map((c, i) => `<button type="button" role="tab" id="${slug}-tabbtn-${i}" aria-controls="${slug}-tab-${i}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ""}>${esc(c.tab)}</button>`).join("")}<span class="cs-dash__ind" aria-hidden="true"></span></div>`
     : "";
-  return `<figure class="cs-dash" id="results-dashboard" aria-label="${esc(study.client)} results dashboard">
+  return `<figure class="cs-dash${spec.theme === "light" ? " cs-light" : ""}" id="results-dashboard" aria-label="${esc(study.client)} results dashboard">
   <div class="cs-dash__frame">
     <div class="cs-dash__head">
       <div><p class="cs-dash__title">${esc(spec.title)}</p><p class="cs-dash__sub">${esc(spec.sub)}</p></div>
