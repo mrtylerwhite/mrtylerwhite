@@ -5335,3 +5335,7 @@ a.cs-light .cs-kpi:hover, .cs-light a.cs-kpi:hover { background: linear-gradient
 .cs-dash__facts > div { padding: 12px 14px; border-radius: 12px; background: rgb(var(--cs-ink) / .03); box-shadow: inset 0 0 0 1px rgb(var(--cs-ink) / .05); }
 #page-container .cs-dash .cs-dash__facts p:not(.cs-dash__kicker) { margin-top: 4px; font: 500 14px/1.4 var(--ds-font-body); color: var(--cs-fg); }
 @media (max-width: 720px) { .cs-dash__facts { grid-template-columns: 1fr; } }
+/* Insight block and the TL;DR impact tile: solid brand maroon (no gradient). */
+.cs-kpis.cs-light, .cs-dash.cs-light { --cs-insight-bg: var(--ds-dusk-dark-bg); }
+#page-container .cs__body .cs-tldr__item--impact { background: var(--ds-dusk-dark-bg); }
+#page-container .cs-dash.cs-light .cs-dash__badge { color: var(--ds-dusk-dark-bg); }
