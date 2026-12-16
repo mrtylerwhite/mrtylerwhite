@@ -4398,6 +4398,8 @@ img.letters-feature__art {
   --cs-accent-text: var(--ds-color-gold-light);
   --cs-accent-rgb: 233 156 137;
   --cs-accent: var(--ds-color-gold);
+  --cs-chart: var(--ds-color-gold);
+  --cs-chart-text: var(--ds-color-gold-light);
   --cs-accent-soft: var(--ds-color-gold-soft);
   --cs-on-accent: #fff;
   --cs-insight-bg: radial-gradient(120% 140% at 100% 0%, var(--ds-color-gold-light) 0%, var(--ds-color-gold) 45%, var(--ds-color-gold-deep) 100%);
@@ -4419,7 +4421,9 @@ img.letters-feature__art {
   --cs-accent-soft: rgb(24 24 27 / .06);
   --cs-accent-text: #27272A;
   --cs-accent-rgb: 24 24 27;
-  --cs-insight-bg: radial-gradient(120% 140% at 100% 0%, #3F3F46 0%, #18181B 60%, #09090B 100%);
+  --cs-insight-bg: #18181B;
+  --cs-chart: var(--ds-color-gold);
+  --cs-chart-text: var(--ds-color-gold-ink);
   --cs-elev-frame: 0 0 0 1px rgb(0 0 0 / .06), 0 2px 4px rgb(0 0 0 / .03), 0 32px 64px -23px rgb(0 0 0 / .14);
   --cs-elev-1: 0 1px 2px rgb(0 0 0 / .04), 0 15px 38px -14px rgb(0 0 0 / .12);
   --cs-elev-btn: 0 1px 2px rgb(0 0 0 / .05), 0 5px 12px -4px rgb(0 0 0 / .1);
@@ -5130,7 +5134,7 @@ html.is-reader .aud-cold { display: none !important; }
 .cs-dash__legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0 0; font: 500 12px/1 var(--ds-font-body); color: rgb(var(--cs-ink) / .7); }
 .cs-dash__legend span { display: inline-flex; align-items: center; gap: 6px; }
 .cs-sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
-.cs-sw--solid { background: var(--cs-accent); }
+.cs-sw--solid { background: var(--cs-chart); }
 .cs-sw--muted { height: 2px; border-radius: 1px; background: rgb(var(--cs-ink) / .4); }
 .cs-sw--hatch { background: repeating-linear-gradient(45deg, rgb(var(--cs-ink) / .28) 0 2px, rgb(var(--cs-ink) / .05) 2px 5px); box-shadow: inset 0 0 0 1px rgb(var(--cs-ink) / .16); }
 .cs-dash__plot { margin-top: 6px; }

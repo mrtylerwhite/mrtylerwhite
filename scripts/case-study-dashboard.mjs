@@ -92,7 +92,7 @@ function lineSvg(c, W, H, mobile) {
   const tips = c.main.map((v, i) => `${c.xl[i]}|${pfmt(v)}${c.base ? `|${c.baseName || "Without"}: ${pfmt(c.base[i])}` : ""}`).join(";");
   let s = `<svg class="cs-chart2 cs-chart2--${mobile ? "m" : "d"} cs-line" viewBox="0 0 ${W} ${H}" fill="none" font-family="Inter, var(--ds-font-body)" data-x="${c.main.map((_, i) => f1(x(i))).join(",")}" data-y="${c.main.map((v) => f1(y(v))).join(",")}"${c.base ? ` data-yb="${c.base.map((v) => f1(y(v))).join(",")}"` : ""} data-top="${T}" data-bottom="${B}" data-tips="${esc(tips)}">`;
   const gid = `${c.id}${mobile ? "m" : "d"}`;
-  s += `<defs><linearGradient id="${gid}" x1="0" y1="${T}" x2="0" y2="${B}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="var(--cs-accent)" stop-opacity=".32"/><stop offset="1" stop-color="var(--cs-accent)" stop-opacity="0"/></linearGradient></defs>`;
+  s += `<defs><linearGradient id="${gid}" x1="0" y1="${T}" x2="0" y2="${B}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="var(--cs-chart)" stop-opacity=".32"/><stop offset="1" stop-color="var(--cs-chart)" stop-opacity="0"/></linearGradient></defs>`;
   // 4 light gridlines, y-axis on the right.
   for (const t of c.ticks) s += `<path d="M${L} ${f1(y(t))} H${W - R}" stroke="rgb(var(--cs-ink) / .07)"/><text x="${W - R + 8}" y="${f1(y(t) + 4)}" font-size="11" fill="rgb(var(--cs-ink) / .45)">${esc(fmt(t))}</text>`;
   const show = mobile ? [0, Math.floor((n - 1) / 2), n - 1] : c.xshow || c.xl.map((_, i) => i);
@@ -104,17 +104,17 @@ function lineSvg(c, W, H, mobile) {
   const main = pts(c.main);
   s += `<path class="cs-area" d="${main} L${f1(x(n - 1))} ${B} L${f1(x(0))} ${B} Z" fill="url(#${gid})"/>`;
   if (c.base) s += `<path class="cs-draw cs-draw--base" pathLength="1" d="${pts(c.base)}" stroke="rgb(var(--cs-ink) / .35)" stroke-width="1.75" stroke-dasharray="1" stroke-linecap="round"/>`;
-  s += `<path class="cs-draw" pathLength="1" d="${main}" stroke="var(--cs-accent)" stroke-width="2.5" stroke-dasharray="1" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s += `<path class="cs-draw" pathLength="1" d="${main}" stroke="var(--cs-chart)" stroke-width="2.5" stroke-dasharray="1" stroke-linecap="round" stroke-linejoin="round"/>`;
   const ex = x(n - 1), ey = y(c.main[n - 1]);
-  s += `<g class="cs-ends"><circle class="cs-pop" cx="${f1(ex)}" cy="${f1(ey)}" r="5" fill="var(--cs-base)" stroke="var(--cs-accent)" stroke-width="2.5"/>`;
-  if (c.endMain) s += `<text x="${f1(ex - 10)}" y="${f1(ey - 10)}" text-anchor="end" font-size="12" font-weight="600" fill="var(--cs-accent-text)">${esc(c.endMain)}</text>`;
+  s += `<g class="cs-ends"><circle class="cs-pop" cx="${f1(ex)}" cy="${f1(ey)}" r="5" fill="var(--cs-base)" stroke="var(--cs-chart)" stroke-width="2.5"/>`;
+  if (c.endMain) s += `<text x="${f1(ex - 10)}" y="${f1(ey - 10)}" text-anchor="end" font-size="12" font-weight="600" fill="var(--cs-chart-text)">${esc(c.endMain)}</text>`;
   if (c.base && c.endBase) {
     const by = y(c.base[n - 1]);
     s += `<circle cx="${f1(ex)}" cy="${f1(by)}" r="4" fill="var(--cs-base)" stroke="rgb(var(--cs-ink) / .45)" stroke-width="2"/><text x="${f1(ex - 10)}" y="${f1(by + 18)}" text-anchor="end" font-size="12" fill="rgb(var(--cs-ink) / .55)">${esc(c.endBase)}</text>`;
   }
   s += `</g>`;
   // Scrubber: moved by the dashboard script on hover / touch.
-  s += `<g class="cs-scrub" aria-hidden="true"><path class="cs-scrub__line" d="M0 ${T - 6} V${B}" stroke="rgb(var(--cs-ink) / .35)"/>${c.base ? `<circle class="cs-scrub__b" r="4" fill="var(--cs-base)" stroke="rgb(var(--cs-ink) / .6)" stroke-width="2"/>` : ""}<circle class="cs-scrub__m" r="6" fill="var(--cs-accent)" stroke="var(--cs-base)" stroke-width="2.5"/></g>`;
+  s += `<g class="cs-scrub" aria-hidden="true"><path class="cs-scrub__line" d="M0 ${T - 6} V${B}" stroke="rgb(var(--cs-ink) / .35)"/>${c.base ? `<circle class="cs-scrub__b" r="4" fill="var(--cs-base)" stroke="rgb(var(--cs-ink) / .6)" stroke-width="2"/>` : ""}<circle class="cs-scrub__m" r="6" fill="var(--cs-chart)" stroke="var(--cs-base)" stroke-width="2.5"/></g>`;
   return s + `</svg>`;
 }
 
@@ -138,8 +138,8 @@ function barsSvg(c, W, H, mobile) {
       const top = y(Math.max(b.v, c.ymax * 0.012));
       const h = B - top;
       const solid = b.kind === "solid";
-      s += `<g class="cs-bar" style="--d:${(0.12 * bi++).toFixed(2)}s" tabindex="0" aria-label="${esc(g.label.replace("|", " "))}: ${b.text}"><rect class="cs-grow" x="${f1(bx)}" y="${f1(top)}" width="${f1(bw)}" height="${f1(h)}" rx="${Math.min(8, bw / 4)}" fill="${solid ? "var(--cs-accent)" : `url(#${pid})`}"${solid ? "" : ' stroke="rgb(var(--cs-ink) / .16)"'}/>`;
-      s += `<text x="${f1(bx + bw / 2)}" y="${f1(top - 8)}" text-anchor="middle" font-size="12" font-weight="600" class="cs-barval" fill="${solid ? "var(--cs-accent-text)" : "rgb(var(--cs-ink) / .7)"}">${b.text}</text></g>`;
+      s += `<g class="cs-bar" style="--d:${(0.12 * bi++).toFixed(2)}s" tabindex="0" aria-label="${esc(g.label.replace("|", " "))}: ${b.text}"><rect class="cs-grow" x="${f1(bx)}" y="${f1(top)}" width="${f1(bw)}" height="${f1(h)}" rx="${Math.min(8, bw / 4)}" fill="${solid ? "var(--cs-chart)" : `url(#${pid})`}"${solid ? "" : ' stroke="rgb(var(--cs-ink) / .16)"'}/>`;
+      s += `<text x="${f1(bx + bw / 2)}" y="${f1(top - 8)}" text-anchor="middle" font-size="12" font-weight="600" class="cs-barval" fill="${solid ? "var(--cs-chart-text)" : "rgb(var(--cs-ink) / .7)"}">${b.text}</text></g>`;
       bx += bw + gap;
     }
     const [l1, l2] = g.label.split("|");
