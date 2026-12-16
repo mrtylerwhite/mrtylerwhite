@@ -2100,10 +2100,8 @@ function renderStudyBody(study) {
     const items = [1, 2, 3, 4, 5].filter((k) => loopLinks[k]).map((k) => `<li><a href="#${loopLinks[k]}"><span>${String(k).padStart(2, "0")}</span>${LOOP_STEPS[k - 1]}</a></li>`).join("");
     html = `<nav class="cs-loop" aria-label="How this case study runs the Builder Loop"><p class="cs-loop__label">Built with the Builder Loop</p><ol>${items}</ol></nav>\n${html}`;
   }
-  // Same mid-read offer as the letters, before the third H2.
-  let n = 0;
-  html = html.replace(/<h2 /g, (mm) => (++n === 3 ? `${earlyOfferBlock(study)}\n<h2 ` : mm));
-  return `${html}\n${ctaBlock(study.cta)}`;
+  // No product upsells on case studies (removed Dec 2026): the mid-read offer and the end CTA are gone.
+  return html;
 }
 const TLDR_ICONS = {
   problem: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>',
