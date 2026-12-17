@@ -442,3 +442,7 @@ body.about #page-container .abx-hero__sub { margin: 20px auto 0 !important; padd
 .abx-hero__video { margin-top: 48px; }
 .abx-hero { padding-bottom: 96px; }
 @media (max-width: 640px) { .abx-hero__video { margin-top: 36px; } .abx-hero { padding-bottom: 64px; } }
+/* Order is now hero → how I work → roles → story → close */
+.abx-work { padding-top: 96px; }
+.abx-roles { padding-bottom: 40px; }
+.abx-story { padding: 80px 0 96px; }
