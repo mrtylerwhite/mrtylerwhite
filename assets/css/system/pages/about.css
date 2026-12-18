@@ -446,3 +446,11 @@ body.about #page-container .abx-hero__sub { margin: 20px auto 0 !important; padd
 .abx-work { padding-top: 96px; }
 .abx-roles { padding-bottom: 40px; }
 .abx-story { padding: 80px 0 96px; }
+/* Closing "See the work" section: bigger title, readable lede, stronger CTAs (Dec 2026) */
+body.about #page-container .abx-exit h2 { font-size: clamp(3.5rem, 2rem + 4.5vw, 6rem) !important; line-height: .9 !important; }
+body.about #page-container .abx-exit p { max-width: 34rem; margin-top: 24px !important; font: 500 20px/1.5 var(--ds-font-body) !important; color: rgb(255 255 255 / .85) !important; }
+body.about #page-container .abx-exit .abx-hero__ctas { margin-top: 36px; gap: 14px; }
+body.about #page-container .abx-exit .abx-btn { height: 52px; padding: 0 30px; font: 600 17px/1 var(--ds-font-body) !important; }
+body.about #page-container .abx-exit .abx-btn--solid { color: var(--ds-dusk-dark-bg) !important; }
+body.about #page-container .abx-exit .abx-btn svg { width: 18px; height: 18px; }
+@media (max-width: 640px) { body.about #page-container .abx-exit p { font-size: 18px !important; } }
