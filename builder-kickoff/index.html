@@ -65,7 +65,7 @@
   <!-- Page styles -->
   <link rel="stylesheet" href="/assets/css/system/pages/prototype-ready.css?v=7438c25c" />
   <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" />
-  <link rel="stylesheet" href="/assets/css/system/pages/builder-kickoff-split.css?v=5f727b61" />
+  <link rel="stylesheet" href="/assets/css/system/pages/builder-kickoff-split.css?v=677c3bfd" />
 <!-- partial:head -->
 <style id="page-transitions">
 /* Page transitions (details.so port). Inline on purpose: Chrome decides whether
@@ -602,108 +602,44 @@ html.is-portfolio [data-upsell] { display: none !important; }
     </section>
 
     <!-- 6. Ticket (centerpiece) -->
-    <section class="pr-ticket-section" aria-labelledby="ticket-heading">
-      <div class="pr-container--wide">
-        <div class="pr-section-header pr-section-header--center ds-reveal">
-          <p class="ds-eyebrow">YOUR ACCESS</p>
-          <h2 id="ticket-heading">20 minutes. <em>$97.</em> Walk out the most powerful designer in the room.</h2>
-          <p class="pr-body">The most powerful designer in the room is not the one with the best mockups. It's the one who helps the team make the decision.</p>
-          <p class="pr-body">One recorded working session. The complete Builder Kickoff System™. Run it on every project.</p>
+    <!-- 6. Buy (dark card + testimonial, same pattern as /builder-loop/) -->
+    <section class="pr-ticket-section bk-buy" aria-labelledby="ticket-heading" data-nav-theme="dark">
+      <div class="pr-container bk-buy__grid">
+        <div class="bk-buy__copy ds-reveal">
+          <h2 id="ticket-heading" class="bk-buy__title">Walk out the most powerful designer in the&nbsp;room.</h2>
+          <p class="bk-buy__sub">It&#8217;s not the one with the best mockups. It&#8217;s the one who helps the team make the&nbsp;decision.</p>
+          <figure class="bl-quote">
+            <div class="bl-quote__stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg></div>
+            <blockquote>&#8220;Whenever I speak to Tyler, I always leave with at least one big breakthrough for the challenges I&#8217;m trying to tackle that week. His knowledge on how ROI and Product Design go together is&nbsp;unmatched.&#8221;</blockquote>
+            <figcaption>
+              <img src="/assets/images/testimonials/nick-groeneveld.jpg" alt="" width="44" height="44" loading="lazy" decoding="async" />
+              <span><span class="bl-quote__name">Nick Groeneveld</span><span class="bl-quote__role">Senior UX Designer</span></span>
+            </figcaption>
+          </figure>
         </div>
 
-        <div class="pr-ticket ds-reveal" role="region" aria-label="Workshop ticket">
-
-          <div class="pr-ticket__header">
-            <span class="pr-ticket__issued">Issued by: Tyler White · Course 01 · 2026</span>
-            <span class="pr-ticket__admit">Single license · Yours to keep</span>
+        <div class="bk-buy__card ds-reveal">
+          <div class="bk-buy__media">
+            <img src="/assets/images/builder-kickoff/builder-kickoff-cover.jpg" alt="Builder Kickoff, the course by Tyler White" width="1200" height="627" loading="lazy" decoding="async" />
           </div>
-
-          <div class="pr-ticket__body">
-
-            <div class="pr-ticket__left">
-              <h3 class="pr-ticket__title">Builder <em>Kickoff™</em></h3>
-              <p class="pr-ticket__subtitle">The recorded Builder Kickoff™ workshop that walks you through The Builder Kickoff System™: from business problem to ROI case.</p>
-              <div class="pr-ticket__meta">
-                <div class="pr-ticket__row">
-                  <span class="pr-ticket__row-label">Course</span>
-                  <span class="pr-ticket__row-value">Builder Kickoff™</span>
-                </div>
-                <div class="pr-ticket__row">
-                  <span class="pr-ticket__row-label">Access</span>
-                  <span class="pr-ticket__row-value">Instant, after checkout</span>
-                </div>
-                <div class="pr-ticket__row">
-                  <span class="pr-ticket__row-label">Pace</span>
-                  <span class="pr-ticket__row-value">Your schedule</span>
-                </div>
-                <div class="pr-ticket__row">
-                  <span class="pr-ticket__row-label">Length</span>
-                  <span class="pr-ticket__row-value">About 20 min, 7 lessons</span>
-                </div>
-                <div class="pr-ticket__row">
-                  <span class="pr-ticket__row-label">Format</span>
-                  <span class="pr-ticket__row-value">Recorded video</span>
-                </div>
-                <div class="pr-ticket__row">
-                  <span class="pr-ticket__row-label">Rewatch</span>
-                  <span class="pr-ticket__row-value">Any time</span>
-                </div>
-              </div>
-              <p class="pr-ticket__watermark" aria-hidden="true">TW·26·PR01 · Recorded</p>
+          <div class="bk-buy__body">
+            <div class="bk-buy__price-row">
+              <span class="bk-buy__price pr-ticket__purchase-price">$97</span>
+              <span class="bk-buy__price-note">One payment · Instant access · Yours to keep</span>
             </div>
-
-            <div class="pr-ticket__tear" aria-hidden="true"></div>
-
-            <div class="pr-ticket__right">
-              <p class="pr-ticket__includes-label">What's included</p>
-              <div class="pr-ticket__includes-list">
-                <div class="pr-ticket__include">
-                  <span class="pr-ticket__include-check" aria-hidden="true">✓</span>
-                  <span>7 video lessons (about 20 min)</span>
-                </div>
-                <div class="pr-ticket__include">
-                  <span class="pr-ticket__include-check" aria-hidden="true">✓</span>
-                  <span>Facilitation Slide Deck</span>
-                </div>
-                <div class="pr-ticket__include">
-                  <span class="pr-ticket__include-check" aria-hidden="true">✓</span>
-                  <span>FigJam Facilitation Template</span>
-                </div>
-                <div class="pr-ticket__include">
-                  <span class="pr-ticket__include-check" aria-hidden="true">✓</span>
-                  <span>Notion kit and facilitation script</span>
-                </div>
-                <div class="pr-ticket__include">
-                  <span class="pr-ticket__include-check" aria-hidden="true">✓</span>
-                  <span>Rewatch any time</span>
-                </div>
-                <div class="pr-ticket__include">
-                  <span class="pr-ticket__include-check" aria-hidden="true">✓</span>
-                  <span>Claude skill: transcript to PRD</span>
-                </div>
-              </div>
-              <div class="pr-ticket__purchase">
-                <div class="pr-ticket__purchase-row">
-                  <span class="pr-ticket__purchase-label">One license</span>
-                  <span class="pr-ticket__purchase-price">$97</span>
-                </div>
-                <figure class="pr-ticket__proof">
-                  <blockquote>&#8220;His knowledge on how ROI and Product Design go together is unmatched.&#8221;</blockquote>
-                  <figcaption>Nick Groeneveld, Senior UX Designer</figcaption>
-                </figure>
-                <a href="https://mrtylerwhite.kit.com/products/builder-kickoff-course?step=checkout" class="ds-btn-primary pr-ticket__cta">Get instant access</a>
-                <p class="pr-ticket__purchase-seats">Run one kickoff with it. If your team doesn't leave with a scoped decision, email me within 30 days for a full refund. No questions asked.</p>
-              </div>
-            </div>
-
+            <ul class="bk-buy__list">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>7 video lessons, about 20 minutes</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Team slide deck</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>FigJam workshop board</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Notion kit with the facilitation script</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Claude skill: transcript to PRD and prototype prompt</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Rewatch any time</span></li>
+            </ul>
+            <span class="bl-ring">
+              <a href="https://mrtylerwhite.kit.com/products/builder-kickoff-course?step=checkout" class="bk-buy__cta pr-ticket__cta" data-track-location="buy_section"><span class="bl-face" aria-hidden="true"><video autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" poster="/assets/video/home/tyler-face-poster.jpg?v=3" width="32" height="32"><source src="/assets/video/home/tyler-face-loop.mp4?v=3" type="video/mp4"></video></span><span>Get instant access</span></a>
+            </span>
+            <p class="bk-buy__note pr-ticket__purchase-seats">Run one kickoff with it. If your team doesn&#8217;t leave with a scoped decision, email me within 30 days for a full&nbsp;refund.</p>
           </div>
-
-          <div class="pr-ticket__footer" aria-hidden="true">
-            <span>TW·26·PR01</span>
-            <span>Builder Kickoff™ · Course 01</span>
-            <span>Recorded · Instant access · Yours to keep</span>
-          </div>
-
         </div>
       </div>
     </section>
