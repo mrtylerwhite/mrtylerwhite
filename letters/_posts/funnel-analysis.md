@@ -64,8 +64,6 @@ The landing page redesign everybody wanted? Third.
 
 The loudest person in the room doesn't get to vote anymore. The funnel does.
 
-<!-- offer:funnel-simulator -->
-
 ## Why funnel analysis matters more now
 
 Building got fast. You can ship a new landing page, a new onboarding flow or a new email sequence in an afternoon.

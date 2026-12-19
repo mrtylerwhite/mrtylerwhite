@@ -12,10 +12,14 @@
  *                rounded panel, shown at about 300 x 225 on desktop.
  *   href         the lead magnet's landing page
  *   link         link text (defaults to "Download free")
+ *   form         inline signup inside the card: lead-form.js settings (api, redirect,
+ *                prefix) and the button label. Same API, thank-you page and events as
+ *                the magnet's own landing page.
  */
 
 export const LEAD_MAGNETS = {
   "prd-template": {
+    form: { api: "/api/subscribe/prd-template/", redirect: "/free-prd-template/thank-you/", prefix: "prd_template", button: "Send me the template" },
     label: "Free template",
     title: "The PRD Template",
     description: "Blank, filled in, and the order to fill it in. A PRD engineering will actually read.",
@@ -23,6 +27,7 @@ export const LEAD_MAGNETS = {
     href: "/free-prd-template/",
   },
   "case-study": {
+    form: { api: "/api/subscribe/roi-case-study/", redirect: "/roi-case-study-skill/thank-you/", prefix: "roi_skill", button: "Send me the skill" },
     label: "Free Claude Skill",
     title: "The 15 Minute Case Study",
     description: "Turn rough project notes into a case study that proves what changed.",
@@ -31,6 +36,7 @@ export const LEAD_MAGNETS = {
   },
   // Clicks on this card fire decision_record_card_click (page_slug, placement), see build-letters.mjs.
   "decision-record": {
+    form: { api: "/api/subscribe/decision-record/", redirect: "/decision-record/thank-you/", prefix: "decision_record", button: "Send me the skill" },
     label: "Free Claude Skill",
     title: "The 10 Minute Decision Record",
     description: "Answer 4 questions. Know what you're building.",
@@ -39,6 +45,7 @@ export const LEAD_MAGNETS = {
   },
   // Clicks on this card fire builder_loop_card_click (page_slug, placement), see build-letters.mjs.
   "builder-loop": {
+    form: { api: "/api/subscribe/builder-loop/", redirect: "/builder-loop/thank-you/", prefix: "builder_loop", button: "Send me the playbook" },
     label: "Free playbook",
     title: "The Builder Loop",
     description: "Kickoff to 2-week readout in eight short lessons.",
@@ -46,6 +53,7 @@ export const LEAD_MAGNETS = {
     href: "/builder-loop/?utm_source=site&utm_medium=letter&utm_campaign=builder-loop",
   },
   "funnel-simulator": {
+    form: { api: "/api/subscribe/funnel-simulator/", redirect: "/funnel-simulator/thank-you/", prefix: "funnel_sim", button: "Send me the simulator" },
     label: "Free Claude Skill",
     title: "The Funnel Simulator",
     description: "Map every step from visitor to paid. Find the leak and rank every fix by revenue.",

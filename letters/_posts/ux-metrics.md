@@ -14,6 +14,7 @@ keyword: ux metrics
 cta: case-study
 readerOffer: builder-kickoff
 source: 23375787, 22924501
+leadMagnet: funnel-simulator
 ---
 
 "We're shipping faster than ever."

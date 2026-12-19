@@ -38,8 +38,8 @@
   <link rel="preload" as="style" href="https://use.typekit.net/fks5kmr.css" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://use.typekit.net/fks5kmr.css" /></noscript>
   <link rel="stylesheet" href="/assets/css/dist/letters.critical.css?v=551a4d03" />
-  <link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=0ccb1e67" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=0ccb1e67" /></noscript>
+  <link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=2c085a23" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=2c085a23" /></noscript>
   <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" /></noscript>
   <link rel="preload" as="image" imagesrcset="/assets/images/letters/ux-case-study-template-v2-800.webp 800w, /assets/images/letters/ux-case-study-template-v2.webp 1536w" imagesizes="(max-width: 760px) 100vw, 728px" type="image/webp" fetchpriority="high" />
@@ -180,7 +180,15 @@ html.is-portfolio [data-upsell] { display: none !important; }
   <a class="lm-card__media" href="/roi-case-study-template/" tabindex="-1" aria-hidden="true" data-track-event="letters_lead_magnet_click" data-track-location="inline_case-study"><img src="/assets/images/lead-magnets/15-minute-case-study-cover-wide.webp?v=regen" alt="" width="1200" height="800" loading="lazy" decoding="async" /></a>
   <p class="lm-card__title">The 15 Minute Case Study</p>
   <p class="lm-card__desc">Turn rough project notes into a case study that proves what changed.</p>
-  <a class="lm-card__link" href="/roi-case-study-template/" data-track-event="letters_lead_magnet_click" data-track-location="inline_case-study">Download free <span aria-hidden="true">&rarr;</span></a>
+  <form class="lm-card__form" data-lead-form data-subscribe-api="/api/subscribe/roi-case-study/" data-success-redirect="/roi-case-study-skill/thank-you/" data-track-prefix="roi_skill" data-lead-magnet-location="inline_ux-case-study-template" novalidate>
+    <label class="screen-reader-text" for="lmf-21-name">First name</label>
+    <input id="lmf-21-name" class="lm-card__input" type="text" name="firstName" placeholder="First name" autocomplete="given-name" required data-lead-first-name>
+    <label class="screen-reader-text" for="lmf-21-email">Email address</label>
+    <input id="lmf-21-email" class="lm-card__input" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required data-lead-email>
+    <button type="submit" class="lm-card__submit" data-lead-submit data-track-location="inline_case-study"><span data-lead-label>Send me the skill</span> <span aria-hidden="true">&rarr;</span></button>
+    <p class="lm-card__error" data-lead-error role="alert" hidden></p>
+    <p class="lm-card__note">Goes to your inbox. Unsubscribe anytime.</p>
+  </form>
 </aside>
 <h2 id="the-ux-case-study-template-copy-and-paste">The UX case study template (copy and paste)</h2>
 <figure class="cb is-first-active" data-code-block>
@@ -323,7 +331,15 @@ html.is-portfolio [data-upsell] { display: none !important; }
   <a class="lm-card__media" href="/roi-case-study-template/" tabindex="-1" aria-hidden="true" data-track-event="letters_lead_magnet_click" data-track-location="sidebar_case-study"><img src="/assets/images/lead-magnets/15-minute-case-study-cover-wide.webp?v=regen" alt="" width="1200" height="800" loading="lazy" decoding="async" /></a>
   <p class="lm-card__title">The 15 Minute Case Study</p>
   <p class="lm-card__desc">Turn rough project notes into a case study that proves what changed.</p>
-  <a class="lm-card__link" href="/roi-case-study-template/" data-track-event="letters_lead_magnet_click" data-track-location="sidebar_case-study">Download free <span aria-hidden="true">&rarr;</span></a>
+  <form class="lm-card__form" data-lead-form data-subscribe-api="/api/subscribe/roi-case-study/" data-success-redirect="/roi-case-study-skill/thank-you/" data-track-prefix="roi_skill" data-lead-magnet-location="sidebar_ux-case-study-template" novalidate>
+    <label class="screen-reader-text" for="lmf-22-name">First name</label>
+    <input id="lmf-22-name" class="lm-card__input" type="text" name="firstName" placeholder="First name" autocomplete="given-name" required data-lead-first-name>
+    <label class="screen-reader-text" for="lmf-22-email">Email address</label>
+    <input id="lmf-22-email" class="lm-card__input" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required data-lead-email>
+    <button type="submit" class="lm-card__submit" data-lead-submit data-track-location="sidebar_case-study"><span data-lead-label>Send me the skill</span> <span aria-hidden="true">&rarr;</span></button>
+    <p class="lm-card__error" data-lead-error role="alert" hidden></p>
+    <p class="lm-card__note">Goes to your inbox. Unsubscribe anytime.</p>
+  </form>
 </aside></div>
   </div>
   <section class="letters-related" aria-labelledby="related-heading">
@@ -416,6 +432,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
 </div>
 <script src="/assets/js/mobile-menu-a11y.js?v=2b161847" defer></script>
 <script src="/assets/js/newsletter-form.js?v=964b1b2c" defer></script>
+<script src="/assets/js/lead-form.js?v=80b93db7" defer></script>
 <script src="/assets/js/gtm-defer.js?v=85c4a58c" defer></script>
 <script src="/assets/js/analytics.js?v=81f4ebf6" defer></script>
 <script src="/assets/js/consent.js?v=d179c46d" defer></script>

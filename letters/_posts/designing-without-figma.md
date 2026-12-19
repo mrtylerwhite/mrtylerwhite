@@ -8,6 +8,7 @@ topic: ai-workflow
 cover: /assets/images/letters/designing-without-figma.jpg
 coverAlt: "A person draws one glowing amber curve across a blank stone canvas, his back to a towering heap of scribbled paper slips"
 cta: builder-kickoff
+leadMagnet: builder-loop
 ---
 
 If you've been on LinkedIn lately, you'd think Figma is already dead.
@@ -17,6 +18,8 @@ If you've been on LinkedIn lately, you'd think Figma is already dead.
 Everyone's ditching it. Or at least posting like they are.
 
 I wanted to know how much of that was bullshit. So for the last two and a half months, I tried it myself. No Figma. Just me, Claude, and a website I wanted to redesign.
+
+<!-- offer:builder-loop -->
 
 ## Why I tried to design without Figma
 
@@ -83,8 +86,6 @@ I spent a lot of those nights yelling at a thing with no feelings. It did not gi
 Here's what I figured out. Getting Claude to make a website is easy. Getting it to hit the bar of craft I actually care about is a different job.
 
 And I'm not hitting it.
-
-<!-- offer:case-study -->
 
 ## Where it broke
 

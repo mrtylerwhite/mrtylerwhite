@@ -5339,3 +5339,48 @@ a.cs-light .cs-kpi:hover, .cs-light a.cs-kpi:hover { background: linear-gradient
 .cs-kpis.cs-light, .cs-dash.cs-light { --cs-insight-bg: var(--ds-dusk-dark-bg); }
 #page-container .cs__body .cs-tldr__item--impact { background: var(--ds-dusk-dark-bg); }
 #page-container .cs-dash.cs-light .cs-dash__badge { color: var(--ds-dusk-dark-bg); }
+/* Lead magnet card with the signup built in (lead-form.js). Same look as the newsletter signup inputs. */
+.lm-card__form { display: grid; gap: 8px; margin-top: 4px; }
+#page-container .lm-card .lm-card__input {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border: 1px solid var(--ds-color-border);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-color-page);
+  font: 400 15px var(--ds-font-body);
+  color: var(--ds-color-text);
+}
+#page-container .lm-card .lm-card__input:focus { outline: 2px solid var(--ds-color-text-strong); outline-offset: 1px; }
+#page-container .lm-card .lm-card__submit {
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-color-dark);
+  color: var(--ds-color-on-dark);
+  font: 600 15px var(--ds-font-body);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+#page-container .lm-card .lm-card__submit:disabled { opacity: 0.6; cursor: default; }
+#page-container .lm-card .lm-card__error { margin: 0; font-size: 13px; line-height: 18px; color: var(--ds-color-danger, #b42318); }
+#page-container .lm-card .lm-card__note { margin: 2px 0 0; font-size: 12px; line-height: 16px; text-align: center; color: var(--ds-color-faint); }
+.lm-card--inline .lm-card__form { grid-column: 2; }
+@media (max-width: 599px) {
+  .lm-card--inline:has(.lm-card__form) { display: grid; grid-template-columns: 88px minmax(0, 1fr); column-gap: 14px; padding: 16px; }
+  .lm-card--inline:has(.lm-card__form) .lm-card__media { grid-column: 1; grid-row: 1 / span 3; align-self: start; }
+  .lm-card--inline:has(.lm-card__form) .lm-card__media img { aspect-ratio: 3 / 4; }
+  .lm-card--inline:has(.lm-card__form) .lm-card__label,
+  .lm-card--inline:has(.lm-card__form) .lm-card__title,
+  .lm-card--inline:has(.lm-card__form) .lm-card__desc { grid-column: 2; }
+  #page-container .lm-card--inline:has(.lm-card__form) .lm-card__label { margin: 0 0 4px; }
+  #page-container .lm-card--inline:has(.lm-card__form) .lm-card__title { margin: 0 0 4px; font-size: 18px; }
+  #page-container .lm-card--inline:has(.lm-card__form) .lm-card__desc { margin: 0 0 12px; font-size: 14px; line-height: 20px; }
+  .lm-card--inline:has(.lm-card__form) .lm-card__form { grid-column: 1 / -1; }
+}

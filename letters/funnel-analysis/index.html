@@ -38,8 +38,8 @@
   <link rel="preload" as="style" href="https://use.typekit.net/fks5kmr.css" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://use.typekit.net/fks5kmr.css" /></noscript>
   <link rel="stylesheet" href="/assets/css/dist/letters.critical.css?v=551a4d03" />
-  <link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=0ccb1e67" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=0ccb1e67" /></noscript>
+  <link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=2c085a23" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=2c085a23" /></noscript>
   <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" /></noscript>
   <link rel="preload" as="image" href="/assets/images/letters/funnel-analysis.jpg" fetchpriority="high" />
@@ -175,25 +175,6 @@ html.is-portfolio [data-upsell] { display: none !important; }
 <p>It was a tree of nodes. Every node showed how many people reached that step, every branch they took, and the conversion rate to the next one. You could see the whole breadth of the funnel on one screen and know in five seconds where the money was leaking.</p>
 <p>Then it was gone.</p>
 <p>Every analytics tool since, Google Analytics, Mixpanel, all of them, gave me charts and tables instead. Forty dashboards, clunky as hell, and not one of them shows where people actually go.</p>
-<h2 id="what-funnel-analysis-is-supposed-to-show-you">What funnel analysis is supposed to show you</h2>
-<p>A funnel analysis answers one question: where are we losing people, and what is it costing us?</p>
-<p>You map every step from first visit to paying customer. You count how many people reach each step. Then you look at the conversion rate between each pair of steps, and the biggest drop is your leak.</p>
-<p>That&#39;s the view Bronto gave me in five seconds. Most dashboards still can&#39;t.</p>
-<p>Last Saturday one LinkedIn post sent 357 people to my site. The week before, it was 30.</p>
-<p>My dashboard loved it. Big spike, green arrow, everybody&#39;s happy.</p>
-<p>Then I asked the question that actually matters. How many of those 357 people did anything? And where did the rest go?</p>
-<p>The dashboard couldn&#39;t tell me. It could tell me which pages got views. It couldn&#39;t show me the flow: where people came in, where they went next, and where they quietly left.</p>
-<p>That flow is the most important analytics view a product person can have right now. Almost nobody has it.</p>
-<h2 id="the-landing-page-is-usually-the-third-best-fix">The landing page is usually the third-best fix</h2>
-<p>You know the meeting. Numbers are down, and somebody says it: we should redesign the landing page.</p>
-<p>It&#39;s the most visible thing, so it gets the vote. Nobody can see the rest of the funnel, so nobody can argue.</p>
-<p>So I built the view I&#39;d been missing. Traffic at the top, paying customers at the bottom, marketing and product on one screen.</p>
-<p>Here&#39;s what it showed on the demo funnel I built it with. A thousand people sign up every month. Only 375 of them ever see why the product is worth paying for. The rest are gone, and the team is arguing about buttons and colors.</p>
-<p>Then it ranks every fix by what it&#39;s worth.</p>
-<p>Number one: three onboarding emails. About $1,400 more a month in recurring revenue, and nobody touched the design.</p>
-<p>The landing page redesign everybody wanted? Third.</p>
-<p>(Those are demo numbers. Yours will be different, which is the whole point of running your own funnel analysis.)</p>
-<p>The loudest person in the room doesn&#39;t get to vote anymore. The funnel does.</p>
 <aside class="lm-card lm-card--inline" aria-label="Free Claude Skill: The Funnel Simulator">
   <p class="lm-card__label">Free Claude Skill</p>
   <a class="lm-card__media lm-card__media--funnel-nodes" href="/funnel-simulator/?utm_source=site&utm_medium=letter&utm_campaign=funnel-analysis" tabindex="-1" aria-hidden="true" data-track-event="letters_lead_magnet_click" data-track-location="inline_funnel-simulator"><svg class="fn-map" viewBox="0 0 600 400" role="img" aria-label="Funnel Simulator map: 1,000 visitors, 100 sign up, 40 activate, 6 pay. Activation is the biggest leak.">
@@ -245,9 +226,35 @@ html.is-portfolio [data-upsell] { display: none !important; }
 </svg></a>
   <p class="lm-card__title">The Funnel Simulator</p>
   <p class="lm-card__desc">Map every step from visitor to paid. Find the leak and rank every fix by revenue.</p>
-  <a class="lm-card__link" href="/funnel-simulator/?utm_source=site&utm_medium=letter&utm_campaign=funnel-analysis" data-track-event="letters_lead_magnet_click" data-track-location="inline_funnel-simulator">Get it free <span aria-hidden="true">&rarr;</span></a>
+  <form class="lm-card__form" data-lead-form data-subscribe-api="/api/subscribe/funnel-simulator/" data-success-redirect="/funnel-simulator/thank-you/" data-track-prefix="funnel_sim" data-lead-magnet-location="inline_funnel-analysis" novalidate>
+    <label class="screen-reader-text" for="lmf-1-name">First name</label>
+    <input id="lmf-1-name" class="lm-card__input" type="text" name="firstName" placeholder="First name" autocomplete="given-name" required data-lead-first-name>
+    <label class="screen-reader-text" for="lmf-1-email">Email address</label>
+    <input id="lmf-1-email" class="lm-card__input" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required data-lead-email>
+    <button type="submit" class="lm-card__submit" data-lead-submit data-track-location="inline_funnel-simulator"><span data-lead-label>Send me the simulator</span> <span aria-hidden="true">&rarr;</span></button>
+    <p class="lm-card__error" data-lead-error role="alert" hidden></p>
+    <p class="lm-card__note">Goes to your inbox. Unsubscribe anytime.</p>
+  </form>
 </aside>
-
+<h2 id="what-funnel-analysis-is-supposed-to-show-you">What funnel analysis is supposed to show you</h2>
+<p>A funnel analysis answers one question: where are we losing people, and what is it costing us?</p>
+<p>You map every step from first visit to paying customer. You count how many people reach each step. Then you look at the conversion rate between each pair of steps, and the biggest drop is your leak.</p>
+<p>That&#39;s the view Bronto gave me in five seconds. Most dashboards still can&#39;t.</p>
+<p>Last Saturday one LinkedIn post sent 357 people to my site. The week before, it was 30.</p>
+<p>My dashboard loved it. Big spike, green arrow, everybody&#39;s happy.</p>
+<p>Then I asked the question that actually matters. How many of those 357 people did anything? And where did the rest go?</p>
+<p>The dashboard couldn&#39;t tell me. It could tell me which pages got views. It couldn&#39;t show me the flow: where people came in, where they went next, and where they quietly left.</p>
+<p>That flow is the most important analytics view a product person can have right now. Almost nobody has it.</p>
+<h2 id="the-landing-page-is-usually-the-third-best-fix">The landing page is usually the third-best fix</h2>
+<p>You know the meeting. Numbers are down, and somebody says it: we should redesign the landing page.</p>
+<p>It&#39;s the most visible thing, so it gets the vote. Nobody can see the rest of the funnel, so nobody can argue.</p>
+<p>So I built the view I&#39;d been missing. Traffic at the top, paying customers at the bottom, marketing and product on one screen.</p>
+<p>Here&#39;s what it showed on the demo funnel I built it with. A thousand people sign up every month. Only 375 of them ever see why the product is worth paying for. The rest are gone, and the team is arguing about buttons and colors.</p>
+<p>Then it ranks every fix by what it&#39;s worth.</p>
+<p>Number one: three onboarding emails. About $1,400 more a month in recurring revenue, and nobody touched the design.</p>
+<p>The landing page redesign everybody wanted? Third.</p>
+<p>(Those are demo numbers. Yours will be different, which is the whole point of running your own funnel analysis.)</p>
+<p>The loudest person in the room doesn&#39;t get to vote anymore. The funnel does.</p>
 <h2 id="why-funnel-analysis-matters-more-now">Why funnel analysis matters more now</h2>
 <p>Building got fast. You can ship a new landing page, a new onboarding flow or a new email sequence in an afternoon.</p>
 <p>So the expensive question moved. The hard part is picking which thing to build. If you can&#39;t see the flow, you guess. And most teams guess &quot;more traffic&quot; or &quot;redesign the landing page,&quot; because those are the things they can see.</p>
@@ -412,7 +419,15 @@ html.is-portfolio [data-upsell] { display: none !important; }
 </svg></a>
   <p class="lm-card__title">The Funnel Simulator</p>
   <p class="lm-card__desc">Map every step from visitor to paid. Find the leak and rank every fix by revenue.</p>
-  <a class="lm-card__link" href="/funnel-simulator/?utm_source=site&utm_medium=letter&utm_campaign=funnel-analysis" data-track-event="letters_lead_magnet_click" data-track-location="sidebar_funnel-simulator">Get it free <span aria-hidden="true">&rarr;</span></a>
+  <form class="lm-card__form" data-lead-form data-subscribe-api="/api/subscribe/funnel-simulator/" data-success-redirect="/funnel-simulator/thank-you/" data-track-prefix="funnel_sim" data-lead-magnet-location="sidebar_funnel-analysis" novalidate>
+    <label class="screen-reader-text" for="lmf-2-name">First name</label>
+    <input id="lmf-2-name" class="lm-card__input" type="text" name="firstName" placeholder="First name" autocomplete="given-name" required data-lead-first-name>
+    <label class="screen-reader-text" for="lmf-2-email">Email address</label>
+    <input id="lmf-2-email" class="lm-card__input" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required data-lead-email>
+    <button type="submit" class="lm-card__submit" data-lead-submit data-track-location="sidebar_funnel-simulator"><span data-lead-label>Send me the simulator</span> <span aria-hidden="true">&rarr;</span></button>
+    <p class="lm-card__error" data-lead-error role="alert" hidden></p>
+    <p class="lm-card__note">Goes to your inbox. Unsubscribe anytime.</p>
+  </form>
 </aside></div>
   </div>
   <section class="letters-related" aria-labelledby="related-heading">
@@ -506,6 +521,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
 </div>
 <script src="/assets/js/mobile-menu-a11y.js?v=2b161847" defer></script>
 <script src="/assets/js/newsletter-form.js?v=964b1b2c" defer></script>
+<script src="/assets/js/lead-form.js?v=80b93db7" defer></script>
 <script src="/assets/js/gtm-defer.js?v=85c4a58c" defer></script>
 <script src="/assets/js/analytics.js?v=81f4ebf6" defer></script>
 <script src="/assets/js/consent.js?v=d179c46d" defer></script>

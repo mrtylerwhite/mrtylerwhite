@@ -13,6 +13,7 @@ coverAlt: "A person carrying a stone block walks away from a flat, propped-up fa
 keyword: cursor for designers
 cta: builder-kickoff
 source: 23750252, 23375470
+leadMagnet: builder-loop
 ---
 
 Figma Make pissed me off. Like actually pissed me off.

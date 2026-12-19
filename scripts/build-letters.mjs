@@ -1211,8 +1211,24 @@ function leadMagnetCard(lm, where, post, extraClass = "") {
   <a class="lm-card__media${lm.media ? ` lm-card__media--${lm.media}` : ""}" href="${lm.href}" tabindex="-1" aria-hidden="true" ${track}>${lm.media === "funnel-nodes" ? funnelNodesMedia() : `<img src="${lm.image}" alt="" width="1200" height="800" loading="lazy" decoding="async" />`}</a>
   <p class="lm-card__title">${esc(lm.title)}</p>
   <p class="lm-card__desc">${esc(lm.description)}</p>
-  <a class="lm-card__link" href="${lm.href}" ${track}>${esc(lm.link || "Download free")} <span aria-hidden="true">&rarr;</span></a>
+  ${lm.form ? leadMagnetForm(lm, where, post) : `<a class="lm-card__link" href="${lm.href}" ${track}>${esc(lm.link || "Download free")} <span aria-hidden="true">&rarr;</span></a>`}
 </aside>`;
+}
+// Inline signup inside the card (lead-form.js): same API, thank-you page and events
+// as the magnet's landing page, so a signup here counts exactly like one there.
+let leadFormCount = 0;
+function leadMagnetForm(lm, where, post) {
+  const id = `lmf-${++leadFormCount}`;
+  const f = lm.form;
+  return `<form class="lm-card__form" data-lead-form data-subscribe-api="${f.api}" data-success-redirect="${f.redirect}" data-track-prefix="${f.prefix}" data-lead-magnet-location="${where}_${post ? esc(post.slug) : "letter"}" novalidate>
+    <label class="screen-reader-text" for="${id}-name">First name</label>
+    <input id="${id}-name" class="lm-card__input" type="text" name="firstName" placeholder="First name" autocomplete="given-name" required data-lead-first-name>
+    <label class="screen-reader-text" for="${id}-email">Email address</label>
+    <input id="${id}-email" class="lm-card__input" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required data-lead-email>
+    <button type="submit" class="lm-card__submit" data-lead-submit data-track-location="${where}_${lm.slug}"><span data-lead-label>${esc(f.button)}</span> <span aria-hidden="true">&rarr;</span></button>
+    <p class="lm-card__error" data-lead-error role="alert" hidden></p>
+    <p class="lm-card__note">Goes to your inbox. Unsubscribe anytime.</p>
+  </form>`;
 }
 
 // Reader offer card: the lm-card component, with the product mock as its media.
@@ -1568,6 +1584,7 @@ const shellClose = `<!-- partial:footer hide="portfolio" -->
 </div>
 <script src="${asset("/assets/js/mobile-menu-a11y.js")}" defer></script>
 <script src="${asset("/assets/js/newsletter-form.js")}" defer></script>
+<script src="${asset("/assets/js/lead-form.js")}" defer></script>
 <script src="${asset("/assets/js/gtm-defer.js")}" defer></script>
 <script src="${asset("/assets/js/analytics.js")}" defer></script>
 <script src="${asset("/assets/js/consent.js")}" defer></script>

@@ -160,8 +160,6 @@ If you want it to be real, set it up before launch, while everyone still cares:
 
 Those three fix the ending. But one good readout won't save a team that skipped the beginning. You need the whole thing, start to finish, on repeat.
 
-<!-- offer:builder-loop -->
-
 ## The loop
 
 This is what I run now, start to finish. I call it the Builder Loop.

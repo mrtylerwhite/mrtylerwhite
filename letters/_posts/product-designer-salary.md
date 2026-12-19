@@ -12,6 +12,7 @@ cover: /assets/images/letters/product-designer-salary-v2.jpg
 coverAlt: "A person climbs a glowing staircase across a gap from a lower ledge labeled mid to a higher one labeled senior"
 keyword: product designer salary
 cta: case-study
+leadMagnet: case-study
 ---
 
 The median salary is the least useful number on this page.

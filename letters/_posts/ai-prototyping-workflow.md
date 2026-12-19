@@ -13,6 +13,7 @@ coverAlt: "Five glowing paths fan out from a person; four break apart into fragm
 keyword: ai prototyping
 cta: builder-kickoff
 source: 23375470, 23750252
+leadMagnet: builder-loop
 ---
 
 I ran a quick poll asking [newsletter](/newsletter/) readers what they wanted more of.

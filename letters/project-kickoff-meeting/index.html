@@ -39,8 +39,8 @@
   <link rel="preload" as="style" href="https://use.typekit.net/fks5kmr.css" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://use.typekit.net/fks5kmr.css" /></noscript>
   <link rel="stylesheet" href="/assets/css/dist/letters.critical.css?v=551a4d03" />
-  <link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=0ccb1e67" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=0ccb1e67" /></noscript>
+  <link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=2c085a23" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=2c085a23" /></noscript>
   <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" /></noscript>
   <link rel="preload" as="image" imagesrcset="/assets/images/letters/project-kickoff-meeting-v2-800.webp 800w, /assets/images/letters/project-kickoff-meeting-v2.webp 1536w" imagesizes="(max-width: 760px) 100vw, 728px" type="image/webp" fetchpriority="high" />
@@ -183,7 +183,15 @@ html.is-portfolio [data-upsell] { display: none !important; }
   <a class="lm-card__media" href="/decision-record/" tabindex="-1" aria-hidden="true" data-track-event="decision_record_card_click" data-track-location="inline_decision-record" data-track-param-page-slug="project-kickoff-meeting" data-track-param-placement="card"><img src="/assets/images/lead-magnets/decision-record-cover.jpg?v=wrist" alt="" width="1200" height="800" loading="lazy" decoding="async" /></a>
   <p class="lm-card__title">The 10 Minute Decision Record</p>
   <p class="lm-card__desc">Answer 4 questions. Know what you're building.</p>
-  <a class="lm-card__link" href="/decision-record/" data-track-event="decision_record_card_click" data-track-location="inline_decision-record" data-track-param-page-slug="project-kickoff-meeting" data-track-param-placement="card">Download free <span aria-hidden="true">&rarr;</span></a>
+  <form class="lm-card__form" data-lead-form data-subscribe-api="/api/subscribe/decision-record/" data-success-redirect="/decision-record/thank-you/" data-track-prefix="decision_record" data-lead-magnet-location="inline_project-kickoff-meeting" novalidate>
+    <label class="screen-reader-text" for="lmf-25-name">First name</label>
+    <input id="lmf-25-name" class="lm-card__input" type="text" name="firstName" placeholder="First name" autocomplete="given-name" required data-lead-first-name>
+    <label class="screen-reader-text" for="lmf-25-email">Email address</label>
+    <input id="lmf-25-email" class="lm-card__input" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required data-lead-email>
+    <button type="submit" class="lm-card__submit" data-lead-submit data-track-location="inline_decision-record"><span data-lead-label>Send me the skill</span> <span aria-hidden="true">&rarr;</span></button>
+    <p class="lm-card__error" data-lead-error role="alert" hidden></p>
+    <p class="lm-card__note">Goes to your inbox. Unsubscribe anytime.</p>
+  </form>
 </aside><aside class="aud-reader lm-card lm-card--inline" aria-label="Builder Kickoff™ · $97: Run the kickoff. Get the PRD.">
   <p class="lm-card__label">Builder Kickoff™ · $97</p>
   <a class="lm-card__media lm-card__media--product" href="/builder-kickoff/?utm_source=site&utm_medium=letter&utm_campaign=reader-offer" tabindex="-1" aria-hidden="true" data-track-event="letters_reader_offer_click" data-track-location="inline_builder-kickoff" data-track-param-page-slug="project-kickoff-meeting" data-track-param-placement="card"><div class="lm-card__art" aria-hidden="true"><div class="cta-card">
@@ -544,7 +552,15 @@ html.is-portfolio [data-upsell] { display: none !important; }
   <a class="lm-card__media" href="/decision-record/" tabindex="-1" aria-hidden="true" data-track-event="decision_record_card_click" data-track-location="sidebar_decision-record" data-track-param-page-slug="project-kickoff-meeting" data-track-param-placement="card"><img src="/assets/images/lead-magnets/decision-record-cover.jpg?v=wrist" alt="" width="1200" height="800" loading="lazy" decoding="async" /></a>
   <p class="lm-card__title">The 10 Minute Decision Record</p>
   <p class="lm-card__desc">Answer 4 questions. Know what you're building.</p>
-  <a class="lm-card__link" href="/decision-record/" data-track-event="decision_record_card_click" data-track-location="sidebar_decision-record" data-track-param-page-slug="project-kickoff-meeting" data-track-param-placement="card">Download free <span aria-hidden="true">&rarr;</span></a>
+  <form class="lm-card__form" data-lead-form data-subscribe-api="/api/subscribe/decision-record/" data-success-redirect="/decision-record/thank-you/" data-track-prefix="decision_record" data-lead-magnet-location="sidebar_project-kickoff-meeting" novalidate>
+    <label class="screen-reader-text" for="lmf-26-name">First name</label>
+    <input id="lmf-26-name" class="lm-card__input" type="text" name="firstName" placeholder="First name" autocomplete="given-name" required data-lead-first-name>
+    <label class="screen-reader-text" for="lmf-26-email">Email address</label>
+    <input id="lmf-26-email" class="lm-card__input" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required data-lead-email>
+    <button type="submit" class="lm-card__submit" data-lead-submit data-track-location="sidebar_decision-record"><span data-lead-label>Send me the skill</span> <span aria-hidden="true">&rarr;</span></button>
+    <p class="lm-card__error" data-lead-error role="alert" hidden></p>
+    <p class="lm-card__note">Goes to your inbox. Unsubscribe anytime.</p>
+  </form>
 </aside><aside class="aud-reader lm-card lm-card--sidebar" aria-label="Builder Kickoff™ · $97: Run the kickoff. Get the PRD.">
   <p class="lm-card__label">Builder Kickoff™ · $97</p>
   <a class="lm-card__media lm-card__media--product" href="/builder-kickoff/?utm_source=site&utm_medium=letter&utm_campaign=reader-offer" tabindex="-1" aria-hidden="true" data-track-event="letters_reader_offer_click" data-track-location="sidebar_builder-kickoff" data-track-param-page-slug="project-kickoff-meeting" data-track-param-placement="card"><div class="lm-card__art" aria-hidden="true"><div class="cta-card">
@@ -652,6 +668,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
 </div>
 <script src="/assets/js/mobile-menu-a11y.js?v=2b161847" defer></script>
 <script src="/assets/js/newsletter-form.js?v=964b1b2c" defer></script>
+<script src="/assets/js/lead-form.js?v=80b93db7" defer></script>
 <script src="/assets/js/gtm-defer.js?v=85c4a58c" defer></script>
 <script src="/assets/js/analytics.js?v=81f4ebf6" defer></script>
 <script src="/assets/js/consent.js?v=d179c46d" defer></script>
