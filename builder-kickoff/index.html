@@ -65,7 +65,7 @@
   <!-- Page styles -->
   <link rel="stylesheet" href="/assets/css/system/pages/prototype-ready.css?v=7438c25c" />
   <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" />
-  <link rel="stylesheet" href="/assets/css/system/pages/builder-kickoff-split.css?v=74aa5f43" />
+  <link rel="stylesheet" href="/assets/css/system/pages/builder-kickoff-split.css?v=7da91181" />
 <!-- partial:head -->
 <style id="page-transitions">
 /* Page transitions (details.so port). Inline on purpose: Chrome decides whether
@@ -1013,28 +1013,28 @@ html.is-portfolio [data-upsell] { display: none !important; }
     <a href="https://mrtylerwhite.kit.com/products/builder-kickoff-course?step=checkout" class="pr-mbar__cta" data-track-location="mobile_bar"><span class="pr-mbar__avatar" aria-hidden="true"><video autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="metadata" poster="/assets/video/home/tyler-face-poster.jpg?v=3" width="36" height="36"><source src="/assets/video/home/tyler-face-loop.mp4?v=3" type="video/mp4"></video></span><span>Get instant access</span></a>
   </div>
   <script>
-  /* Show the bar only in variant B, below 1024px, while neither the buy card's
-     button nor the final call to action is on screen. */
+  /* Variant B, below 1024px: the one buy button on phones. It slides in once the
+     hero card's button has scrolled above the screen and stays until the footer. */
   (function () {
     var bar = document.getElementById('pr-mbar');
     if (!bar || window.mtwBkVariant !== 'b' || !('IntersectionObserver' in window)) return;
     var mq = window.matchMedia('(max-width: 1023px)');
-    var watched = [document.querySelector('.pr-buy__cta'), document.querySelector('.workshop-card__cta'), document.querySelector('.pr-final'), document.querySelector('.pr-ticket-section'), document.querySelector('footer.site-footer, .site-footer')].filter(Boolean);
-    var seen = new Set();
-    var heroPassed = false;
+    var heroCta = document.querySelector('.pr-buy__cta');
+    var footer = document.querySelector('footer.site-footer, .site-footer');
+    var heroPassed = false, atFooter = false;
     function update() {
-      var show = mq.matches && heroPassed && seen.size === 0;
+      var show = mq.matches && heroPassed && !atFooter;
       bar.classList.toggle('is-visible', show);
       if (show) bar.removeAttribute('inert'); else bar.setAttribute('inert', '');
     }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target);
-        if (e.target === watched[0] && !e.isIntersecting) heroPassed = e.boundingClientRect.top < 0;
+        if (e.target === heroCta) heroPassed = !e.isIntersecting && e.boundingClientRect.top < 0;
+        if (e.target === footer) atFooter = e.isIntersecting;
       });
       update();
     });
-    watched.forEach(function (el) { io.observe(el); });
+    [heroCta, footer].forEach(function (el) { if (el) io.observe(el); });
     mq.addEventListener ? mq.addEventListener('change', update) : mq.addListener(update);
     /* Same as the homepage: hold the face on its poster frame for reduced motion. */
     var face = bar.querySelector('video');

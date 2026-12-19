@@ -436,3 +436,9 @@ body.prototype-ready .bl-quote figcaption { display: flex; align-items: center; 
 body.prototype-ready .bl-quote img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px rgba(35, 9, 20, 0.08); }
 body.prototype-ready .bl-quote__name { display: block; font-weight: 500; font-size: 1rem; color: var(--ds-color-text-strong); letter-spacing: normal; text-transform: none; }
 body.prototype-ready .bl-quote__role { display: block; font-size: 0.875rem; color: var(--ds-color-text-muted, #6b5a60); letter-spacing: normal; text-transform: none; }
+
+/* Variant B on phones/tablets: the bottom bar is the only persistent buy
+   button, so the top bar keeps just the logo. */
+@media screen and (max-width: 1023px) {
+  html[data-bk-variant="b"] body.prototype-ready .pr-bar__cta { display: none !important; }
+}
