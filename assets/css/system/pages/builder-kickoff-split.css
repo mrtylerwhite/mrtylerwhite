@@ -402,9 +402,16 @@ body.prototype-ready a.pr-mbar__cta::before {
 body.prototype-ready .pr-mbar__avatar {
   width: 36px;
   height: 36px;
-  border-radius: 999px;
-  object-fit: cover;
+  border-radius: 50%;
+  overflow: hidden;
   flex: none;
+  background: #2C0B19;
+}
+body.prototype-ready .pr-mbar__avatar video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 @media (prefers-reduced-motion: reduce) {
