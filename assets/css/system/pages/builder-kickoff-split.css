@@ -530,3 +530,7 @@ body.prototype-ready .bk-field input[type=number]::-webkit-outer-spin-button { -
 html[data-bk-variant="b"] body.prototype-ready .pr-tldr { display: none; }
 html[data-bk-variant="b"] body.prototype-ready .pr-problem .pr-two-col__aside { display: none; }
 html[data-bk-variant="b"] body.prototype-ready .pr-problem .pr-two-col { display: block; max-width: 760px; margin-inline: auto; }
+
+/* Offer ticket value stack: grouped "what's included" (course, kit, bonuses). */
+body.prototype-ready .pr-ticket__includes-label--group { margin-top: 1.25rem; }
+body.prototype-ready .pr-ticket__include strong { font-weight: 600; color: inherit; }
