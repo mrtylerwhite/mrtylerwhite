@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<!--
+  Source for /downloads/builder-kickoff-approval.pdf (US Letter, one page).
+  Re-render after edits: python3 scripts/approval-doc/render.py
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Builder Kickoff course approval request</title>
+<style>
+  @font-face { font-family: "League Gothic"; src: url("../../assets/fonts/league-gothic/LeagueGothic-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; src: url("../../assets/fonts/inter/InterVariable.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "JetBrains Mono"; src: url("../../assets/fonts/jetbrains-mono/JetBrainsMono-Regular.woff2") format("woff2"); }
+  @page { size: Letter; margin: 0; }
+  :root {
+    --burgundy: #2C0B19; --ink: #230914; --muted: #6B5A60; --line: #E8DCD4;
+    --paper: #FCF7F4; --copper: #D16D54; --copper-ink: #9A4029; --copper-deep: #C95336;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    width: 8.5in; height: 11in; overflow: hidden;
+    font-family: "Inter", sans-serif; font-size: 9.6pt; line-height: 1.45; color: var(--ink);
+    background: var(--paper);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .mono { font-family: "JetBrains Mono", monospace; font-size: 7pt; letter-spacing: 0.14em; text-transform: uppercase; }
+  h1, h2 { font-family: "League Gothic", sans-serif; font-weight: 400; text-transform: uppercase; margin: 0; letter-spacing: 0.01em; }
+
+  header { background: var(--burgundy); color: #FAF7F2; padding: 0.36in 0.55in 0.3in; display: flex; justify-content: space-between; align-items: flex-end; }
+  header .kicker { color: var(--copper); margin-bottom: 6pt; }
+  header h1 { font-size: 40pt; line-height: 0.95; }
+  header .meta { text-align: right; color: rgba(250,247,242,0.72); line-height: 1.9; }
+  header .meta b { color: #FAF7F2; font-weight: 500; }
+
+  main { padding: 0.28in 0.55in 0; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 8pt; background: #fff; }
+  .facts div { padding: 9pt 11pt; border-left: 1px solid var(--line); }
+  .facts div:first-child { border-left: 0; }
+  .facts .mono { color: var(--muted); display: block; margin-bottom: 3pt; }
+  .facts strong { font-size: 10.5pt; font-weight: 600; }
+
+  .cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0.32in; margin-top: 0.22in; }
+  h2 { font-size: 17pt; line-height: 1; margin: 0 0 6pt; color: var(--ink); }
+  section + section { margin-top: 0.17in; }
+  p { margin: 0 0 6pt; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  .checks li { position: relative; padding-left: 14pt; margin-bottom: 3.5pt; }
+  .checks li::before { content: ""; position: absolute; left: 1pt; top: 3.2pt; width: 6pt; height: 3.2pt; border-left: 1.6pt solid var(--copper-deep); border-bottom: 1.6pt solid var(--copper-deep); transform: rotate(-45deg); }
+  .lessons li { display: grid; grid-template-columns: 18pt 1fr; padding: 3.6pt 0; border-bottom: 1px solid var(--line); }
+  .lessons li:first-child { border-top: 1px solid var(--line); }
+  .lessons .n { color: var(--copper-ink); font-family: "JetBrains Mono", monospace; font-size: 8pt; padding-top: 0.8pt; }
+  .payback { background: #fff; border: 1px solid var(--line); border-left: 3pt solid var(--copper); border-radius: 6pt; padding: 9pt 11pt; }
+  .payback p:last-child { margin: 0; }
+
+  .approve { margin-top: 0.16in; border: 1px solid var(--line); border-radius: 8pt; background: #fff; padding: 11pt 13pt 13pt; }
+  .approve h2 { font-size: 14pt; margin-bottom: 10pt; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18pt 18pt; padding-bottom: 10pt; }
+  .field { border-bottom: 1px solid #BFAEA6; height: 20pt; position: relative; }
+  .field span { position: absolute; bottom: -12pt; left: 0; color: var(--muted); }
+
+  footer { position: absolute; left: 0.55in; right: 0.55in; bottom: 0.28in; display: flex; justify-content: space-between; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8pt; }
+  footer b { color: var(--ink); font-weight: 500; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="mono kicker">Builder Kickoff&#8482; &middot; Recorded course</div>
+      <h1>Course approval<br>request</h1>
+    </div>
+    <div class="meta mono">
+      <div>Prepared by <b>Tyler White</b></div>
+      <div>mrtylerwhite.com/builder-kickoff</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="facts">
+      <div><span class="mono">Cost</span><strong>$97 USD per person</strong></div>
+      <div><span class="mono">Payment</span><strong>One time, no renewal</strong></div>
+      <div><span class="mono">Format</span><strong>7 video lessons</strong></div>
+      <div><span class="mono">Refund</span><strong>Full refund, 30 days</strong></div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <section>
+          <h2>What it is</h2>
+          <p>A short recorded course that teaches one 60-minute session: product, engineering and design agree on the problem, the time budget and the scope before anyone opens Figma. The recording of that session then becomes a first-draft PRD with an ROI estimate, and a prompt for a working prototype.</p>
+        </section>
+        <section>
+          <h2>What our team gets</h2>
+          <ul class="checks">
+            <li>A repeatable kickoff we can run on every roadmap feature</li>
+            <li>One scoped decision the whole team agrees on, before design and build start</li>
+            <li>A first-draft PRD with ROI, generated from the session transcript</li>
+            <li>A clickable prototype engineering can react to early</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Included</h2>
+          <ul class="checks">
+            <li>Lifetime access, rewatch any lesson before a kickoff</li>
+            <li>FigJam workshop board and team slide deck</li>
+            <li>Notion kit to run the session with your team</li>
+            <li>Claude skill: transcript to PRD and prototype prompt</li>
+          </ul>
+        </section>
+      </div>
+
+      <div>
+        <section>
+          <h2>The 7 lessons</h2>
+          <ol class="lessons">
+            <li><span class="n">01</span><span>Start here</span></li>
+            <li><span class="n">02</span><span>What a Builder Kickoff is and when to run it</span></li>
+            <li><span class="n">03</span><span>Run the FigJam board</span></li>
+            <li><span class="n">04</span><span>Turn the transcript into a PRD</span></li>
+            <li><span class="n">05</span><span>From PRD to prototype</span></li>
+            <li><span class="n">06</span><span>Your Builder Kickoff kit</span></li>
+            <li><span class="n">07</span><span>Run your first kickoff</span></li>
+          </ol>
+        </section>
+        <section class="payback">
+          <h2>Why it pays for itself</h2>
+          <p>Scope changes found after design or build are the most expensive kind. If one kickoff saves a single day of design or engineering rework, the course has paid for itself.</p>
+        </section>
+        <section>
+          <h2>The instructor</h2>
+          <p>Tyler White is a Director of Product Design with 16 years in B2B SaaS and fintech. He was the founding designer of GlobalVision Verify, a product line that reached $1.1M ARR in its first year, and he runs this session with his own team.</p>
+        </section>
+      </div>
+    </div>
+
+    <div class="approve">
+      <h2>Approval</h2>
+      <div class="fields">
+        <div class="field"><span class="mono">Requested by</span></div>
+        <div class="field"><span class="mono">Team / role</span></div>
+        <div class="field"><span class="mono">Number of seats</span></div>
+        <div class="field"><span class="mono">Approved by</span></div>
+        <div class="field"><span class="mono">Budget or cost code</span></div>
+        <div class="field"><span class="mono">Date</span></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mono">
+    <span>Pay by card and expense it, or <b>request an invoice</b> on the course page</span>
+    <span>tyler@mrtylerwhite.com</span>
+  </footer>
+</body>
+</html>
