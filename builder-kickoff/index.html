@@ -57,7 +57,7 @@
   <!-- Page styles -->
   <link rel="stylesheet" href="/assets/css/system/pages/prototype-ready.css?v=7438c25c" />
   <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" />
-  <link rel="stylesheet" href="/assets/css/system/pages/builder-kickoff-split.css?v=7121558c" />
+  <link rel="stylesheet" href="/assets/css/system/pages/builder-kickoff-split.css?v=c592e64f" />
 <!-- partial:head -->
 <style id="page-transitions">
 /* Page transitions (details.so port). Inline on purpose: Chrome decides whether
@@ -494,50 +494,6 @@ html.is-portfolio [data-upsell] { display: none !important; }
     </section>
 
     <!-- 3. TL;DR (dark section) -->
-    <section class="pr-section pr-section--dark pr-tldr" aria-labelledby="tldr-heading" data-nav-theme="dark">
-      <video
-        class="pr-tldr__video"
-        aria-hidden="true"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="none"
-        poster="/assets/images/prototype-ready/tyler-host.png"
-      >
-        <source src="/assets/video/prototype-ready/background-video-tyler.mp4" type="video/mp4" media="(min-width: 768px)" />
-      </video>
-      <div class="pr-container">
-        <div class="pr-tldr__copy ds-reveal">
-          <p class="ds-eyebrow pr-eyebrow-light">THE SHORT VERSION</p>
-          <h2 id="tldr-heading" class="pr-heading-light">Everything you need to know, <em>in ten seconds.</em></h2>
-          <ul class="pr-tldr__list" role="list">
-            <li class="pr-tldr__item">
-              <strong>What it is.</strong>
-              A recorded course on The Builder Kickoff System™. You'll see how to move from business problem → scoped decision → PRD and prototype prompt in about 20 minutes.
-            </li>
-            <li class="pr-tldr__item">
-              <strong>What you need.</strong>
-              No prep required. Watch solo. I bring the example project and walk you through the full system.
-            </li>
-            <li class="pr-tldr__item">
-              <strong>When it is.</strong>
-              Whenever you want. Instant access after checkout. Watch it in short modules and rewatch it any time.
-            </li>
-            <li class="pr-tldr__item">
-              <strong>What you leave with.</strong>
-              The complete Builder Kickoff System™: 7 video lessons, the FigJam board, the team slide deck, the Notion kit, and the Claude skill that turns your transcript into a PRD with ROI and a prototype prompt.
-            </li>
-            <li class="pr-tldr__item">
-              <strong>What it costs.</strong>
-              $97. One payment covers the recorded course and the complete Builder Kickoff System™. Most teams expense it as a team tool.
-            </li>
-          </ul>
-          <a href="https://mrtylerwhite.kit.com/products/builder-kickoff-course?step=checkout" class="pr-cta-inverse">Get instant access</a>
-          <p class="pr-meta-light">About 20 minutes · Recorded · Instant access</p>
-        </div>
-      </div>
-    </section>
 
     <!-- 4. Four components -->
     <section class="pr-section pr-components" aria-labelledby="components-heading">
@@ -579,22 +535,52 @@ html.is-portfolio [data-upsell] { display: none !important; }
 
         </div>
 
-        <figure class="bk-example ds-reveal" aria-labelledby="bk-example-title">
-          <figcaption class="bk-example__head">
-            <span class="bk-example__label">Example output · from the kit</span>
-            <h3 class="bk-example__title" id="bk-example-title">What a finished kickoff looks like</h3>
-          </figcaption>
-          <p class="bk-example__decision"><span>The decision</span>Ship a self-serve Invite teammate flow for new workspace admins so they can add 1 to 3 teammates in under 60 seconds, without building roles, SSO, or bulk import in this&nbsp;cycle.</p>
-          <dl class="bk-example__grid">
-            <div><dt>Problem</dt><dd>New workspace admins struggle to add teammates quickly, so workspaces stay single-player longer than they&nbsp;should.</dd></div>
-            <div><dt>Appetite</dt><dd>2 weeks</dd></div>
-            <div><dt>Constraints</dt><dd>Works on mobile web. No email verification changes. Ships in 2 weeks with 1&nbsp;engineer.</dd></div>
-            <div><dt>Not doing</dt><dd>No roles or permissions redesign. No org charts. No bulk invites or CSV&nbsp;import.</dd></div>
-            <div><dt>Success metric</dt><dd>Share of new workspaces with 2 or more members within 24&nbsp;hours.</dd></div>
-            <div><dt>Edge case we accept</dt><dd>The invite email lands in spam. No in-app resend flow this&nbsp;cycle.</dd></div>
-          </dl>
-          <p class="bk-example__foot">Your kickoff ends with this. Then the Claude skill turns the transcript into a full PRD with the ROI&nbsp;case.</p>
-        </figure>
+      </div>
+    </section>
+
+    <section class="pr-section pr-section--dark pr-tldr" aria-labelledby="tldr-heading" data-nav-theme="dark">
+      <video
+        class="pr-tldr__video"
+        aria-hidden="true"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="none"
+        poster="/assets/images/prototype-ready/tyler-host.png"
+      >
+        <source src="/assets/video/prototype-ready/background-video-tyler.mp4" type="video/mp4" media="(min-width: 768px)" />
+      </video>
+      <div class="pr-container">
+        <div class="pr-tldr__copy ds-reveal">
+          <p class="ds-eyebrow pr-eyebrow-light">WHAT YOU WALK OUT WITH</p>
+          <h2 id="tldr-heading" class="pr-heading-light">One meeting. <em>One decision everyone can repeat&nbsp;back.</em></h2>
+          <p class="pr-tldr__lede">Here&#8217;s the example from the kit. Your version comes out of your own team&#8217;s&nbsp;kickoff.</p>
+          <ul class="pr-tldr__list" role="list">
+            <li class="pr-tldr__item">
+              <strong>The decision.</strong>
+              Ship a self-serve Invite teammate flow for new workspace admins so they can add 1 to 3 teammates in under 60 seconds, without building roles, SSO, or bulk import in this&nbsp;cycle.
+            </li>
+            <li class="pr-tldr__item">
+              <strong>The appetite and constraints.</strong>
+              2 weeks with 1 engineer. Works on mobile web. No email verification&nbsp;changes.
+            </li>
+            <li class="pr-tldr__item">
+              <strong>What we&#8217;re not doing.</strong>
+              No roles or permissions redesign. No org charts. No bulk invites or CSV&nbsp;import.
+            </li>
+            <li class="pr-tldr__item">
+              <strong>How we&#8217;ll know it worked.</strong>
+              Share of new workspaces with 2 or more members within 24&nbsp;hours.
+            </li>
+            <li class="pr-tldr__item">
+              <strong>Then the PRD writes itself.</strong>
+              The Claude skill turns the meeting transcript into a full PRD with the ROI case, so nobody starts from a blank&nbsp;doc.
+            </li>
+          </ul>
+          <a href="https://mrtylerwhite.kit.com/products/builder-kickoff-course?step=checkout" class="pr-cta-inverse">Get instant access</a>
+          <p class="pr-meta-light">Recorded · Instant access · 30-day guarantee</p>
+        </div>
       </div>
     </section>
 
