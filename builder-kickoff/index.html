@@ -65,7 +65,7 @@
   <!-- Page styles -->
   <link rel="stylesheet" href="/assets/css/system/pages/prototype-ready.css?v=7438c25c" />
   <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" />
-  <link rel="stylesheet" href="/assets/css/system/pages/builder-kickoff-split.css?v=a4caa7e7" />
+  <link rel="stylesheet" href="/assets/css/system/pages/builder-kickoff-split.css?v=c3ba6012" />
 <!-- partial:head -->
 <style id="page-transitions">
 /* Page transitions (details.so port). Inline on purpose: Chrome decides whether
@@ -188,6 +188,10 @@ html.is-portfolio [data-upsell] { display: none !important; }
               </div>
               <a href="https://mrtylerwhite.kit.com/products/builder-kickoff-course?step=checkout" class="ds-btn-primary pr-hero__cta pr-buy__cta">Get instant access · $97</a>
               <p class="pr-hero__meta pr-buy__meta">7 lessons · 30-day money-back guarantee</p>
+              <a class="pr-buy__expense" href="mailto:?subject=Can%20I%20expense%20a%20%2497%20course%3F%20%28Builder%20Kickoff%29&amp;body=Hi%2C%0A%0AI%27d%20like%20to%20expense%20a%20short%20course%20called%20Builder%20Kickoff.%20It%27s%20%2497%2C%20one%20payment.%0A%0AIt%20teaches%20a%2060-minute%20session%20that%20gets%20product%2C%20engineering%20and%20design%20to%20agree%20on%20scope%20before%20anyone%20builds.%20It%20comes%20with%20a%20FigJam%20board%2C%20a%20team%20slide%20deck%2C%20and%20a%20Claude%20skill%20that%20turns%20the%20session%20transcript%20into%20a%20PRD%20and%20a%20prototype.%0A%0AI%27d%20run%20it%20on%20our%20next%20roadmap%20feature%2C%20so%20we%20spend%20less%20time%20on%20rework%20and%20scope%20changes%20later.%0A%0ACourse%20page%3A%20https%3A//www.mrtylerwhite.com/builder-kickoff/%0AIt%20has%20a%2030-day%20money-back%20guarantee.%0A%0AThanks%2C%0A" data-track-event="builder_kickoff_expense_click" data-track-location="buy_card">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                <span>Get your company to pay for it</span>
+              </a>
               <ul class="pr-buy__list">
               <li><svg class="pr-buy__check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>7 video lessons, about 20 minutes</span></li>
               <li><svg class="pr-buy__check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>FigJam workshop board</span></li>
@@ -996,6 +1000,40 @@ html.is-portfolio [data-upsell] { display: none !important; }
   }());
   </script>
   <!-- /Dynamic first-Saturday date ---------------------------------------->
+  <!-- A/B variant B, phones and tablets: price bar pinned to the bottom once the buy card scrolls away -->
+  <div class="pr-mbar" id="pr-mbar" inert>
+    <div class="pr-mbar__price">
+      <span class="pr-mbar__amount">$97</span>
+      <span class="pr-mbar__note">30-day guarantee</span>
+    </div>
+    <a href="https://mrtylerwhite.kit.com/products/builder-kickoff-course?step=checkout" class="pr-mbar__cta" data-track-location="mobile_bar">Get instant access</a>
+  </div>
+  <script>
+  /* Show the bar only in variant B, below 1024px, while neither the buy card's
+     button nor the final call to action is on screen. */
+  (function () {
+    var bar = document.getElementById('pr-mbar');
+    if (!bar || window.mtwBkVariant !== 'b' || !('IntersectionObserver' in window)) return;
+    var mq = window.matchMedia('(max-width: 1023px)');
+    var watched = [document.querySelector('.pr-buy__cta'), document.querySelector('.workshop-card__cta'), document.querySelector('.pr-final'), document.querySelector('.pr-ticket-section'), document.querySelector('footer.site-footer, .site-footer')].filter(Boolean);
+    var seen = new Set();
+    var heroPassed = false;
+    function update() {
+      var show = mq.matches && heroPassed && seen.size === 0;
+      bar.classList.toggle('is-visible', show);
+      if (show) bar.removeAttribute('inert'); else bar.setAttribute('inert', '');
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target);
+        if (e.target === watched[0] && !e.isIntersecting) heroPassed = e.boundingClientRect.top < 0;
+      });
+      update();
+    });
+    watched.forEach(function (el) { io.observe(el); });
+    mq.addEventListener ? mq.addEventListener('change', update) : mq.addListener(update);
+  })();
+  </script>
   <script src="/assets/js/workshop-card.js?v=072b179d" defer></script>
   <script src="/assets/js/scroll-reveal.js?v=7f35e6c2" defer></script>
   <script src="/assets/js/kanban-live.js?v=eada4039" defer></script>
