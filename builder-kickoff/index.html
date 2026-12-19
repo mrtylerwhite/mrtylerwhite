@@ -20,24 +20,16 @@
   <meta name="twitter:description" content="A recorded course for product designers. Walk out with the FigJam board, team slide deck, Notion kit, and the Claude skill that turns your transcript into a PRD." />
   <meta name="twitter:image" content="https://www.mrtylerwhite.com/assets/images/lead-magnets/builder-kickoff-og.png" />
   <script id="bk-ab">
-  /* A/B test (Dec 2026): hero layout. a = original centered hero, b = two columns
-     with the sticky video + price card and the 7 lessons. 50/50, sticky per browser.
-     Preview either one with ?variant=a or ?variant=b. Every GA event on this page
-     gets an ab_variant parameter (analytics.js), and builder_kickoff_ab_view fires once per load. */
+  /* Hero layout. The Dec 2026 A/B test is over: everyone gets b (two columns with the
+     sticky video + price card and the 7 lessons). ?variant=a still previews the old
+     centered hero, for that page load only. CSS keys off html[data-bk-variant]. */
   (function () {
-    var KEY = 'mtw_bk_ab_hero', v = null;
+    var v = 'b';
     try {
-      var forced = new URLSearchParams(location.search).get('variant');
-      if (forced === 'a' || forced === 'b') { v = forced; localStorage.setItem(KEY, v); }
-      if (!v) v = localStorage.getItem(KEY);
-      if (v !== 'a' && v !== 'b') { v = Math.random() < 0.5 ? 'a' : 'b'; localStorage.setItem(KEY, v); }
-    } catch (e) { v = v || 'a'; }
+      if (new URLSearchParams(location.search).get('variant') === 'a') v = 'a';
+      localStorage.removeItem('mtw_bk_ab_hero');
+    } catch (e) {}
     document.documentElement.setAttribute('data-bk-variant', v);
-    window.mtwBkVariant = v;
-    /* Log which version this visitor saw. analytics.js (deferred) tags every other event with ab_variant. */
-    document.addEventListener('DOMContentLoaded', function () {
-      if (typeof window.trackEvent === 'function') window.trackEvent('builder_kickoff_ab_view', { experiment: 'hero_sticky_card' });
-    });
   })();
   </script>
   <script>/* ?offer=bf: hide the page until the end-of-body script swaps the prices, so $97 never flashes. Same deadline as OFFERS.bf below. */(function(){try{if(new URLSearchParams(location.search).get('offer')==='bf'&&Date.now()<Date.UTC(2026,11,1,5,0,0)){var d=document.documentElement;d.classList.add('bk-offer-pending');setTimeout(function(){d.classList.remove('bk-offer-pending');},3000);}}catch(e){}})();</script>
@@ -1017,7 +1009,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
      hero card's button has scrolled above the screen and stays until the footer. */
   (function () {
     var bar = document.getElementById('pr-mbar');
-    if (!bar || window.mtwBkVariant !== 'b' || !('IntersectionObserver' in window)) return;
+    if (!bar || document.documentElement.getAttribute('data-bk-variant') !== 'b' || !('IntersectionObserver' in window)) return;
     var mq = window.matchMedia('(max-width: 1023px)');
     var heroCta = document.querySelector('.pr-buy__cta');
     var footer = document.querySelector('footer.site-footer, .site-footer');
