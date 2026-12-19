@@ -24,6 +24,18 @@
     /\.local$/.test(host);
   if (isLocalDev) return;
 
+  // Tyler's own devices: visit any page once with ?internal=1 to stop GA in
+  // that browser for good (?internal=0 turns it back on). Keeps his own
+  // browsing out of reports, wherever his phone's carrier says he is.
+  try {
+    var internalParam = new URLSearchParams(window.location.search).get("internal");
+    if (internalParam === "1") window.localStorage.setItem("mtw-internal", "1");
+    if (internalParam === "0") window.localStorage.removeItem("mtw-internal");
+    if (window.localStorage.getItem("mtw-internal") === "1") return;
+  } catch (_) {
+    /* storage blocked: track as normal */
+  }
+
   var GTM_ID = "GT-NBP3W94";
   var loaded = false;
 
