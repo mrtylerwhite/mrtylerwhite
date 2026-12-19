@@ -57,7 +57,7 @@
   <!-- Page styles -->
   <link rel="stylesheet" href="/assets/css/system/pages/prototype-ready.css?v=7438c25c" />
   <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" />
-  <link rel="stylesheet" href="/assets/css/system/pages/builder-kickoff-split.css?v=9acc3a97" />
+  <link rel="stylesheet" href="/assets/css/system/pages/builder-kickoff-split.css?v=7121558c" />
 <!-- partial:head -->
 <style id="page-transitions">
 /* Page transitions (details.so port). Inline on purpose: Chrome decides whether
@@ -578,6 +578,23 @@ html.is-portfolio [data-upsell] { display: none !important; }
           </div>
 
         </div>
+
+        <figure class="bk-example ds-reveal" aria-labelledby="bk-example-title">
+          <figcaption class="bk-example__head">
+            <span class="bk-example__label">Example output · from the kit</span>
+            <h3 class="bk-example__title" id="bk-example-title">What a finished kickoff looks like</h3>
+          </figcaption>
+          <p class="bk-example__decision"><span>The decision</span>Ship a self-serve Invite teammate flow for new workspace admins so they can add 1 to 3 teammates in under 60 seconds, without building roles, SSO, or bulk import in this&nbsp;cycle.</p>
+          <dl class="bk-example__grid">
+            <div><dt>Problem</dt><dd>New workspace admins struggle to add teammates quickly, so workspaces stay single-player longer than they&nbsp;should.</dd></div>
+            <div><dt>Appetite</dt><dd>2 weeks</dd></div>
+            <div><dt>Constraints</dt><dd>Works on mobile web. No email verification changes. Ships in 2 weeks with 1&nbsp;engineer.</dd></div>
+            <div><dt>Not doing</dt><dd>No roles or permissions redesign. No org charts. No bulk invites or CSV&nbsp;import.</dd></div>
+            <div><dt>Success metric</dt><dd>Share of new workspaces with 2 or more members within 24&nbsp;hours.</dd></div>
+            <div><dt>Edge case we accept</dt><dd>The invite email lands in spam. No in-app resend flow this&nbsp;cycle.</dd></div>
+          </dl>
+          <p class="bk-example__foot">Your kickoff ends with this. Then the Claude skill turns the transcript into a full PRD with the ROI&nbsp;case.</p>
+        </figure>
       </div>
     </section>
 
@@ -838,6 +855,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
                 </figure>
                 <a href="https://mrtylerwhite.kit.com/products/builder-kickoff-course?step=checkout" class="ds-btn-primary pr-ticket__cta">Get instant access</a>
                 <p class="pr-ticket__purchase-seats">Run one kickoff with it. If your team doesn't leave with a scoped decision, email me within 30 days for a full refund. No questions asked.</p>
+                <p class="bk-team-line">Buying for your team? <button type="button" class="bk-team-line__btn" data-bk-expense-open aria-haspopup="dialog" aria-controls="bk-expense" data-track-event="builder_kickoff_team_click" data-track-location="offer_ticket">Get one invoice for every&nbsp;seat</button></p>
               </div>
             </div>
 
@@ -1089,7 +1107,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
     </div>
   </dialog>
   <script src="/assets/js/bot-guard.js?v=d3a63a47" defer></script>
-  <script src="/assets/js/builder-kickoff-expense.js?v=de271995" defer></script>
+  <script src="/assets/js/builder-kickoff-expense.js?v=d71a0134" defer></script>
   <script src="/assets/js/workshop-card.js?v=072b179d" defer></script>
   <script src="/assets/js/scroll-reveal.js?v=7f35e6c2" defer></script>
   <script src="/assets/js/kanban-live.js?v=eada4039" defer></script>

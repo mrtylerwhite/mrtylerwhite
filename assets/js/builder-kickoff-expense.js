@@ -7,8 +7,8 @@
   "use strict";
 
   var dialog = document.getElementById("bk-expense");
-  var opener = document.querySelector(".pr-buy__expense");
-  if (!dialog || !opener || typeof dialog.showModal !== "function") return;
+  var openers = document.querySelectorAll(".pr-buy__expense, [data-bk-expense-open]");
+  if (!dialog || !openers.length || typeof dialog.showModal !== "function") return;
 
   var form = document.getElementById("bk-invoice-form");
   var errorEl = dialog.querySelector(".bk-expense__error");
@@ -28,7 +28,7 @@
 
   function close() { dialog.close(); }
 
-  opener.addEventListener("click", open);
+  openers.forEach(function (el) { el.addEventListener("click", open); });
   dialog.addEventListener("close", function () {
     document.documentElement.classList.remove("bk-expense-open");
   });
