@@ -523,3 +523,10 @@ body.prototype-ready .bk-expense__done strong { color: #fff; }
 body.prototype-ready .bk-field input[type=number] { -moz-appearance: textfield; }
 body.prototype-ready .bk-field input[type=number]::-webkit-inner-spin-button,
 body.prototype-ready .bk-field input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* ── Page flow, two-column layout (Dec 2026) ─────────────────────────
+   The sticky buy card replaces the old tabbed course card and the
+   "short version" recap, so both are hidden here (kept for ?variant=a). */
+html[data-bk-variant="b"] body.prototype-ready .pr-tldr { display: none; }
+html[data-bk-variant="b"] body.prototype-ready .pr-problem .pr-two-col__aside { display: none; }
+html[data-bk-variant="b"] body.prototype-ready .pr-problem .pr-two-col { display: block; max-width: 760px; margin-inline: auto; }
