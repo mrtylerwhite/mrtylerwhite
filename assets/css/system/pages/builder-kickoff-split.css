@@ -1,0 +1,220 @@
+/*
+  Builder Kickoff A/B test: hero layout (Dec 2026)
+  Scope: body.prototype-ready on /builder-kickoff/ only.
+
+  html[data-bk-variant="a"]  Control. Looks exactly like the old hero:
+                             centered headline, video, CTA, meta.
+                             The price row, included list and lesson list are hidden.
+  html[data-bk-variant="b"]  Two columns from 1024px: headline + 7 lessons on the
+                             left, video + price card sticky on the right
+                             (Memorisely-style). Stacks on smaller screens.
+
+  Assignment and tracking live in the inline script at the top of
+  builder-kickoff/index.html. Force a version with ?variant=a or ?variant=b.
+*/
+
+/* ── Shared: the card is just a wrapper in variant A ───────────── */
+body.prototype-ready .pr-split__card { width: 100%; }
+
+html:not([data-bk-variant="b"]) body.prototype-ready .pr-buy__price-row,
+html:not([data-bk-variant="b"]) body.prototype-ready .pr-buy__list,
+html:not([data-bk-variant="b"]) body.prototype-ready .pr-split__content {
+  display: none !important;
+}
+
+/* Variant A: keep the old stacked hero spacing */
+html:not([data-bk-variant="b"]) body.prototype-ready .pr-buy__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Variant B ─────────────────────────────────────────────────── */
+html[data-bk-variant="b"] body.prototype-ready .pr-hero--split {
+  /* overflow: hidden would stop the card from sticking */
+  overflow: clip;
+  min-height: 0;
+}
+
+html[data-bk-variant="b"] body.prototype-ready .pr-hero--split .pr-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas: "intro" "card" "content";
+  gap: 2rem;
+  justify-items: stretch;
+  align-items: start;
+  text-align: left;
+  padding-bottom: 4rem;
+}
+
+html[data-bk-variant="b"] body.prototype-ready .pr-split__intro {
+  grid-area: intro;
+  text-align: center;
+  margin: 0 auto;
+}
+html[data-bk-variant="b"] body.prototype-ready .pr-split__card { grid-area: card; max-width: 560px; margin: 0 auto; }
+html[data-bk-variant="b"] body.prototype-ready .pr-split__content { grid-area: content; min-width: 0; max-width: 640px; margin: 0 auto; }
+
+/* Card */
+html[data-bk-variant="b"] body.prototype-ready .pr-buy {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 10px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+html[data-bk-variant="b"] body.prototype-ready .pr-buy .pr-hero__video {
+  max-width: none;
+  margin: 0;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+html[data-bk-variant="b"] body.prototype-ready .pr-buy__body {
+  padding: 1.25rem 0.875rem 0.875rem;
+  display: flex;
+  flex-direction: column;
+}
+
+html[data-bk-variant="b"] body.prototype-ready .pr-buy__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+html[data-bk-variant="b"] body.prototype-ready .pr-buy__price {
+  font-family: var(--ds-font-body);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ds-color-on-dark);
+}
+
+html[data-bk-variant="b"] body.prototype-ready .pr-buy__price-note {
+  font-size: 0.875rem;
+  color: var(--ds-color-on-dark-muted);
+}
+
+html[data-bk-variant="b"] body.prototype-ready #page-container a.pr-buy__cta {
+  width: 100%;
+}
+
+html[data-bk-variant="b"] body.prototype-ready .pr-buy__meta {
+  text-align: center;
+  margin: 0.75rem 0 1.25rem;
+}
+
+html[data-bk-variant="b"] body.prototype-ready .pr-buy__list {
+  list-style: none;
+  margin: 0;
+  padding: 1.125rem 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: grid;
+  gap: 0.625rem;
+}
+
+html[data-bk-variant="b"] body.prototype-ready .pr-buy__list li {
+  display: flex;
+  gap: 0.625rem;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--ds-color-on-dark);
+}
+
+html[data-bk-variant="b"] body.prototype-ready .pr-buy__check {
+  flex: none;
+  margin-top: 0.2em;
+  color: #D16D54;
+}
+
+/* Lessons */
+html[data-bk-variant="b"] body.prototype-ready #page-container .pr-lessons__heading {
+  color: var(--ds-color-on-dark) !important;
+  font-size: clamp(1.75rem, 3vw, 2.5rem) !important;
+  line-height: 1.05 !important;
+  margin: 0 0 1.5rem !important;
+  text-wrap: balance;
+}
+
+html[data-bk-variant="b"] body.prototype-ready .pr-lessons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+html[data-bk-variant="b"] body.prototype-ready .pr-lessons__item {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  margin: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+html[data-bk-variant="b"] body.prototype-ready .pr-lessons__num {
+  font-family: var(--ds-font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  color: #D16D54;
+  padding-top: 0.2rem;
+}
+
+html[data-bk-variant="b"] body.prototype-ready #page-container .pr-lessons__title {
+  color: var(--ds-color-on-dark) !important;
+  font-size: 1.125rem !important;
+  line-height: 1.3 !important;
+  margin: 0 0 0.25rem !important;
+  text-transform: none !important;
+}
+
+html[data-bk-variant="b"] body.prototype-ready .pr-lessons__body {
+  margin: 0;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ds-color-on-dark-muted);
+  text-wrap: pretty;
+}
+
+/* Desktop: two columns, card follows the lessons */
+@media screen and (min-width: 1024px) {
+  html[data-bk-variant="b"] body.prototype-ready .pr-hero--split .pr-split {
+    grid-template-columns: minmax(0, 1fr) 420px;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "intro card" "content card";
+    column-gap: 4rem;
+    row-gap: 3rem;
+    padding-top: 2.5rem;
+    padding-bottom: 5rem;
+  }
+
+  html[data-bk-variant="b"] body.prototype-ready .pr-split__intro {
+    text-align: left;
+    align-items: flex-start;
+    margin: 0;
+    max-width: none;
+  }
+
+  html[data-bk-variant="b"] body.prototype-ready .pr-split__content {
+    max-width: none;
+    margin: 0;
+  }
+
+  html[data-bk-variant="b"] body.prototype-ready .pr-split__card {
+    max-width: none;
+    margin: 0;
+    align-self: stretch;
+  }
+
+  html[data-bk-variant="b"] body.prototype-ready .pr-buy {
+    position: sticky;
+    top: 5rem; /* clears the sticky top bar */
+  }
+}

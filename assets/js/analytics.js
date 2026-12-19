@@ -36,6 +36,8 @@
     if (!eventName || typeof eventName !== "string") return;
     try {
       var props = sanitize(properties);
+      /* A/B tests: tag every event with the visitor's variant (set inline on the page). */
+      if (window.mtwBkVariant && !props.ab_variant) props.ab_variant = window.mtwBkVariant;
       window.dataLayer.push(Object.assign({ event: eventName }, props));
       if (typeof window.gtag === "function") {
         window.gtag("event", eventName, props);

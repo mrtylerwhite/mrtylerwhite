@@ -19,6 +19,27 @@
   <meta name="twitter:title" content="Builder Kickoff™ Course for Product Designers" />
   <meta name="twitter:description" content="A recorded course for product designers. Walk out with the FigJam board, team slide deck, Notion kit, and the Claude skill that turns your transcript into a PRD." />
   <meta name="twitter:image" content="https://www.mrtylerwhite.com/assets/images/lead-magnets/builder-kickoff-og.png" />
+  <script id="bk-ab">
+  /* A/B test (Dec 2026): hero layout. a = original centered hero, b = two columns
+     with the sticky video + price card and the 7 lessons. 50/50, sticky per browser.
+     Preview either one with ?variant=a or ?variant=b. Every GA event on this page
+     gets an ab_variant parameter (analytics.js), and builder_kickoff_ab_view fires once per load. */
+  (function () {
+    var KEY = 'mtw_bk_ab_hero', v = null;
+    try {
+      var forced = new URLSearchParams(location.search).get('variant');
+      if (forced === 'a' || forced === 'b') { v = forced; localStorage.setItem(KEY, v); }
+      if (!v) v = localStorage.getItem(KEY);
+      if (v !== 'a' && v !== 'b') { v = Math.random() < 0.5 ? 'a' : 'b'; localStorage.setItem(KEY, v); }
+    } catch (e) { v = v || 'a'; }
+    document.documentElement.setAttribute('data-bk-variant', v);
+    window.mtwBkVariant = v;
+    /* Log which version this visitor saw. analytics.js (deferred) tags every other event with ab_variant. */
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof window.trackEvent === 'function') window.trackEvent('builder_kickoff_ab_view', { experiment: 'hero_sticky_card' });
+    });
+  })();
+  </script>
   <script>/* ?offer=bf: hide the page until the end-of-body script swaps the prices, so $97 never flashes. Same deadline as OFFERS.bf below. */(function(){try{if(new URLSearchParams(location.search).get('offer')==='bf'&&Date.now()<Date.UTC(2026,11,1,5,0,0)){var d=document.documentElement;d.classList.add('bk-offer-pending');setTimeout(function(){d.classList.remove('bk-offer-pending');},3000);}}catch(e){}})();</script>
   <style>.bk-offer-pending body{visibility:hidden}</style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Builder Kickoff™","description":"A 20-minute recorded course where you learn to run the session that turns a business problem into a scoped decision, then turn the transcript into a PRD and a prototype prompt. Includes the FigJam board, team slide deck, Notion kit, and Claude skill.","url":"https://www.mrtylerwhite.com/builder-kickoff/","provider":{"@type":"Person","name":"Tyler White","url":"https://www.mrtylerwhite.com/"},"offers":{"@type":"Offer","price":"97","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://mrtylerwhite.kit.com/products/builder-kickoff-course?step=checkout","category":"Paid"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","courseWorkload":"PT20M","instructor":{"@type":"Person","name":"Tyler White","url":"https://www.mrtylerwhite.com/"}},"image":"https://www.mrtylerwhite.com/wp-content/uploads/2026/06/builder-kickoff-og.webp","inLanguage":"en","educationalLevel":"Intermediate","teaches":"Product design facilitation, Builder Kickoff System, prototype scoping, business case framing"}</script>
@@ -44,6 +65,7 @@
   <!-- Page styles -->
   <link rel="stylesheet" href="/assets/css/system/pages/prototype-ready.css?v=7438c25c" />
   <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" />
+  <link rel="stylesheet" href="/assets/css/system/pages/builder-kickoff-split.css?v=0d436d48" />
 <!-- partial:head -->
 <style id="page-transitions">
 /* Page transitions (details.so port). Inline on purpose: Chrome decides whether
@@ -119,13 +141,18 @@ html.is-portfolio [data-upsell] { display: none !important; }
   <main id="page-container" class="pr-main">
 
     <!-- 1. Hero -->
-    <section class="pr-hero" aria-label="Builder Kickoff workshop" data-nav-theme="dark">
+    <section class="pr-hero pr-hero--split" aria-label="Builder Kickoff workshop" data-nav-theme="dark">
       <div class="pr-hero__media" aria-hidden="true"></div>
-      <div class="pr-container">
-        <div class="pr-hero__copy ds-enter">
+      <div class="pr-container pr-split">
+        <div class="pr-split__intro pr-hero__copy ds-enter">
           <p class="ds-eyebrow">Built by a practitioner.</p>
           <h1 class="pr-hero__title">Aim before you build. <br>In 60&nbsp;minutes.</h1>
           <p class="pr-hero__sub">For designers who are tired of being the bottleneck while engineering ships in&nbsp;days.</p>
+        </div>
+
+        <!-- Buy card: sticky on desktop, follows the lesson list -->
+        <aside class="pr-split__card" aria-label="Get Builder Kickoff">
+          <div class="pr-buy">
           <div class="pr-hero__video">
             <div id="vidalytics_embed_QTkZY9dLK_NNSW3z" style="width: 100%; position:relative; padding-top: 56.25%;"></div>
             <script type="text/javascript">
@@ -154,8 +181,77 @@ html.is-portfolio [data-upsell] { display: none !important; }
             })();
             </script>
           </div>
-          <a href="https://mrtylerwhite.kit.com/products/builder-kickoff-course?step=checkout" class="ds-btn-primary pr-hero__cta">Get instant access · $97</a>
-          <p class="pr-hero__meta">7 lessons · 30-day money-back guarantee</p>
+            <div class="pr-buy__body">
+              <div class="pr-buy__price-row">
+                <span class="pr-buy__price">$97</span>
+                <span class="pr-buy__price-note">One payment · Instant access</span>
+              </div>
+              <a href="https://mrtylerwhite.kit.com/products/builder-kickoff-course?step=checkout" class="ds-btn-primary pr-hero__cta pr-buy__cta">Get instant access · $97</a>
+              <p class="pr-hero__meta pr-buy__meta">7 lessons · 30-day money-back guarantee</p>
+              <ul class="pr-buy__list">
+              <li><svg class="pr-buy__check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>7 video lessons, about 20 minutes</span></li>
+              <li><svg class="pr-buy__check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>FigJam workshop board</span></li>
+              <li><svg class="pr-buy__check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Team slide deck</span></li>
+              <li><svg class="pr-buy__check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Notion kit with the facilitation script</span></li>
+              <li><svg class="pr-buy__check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Claude skill: transcript to PRD and prototype prompt</span></li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+
+        <div class="pr-split__content">
+          <h2 class="pr-lessons__heading" id="lessons-heading">What you&#8217;ll learn in 7&nbsp;lessons.</h2>
+          <ol class="pr-lessons" aria-labelledby="lessons-heading">
+            <li class="pr-lessons__item">
+              <span class="pr-lessons__num" aria-hidden="true">01</span>
+              <div>
+                <h3 class="pr-lessons__title">Start here</h3>
+                <p class="pr-lessons__body">Set the business frame in five minutes, so the room argues about outcomes, not features.</p>
+              </div>
+            </li>
+            <li class="pr-lessons__item">
+              <span class="pr-lessons__num" aria-hidden="true">02</span>
+              <div>
+                <h3 class="pr-lessons__title">What a Builder Kickoff is and when to run&nbsp;it</h3>
+                <p class="pr-lessons__body">Who belongs in the room, the three phases, and why the appetite is the real investment.</p>
+              </div>
+            </li>
+            <li class="pr-lessons__item">
+              <span class="pr-lessons__num" aria-hidden="true">03</span>
+              <div>
+                <h3 class="pr-lessons__title">Run the FigJam board</h3>
+                <p class="pr-lessons__body">Commit the appetite, map the current screens with four sticky types, then make the scope&nbsp;call.</p>
+              </div>
+            </li>
+            <li class="pr-lessons__item">
+              <span class="pr-lessons__num" aria-hidden="true">04</span>
+              <div>
+                <h3 class="pr-lessons__title">Turn the transcript into a&nbsp;PRD</h3>
+                <p class="pr-lessons__body">Paste the recording into the Claude skill and get a PRD with ROI built in, in a couple of&nbsp;minutes.</p>
+              </div>
+            </li>
+            <li class="pr-lessons__item">
+              <span class="pr-lessons__num" aria-hidden="true">05</span>
+              <div>
+                <h3 class="pr-lessons__title">From PRD to prototype</h3>
+                <p class="pr-lessons__body">Turn the same transcript into a clickable prototype engineering can react&nbsp;to.</p>
+              </div>
+            </li>
+            <li class="pr-lessons__item">
+              <span class="pr-lessons__num" aria-hidden="true">06</span>
+              <div>
+                <h3 class="pr-lessons__title">Your Builder Kickoff kit</h3>
+                <p class="pr-lessons__body">The deck, the board, the script and the Decision Brief generator, and when to use&nbsp;each.</p>
+              </div>
+            </li>
+            <li class="pr-lessons__item">
+              <span class="pr-lessons__num" aria-hidden="true">07</span>
+              <div>
+                <h3 class="pr-lessons__title">Run your first kickoff</h3>
+                <p class="pr-lessons__body">Pick the next feature your team has committed to and run it this&nbsp;week.</p>
+              </div>
+            </li>
+          </ol>
         </div>
       </div>
 
@@ -828,7 +924,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
   }());
   </script>
   <script src="/assets/js/gtm-defer.js?v=85c4a58c" defer></script>
-  <script src="/assets/js/analytics.js?v=81f4ebf6" defer></script>
+  <script src="/assets/js/analytics.js?v=5629c78e" defer></script>
 <script src="/assets/js/consent.js?v=d179c46d" defer></script>
 <script>
 (function () {
