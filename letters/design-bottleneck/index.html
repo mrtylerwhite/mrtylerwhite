@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Is Design the Bottleneck? How Designers Fix It</title>
+  <script>try{if(new URLSearchParams(location.search).get("utm_source")==="kit")localStorage.setItem("mtw_reader","1");if(localStorage.getItem("mtw_reader")==="1")document.documentElement.classList.add("is-reader")}catch(e){}</script>
+  <meta name="description" content="Engineering ships in days now, so every team waits on design. Why the real bottleneck is a decision nobody made, and the 60-minute meeting that fixes it." />
+  <link rel="canonical" href="https://www.mrtylerwhite.com/letters/design-bottleneck/" />
+  <meta name="robots" content="noindex" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Tyler White" />
+  <meta property="og:title" content="Is Design the Bottleneck? How Designers Fix It" />
+  <meta property="og:description" content="Engineering ships in days now, so every team waits on design. Why the real bottleneck is a decision nobody made, and the 60-minute meeting that fixes it." />
+  <meta property="og:url" content="https://www.mrtylerwhite.com/letters/design-bottleneck/" />
+  <meta property="og:image" content="https://www.mrtylerwhite.com/assets/images/og-home.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@mrtylerwhite" />
+  <meta name="twitter:title" content="Is Design the Bottleneck? How Designers Fix It" />
+  <meta name="twitter:description" content="Engineering ships in days now, so every team waits on design. Why the real bottleneck is a decision nobody made, and the 60-minute meeting that fixes it." />
+  <meta name="twitter:image" content="https://www.mrtylerwhite.com/assets/images/og-home.jpg" />
+  <link rel="alternate" type="application/rss+xml" title="Letters · Tyler White" href="https://www.mrtylerwhite.com/letters/feed.xml" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Design became the bottleneck. Here's how to fix it in one meeting","description":"Engineering ships in days now, so every team waits on design. Why the real bottleneck is a decision nobody made, and the 60-minute meeting that fixes it.","datePublished":"2026-12-20","dateModified":"2026-12-20","image":"https://www.mrtylerwhite.com/assets/images/og-home.jpg","mainEntityOfPage":"https://www.mrtylerwhite.com/letters/design-bottleneck/","url":"https://www.mrtylerwhite.com/letters/design-bottleneck/","keywords":"design bottleneck","wordCount":1311,"abstract":"Design looks like the bottleneck when the team starts building before anyone agrees on the problem, the time budget and the scope. AI made building fast, so that missing decision is now the slowest step. Fix it with a 60-minute kickoff before anyone opens Figma, and leave with one decision sentence the whole team can repeat back.","author":{"@type":"Person","name":"Tyler White","url":"https://www.mrtylerwhite.com/about/","jobTitle":"Director of Product Design","image":"https://www.mrtylerwhite.com/assets/images/tyler-white-headshot.jpg","sameAs":["https://www.linkedin.com/in/mrtylerwhite/","https://x.com/mrtylerwhite","https://www.instagram.com/mrtylerwhite"]},"publisher":{"@type":"Person","name":"Tyler White","url":"https://www.mrtylerwhite.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.mrtylerwhite.com/"},{"@type":"ListItem","position":2,"name":"Letters","item":"https://www.mrtylerwhite.com/letters/"},{"@type":"ListItem","position":3,"name":"Design became the bottleneck. Here's how to fix it in one meeting","item":"https://www.mrtylerwhite.com/letters/design-bottleneck/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is design the bottleneck now?","acceptedAnswer":{"@type":"Answer","text":"AI made building fast, so the slowest step is now deciding what to build. When a team skips that decision, it lands on design, because the designer is the first person who has to commit to a specific answer on screen."}},{"@type":"Question","name":"How do designers stop being the bottleneck?","acceptedAnswer":{"@type":"Answer","text":"Get the decision made before the design work starts. Run a 60-minute kickoff with product and engineering, agree on the time budget and the scope, and leave with one decision sentence the whole team can repeat back. Design gets faster when it stops absorbing decisions nobody made."}},{"@type":"Question","name":"Should designers just use AI to move faster?","acceptedAnswer":{"@type":"Answer","text":"Use it, but after the decision. AI makes options cheap, so without an agreed problem and time budget you end up with more options to argue about. With a decision sentence in place, AI prototyping speeds up the part that should be fast."}},{"@type":"Question","name":"What is a decision sentence?","acceptedAnswer":{"@type":"Answer","text":"One line that captures the scope call: \"We will ship X for Y by Z, without A, B or C.\" It names what you're building, who it's for, when it ships and what's deliberately out. If the team can't fill it in, the kickoff isn't finished."}},{"@type":"Question","name":"Who should run the kickoff meeting?","acceptedAnswer":{"@type":"Answer","text":"The designer, in most teams. You're the one who needs the decision to do your job, and running the room puts you in the conversation where the scope actually gets set."}}]}</script>
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin />
+  <link rel="preconnect" href="https://p.typekit.net" crossorigin />
+  <link rel="preload" as="style" href="https://use.typekit.net/fks5kmr.css" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://use.typekit.net/fks5kmr.css" /></noscript>
+  <link rel="stylesheet" href="/assets/css/dist/letters.critical.css?v=551a4d03" />
+  <link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=2c085a23" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=2c085a23" /></noscript>
+  <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" /></noscript>
+  <style>
+  .letter-answer{position:relative;margin:24px 0 0}
+  .letter-answer__head{margin:0 2px 8px}
+  #page-container .letter-answer p.letter-answer__title{margin:0;font-size:14px;line-height:1.3;font-weight:500;color:#230914}
+  .letter-answer__bubble{border-radius:11px;background:#f3f1ee;box-shadow:0 0 0 1px rgba(0,0,0,.05)}
+  #page-container .letter-answer p.letter-answer__text{margin:0;padding:11px 13px;border-radius:11px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.04);font-size:15px;line-height:1.55;color:#2F2228}
+  .letter-answer__foot{padding:6px 13px 7px;font-size:12.5px;color:#71717a}
+  @media (max-width:600px){#page-container .letter-answer p.letter-answer__text{font-size:14.5px}}
+  </style>
+<!-- partial:head -->
+<style id="page-transitions">
+/* Page transitions (details.so port). Inline on purpose: Chrome decides whether
+   to run a cross-page transition as the new page first renders, and an opt-in
+   inside an external stylesheet is sometimes not applied yet, so the transition
+   was skipped at random. Text entrance (.ds-enter) lives in page-transitions.css. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+/* Nav stays in place while the page crossfades. Named on the glass pill, and the
+   group re-applies the glass blur, which a snapshot can't capture. */
+#main-header .et_menu_container,
+.fck-site-header .fck-nav {
+  view-transition-name: site-header;
+}
+::view-transition-group(site-header) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border-radius: 10px;
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  backdrop-filter: blur(20px) saturate(1.8);
+}
+</style>
+<script src="/assets/js/attribution.js?v=5a7e1710" defer></script>
+<script id="visit-mode">
+/* People who arrive through the case studies (usually recruiters and hiring
+   managers) see the portfolio without product upsells for the whole visit.
+   People who start on the homepage see the full site. Decided once per tab. */
+(function () {
+  try {
+    var ss = sessionStorage, p = location.pathname, mode = ss.getItem('mtw_mode');
+    if (!mode) {
+      mode = /^\/(case-studies|casestudies|prototypes|resume)(\/|$)/.test(p) ? 'portfolio' : 'site';
+      ss.setItem('mtw_mode', mode);
+    }
+    if (mode === 'portfolio') document.documentElement.classList.add('is-portfolio');
+  } catch (e) {}
+})();
+</script>
+<style id="visit-mode-css">
+html:not(.is-portfolio) body #page-container #main-header #top-menu li.site-nav-connect, html:not(.is-portfolio) body #page-container .et_mobile_menu li.site-nav-connect, html:not(.is-portfolio) body li.site-nav-connect { display: none !important; }
+html.is-portfolio body #page-container #main-header #top-menu li.site-nav-workshop:not(.site-nav-connect),
+html.is-portfolio body #page-container .et_mobile_menu li.site-nav-workshop:not(.site-nav-connect),
+html.is-portfolio body #page-container #main-header #top-menu li#menu-item-4000,
+html.is-portfolio body li.site-nav-workshop:not(.site-nav-connect),
+html.is-portfolio body #top-menu li#menu-item-4000,
+html.is-portfolio .letter-offer,
+html.is-portfolio .letter-cta,
+html.is-portfolio .site-footer__cta-block,
+html.is-portfolio [data-upsell] { display: none !important; }
+</style>
+<!-- /partial:head -->
+</head>
+<body class="letters-page letter-page ds-standalone-nav et_fixed_nav et_show_nav et_header_style_left et_pb_svg_logo et_divi_100_custom_hamburger_menu et_divi_100_custom_hamburger_menu--style-2 et_divi_100_custom_hamburger_menu--type-1 et_button_no_icon et_button_custom_icon et_pb_button_helper_class">
+<div id="page-container">
+<!-- partial:header -->
+<header id="main-header" data-height-onload="30">
+
+			<div class="container clearfix et_menu_container">
+							<div class="logo_container">
+					<span class="logo_helper"></span>
+					<a href="/">
+						<img src="/wp-content/uploads/2025/12/logo-mrtylerwhite-1.svg" width="69" height="20" alt="Mr. Tyler White" id="logo" data-height-percentage="34" />
+					</a>
+				</div>
+							<div id="et-top-navigation" data-height="30" data-fixed-height="40">
+											<nav id="top-menu-nav">
+						<ul id="top-menu" class="nav"><li id="menu-item-30" class="anim-link menu-item menu-item-type-post_type menu-item-object-page menu-item-30"><a href="/about/">About Me</a></li>
+<li id="menu-item-3470" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3470"><a href="/case-studies/">Case Studies</a></li>
+<li id="menu-item-3458" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3458"><a href="/letters/">Letters</a></li>
+<li id="menu-item-3464" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3464"><a href="https://www.designtablepodcast.com/" target="_blank" rel="noopener noreferrer">Podcast</a></li><li id="menu-item-4000" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-4000"><a href="/builder-kickoff/">Builder Kickoff™</a></li>
+
+<li id="menu-item-54" class="site-nav-workshop menu-item menu-item-type-custom menu-item-object-custom menu-item-54"><a href="/builder-loop/" data-track-event="builder_loop_cta_click" data-track-location="nav">Get the playbook</a></li><li class="site-nav-workshop site-nav-connect menu-item menu-item-type-custom menu-item-object-custom"><a href="https://cal.com/mrtylerwhite/30min" target="_blank" rel="noopener noreferrer" data-track-event="connect_click" data-track-location="nav">Let&#8217;s connect</a></li>
+</ul>						</nav>
+
+
+
+
+					<div id="et_mobile_nav_menu">
+				<div class="mobile_nav closed">
+					<span class="select_page">Select Page</span>
+					<button type="button" class="mobile_menu_bar mobile_menu_bar_toggle" aria-label="Open menu" aria-controls="mobile_menu" aria-expanded="false"></button>
+				</div>
+			</div>				</div> <!-- #et-top-navigation -->
+			</div> <!-- .container -->
+					</header>
+<!-- /partial:header -->
+<main class="letter" id="main-content">
+  <div class="letter__layout">
+  <article class="letter__article">
+    <header class="letter__header">
+      <a class="letter__back ds-enter" href="/letters/" data-track-event="letters_back_click"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>All letters</a>
+      <h1 class="letter__title ds-enter ds-enter-d1">Design became the bottleneck. Here's how to fix it in one meeting</h1>
+      <p class="letter__subtitle ds-enter ds-enter-d1">Engineering ships in days now, and everyone's waiting on you. The slow part is a decision nobody made before the build started. Here's how to make it in one hour.</p>
+      <div class="letter__byline ds-enter ds-enter-d2">
+        <img class="letter__avatar" src="/assets/images/tyler-white-avatar-v2.jpg" alt="" width="36" height="36" />
+        <p><a href="/about/" rel="author">Tyler White</a><time datetime="2026-12-20">Dec 20, 2026</time></p>
+      </div>
+      <div class="letter__bar ds-enter ds-enter-d2">
+        <span>6 min read · <a href="/letters/#kickoffs">Kickoffs &amp; PRDs</a></span>
+        <button type="button" class="letter__share" data-share-url="https://www.mrtylerwhite.com/letters/design-bottleneck/">Share</button>
+      </div>
+    </header>
+    
+    <aside class="letter-answer" aria-label="The short answer"><div class="letter-answer__head"><p class="letter-answer__title">The short answer</p></div><div class="letter-answer__bubble"><p class="letter-answer__text">Design looks like the bottleneck when the team starts building before anyone agrees on the problem, the time budget and the scope. AI made building fast, so that missing decision is now the slowest step. Fix it with a 60-minute kickoff before anyone opens Figma, and leave with one decision sentence the whole team can repeat back.</p><div class="letter-answer__foot">The full breakdown is below ↓</div></div></aside>
+    <nav class="letter-toc" aria-label="In this letter">
+        <p class="letter-toc__label">In this letter</p>
+        <ol><li><a href="#why-design-became-the-bottleneck">Why design became the bottleneck</a></li><li><a href="#ai-removed-the-place-this-problem-used-to-hide">AI removed the place this problem used to hide</a></li><li><a href="#signs-your-team-skipped-the-decision">Signs your team skipped the decision</a></li><li><a href="#what-i-did-as-the-only-designer-on-a-new-product">What I did as the only designer on a new product</a></li><li><a href="#the-60-minute-fix">The 60-minute fix</a></li><li><a href="#what-if-leadership-already-made-the-call">What if leadership already made the call?</a></li><li><a href="#stop-being-the-bottleneck-by-owning-the-decision">Stop being the bottleneck by owning the decision</a></li><li><a href="#design-bottleneck-faq">Design bottleneck FAQ</a></li></ol>
+      </nav>
+    <div class="letter__body">
+<p>You know this week.</p>
+<p>Engineering ships a feature in four days with AI. The PM wants the next one yesterday. Standup ends with the same question it ended with on Monday: &quot;Where are we on design?&quot;</p>
+<p>And somehow it&#39;s you. You&#39;re the reason things are slow.</p>
+<p>Here&#39;s the part nobody says out loud. You&#39;re the first person in the process who has to make a call the team never made.</p>
+<aside class="aud-cold lm-card lm-card--inline" aria-label="Free playbook: The Builder Loop">
+  <p class="lm-card__label">Free playbook</p>
+  <a class="lm-card__media" href="/builder-loop/?utm_source=site&utm_medium=letter&utm_campaign=builder-loop" tabindex="-1" aria-hidden="true" data-track-event="builder_loop_card_click" data-track-location="inline_builder-loop" data-track-param-page-slug="design-bottleneck" data-track-param-placement="card"><img src="/assets/images/lead-magnets/builder-loop-cover.jpg?v=wrist" alt="" width="1200" height="800" loading="lazy" decoding="async" /></a>
+  <p class="lm-card__title">The Builder Loop</p>
+  <p class="lm-card__desc">Kickoff to 2-week readout in eight short lessons.</p>
+  <form class="lm-card__form" data-lead-form data-subscribe-api="/api/subscribe/builder-loop/" data-success-redirect="/builder-loop/thank-you/" data-track-prefix="builder_loop" data-lead-magnet-location="inline_design-bottleneck" novalidate>
+    <label class="screen-reader-text" for="lmf-1-name">First name</label>
+    <input id="lmf-1-name" class="lm-card__input" type="text" name="firstName" placeholder="First name" autocomplete="given-name" required data-lead-first-name>
+    <label class="screen-reader-text" for="lmf-1-email">Email address</label>
+    <input id="lmf-1-email" class="lm-card__input" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required data-lead-email>
+    <button type="submit" class="lm-card__submit" data-lead-submit data-track-location="inline_builder-loop"><span data-lead-label>Send me the playbook</span> <span aria-hidden="true">&rarr;</span></button>
+    <p class="lm-card__error" data-lead-error role="alert" hidden></p>
+    <p class="lm-card__note">Goes to your inbox. Unsubscribe anytime.</p>
+  </form>
+</aside><aside class="aud-reader lm-card lm-card--inline" aria-label="Builder Kickoff™ · $97: Run the kickoff. Get the PRD.">
+  <p class="lm-card__label">Builder Kickoff™ · $97</p>
+  <a class="lm-card__media lm-card__media--product" href="/builder-kickoff/?utm_source=site&utm_medium=letter&utm_campaign=reader-offer" tabindex="-1" aria-hidden="true" data-track-event="letters_reader_offer_click" data-track-location="inline_builder-kickoff" data-track-param-page-slug="design-bottleneck" data-track-param-placement="card"><div class="lm-card__art" aria-hidden="true"><div class="cta-card">
+    <div class="cta-card__head"><span class="cta-card__dot"></span>Builder Kickoff&trade; workflow</div>
+    <div class="cta-step cta-step--done"><span class="cta-step__ico"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-step__text"><span class="cta-step__title">Kickoff recorded</span><span class="cta-step__meta">60 min &middot; 4 people</span></span><span class="cta-step__state">Done</span></div>
+    <div class="cta-step cta-step--done"><span class="cta-step__ico"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-step__text"><span class="cta-step__title">Problem and bet</span><span class="cta-step__meta">Recovery 35% &rarr; 60%</span></span><span class="cta-step__state">Done</span></div>
+    <div class="cta-step cta-step--done"><span class="cta-step__ico"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-step__text"><span class="cta-step__title">PRD drafted</span><span class="cta-step__meta">From the transcript</span></span><span class="cta-step__state">Done</span></div>
+    <div class="cta-step cta-step--live"><span class="cta-step__ico"><span class="cta-spin"></span></span><span class="cta-step__text"><span class="cta-step__title">Prototype prompt</span><span class="cta-step__meta">Writing&hellip;</span></span><span class="cta-step__state">Running</span></div>
+  </div></div></a>
+  <p class="lm-card__title">Run the kickoff. Get the PRD.</p>
+  <p class="lm-card__desc">Seven short lessons. Leave your next kickoff with the PRD, the business case and the prototype direction.</p>
+  <a class="lm-card__link" href="/builder-kickoff/?utm_source=site&utm_medium=letter&utm_campaign=reader-offer" data-track-event="letters_reader_offer_click" data-track-location="inline_builder-kickoff" data-track-param-page-slug="design-bottleneck" data-track-param-placement="card">See how it works <span aria-hidden="true">&rarr;</span></a>
+</aside>
+<h2 id="why-design-became-the-bottleneck">Why design became the bottleneck</h2>
+<p>You&#39;ve been on this road trip. Five people in the car and nobody picked a restaurant. Somebody says &quot;anywhere&#39;s fine.&quot; The driver circles for 20 minutes, everyone gets hangry, and somehow it&#39;s the driver&#39;s fault.</p>
+<p>That&#39;s design on most teams right now.</p>
+<p>Engineering can build almost anything fast, so the hard part left is deciding what to build. When nobody decides, it lands on the person drawing the screens. Every review turns into another lap around the block.</p>
+<p>&quot;Can we try a sidebar?&quot;</p>
+<p>&quot;What if it&#39;s a modal?&quot;</p>
+<p>&quot;Leadership wants to see three options.&quot;</p>
+<p>Every one of those is a decision nobody made before the work started.</p>
+<h2 id="ai-removed-the-place-this-problem-used-to-hide">AI removed the place this problem used to hide</h2>
+<p>When a build took six weeks, nobody noticed that the team never agreed on what it was. There was time to figure it out along the way. Design and engineering worked it out in parallel, and the missing decision got absorbed into the schedule.</p>
+<p>Now engineering can build it in four days. The only thing left on the critical path is the decision. And the decision shows up on the designer&#39;s desk dressed up as &quot;can you mock a few options?&quot;</p>
+<p>Moving faster in Figma doesn&#39;t fix that. I <a href="/letters/ai-prototyping-workflow/">prototype with AI</a> all the time, and it makes the problem worse if you skip the decision. Ten fast options for a question nobody agreed on is just ten more things to argue about.</p>
+<aside class="aud-cold letter-signup letter-signup--float" aria-label="Newsletter">
+  <div class="letter-signup__inner">
+    <p class="ds-eyebrow letter-signup__eyebrow">The ROI of Design</p>
+    <p class="letter-signup__title">Get credit for the work you <span class="letter-signup__mark">already</span> ship.</p>
+    <p class="letter-signup__body">Every Saturday: how to turn your design work into numbers execs actually fund.</p>
+    <form class="letter-signup__form" data-newsletter-form data-track-location="letters_inline" method="post" action="https://app.kit.com/forms/4969496/subscriptions" novalidate>
+      <input type="hidden" name="fields[signup_source]" value="letters_inline" data-signup-source />
+      <label class="screen-reader-text" for="nl-letters_inline">Email address</label>
+      <div class="letter-signup__field">
+        <input id="nl-letters_inline" class="letter-signup__input" name="email_address" type="email" autocomplete="email" placeholder="Enter your email address..." required />
+        <button class="letter-signup__btn" type="submit">Subscribe <span aria-hidden="true">&rarr;</span></button>
+      </div>
+      <p class="letter-signup__error" data-newsletter-error role="alert" aria-live="polite"></p>
+    </form>
+  </div>
+</aside>
+<h2 id="signs-your-team-skipped-the-decision">Signs your team skipped the decision</h2>
+<p>You&#39;ve seen at least one of these this month:</p>
+<ul>
+<li><strong>Option requests with no criteria.</strong> &quot;Show me three directions&quot; with no number any of them is supposed to move.</li>
+<li><strong>Reviews that reopen the scope.</strong> Someone who skipped the kickoff asks for a dashboard view in the final review.</li>
+<li><strong>Engineering finds the constraints after handoff.</strong> The design you were proud of turns out to need an API that doesn&#39;t exist.</li>
+<li><strong>The deadline was set by someone who wasn&#39;t in the room.</strong> And nobody wrote down what gets cut to hit it.</li>
+<li><strong>You redo the work after handoff.</strong> Three weeks later, you&#39;re redoing the whole thing.</li>
+</ul>
+<p>Every one of those traces back to scope nobody locked. It&#39;s <a href="/letters/scope-creep/">scope creep</a> with a head start.</p>
+<h2 id="what-i-did-as-the-only-designer-on-a-new-product">What I did as the only designer on a new product</h2>
+<p>When I joined a brand new product as the only designer, I didn&#39;t open Figma my first week. I booked a one-on-one with every developer and asked one question: what&#39;s painful right now from the design side?</p>
+<p>Their answers told me where to start. We shipped in six months, and it did $1.1M in ARR its first year.</p>
+<p>Years later I turned that into a proper session. The first time I ran it properly, I designed the whole feature the next day and presented it the day after. PMs, engineers, everyone. Zero pushback.</p>
+<p>I&#39;ll be honest, that&#39;s the extreme case. Most of the time it just saves you the fight you&#39;d have three weeks later.</p>
+<h2 id="the-60-minute-fix">The 60-minute fix</h2>
+<p>It&#39;s boring and it works. One hour, everyone in one room, before anyone opens Figma. I call it a <a href="/letters/project-kickoff-meeting/">project kickoff meeting</a>, and it has four parts.</p>
+<h3 id="1-get-the-right-people-in-the-room">1. Get the right people in the room</h3>
+<p>The PM brings the why and the number this should move. The engineering lead brings what&#39;s actually true about the system. You run it.</p>
+<p>Name one decision maker before you start. If the engineering lead can&#39;t make it, reschedule. A kickoff without engineering is a wish list.</p>
+<h3 id="2-agree-on-the-time-budget-first">2. Agree on the time budget first</h3>
+<p>Before anyone pitches a solution, ask one question: are we giving this one week or four?</p>
+<p>Pick a number and treat it as fixed. Every idea after that has to fit inside it. That one move turns a brainstorm into a decision, because now &quot;can we also add&quot; has a cost everyone can see.</p>
+<h3 id="3-cut-scope-out-loud">3. Cut scope out loud</h3>
+<p>Sort every idea into in, maybe or out. Then name three things you&#39;re definitely not building this cycle.</p>
+<p>Those three save you three weeks later, when someone says &quot;while we&#39;re in there…&quot;</p>
+<h3 id="4-write-the-decision-sentence">4. Write the decision sentence</h3>
+<p>Everything ends in one sentence:</p>
+<blockquote>
+<p>We will ship X for Y by Z, without A, B or C.</p>
+</blockquote>
+<p>Here&#39;s a made-up one: &quot;We will ship a self-serve invite flow for new workspace admins so they can add 1 to 3 teammates in under 60 seconds, within two weeks, without roles, SSO or bulk import.&quot;</p>
+<p>Bulk import was the loudest request in the room. It&#39;s also a month of work, and now everyone knows why it&#39;s out.</p>
+<p>If you record the meeting, the transcript can do most of the writing afterwards. That&#39;s how I turn a kickoff into a first-draft PRD the same day instead of starting from a blank doc.</p>
+<h2 id="what-if-leadership-already-made-the-call">What if leadership already made the call?</h2>
+<p>Sometimes there&#39;s no kickoff to run. Leadership already picked the feature and your job is to execute.</p>
+<p>Run it anyway, to put the call on record. Write the decision sentence yourself and send it back to whoever made the call:</p>
+<blockquote>
+<p>Here&#39;s what I understand we&#39;re building, and what we&#39;re not. What number should this move?</p>
+</blockquote>
+<p>If they have an answer, great. Now it&#39;s in writing, and every review after this has something to point at.</p>
+<p>If they don&#39;t, you just found out nobody knows what this thing is for. Better to find that out before you build it than after.</p>
+<h2 id="stop-being-the-bottleneck-by-owning-the-decision">Stop being the bottleneck by owning the decision</h2>
+<p>The fastest designers I know get the room to decide before the first frame exists. Once the decision is made, design is usually the quick part.</p>
+<p>So next time someone calls design the bottleneck, ask to see the decision sentence. Most of the time there isn&#39;t one.</p>
+<p>If the room can&#39;t fill it in, you don&#39;t have a decision yet. You just had a meeting.</p>
+<h2 id="design-bottleneck-faq">Design bottleneck FAQ</h2>
+<div class="letter-faq">
+<details class="letter-faq__item" name="letter-faq" id="why-is-design-the-bottleneck-now" open><summary class="letter-faq__q"><span>Why is design the bottleneck now?</span><svg class="letter-faq__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="letter-faq__a"><p>AI made building fast, so the slowest step is now deciding what to build. When a team skips that decision, it lands on design, because the designer is the first person who has to commit to a specific answer on screen.</p></div></details>
+<details class="letter-faq__item" name="letter-faq" id="how-do-designers-stop-being-the-bottleneck"><summary class="letter-faq__q"><span>How do designers stop being the bottleneck?</span><svg class="letter-faq__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="letter-faq__a"><p>Get the decision made before the design work starts. Run a 60-minute kickoff with product and engineering, agree on the time budget and the scope, and leave with one decision sentence the whole team can repeat back. Design gets faster when it stops absorbing decisions nobody made.</p></div></details>
+<details class="letter-faq__item" name="letter-faq" id="should-designers-just-use-ai-to-move-faster"><summary class="letter-faq__q"><span>Should designers just use AI to move faster?</span><svg class="letter-faq__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="letter-faq__a"><p>Use it, but after the decision. AI makes options cheap, so without an agreed problem and time budget you end up with more options to argue about. With a decision sentence in place, AI prototyping speeds up the part that should be fast.</p></div></details>
+<details class="letter-faq__item" name="letter-faq" id="what-is-a-decision-sentence"><summary class="letter-faq__q"><span>What is a decision sentence?</span><svg class="letter-faq__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="letter-faq__a"><p>One line that captures the scope call: &quot;We will ship X for Y by Z, without A, B or C.&quot; It names what you&#39;re building, who it&#39;s for, when it ships and what&#39;s deliberately out. If the team can&#39;t fill it in, the kickoff isn&#39;t finished.</p></div></details>
+<details class="letter-faq__item" name="letter-faq" id="who-should-run-the-kickoff-meeting"><summary class="letter-faq__q"><span>Who should run the kickoff meeting?</span><svg class="letter-faq__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="letter-faq__a"><p>The designer, in most teams. You&#39;re the one who needs the decision to do your job, and running the room puts you in the conversation where the scope actually gets set.</p></div></details>
+</div>
+
+<aside class="aud-cold letter-cta letter-cta--art" aria-label="See how Builder Kickoff works">
+  <div class="letter-cta__text">
+  <p class="ds-eyebrow letter-cta__eyebrow">Builder Kickoff™ · $97</p>
+  <p class="letter-cta__title">Run the kickoff.<br />Get the PRD.</p>
+  <p class="letter-cta__body">Seven short lessons. Record your next kickoff, and get the PRD, the business case and the prototype direction the same day.</p>
+  <a class="letter-cta__btn" href="/builder-kickoff/" data-track-event="letters_cta_click" data-track-location="builder-kickoff">See how Builder Kickoff works &rarr;</a>
+  </div><div class="letter-cta__art" aria-hidden="true"><div class="cta-card">
+    <div class="cta-card__head"><span class="cta-card__dot"></span>Builder Kickoff&trade; workflow</div>
+    <div class="cta-step cta-step--done"><span class="cta-step__ico"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-step__text"><span class="cta-step__title">Kickoff recorded</span><span class="cta-step__meta">60 min &middot; 4 people</span></span><span class="cta-step__state">Done</span></div>
+    <div class="cta-step cta-step--done"><span class="cta-step__ico"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-step__text"><span class="cta-step__title">Problem and bet</span><span class="cta-step__meta">Recovery 35% &rarr; 60%</span></span><span class="cta-step__state">Done</span></div>
+    <div class="cta-step cta-step--done"><span class="cta-step__ico"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-step__text"><span class="cta-step__title">PRD drafted</span><span class="cta-step__meta">From the transcript</span></span><span class="cta-step__state">Done</span></div>
+    <div class="cta-step cta-step--live"><span class="cta-step__ico"><span class="cta-spin"></span></span><span class="cta-step__text"><span class="cta-step__title">Prototype prompt</span><span class="cta-step__meta">Writing&hellip;</span></span><span class="cta-step__state">Running</span></div>
+  </div></div>
+</aside>
+<aside class="aud-reader letter-cta letter-cta--art" aria-label="See how Builder Kickoff works">
+  <div class="letter-cta__text">
+  <p class="ds-eyebrow letter-cta__eyebrow">Builder Kickoff™ · $97</p>
+  <p class="letter-cta__title">Run the kickoff.<br />Get the PRD.</p>
+  <p class="letter-cta__body">Seven short lessons. Record your next kickoff, and get the PRD, the business case and the prototype direction the same day.</p>
+  <a class="letter-cta__btn" href="/builder-kickoff/?utm_source=site&utm_medium=letter&utm_campaign=reader-offer" data-track-event="letters_reader_offer_click" data-track-location="end_builder-kickoff" data-track-param-page-slug="design-bottleneck" data-track-param-placement="end">See how Builder Kickoff works &rarr;</a>
+  </div><div class="letter-cta__art" aria-hidden="true"><div class="cta-card">
+    <div class="cta-card__head"><span class="cta-card__dot"></span>Builder Kickoff&trade; workflow</div>
+    <div class="cta-step cta-step--done"><span class="cta-step__ico"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-step__text"><span class="cta-step__title">Kickoff recorded</span><span class="cta-step__meta">60 min &middot; 4 people</span></span><span class="cta-step__state">Done</span></div>
+    <div class="cta-step cta-step--done"><span class="cta-step__ico"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-step__text"><span class="cta-step__title">Problem and bet</span><span class="cta-step__meta">Recovery 35% &rarr; 60%</span></span><span class="cta-step__state">Done</span></div>
+    <div class="cta-step cta-step--done"><span class="cta-step__ico"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-step__text"><span class="cta-step__title">PRD drafted</span><span class="cta-step__meta">From the transcript</span></span><span class="cta-step__state">Done</span></div>
+    <div class="cta-step cta-step--live"><span class="cta-step__ico"><span class="cta-spin"></span></span><span class="cta-step__text"><span class="cta-step__title">Prototype prompt</span><span class="cta-step__meta">Writing&hellip;</span></span><span class="cta-step__state">Running</span></div>
+  </div></div>
+</aside>
+    </div>
+    <footer class="letter__author">
+      <img class="letter__avatar letter__avatar--lg" src="/assets/images/tyler-white-avatar-v2.jpg" alt="" width="64" height="64" loading="lazy" />
+      <div>
+        <p class="letter__author-name">Tyler White</p>
+        <p class="letter__author-bio">Director of Product Design. 16 years in B2B SaaS, writing about how design decisions turn into revenue, retention and the seat at the table. Creator of Builder Kickoff™.</p>
+      </div>
+    </footer>
+  </article>
+  <div class="letter__side"><aside class="aud-cold lm-card lm-card--sidebar" aria-label="Free playbook: The Builder Loop">
+  <p class="lm-card__label">Free playbook</p>
+  <a class="lm-card__media" href="/builder-loop/?utm_source=site&utm_medium=letter&utm_campaign=builder-loop" tabindex="-1" aria-hidden="true" data-track-event="builder_loop_card_click" data-track-location="sidebar_builder-loop" data-track-param-page-slug="design-bottleneck" data-track-param-placement="card"><img src="/assets/images/lead-magnets/builder-loop-cover.jpg?v=wrist" alt="" width="1200" height="800" loading="lazy" decoding="async" /></a>
+  <p class="lm-card__title">The Builder Loop</p>
+  <p class="lm-card__desc">Kickoff to 2-week readout in eight short lessons.</p>
+  <form class="lm-card__form" data-lead-form data-subscribe-api="/api/subscribe/builder-loop/" data-success-redirect="/builder-loop/thank-you/" data-track-prefix="builder_loop" data-lead-magnet-location="sidebar_design-bottleneck" novalidate>
+    <label class="screen-reader-text" for="lmf-2-name">First name</label>
+    <input id="lmf-2-name" class="lm-card__input" type="text" name="firstName" placeholder="First name" autocomplete="given-name" required data-lead-first-name>
+    <label class="screen-reader-text" for="lmf-2-email">Email address</label>
+    <input id="lmf-2-email" class="lm-card__input" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required data-lead-email>
+    <button type="submit" class="lm-card__submit" data-lead-submit data-track-location="sidebar_builder-loop"><span data-lead-label>Send me the playbook</span> <span aria-hidden="true">&rarr;</span></button>
+    <p class="lm-card__error" data-lead-error role="alert" hidden></p>
+    <p class="lm-card__note">Goes to your inbox. Unsubscribe anytime.</p>
+  </form>
+</aside><aside class="aud-reader lm-card lm-card--sidebar" aria-label="Builder Kickoff™ · $97: Run the kickoff. Get the PRD.">
+  <p class="lm-card__label">Builder Kickoff™ · $97</p>
+  <a class="lm-card__media lm-card__media--product" href="/builder-kickoff/?utm_source=site&utm_medium=letter&utm_campaign=reader-offer" tabindex="-1" aria-hidden="true" data-track-event="letters_reader_offer_click" data-track-location="sidebar_builder-kickoff" data-track-param-page-slug="design-bottleneck" data-track-param-placement="card"><div class="lm-card__art" aria-hidden="true"><div class="cta-card">
+    <div class="cta-card__head"><span class="cta-card__dot"></span>Builder Kickoff&trade; workflow</div>
+    <div class="cta-step cta-step--done"><span class="cta-step__ico"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-step__text"><span class="cta-step__title">Kickoff recorded</span><span class="cta-step__meta">60 min &middot; 4 people</span></span><span class="cta-step__state">Done</span></div>
+    <div class="cta-step cta-step--done"><span class="cta-step__ico"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-step__text"><span class="cta-step__title">Problem and bet</span><span class="cta-step__meta">Recovery 35% &rarr; 60%</span></span><span class="cta-step__state">Done</span></div>
+    <div class="cta-step cta-step--done"><span class="cta-step__ico"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-step__text"><span class="cta-step__title">PRD drafted</span><span class="cta-step__meta">From the transcript</span></span><span class="cta-step__state">Done</span></div>
+    <div class="cta-step cta-step--live"><span class="cta-step__ico"><span class="cta-spin"></span></span><span class="cta-step__text"><span class="cta-step__title">Prototype prompt</span><span class="cta-step__meta">Writing&hellip;</span></span><span class="cta-step__state">Running</span></div>
+  </div></div></a>
+  <p class="lm-card__title">Run the kickoff. Get the PRD.</p>
+  <p class="lm-card__desc">Seven short lessons. Leave your next kickoff with the PRD, the business case and the prototype direction.</p>
+  <a class="lm-card__link" href="/builder-kickoff/?utm_source=site&utm_medium=letter&utm_campaign=reader-offer" data-track-event="letters_reader_offer_click" data-track-location="sidebar_builder-kickoff" data-track-param-page-slug="design-bottleneck" data-track-param-placement="card">See how it works <span aria-hidden="true">&rarr;</span></a>
+</aside></div>
+  </div>
+  <section class="letters-related" aria-labelledby="related-heading">
+        <h2 id="related-heading" class="letters-label">Keep reading</h2>
+        <ul class="letters-list"><li class="letters-list__item" data-topic="kickoffs">
+  <a class="letters-list__link" href="/letters/builder-loop/">
+    <span class="letters-list__text">
+      <span class="letters-list__title">&quot;Ship and learn&quot; is a lie. Here's the loop that replaced it.</span>
+      <span class="letters-list__sub">Shipping is easy now. Hitting the target isn't.</span>
+      <span class="letters-list__meta"><time datetime="2026-11-27">Nov 27, 2026</time> · Kickoffs &amp; PRDs</span>
+    </span>
+    <picture><source srcset="/assets/images/letters/builder-loop-800.webp 800w, /assets/images/letters/builder-loop.webp 1536w" sizes="320px" type="image/webp" /><img src="/assets/images/letters/builder-loop.jpg" class="letters-list__thumb" alt="" loading="lazy" decoding="async" width="320" height="200" /></picture>
+  </a>
+</li><li class="letters-list__item" data-topic="kickoffs">
+  <a class="letters-list__link" href="/letters/scope-creep/">
+    <span class="letters-list__text">
+      <span class="letters-list__title">Scope creep in product design: how to stop saying yes to also</span>
+      <span class="letters-list__sub">Every project dies the same way. One small also at a time. Here's the rule that keeps the deadline, and exactly what to say when the next request lands.</span>
+      <span class="letters-list__meta"><time datetime="2026-10-31">Oct 31, 2026</time> · Kickoffs &amp; PRDs</span>
+    </span>
+    <picture><source srcset="/assets/images/letters/scope-creep-v3-800.webp 800w, /assets/images/letters/scope-creep-v3.webp 1536w" sizes="320px" type="image/webp" /><img src="/assets/images/letters/scope-creep-v3.jpg" class="letters-list__thumb" alt="" loading="lazy" decoding="async" width="320" height="200" /></picture>
+  </a>
+</li><li class="letters-list__item" data-topic="kickoffs">
+  <a class="letters-list__link" href="/letters/what-is-a-prd/">
+    <span class="letters-list__text">
+      <span class="letters-list__title">What is a PRD? The doc that decides what gets built</span>
+      <span class="letters-list__sub">A PRD is a record of decisions. Most teams treat it as a request for decisions, which is why theirs go stale by Thursday.</span>
+      <span class="letters-list__meta"><time datetime="2026-10-15">Oct 15, 2026</time> · Kickoffs &amp; PRDs</span>
+    </span>
+    <picture><source srcset="/assets/images/letters/what-is-a-prd-v2-800.webp 800w, /assets/images/letters/what-is-a-prd-v2.webp 1536w" sizes="320px" type="image/webp" /><img src="/assets/images/letters/what-is-a-prd-v2.jpg" class="letters-list__thumb" alt="" loading="lazy" decoding="async" width="320" height="200" /></picture>
+  </a>
+</li></ul>
+      </section>
+</main>
+<script>
+(function () {
+  var btn = document.querySelector("[data-share-url]");
+  if (!btn) return;
+  btn.addEventListener("click", async function () {
+    var url = btn.getAttribute("data-share-url");
+    try {
+      if (navigator.share) { await navigator.share({ title: document.title, url: url }); return; }
+      await navigator.clipboard.writeText(url);
+      btn.textContent = "Link copied";
+      setTimeout(function () { btn.textContent = "Share"; }, 2000);
+    } catch (_) {}
+  });
+})();
+</script>
+<script src="/assets/js/letter-faq.js?v=22e4ceb3" defer></script>
+<!-- partial:footer hide="portfolio" -->
+<footer class="site-footer" role="contentinfo">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <img class="site-footer__wordmark" src="/wp-content/uploads/2025/12/logo-mrtylerwhite-1.svg" width="69" height="20" alt="Mr. Tyler White" />
+      <p class="site-footer__tagline">Product design, growth systems, and prototypes that help teams make better decisions.</p>
+    </div>
+    <nav class="site-footer__col" aria-label="Explore">
+      <span class="site-footer__col-heading">Explore</span>
+      <a href="/about/">About Me</a>
+      <a href="/newsletter/">Newsletter</a>
+      <a href="/letters/">Letters</a>
+      <a href="https://www.designtablepodcast.com/" target="_blank" rel="noopener noreferrer">Podcast</a>
+      <a href="/builder-kickoff/">Builder Kickoff™</a>
+    </nav>
+    <nav class="site-footer__col" aria-label="Resources">
+      <span class="site-footer__col-heading">Resources</span>
+      <a href="/resume/">Resume</a>
+      <a href="https://cal.com/mrtylerwhite/30min" target="_blank" rel="noopener noreferrer" data-track-event="connect_click" data-track-location="nav">Let&#8217;s Connect</a>
+      <a href="https://www.designtablepodcast.com/" target="_blank" rel="noopener noreferrer">The Design Table</a>
+      <a href="/funnel-simulator/">The Funnel Simulator</a>
+      <a href="/roi-case-study-template/">The 15 Minute Case Study</a>
+    </nav>
+    <div class="site-footer__cta-block">
+      <span class="site-footer__col-heading">Free Strategy Call</span>
+      <p class="site-footer__cta-copy">Want help turning messy product, growth, or design problems into a clearer plan? Book a 30-minute call and we&#8217;ll figure out where the biggest leverage is.</p>
+      <a href="https://cal.com/mrtylerwhite/30min" class="site-footer__cta-btn" target="_blank" rel="noopener noreferrer">Book a free strategy call</a>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <p class="site-footer__copy">&#169; 2026 Tyler White. Made with taste, caffeine, and a suspicious number of prototypes.</p>
+    <nav class="site-footer__legal" aria-label="Legal">
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/privacy-policy/#cookies" data-cookie-settings>Cookie settings</a>
+    </nav>
+  </div>
+</footer>
+<!-- /partial:footer -->
+</div>
+<script src="/assets/js/mobile-menu-a11y.js?v=2b161847" defer></script>
+<script src="/assets/js/newsletter-form.js?v=964b1b2c" defer></script>
+<script src="/assets/js/lead-form.js?v=80b93db7" defer></script>
+<script src="/assets/js/gtm-defer.js?v=85c4a58c" defer></script>
+<script src="/assets/js/analytics.js?v=5629c78e" defer></script>
+<script src="/assets/js/consent.js?v=d179c46d" defer></script>
+</body>
+</html>
