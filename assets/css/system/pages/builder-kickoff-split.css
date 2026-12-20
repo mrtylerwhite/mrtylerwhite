@@ -562,3 +562,5 @@ body.prototype-ready .pr-tldr::after {
     margin-bottom: -3rem;
   }
 }
+/* No italics in headlines on this page (the copper accent words stay upright). */
+body.prototype-ready h1 em, body.prototype-ready h2 em, body.prototype-ready h3 em { font-style: normal !important; }
