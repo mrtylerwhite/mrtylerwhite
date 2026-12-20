@@ -622,3 +622,15 @@ html[data-bk-variant="b"] body.prototype-ready .pr-buy::after {
 @media (prefers-reduced-motion: reduce) {
   html[data-bk-variant="b"] body.prototype-ready .pr-buy::after { animation: none; }
 }
+
+/* Dark "walk out with" section: fade the video panel's left edge into the burgundy,
+   so there's never a hard vertical seam where the panel starts. */
+body.prototype-ready .pr-tldr__video,
+body.prototype-ready .pr-tldr::before {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.35) 22%, rgba(0,0,0,0.8) 42%, #000 60%);
+          mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.35) 22%, rgba(0,0,0,0.8) 42%, #000 60%);
+}
+@media screen and (min-width: 768px) {
+  body.prototype-ready .pr-tldr__video,
+  body.prototype-ready .pr-tldr::before { width: 50%; }
+}
