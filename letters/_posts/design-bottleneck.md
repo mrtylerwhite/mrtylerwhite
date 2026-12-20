@@ -7,6 +7,8 @@ answer: Design looks like the bottleneck when the team starts building before an
 slug: design-bottleneck
 date: 2026-12-20
 topic: kickoffs
+cover: /assets/images/letters/design-bottleneck.jpg
+coverAlt: "A man draws a line of amber light across a blank stone slab that plugs the neck of a giant glowing hourglass, and the sand starts to fall through"
 keyword: design bottleneck
 cta: builder-kickoff
 readerOffer: builder-kickoff
@@ -43,7 +45,7 @@ Every one of those is a decision nobody made before the work started.
 
 When a build took six weeks, nobody noticed that the team never agreed on what it was. There was time to figure it out along the way. Design and engineering worked it out in parallel, and the missing decision got absorbed into the schedule.
 
-Now engineering can build it in four days. The only thing left on the critical path is the decision. And the decision shows up on the designer's desk dressed up as "can you mock a few options?"
+Now engineering can build it in four days. The only thing left on the critical path is the decision. Guess whose desk that shit lands on. It shows up dressed as "can you mock a few options?"
 
 Moving faster in Figma doesn't fix that. I [prototype with AI](/letters/ai-prototyping-workflow/) all the time, and it makes the problem worse if you skip the decision. Ten fast options for a question nobody agreed on is just ten more things to argue about.
 
@@ -59,6 +61,10 @@ You've seen at least one of these this month:
 
 Every one of those traces back to scope nobody locked. It's [scope creep](/letters/scope-creep/) with a head start.
 
+And the later a decision gets made, the more it costs to make it.
+
+<!-- figure:kickoff-cost-bars -->
+
 ## What I did as the only designer on a new product
 
 When I joined a brand new product as the only designer, I didn't open Figma my first week. I booked a one-on-one with every developer and asked one question: what's painful right now from the design side?
@@ -71,13 +77,17 @@ I'll be honest, that's the extreme case. Most of the time it just saves you the 
 
 ## The 60-minute fix
 
-It's boring and it works. One hour, everyone in one room, before anyone opens Figma. I call it a [project kickoff meeting](/letters/project-kickoff-meeting/), and it has four parts.
+It's boring as hell and it works. One hour, everyone in one room, before anyone opens Figma. I call it a [project kickoff meeting](/letters/project-kickoff-meeting/), and it has four parts.
+
+<!-- figure:kickoff-questions -->
 
 ### 1. Get the right people in the room
 
 The PM brings the why and the number this should move. The engineering lead brings what's actually true about the system. You run it.
 
 Name one decision maker before you start. If the engineering lead can't make it, reschedule. A kickoff without engineering is a wish list.
+
+<!-- figure:kickoff-room -->
 
 ### 2. Agree on the time budget first
 
@@ -103,6 +113,8 @@ Bulk import was the loudest request in the room. It's also a month of work, and 
 
 If you record the meeting, the transcript can do most of the writing afterwards. That's how I turn a kickoff into a first-draft PRD the same day instead of starting from a blank doc.
 
+<!-- figure:kickoff-transcript -->
+
 ## What if leadership already made the call?
 
 Sometimes there's no kickoff to run. Leadership already picked the feature and your job is to execute.
@@ -113,7 +125,7 @@ Run it anyway, to put the call on record. Write the decision sentence yourself a
 
 If they have an answer, great. Now it's in writing, and every review after this has something to point at.
 
-If they don't, you just found out nobody knows what this thing is for. Better to find that out before you build it than after.
+If they don't, you just found out nobody knows what this thing is for. Better to find that out before you build the damn thing than after.
 
 ## Stop being the bottleneck by owning the decision
 

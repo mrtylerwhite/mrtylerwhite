@@ -95,6 +95,11 @@
       "idea": "most of the value leaks out at one step in the funnel that nobody is looking at; find the leak before pouring more in",
       "scene": "A tall vertical cascade of four round stone basins stacked one above the other on the dark, softly reflective floor, each basin smaller than the one above, like a funnel built from stone. Warm amber light pours like liquid from the widest basin at the top down into each basin below. The third basin has a clean crack in its side, and most of the amber light spills out through the crack in a bright stream and pools across the dark floor, fading into the haze. Only a thin trickle of amber light reaches the smallest basin at the bottom, which glows faintly. A lone figure stands beside the cracked basin in three-quarter view, crouching slightly and holding one hand near the crack, studying where the light escapes. The leaking stream is the brightest thing in the scene and rim-lights the figure.",
       "text": "No text, no words, no letters, no numbers, no logos."
+    },
+    "design-bottleneck": {
+      "idea": "the team looks like it is waiting on design, but the real bottleneck is a decision nobody made; once the decision is written down, everything flows",
+      "scene": "A huge stone hourglass, taller than a person, stands on the dark reflective floor, slightly right of center. Its upper bulb is full of glowing warm amber sand, the brightest thing in the scene. The narrow neck is plugged by a single small, flat, blank grey stone tablet wedged across it, so almost no sand passes and the lower bulb is nearly empty and dark. The lone figure stands beside the hourglass in three-quarter view from behind, one arm raised, drawing a single straight line of warm amber light across the blank tablet with his fingertip. Where the line is drawn, the first thin stream of amber sand is starting to fall through into the lower bulb. The amber sand and the glowing line rim-light the figure.",
+      "text": "No text, no words, no letters, no numbers, no logos."
     }
   }
 }
