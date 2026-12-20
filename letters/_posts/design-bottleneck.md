@@ -14,7 +14,6 @@ cta: builder-kickoff
 readerOffer: builder-kickoff
 leadMagnet: builder-loop
 source: 27739632
-draft: true
 ---
 
 You know this week.
