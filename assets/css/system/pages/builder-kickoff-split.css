@@ -658,3 +658,6 @@ body.prototype-ready .pr-hero__video.is-ready > .pr-hero__player {
 @media (prefers-reduced-motion: reduce) {
   body.prototype-ready .pr-hero__video > .pr-hero__player { transition: none; }
 }
+
+/* Price anchor under the $97 in the offer ticket. */
+body.prototype-ready .bk-anchor { margin: 0.5rem 0 1.25rem; font-size: 0.9375rem; line-height: 1.5; color: var(--ds-color-muted); text-wrap: pretty; }
