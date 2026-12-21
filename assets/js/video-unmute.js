@@ -5,7 +5,9 @@
      Clicking anywhere on it restarts from 0:00 with sound and shows the native controls.
    - data-unmute-defer: wait for window load + the headline font (+2 frames, 300ms) before
      touching the video, so none of its bytes land before LCP. Put the poster in data-poster
-     and use preload="none" so nothing is fetched early either.
+     and use preload="none" so nothing is fetched early either. The poster is only applied when
+     the video won't autoplay (reduced motion, or autoplay refused): set right before a muted
+     autoplay, it fades in as a bigger paint than the headline and becomes the LCP on phones.
    - The player gets .is-ready once the video is playing (or autoplay was refused), for ghost loaders.
    GA events: thank_you_video_autoplay, thank_you_video_play (sound on), thank_you_video_complete. */
 (function () {
@@ -58,11 +60,12 @@
 
     function start() {
       var poster = video.getAttribute('data-poster');
-      if (poster && !video.getAttribute('poster')) video.setAttribute('poster', poster);
+      function usePoster() { if (poster && !video.getAttribute('poster')) video.setAttribute('poster', poster); }
 
       // Reduced motion: no autoplay, keep the plain player (sound on, native controls).
       if (reduceMotion) {
         video.addEventListener('play', function () { withSound = true; track('thank_you_video_play'); });
+        usePoster();
         ready();
         return;
       }
@@ -77,7 +80,7 @@
       var p = video.play();
       if (p && p.then) {
         p.then(function () { track('thank_you_video_autoplay'); })
-         .catch(function () { ready(); /* Autoplay refused (e.g. iOS Low Power Mode): the overlay still starts it with sound. */ });
+         .catch(function () { usePoster(); ready(); /* Autoplay refused (e.g. iOS Low Power Mode): the overlay still starts it with sound. */ });
       }
     }
 
