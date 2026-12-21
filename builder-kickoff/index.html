@@ -56,8 +56,9 @@
 
   <!-- Page styles -->
   <link rel="stylesheet" href="/assets/css/system/pages/prototype-ready.css?v=7438c25c" />
+  <link rel="stylesheet" href="/assets/css/system/components/video-unmute.css?v=86c2ae5c" />
   <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" />
-  <link rel="stylesheet" href="/assets/css/system/pages/builder-kickoff-split.css?v=01972084" />
+  <link rel="stylesheet" href="/assets/css/system/pages/builder-kickoff-split.css?v=35053035" />
 <!-- partial:head -->
 <style id="page-transitions">
 /* Page transitions (details.so port). Inline on purpose: Chrome decides whether
@@ -145,33 +146,22 @@ html.is-portfolio [data-upsell] { display: none !important; }
         <!-- Buy card: sticky on desktop, follows the lesson list -->
         <aside class="pr-split__card" aria-label="Get Builder Kickoff">
           <div class="pr-buy">
-          <div class="pr-hero__video">
-            <div id="vidalytics_embed_QTkZY9dLK_NNSW3z" style="width: 100%; position:relative; padding-top: 56.25%;"></div>
-            <script type="text/javascript">
-            /* Start the player only after the page has loaded and the headline
-               font has painted, so its 3 MB video never lands before the
-               headline (Lighthouse counts every byte requested before LCP). */
-            (function start(){ if (document.readyState !== 'complete') { window.addEventListener('load', start, { once: true }); return; }
-            if (!start.ready) { start.ready = 1; var go = function(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ setTimeout(start, 300); }); }); };
-              var fonts = document.fonts && document.fonts.load ? document.fonts.load('700 1em "alternate-gothic-atf"') : Promise.resolve();
-              Promise.race([fonts, new Promise(function(r){ setTimeout(r, 3000); })]).then(go, go); return; }
-            (function (v, i, d, a, l, y, t, c, s) {
-                y='_'+d.toLowerCase();c=d+'L';if(!v[d]){v[d]={};}if(!v[c]){v[c]={};}if(!v[y]){v[y]={};}var vl='Loader',vli=v[y][vl],vsl=v[c][vl + 'Script'],vlf=v[c][vl + 'Loaded'],ve='Embed';
-                if (!vsl){vsl=function(u,cb){
-                    if(t){cb();return;}s=i.createElement("script");s.type="text/javascript";s.async=1;s.src=u;
-                    if(s.readyState){s.onreadystatechange=function(){if(s.readyState==="loaded"||s.readyState=="complete"){s.onreadystatechange=null;vlf=1;cb();}};}else{s.onload=function(){vlf=1;cb();};}
-                    i.getElementsByTagName("head")[0].appendChild(s);
-                };}
-                vsl(l+'loader.min.js',function(){if(!vli){var vlc=v[c][vl];vli=new vlc();}vli.loadScript(l+'player.min.js',function(){var vec=v[d][ve];t=new vec();t.run(a);});});
-            })(window, document, 'Vidalytics', 'vidalytics_embed_QTkZY9dLK_NNSW3z', 'https://fast.vidalytics.com/embeds/BXEZ9jY4/QTkZY9dLK_NNSW3z/');
-            /* Reveal the player (fade in over the ghost loader) once it's actually playing. */
-            (function(){ var box = document.querySelector('.pr-hero__video'), embed = document.getElementById('vidalytics_embed_QTkZY9dLK_NNSW3z');
-              var show = function(){ box.classList.add('is-ready'); };
-              embed.addEventListener('playing', show, { capture: true, once: true });
-              embed.addEventListener('loadeddata', function(){ setTimeout(show, 400); }, { capture: true, once: true });
-              setTimeout(show, 8000); })();
-            })();
-            </script>
+          <!-- Self-hosted hero video (720p web copy, same as the thank-you videos to keep Vercel storage down). Muted autoplay + "Click to listen" overlay that
+               restarts from 0:00 with sound (assets/js/video-unmute.js). data-unmute-defer waits until
+               after load + the headline font, and preload="none" + data-poster keep it off the LCP path. -->
+          <div class="pr-hero__video" data-unmute-player data-unmute-defer>
+            <video class="pr-hero__player" controls playsinline preload="none" width="1280" height="720" data-poster="/assets/videos/builder-kickoff-hero-poster.jpg" data-track-location="builder_kickoff_hero">
+              <source src="/assets/videos/builder-kickoff-hero.mp4" type="video/mp4" />
+            </video>
+            <button type="button" class="fck-video-card__unmute" hidden>
+              <span class="fck-video-card__unmute-ring">
+                <span class="fck-video-card__unmute-box">
+                  <span class="fck-video-card__unmute-status">Your video is playing</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>
+                  <span class="fck-video-card__unmute-cta">Click to listen</span>
+                </span>
+              </span>
+            </button>
           </div>
             <div class="pr-buy__body">
               <div class="pr-buy__price-row">
@@ -1144,6 +1134,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
   </script>
   <script src="/assets/js/gtm-defer.js?v=85c4a58c" defer></script>
   <script src="/assets/js/analytics.js?v=5629c78e" defer></script>
+<script src="/assets/js/video-unmute.js?v=ccb6716f" defer></script>
 <script src="/assets/js/consent.js?v=d179c46d" defer></script>
 <script>
 (function () {
