@@ -16,6 +16,7 @@
 }
 
 .fck-video-card__unmute {
+  container-type: inline-size;
   position: absolute;
   inset: 0;
   z-index: 2;
@@ -105,7 +106,8 @@
   }
 }
 
-@media screen and (max-width: 767px) {
+/* Compact box whenever the video itself is small (phones, and the Builder Kickoff buy card). */
+@container (max-width: 560px) {
   .fck-video-card__unmute-ring {
     border-radius: 14px;
   }
