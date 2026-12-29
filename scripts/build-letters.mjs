@@ -1584,6 +1584,7 @@ const shellClose = `<!-- partial:footer hide="portfolio" -->
 </div>
 <script src="${asset("/assets/js/mobile-menu-a11y.js")}" defer></script>
 <script src="${asset("/assets/js/newsletter-form.js")}" defer></script>
+<script src="${asset("/assets/js/bot-guard.js")}" defer></script>
 <script src="${asset("/assets/js/lead-form.js")}" defer></script>
 <script src="${asset("/assets/js/gtm-defer.js")}" defer></script>
 <script src="${asset("/assets/js/analytics.js")}" defer></script>
