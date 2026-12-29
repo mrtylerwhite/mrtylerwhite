@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<!-- Cloned from /roi-case-study-skill/thank-you/. No link to the template here: it is delivered by email only. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>The Design Rationale Template · Thank You · Tyler White</title>
+  <meta name="robots" content="noindex" />
+  <meta name="description" content="The Design Rationale Template is on its way. Check your inbox. If you don't see it in a few minutes, check promotions or spam." />
+  <link rel="canonical" href="https://www.mrtylerwhite.com/design-rationale-template/thank-you/" />
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="msapplication-TileImage" content="/icon-192.png" />
+
+  <link rel="preload" href="/assets/fonts/instrument-serif/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preconnect" href="https://use.typekit.net" crossorigin />
+<link rel="preconnect" href="https://p.typekit.net" crossorigin />
+<link rel="preload" as="style" href="https://use.typekit.net/fks5kmr.css" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" />
+<noscript><link rel="stylesheet" href="https://use.typekit.net/fks5kmr.css" /></noscript>
+<link rel="stylesheet" href="/assets/css/dist/critical.css?v=4c94a003" />
+  <link rel="stylesheet" href="/assets/css/system/pages/free-case-study-kit.css?v=f5aea18d" />
+  <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" />
+  <script src="/assets/js/rcst-lead-transition.js?v=60761d02"></script>
+<!-- partial:head -->
+<style id="page-transitions">
+/* Page transitions (details.so port). Inline on purpose: Chrome decides whether
+   to run a cross-page transition as the new page first renders, and an opt-in
+   inside an external stylesheet is sometimes not applied yet, so the transition
+   was skipped at random. Text entrance (.ds-enter) lives in page-transitions.css. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+/* Nav stays in place while the page crossfades. Named on the glass pill, and the
+   group re-applies the glass blur, which a snapshot can't capture. */
+#main-header .et_menu_container,
+.fck-site-header .fck-nav {
+  view-transition-name: site-header;
+}
+::view-transition-group(site-header) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border-radius: 10px;
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  backdrop-filter: blur(20px) saturate(1.8);
+}
+</style>
+<script src="/assets/js/attribution.js?v=5a7e1710" defer></script>
+<script id="visit-mode">
+/* People who arrive through the case studies (usually recruiters and hiring
+   managers) see the portfolio without product upsells for the whole visit.
+   People who start on the homepage see the full site. Decided once per tab. */
+(function () {
+  try {
+    var ss = sessionStorage, p = location.pathname, mode = ss.getItem('mtw_mode');
+    if (!mode) {
+      mode = /^\/(case-studies|casestudies|prototypes|resume)(\/|$)/.test(p) ? 'portfolio' : 'site';
+      ss.setItem('mtw_mode', mode);
+    }
+    if (mode === 'portfolio') document.documentElement.classList.add('is-portfolio');
+  } catch (e) {}
+})();
+</script>
+<style id="visit-mode-css">
+html:not(.is-portfolio) body #page-container #main-header #top-menu li.site-nav-connect, html:not(.is-portfolio) body #page-container .et_mobile_menu li.site-nav-connect, html:not(.is-portfolio) body li.site-nav-connect { display: none !important; }
+html.is-portfolio body #page-container #main-header #top-menu li.site-nav-workshop:not(.site-nav-connect),
+html.is-portfolio body #page-container .et_mobile_menu li.site-nav-workshop:not(.site-nav-connect),
+html.is-portfolio body #page-container #main-header #top-menu li#menu-item-4000,
+html.is-portfolio body li.site-nav-workshop:not(.site-nav-connect),
+html.is-portfolio body #top-menu li#menu-item-4000,
+html.is-portfolio .letter-offer,
+html.is-portfolio .letter-cta,
+html.is-portfolio .site-footer__cta-block,
+html.is-portfolio [data-upsell] { display: none !important; }
+</style>
+<!-- /partial:head -->
+</head>
+<body class="free-case-study-kit">
+
+  
+  <!-- partial:header-thank-you -->
+<header class="fck-site-header" role="banner">
+    <div class="fck-nav">
+      <a class="fck-nav__logo" href="/" aria-label="Mr. Tyler White home">
+        <img src="/wp-content/uploads/2025/12/logo-mrtylerwhite-1.svg" width="69" height="20" alt="Mr. Tyler White" />
+      </a>
+      <nav class="fck-nav__menu" aria-label="Primary">
+        <ul class="fck-nav__links">
+          <li class="fck-nav__link--secondary"><a href="/about/">About Me</a></li>
+          <li class="fck-nav__link--secondary"><a href="/letters/">Letters</a></li>
+          <li class="fck-nav__link--secondary"><a href="https://www.designtablepodcast.com/" target="_blank" rel="noopener noreferrer">Podcast</a></li>
+          <li class="fck-nav__workshop"><a href="/builder-kickoff/">Builder Kickoff™</a></li>
+          <li class="fck-nav__cta"><a href="https://cal.com/mrtylerwhite/30min" target="_blank" rel="noopener noreferrer" data-track-event="connect_click" data-track-location="nav">Let&#8217;s Connect</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+<!-- /partial:header-thank-you -->
+
+  <main id="main-content" class="fck-main">
+
+    <!-- Hero -->
+    <section class="fck-hero" aria-labelledby="fck-hero-heading">
+      <div class="fck-container fck-container--narrow">
+        <p class="ds-eyebrow ds-enter">The Design Rationale Template</p>
+        <h1 id="fck-hero-heading" class="fck-hero__title ds-enter ds-enter-d1">Check your inbox.</h1>
+        <p class="fck-hero__inbox-note ds-enter ds-enter-d2">The Design Rationale Template is on its way. It comes from tyler@mrtylerwhite.com. If you don&#8217;t see it in a few minutes, check promotions or spam.</p>
+      </div>
+    </section>
+
+    <!-- Builder Kickoff next step -->
+    <section class="fck-next" aria-labelledby="fck-next-heading">
+      <div class="fck-container fck-container--next">
+        <div class="fck-next__card">
+          <div class="fck-next__copy">
+            <h2 id="fck-next-heading" class="fck-next__title">A good rationale explains the decision. A good kickoff gets everyone to make it with you.</h2>
+            <p class="fck-next__body">Builder Kickoff™ shows you how to get product, engineering and design to agree in one session, before anyone opens Figma.</p>
+            <p class="fck-next__meta">7 video lessons · About 20 minutes · Instant access</p>
+          </div>
+          <div class="fck-next__actions">
+            <a href="https://mrtylerwhite.kit.com/products/builder-kickoff-course?step=checkout" class="fck-next__cta" data-track-location="design_rationale_thank_you" target="_blank" rel="noopener noreferrer">Get instant access · $97</a>
+            <p class="fck-next__note">FigJam board, slide deck, Notion kit and Claude skill included.</p>
+            <a href="/builder-kickoff/" class="fck-next__link">Learn more</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- partial:footer -->
+<footer class="site-footer" role="contentinfo">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <img class="site-footer__wordmark" src="/wp-content/uploads/2025/12/logo-mrtylerwhite-1.svg" width="69" height="20" alt="Mr. Tyler White" />
+      <p class="site-footer__tagline">Product design, growth systems, and prototypes that help teams make better decisions.</p>
+    </div>
+    <nav class="site-footer__col" aria-label="Explore">
+      <span class="site-footer__col-heading">Explore</span>
+      <a href="/about/">About Me</a>
+      <a href="/case-studies/">Case Studies</a>
+      <a href="/newsletter/">Newsletter</a>
+      <a href="/letters/">Letters</a>
+      <a href="https://www.designtablepodcast.com/" target="_blank" rel="noopener noreferrer">Podcast</a>
+      <a href="/builder-kickoff/">Builder Kickoff™</a>
+    </nav>
+    <nav class="site-footer__col" aria-label="Resources">
+      <span class="site-footer__col-heading">Resources</span>
+      <a href="/resume/">Resume</a>
+      <a href="https://cal.com/mrtylerwhite/30min" target="_blank" rel="noopener noreferrer" data-track-event="connect_click" data-track-location="nav">Let&#8217;s Connect</a>
+      <a href="https://www.designtablepodcast.com/" target="_blank" rel="noopener noreferrer">The Design Table</a>
+      <a href="/funnel-simulator/">The Funnel Simulator</a>
+      <a href="/roi-case-study-template/">The 15 Minute Case Study</a>
+    </nav>
+    <div class="site-footer__cta-block">
+      <span class="site-footer__col-heading">Free Strategy Call</span>
+      <p class="site-footer__cta-copy">Want help turning messy product, growth, or design problems into a clearer plan? Book a 30-minute call and we&#8217;ll figure out where the biggest leverage is.</p>
+      <a href="https://cal.com/mrtylerwhite/30min" class="site-footer__cta-btn" target="_blank" rel="noopener noreferrer">Book a free strategy call</a>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <p class="site-footer__copy">&#169; 2026 Tyler White. Made with taste, caffeine, and a suspicious number of prototypes.</p>
+    <nav class="site-footer__legal" aria-label="Legal">
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/privacy-policy/#cookies" data-cookie-settings>Cookie settings</a>
+    </nav>
+  </div>
+</footer>
+<!-- /partial:footer -->
+
+  <script src="/assets/js/gtm-defer.js?v=85c4a58c" defer></script>
+  <script src="/assets/js/analytics.js?v=7dde7cd6" defer></script>
+<script src="/assets/js/consent.js?v=d179c46d" defer></script>
+
+</body>
+</html>

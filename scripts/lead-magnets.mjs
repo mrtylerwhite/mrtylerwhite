@@ -43,6 +43,15 @@ export const LEAD_MAGNETS = {
     image: "/assets/images/lead-magnets/decision-record-cover.jpg?v=wrist",
     href: "/decision-record/",
   },
+  "design-rationale-template": {
+    form: { api: "/api/subscribe/design-rationale-template/", redirect: "/design-rationale-template/thank-you/", prefix: "design_rationale", button: "Send me the template" },
+    label: "Free template",
+    title: "The Design Rationale Template",
+    description: "The six lines as a Word doc, plus three decisions filled in so you can see what good looks like.",
+    image: "/assets/images/lead-magnets/design-rationale-template-cover-wide.webp",
+    // No landing page: the cover links to the template section of the letter.
+    href: "/letters/design-rationale/#design-rationale-template",
+  },
   // Clicks on this card fire builder_loop_card_click (page_slug, placement), see build-letters.mjs.
   "builder-loop": {
     form: { api: "/api/subscribe/builder-loop/", redirect: "/builder-loop/thank-you/", prefix: "builder_loop", button: "Send me the playbook" },

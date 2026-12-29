@@ -13,7 +13,7 @@ coverAlt: "A person holds up a glowing tablet with a single line on it next to a
 keyword: design rationale
 cta: decision-record
 readerOffer: builder-kickoff
-leadMagnet: decision-record
+leadMagnet: design-rationale-template
 source: 25878451, 24149534
 popular: true
 ---
