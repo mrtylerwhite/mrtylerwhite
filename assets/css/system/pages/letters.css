@@ -3228,15 +3228,6 @@ a.cs-light .cs-kpi:hover, .cs-light a.cs-kpi:hover { background: linear-gradient
 .cs-light a.cs-kpi:hover .cs-kpi__go { background: var(--ds-color-gold-deep); color: #fff; box-shadow: var(--cs-elev-btn); }
 @media (hover: none) { .cs-light a.cs-kpi:hover .cs-kpi__go { background: #FFFEFD; color: var(--ds-color-gold-deep); transform: none; } .cs-kpi:hover { transform: none; } }
 .cs-light .cs-tip { min-width: 172px; background: #fff; box-shadow: inset 0 0 0 1px rgb(24 24 27 / .08), 0 10px 24px -12px rgb(0 0 0 / .22); }
-/* Reveal on scroll (case studies). Only armed by script, so nothing is hidden without it. */
-.cs-hold { opacity: 0; }
-.cs-rise { animation: cs-rise-in .9s var(--ds-ease-out) var(--rd, 0ms) both; }
-.cs-media.cs-rise, .cs-shot.cs-rise, .cs-card.cs-rise { animation-name: cs-rise-media; animation-duration: 1.1s; }
-@keyframes cs-rise-in { from { opacity: 0; filter: blur(10px); transform: translateY(18px); } to { opacity: 1; filter: blur(0); transform: none; } }
-@keyframes cs-rise-media { from { opacity: 0; filter: blur(14px); transform: translateY(28px) scale(.975); } to { opacity: 1; filter: blur(0); transform: none; } }
-@media print { .cs-hold { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .cs-hold { opacity: 1; } .cs-rise { animation: none; } }
-
 /* Compact dashboard: interactive chart + insight, the rest folded. */
 .cs-dash--compact .cs-dash__main { grid-template-columns: minmax(0, 1fr) 280px; margin-top: 0; }
 .cs-dash--compact .cs-dash__insight { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 24px; }
