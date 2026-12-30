@@ -31,6 +31,8 @@
  *   offer        optional one-line pitch for the case study early offer (letters no longer show it)
  *   cover        optional image path (1536x1024); lists fall back to a typographic tile
  *   coverAlt     alt text for the cover on the letter page and in share tags
+ *   coverDots    animated dot drawing shown on the page instead of the cover image (scripts/letter-dots.mjs);
+ *                cover stays the still version for lists and share tags
  *   coverSize    WxH of the cover when it isn't 1536x1024 (e.g. 1200x800)
  *   socialTitle  og:/twitter: title, used as written (defaults to the <title>)
  *   socialDescription  og:/twitter: description (defaults to description)
@@ -62,6 +64,7 @@ import { marked } from "marked";
 import { LEAD_MAGNETS, DEFAULT_LEAD_MAGNET } from "./lead-magnets.mjs";
 import { dots } from "./dot-icons.mjs";
 import { dotsCss, DOTS_JS } from "./dot-loops.mjs";
+import { letterDots } from "./letter-dots.mjs";
 import { parseStat, kpiStrip, dashboard, loadDashboards, DASH_JS } from "./case-study-dashboard.mjs";
 
 // Cache-busting: Vercel serves CSS/JS with max-age=86400, so an unchanged URL keeps
@@ -1725,7 +1728,7 @@ function postPage(post, related) {
     ogType: "article",
     noindex: post.draft === true,
     jsonld,
-    extraHead: coverPreload(post.cover) + (post.answer ? ANSWER_CSS : "") + (html.includes("data-code-block") || html.includes("tk-invc")
+    extraHead: (post.coverDots ? "" : coverPreload(post.cover)) + (post.answer ? ANSWER_CSS : "") + (html.includes("data-code-block") || html.includes("tk-invc")
       ? `  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap" />
@@ -1748,7 +1751,7 @@ ${shellOpen("letters-page letter-page")}
         <button type="button" class="letter__share" data-share-url="${canonical}">Share</button>
       </div>
     </header>
-    ${post.cover ? coverPicture(post.cover, `class="letter__cover" alt="${esc(post.coverAlt || "")}" width="${post.coverW}" height="${post.coverH}" fetchpriority="high" decoding="async"`) : ""}
+    ${post.coverDots ? letterDots(post.coverDots, esc(post.coverAlt || "")) : post.cover ? coverPicture(post.cover, `class="letter__cover" alt="${esc(post.coverAlt || "")}" width="${post.coverW}" height="${post.coverH}" fetchpriority="high" decoding="async"`) : ""}
     ${post.answer ? `<aside class="letter-answer" aria-label="The short answer"><div class="letter-answer__head"><p class="letter-answer__title">The short answer</p></div><div class="letter-answer__bubble"><p class="letter-answer__text">${marked.parseInline(post.answer)}</p><div class="letter-answer__foot">The full breakdown is below ↓</div></div></aside>` : ""}
     ${tocHtml}
     <div class="letter__body">
@@ -1780,7 +1783,7 @@ ${html}
   });
 })();
 </script>
-${html.includes("data-code-block") ? `<script src="${asset("/assets/js/code-block.js")}" defer></script>\n` : ""}${html.includes("letter-fig") ? `<script src="${asset("/assets/js/letter-figures.js")}" defer></script>\n` : ""}${html.includes("letter-video") ? `<script src="${asset("/assets/js/letter-video.js")}" defer></script>\n` : ""}${html.includes("letter-faq__item") ? `<script src="${asset("/assets/js/letter-faq.js")}" defer></script>\n` : ""}${html.includes("data-roi-calc") ? `<script src="${asset("/assets/js/roi-calculator.js")}" defer></script>\n` : ""}${html.includes("data-kickoff-cost") ? `<script src="${asset("/assets/js/kickoff-cost.js")}" defer></script>\n` : ""}${shellClose}`;
+${html.includes("data-code-block") ? `<script src="${asset("/assets/js/code-block.js")}" defer></script>\n` : ""}${html.includes("letter-fig") ? `<script src="${asset("/assets/js/letter-figures.js")}" defer></script>\n` : ""}${html.includes("letter-video") ? `<script src="${asset("/assets/js/letter-video.js")}" defer></script>\n` : ""}${html.includes("letter-faq__item") ? `<script src="${asset("/assets/js/letter-faq.js")}" defer></script>\n` : ""}${html.includes("data-roi-calc") ? `<script src="${asset("/assets/js/roi-calculator.js")}" defer></script>\n` : ""}${post.coverDots ? DOTS_JS : ""}${html.includes("data-kickoff-cost") ? `<script src="${asset("/assets/js/kickoff-cost.js")}" defer></script>\n` : ""}${shellClose}`;
 }
 
 function listItem(post) {
