@@ -33,8 +33,8 @@
   <link rel="preload" as="style" href="https://use.typekit.net/fks5kmr.css" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://use.typekit.net/fks5kmr.css" /></noscript>
   <link rel="stylesheet" href="/assets/css/dist/letters.critical.css?v=ec6ef706" />
-  <link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=1bf374d8" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=1bf374d8" /></noscript>
+  <link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=032bcde8" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=032bcde8" /></noscript>
   <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=2990995c" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="/assets/css/system/site-footer.css?v=2990995c" /></noscript>
   <link rel="preload" as="image" href="/wp-content/uploads/2020/10/Guroo-5.webp" fetchpriority="high" />
@@ -249,7 +249,6 @@ html.is-portfolio [data-upsell] { display: none !important; }
 })();
 </script>
 <script src="/assets/js/letter-figures.js?v=d73a4a52" defer></script>
-<script>(function(){if(!("IntersectionObserver" in window)||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;var done;function start(){if(done)return;done=1;var n=[].slice.call(document.querySelectorAll(".cs-stats>*,.cs-note,.cs-tldr__item,.cs__body>*:not(.cs-tldr):not(.cs-chat):not(.cs-dash):not(.cs-media--grid),.cs__body>.cs-media--grid>*,.letter__author,.cs-more>h2,.cs-card")).filter(function(el){return el.getBoundingClientRect().top>innerHeight*.92;});if(!n.length)return;n.forEach(function(el){el.classList.add("cs-hold");});var io=new IntersectionObserver(function(es){var i=0;es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;io.unobserve(t);t.style.setProperty("--rd",(e.boundingClientRect.bottom<0?0:Math.min(i++,5)*80)+"ms");t.classList.add("cs-rise");t.classList.remove("cs-hold");t.addEventListener("animationend",function f(ev){if(ev.target!==t)return;t.classList.remove("cs-rise");t.style.removeProperty("--rd");t.removeEventListener("animationend",f);});});},{rootMargin:"100000px 0px -7% 0px"});n.forEach(function(el){io.observe(el);});}if(document.readyState==="complete")start();else{addEventListener("load",start);setTimeout(start,1500);}})();</script>
 <script>(function(){var c=[].slice.call(document.querySelectorAll(".cs-card__link[data-clip]"));if(!c.length||!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;function play(a){var v=a.querySelector("video");if(!v.src)v.src=v.getAttribute("data-src");var p=v.play();if(p&&p.then)p.then(function(){a.classList.add("is-playing");}).catch(function(){});}function stop(a){a.classList.remove("is-playing");a.querySelector("video").pause();}if(matchMedia("(hover: none)").matches&&"IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){(e.isIntersecting?play:stop)(e.target);});},{threshold:.6});c.forEach(function(a){io.observe(a);});return;}c.forEach(function(a){["pointerenter","focus"].forEach(function(n){a.addEventListener(n,function(){play(a);});});["pointerleave","blur"].forEach(function(n){a.addEventListener(n,function(){stop(a);});});});})();</script>
 <!-- partial:footer hide="portfolio" -->
 <footer class="site-footer" role="contentinfo">
@@ -288,6 +287,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
     </nav>
   </div>
 </footer>
+<script src="/assets/js/scroll-reveal.js?v=7b2f550e" defer></script>
 <!-- /partial:footer -->
 </div>
 <script src="/assets/js/mobile-menu-a11y.js?v=2b161847" defer></script>
