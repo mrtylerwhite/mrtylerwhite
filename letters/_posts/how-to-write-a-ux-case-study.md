@@ -77,7 +77,7 @@ If the work was confidential, check what you signed before you post any of it.
 
 ## Bonus: turn the prototype back into a Figma file
 
-If you want an editable file again, import the finished prototype into Figma as layers. You'll have to rename things and rebuild the components, but it beats redrawing every screen from a blurry screenshot.
+I didn't do this one for EverydayHappy, but I've taken other sites I built with Claude into Figma, and it's a perfect fit here. Once the prototype looks right, import it into Figma as editable layers and you have a source file again. Expect to rename layers and rebuild the components. It still beats redrawing every screen from a blurry screenshot.
 
 ## Write the case study in 15 minutes
 
