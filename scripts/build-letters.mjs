@@ -2205,7 +2205,7 @@ function studyPage(study, more) {
   ];
   const meta = [
     ["Client", `${study.client}${study.clientDesc ? `<span>${esc(study.clientDesc)}</span>` : ""}${study.clientUrl ? `<a class="cs-meta__site" href="${esc(study.clientUrl)}" target="_blank" rel="noopener" data-track-event="case_study_client_site_click" aria-label="Visit ${esc(study.client)} (opens in a new tab)">${esc(new URL(study.clientUrl).hostname.replace(/^www\./, ""))}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>` : ""}`],
-    ["Role", esc(study.role)],
+    ["Role", `${esc(study.role)}${study.roleDesc ? `<span>${esc(study.roleDesc)}</span>` : ""}`],
     ["Focus", esc(study.focus || "")],
     ["Read", `${study.readMins} min`],
   ].filter(([, v]) => v);
