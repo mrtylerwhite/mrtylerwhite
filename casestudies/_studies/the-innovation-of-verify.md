@@ -144,6 +144,8 @@ Both shipped as one loop: an inspector flags a word, an admin approves it into a
 
 <!-- cs-dashboard -->
 
+**Where it is now.** I was the founding designer on Verify. Today, three of the four products on [GlobalVision's homepage](https://www.globalvision.co/) carry its name. [Veralto acquired the company](https://investors.veralto.com/2026-03-31-Veralto-Announces-Acquisition-of-GlobalVision-and-the-Completion-of-300-Million-of-Share-Repurchases) in April 2026, two years after I&nbsp;left.
+
 ## What I learned
 
 The most important design decision was making the output trustworthy enough for compliance teams to act on.
