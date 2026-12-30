@@ -2253,9 +2253,9 @@ img.letters-feature__art {
   --cs-insight-bg: #18181B;
   --cs-chart: var(--ds-color-gold);
   --cs-chart-text: var(--ds-color-gold-ink);
-  --cs-elev-frame: 0 0 0 1px rgb(0 0 0 / .06), 0 2px 4px rgb(0 0 0 / .03), 0 32px 64px -23px rgb(0 0 0 / .14);
-  --cs-elev-1: 0 1px 2px rgb(0 0 0 / .04), 0 15px 38px -14px rgb(0 0 0 / .12);
-  --cs-elev-btn: 0 1px 2px rgb(0 0 0 / .05), 0 5px 12px -4px rgb(0 0 0 / .1);
+  --cs-elev-frame: 0 0 0 1px rgb(0 0 0 / .05), 0 8px 24px -16px rgb(0 0 0 / .05);
+  --cs-elev-1: 0 1px 2px rgb(0 0 0 / .03), 0 4px 12px -8px rgb(0 0 0 / .05);
+  --cs-elev-btn: 0 1px 2px rgb(0 0 0 / .03);
   --cs-ring: inset 0 0 0 1px rgb(var(--cs-ink) / .07), inset 0 1px 0 #fff;
   --cs-card: linear-gradient(180deg, #FFFFFF, #FCFCFC);
 }
