@@ -1180,7 +1180,7 @@ body.ds-standalone-nav #main-header #logo {
    Type and colour come from the design system (tokens.css, headings.css).
 ───────────────────────────────────────────────────────────────────────────── */
 
-.letters-page #page-container {
+body.letters-page { margin: 0; } .letters-page #page-container {
   background: var(--ds-color-page);
 }
 
@@ -2028,7 +2028,7 @@ img.letters-feature__art {
 
 @media (max-width: 720px) {
   .letters,
-  .letter { padding: 112px 12px 72px; } /* 12px + 8px body margin = the site's 20px side margin */
+  .letter { padding: 112px 20px 72px; }
 }
 /* critical:start */
 /* Early offer: slim, topic-matched, just before a letter's first H2.

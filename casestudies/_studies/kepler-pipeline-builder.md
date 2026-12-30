@@ -16,6 +16,9 @@ heroVideo: "/wp-content/uploads/2022/11/TylerWhite-KeplerTeaser-optimized.mp4"
 heroCredit: "Promo video: I designed and animated it."
 poster: "/wp-content/uploads/2023/11/Screenshot-2023-11-30-at-10.31.29-AM.png"
 stats: "Weeks|Client delivery time|rocket|down:From months ;; 30–40|Copies of one notebook|files|Before the builder ;; 6 months|To the first version|calendar ;; 3 teams|Building one tool|users"
+cardImage: "/assets/images/case-studies/kepler/cover.webp"
+cardClip: "/assets/images/case-studies/kepler/kepler-lab.mp4"
+cardMeta: "Kepler · AI/ML pipeline builder"
 cta: "case-study"
 ---
 

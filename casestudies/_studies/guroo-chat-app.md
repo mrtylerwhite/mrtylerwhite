@@ -14,6 +14,7 @@ heroImage: "/wp-content/uploads/2020/10/Guroo-5.webp"
 stats: "30+|In-person research interviews|mic ;; 5|Principles that filtered every feature|checks ;; 1|MVP tested with the first user cohort|rocket"
 note: "An early-career consumer project. It's here for the research-driven concept work and UI craft, not business outcomes. Early testing was qualitative, so there are no conversion or retention numbers."
 layout: "calm"
+cardMeta: "Guroo · Consumer MVP"
 cta: "case-study"
 ---
 

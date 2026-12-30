@@ -15,6 +15,9 @@ heroCredit: "Promo video: I designed and animated it."
 poster: "/wp-content/uploads/2024/08/Case-Study-Copy-6-1.jpg"
 stats: "+30%|Payment method capture|credit-card|up:After launch ;; +25%|Cash flow predictability|trending-up|up:For suppliers ;; 10–20%|Lower transaction costs|receipt|down:Per transaction ;; 3|Functions shipping one rule|layers"
 layout: "calm"
+cardImage: "/assets/images/case-studies/notch/autopay-toggle.webp"
+cardClip: "/assets/images/case-studies/notch/autopay-toggle.mp4"
+cardMeta: "Notch Financial · Fintech payments portal"
 cta: "case-study"
 ---
 
