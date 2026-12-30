@@ -151,6 +151,10 @@ Both, built from the same structure. The page gets you shortlisted. The deck car
 
 Yes. It works for [promotion packets](/letters/product-designer-salary/) and team updates too. Swap "hiring manager" for "your manager" and the same five questions apply.
 
+### What if I don't have the design files anymore?
+
+Start with the decision, which you can write from memory, then rebuild the one flow that shows it. I did this for a project whose site is offline: [how to write a UX case study when you've lost the files](/letters/how-to-write-a-ux-case-study/).
+
 ### What if the project never shipped?
 
 Write it anyway. Focus on the decision, what you learned and what the team did with it. A killed project with a clear lesson is still a strong case study.

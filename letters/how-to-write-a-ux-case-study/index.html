@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Write a UX Case Study Without the Files</title>
+  <script>try{if(new URLSearchParams(location.search).get("utm_source")==="kit")localStorage.setItem("mtw_reader","1");if(localStorage.getItem("mtw_reader")==="1")document.documentElement.classList.add("is-reader")}catch(e){}</script>
+  <meta name="description" content="Lost your design files? Here's how I rebuilt an old project into a UX case study with the Wayback Machine, Claude and a free 15 minute template." />
+  <link rel="canonical" href="https://www.mrtylerwhite.com/letters/how-to-write-a-ux-case-study/" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Tyler White" />
+  <meta property="og:title" content="How to Write a UX Case Study Without the Files" />
+  <meta property="og:description" content="Lost your design files? Here's how I rebuilt an old project into a UX case study with the Wayback Machine, Claude and a free 15 minute template." />
+  <meta property="og:url" content="https://www.mrtylerwhite.com/letters/how-to-write-a-ux-case-study/" />
+  <meta property="og:image" content="https://www.mrtylerwhite.com/assets/images/letters/how-to-write-a-ux-case-study.jpg" />
+  <meta property="og:image:width" content="1536" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:alt" content="A man fits the last glowing piece into a tall cracked stone page, with more broken pieces on the floor behind him" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@mrtylerwhite" />
+  <meta name="twitter:title" content="How to Write a UX Case Study Without the Files" />
+  <meta name="twitter:description" content="Lost your design files? Here's how I rebuilt an old project into a UX case study with the Wayback Machine, Claude and a free 15 minute template." />
+  <meta name="twitter:image" content="https://www.mrtylerwhite.com/assets/images/letters/how-to-write-a-ux-case-study.jpg" />
+  <meta name="twitter:image:alt" content="A man fits the last glowing piece into a tall cracked stone page, with more broken pieces on the floor behind him" />
+  <link rel="alternate" type="application/rss+xml" title="Letters · Tyler White" href="https://www.mrtylerwhite.com/letters/feed.xml" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to write a UX case study when you've lost the files","description":"Lost your design files? Here's how I rebuilt an old project into a UX case study with the Wayback Machine, Claude and a free 15 minute template.","datePublished":"2026-12-30","dateModified":"2026-12-30","image":{"@type":"ImageObject","url":"https://www.mrtylerwhite.com/assets/images/letters/how-to-write-a-ux-case-study.jpg","width":1536,"height":1024,"caption":"A man fits the last glowing piece into a tall cracked stone page, with more broken pieces on the floor behind him"},"mainEntityOfPage":"https://www.mrtylerwhite.com/letters/how-to-write-a-ux-case-study/","url":"https://www.mrtylerwhite.com/letters/how-to-write-a-ux-case-study/","keywords":"how to write a ux case study","wordCount":1005,"abstract":"Write down the problem, your decision and what changed first, because you don't need files for that. Then recover old pages from the Wayback Machine, rebuild one flow as a working prototype, record short clips of it, and label everything you recreated.","author":{"@type":"Person","name":"Tyler White","url":"https://www.mrtylerwhite.com/about/","jobTitle":"Director of Product Design","image":"https://www.mrtylerwhite.com/assets/images/tyler-white-headshot.jpg","sameAs":["https://www.linkedin.com/in/mrtylerwhite/","https://x.com/mrtylerwhite","https://www.instagram.com/mrtylerwhite"]},"publisher":{"@type":"Person","name":"Tyler White","url":"https://www.mrtylerwhite.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.mrtylerwhite.com/"},{"@type":"ListItem","position":2,"name":"Letters","item":"https://www.mrtylerwhite.com/letters/"},{"@type":"ListItem","position":3,"name":"How to write a UX case study when you've lost the files","item":"https://www.mrtylerwhite.com/letters/how-to-write-a-ux-case-study/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you write a UX case study without the original files?","acceptedAnswer":{"@type":"Answer","text":"Start with the problem, the decision you made and what changed. Then recover what you can from the Wayback Machine, old emails and decks, rebuild the one flow that shows your decision, and label it as recreated."}},{"@type":"Question","name":"How long should a UX case study be?","acceptedAnswer":{"@type":"Answer","text":"Five to seven minutes to read is plenty for most projects. I put a short summary at the top of mine, with the problem, the decision and the impact, for anyone who only has a minute."}},{"@type":"Question","name":"Is it OK to recreate old designs for a case study?","acceptedAnswer":{"@type":"Answer","text":"Yes, if you say so. Put it in the caption, keep the original wording where you have it, and don't add results you can't back up."}},{"@type":"Question","name":"Can you write a case study about work under an NDA?","acceptedAnswer":{"@type":"Answer","text":"Check what you signed first, and ask if you're not sure. If you get the go-ahead, use sample data, leave out anything that was never public, and write about the decision more than the screens."}},{"@type":"Question","name":"What if you don't have the numbers anymore?","acceptedAnswer":{"@type":"Answer","text":"Say that. Use what you can stand behind, like the goal you were given or the result you were told, and be clear about what's missing. There's more on this in my letter on the ROI of design."}}]}</script>
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin />
+  <link rel="preconnect" href="https://p.typekit.net" crossorigin />
+  <link rel="preload" as="style" href="https://use.typekit.net/fks5kmr.css" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://use.typekit.net/fks5kmr.css" /></noscript>
+  <link rel="stylesheet" href="/assets/css/dist/letters.critical.css?v=2f212f0c" />
+  <link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=3e5914d2" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=3e5914d2" /></noscript>
+  <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=2990995c" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/assets/css/system/site-footer.css?v=2990995c" /></noscript>
+  <link rel="preload" as="image" imagesrcset="/assets/images/letters/how-to-write-a-ux-case-study-800.webp 800w, /assets/images/letters/how-to-write-a-ux-case-study.webp 1536w" imagesizes="(max-width: 760px) 100vw, 728px" type="image/webp" fetchpriority="high" />
+  <style>
+  .letter-answer{position:relative;margin:24px 0 0}
+  .letter-answer__head{margin:0 2px 8px}
+  #page-container .letter-answer p.letter-answer__title{margin:0;font-size:14px;line-height:1.3;font-weight:500;color:#230914}
+  .letter-answer__bubble{border-radius:11px;background:#f3f1ee;box-shadow:0 0 0 1px rgba(0,0,0,.05)}
+  #page-container .letter-answer p.letter-answer__text{margin:0;padding:11px 13px;border-radius:11px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.04);font-size:15px;line-height:1.55;color:#2F2228}
+  .letter-answer__foot{padding:6px 13px 7px;font-size:12.5px;color:#71717a}
+  @media (max-width:600px){#page-container .letter-answer p.letter-answer__text{font-size:14.5px}}
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap" />
+<!-- partial:head -->
+<style id="page-transitions">
+/* Page transitions (details.so port). Inline on purpose: Chrome decides whether
+   to run a cross-page transition as the new page first renders, and an opt-in
+   inside an external stylesheet is sometimes not applied yet, so the transition
+   was skipped at random. Text entrance (.ds-enter) lives in page-transitions.css. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+/* Nav stays in place while the page crossfades. Named on the glass pill, and the
+   group re-applies the glass blur, which a snapshot can't capture. */
+#main-header .et_menu_container,
+.fck-site-header .fck-nav {
+  view-transition-name: site-header;
+}
+::view-transition-group(site-header) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border-radius: 10px;
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  backdrop-filter: blur(20px) saturate(1.8);
+}
+</style>
+<script src="/assets/js/attribution.js?v=5a7e1710" defer></script>
+<script id="visit-mode">
+/* People who arrive through the case studies (usually recruiters and hiring
+   managers) see the portfolio without product upsells for the whole visit.
+   People who start on the homepage see the full site. Decided once per tab. */
+(function () {
+  try {
+    var ss = sessionStorage, p = location.pathname, mode = ss.getItem('mtw_mode');
+    if (!mode) {
+      mode = /^\/(case-studies|casestudies|prototypes|resume)(\/|$)/.test(p) ? 'portfolio' : 'site';
+      ss.setItem('mtw_mode', mode);
+    }
+    if (mode === 'portfolio') document.documentElement.classList.add('is-portfolio');
+  } catch (e) {}
+})();
+</script>
+<style id="visit-mode-css">
+html:not(.is-portfolio) body #page-container #main-header #top-menu li.site-nav-connect, html:not(.is-portfolio) body #page-container .et_mobile_menu li.site-nav-connect, html:not(.is-portfolio) body li.site-nav-connect { display: none !important; }
+html.is-portfolio body #page-container#page-container#page-container .et_mobile_menu li.site-nav-workshop.site-nav-workshop:not(.site-nav-connect),
+html.is-portfolio body #page-container #main-header #top-menu li.site-nav-workshop:not(.site-nav-connect),
+html.is-portfolio body #page-container .et_mobile_menu li.site-nav-workshop:not(.site-nav-connect),
+html.is-portfolio body #page-container #main-header #top-menu li#menu-item-4000,
+html.is-portfolio body li.site-nav-workshop:not(.site-nav-connect),
+html.is-portfolio body #top-menu li#menu-item-4000,
+html.is-portfolio .letter-offer,
+html.is-portfolio .letter-cta,
+html.is-portfolio .site-footer__cta-block:not(.site-footer__cta-block--contact),
+html.is-portfolio [data-upsell] { display: none !important; }
+</style>
+<!-- /partial:head -->
+</head>
+<body class="letters-page letter-page ds-standalone-nav et_fixed_nav et_show_nav et_header_style_left et_pb_svg_logo et_divi_100_custom_hamburger_menu et_divi_100_custom_hamburger_menu--style-2 et_divi_100_custom_hamburger_menu--type-1 et_button_no_icon et_button_custom_icon et_pb_button_helper_class">
+<div id="page-container">
+<!-- partial:header -->
+<header id="main-header" data-height-onload="30">
+
+			<div class="container clearfix et_menu_container">
+							<div class="logo_container">
+					<span class="logo_helper"></span>
+					<a href="/">
+						<img src="/wp-content/uploads/2025/12/logo-mrtylerwhite-1.svg" width="69" height="20" alt="Mr. Tyler White" id="logo" data-height-percentage="34" />
+					</a>
+				</div>
+							<div id="et-top-navigation" data-height="30" data-fixed-height="40">
+											<nav id="top-menu-nav">
+						<ul id="top-menu" class="nav"><li id="menu-item-30" class="anim-link menu-item menu-item-type-post_type menu-item-object-page menu-item-30"><a href="/about/">About Me</a></li>
+<li id="menu-item-3470" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3470"><a href="/case-studies/">Case Studies</a></li>
+<li id="menu-item-3458" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3458"><a href="/letters/">Letters</a></li>
+<li id="menu-item-3464" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-3464"><a href="https://www.designtablepodcast.com/" target="_blank" rel="noopener noreferrer">Podcast</a></li><li id="menu-item-4000" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-4000"><a href="/builder-kickoff/">Builder Kickoff™</a></li>
+
+<li id="menu-item-54" class="site-nav-workshop menu-item menu-item-type-custom menu-item-object-custom menu-item-54"><a href="/builder-loop/" data-track-event="builder_loop_cta_click" data-track-location="nav">Get the playbook</a></li><li class="site-nav-workshop site-nav-connect menu-item menu-item-type-custom menu-item-object-custom"><a href="https://cal.com/mrtylerwhite/30min" target="_blank" rel="noopener noreferrer" data-track-event="connect_click" data-track-location="nav">Let&#8217;s connect</a></li>
+</ul>						</nav>
+
+
+
+
+					<div id="et_mobile_nav_menu">
+				<div class="mobile_nav closed">
+					<span class="select_page">Select Page</span>
+					<button type="button" class="mobile_menu_bar mobile_menu_bar_toggle" aria-label="Open menu" aria-controls="mobile_menu" aria-expanded="false"></button>
+				</div>
+			</div>				</div> <!-- #et-top-navigation -->
+			</div> <!-- .container -->
+					</header>
+<!-- /partial:header -->
+<main class="letter" id="main-content">
+  <div class="letter__layout">
+  <article class="letter__article">
+    <header class="letter__header">
+      <a class="letter__back ds-enter" href="/letters/" data-track-event="letters_back_click"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>All letters</a>
+      <h1 class="letter__title ds-enter ds-enter-d1">How to write a UX case study when you've lost the files</h1>
+      <p class="letter__subtitle ds-enter ds-enter-d1">I left a job without my Sketch files and the site went offline. This is how I got the case study back.</p>
+      <div class="letter__byline ds-enter ds-enter-d2">
+        <img class="letter__avatar" src="/assets/images/tyler-white-avatar-v2.jpg" alt="" width="36" height="36" />
+        <p><a href="/about/" rel="author">Tyler White</a><time datetime="2026-12-30">Dec 30, 2026</time></p>
+      </div>
+      <div class="letter__bar ds-enter ds-enter-d2">
+        <span>4 min read · <a href="/letters/#case-studies">Case Studies</a></span>
+        <button type="button" class="letter__share" data-share-url="https://www.mrtylerwhite.com/letters/how-to-write-a-ux-case-study/">Share</button>
+      </div>
+    </header>
+    <picture><source srcset="/assets/images/letters/how-to-write-a-ux-case-study-800.webp 800w, /assets/images/letters/how-to-write-a-ux-case-study.webp 1536w" sizes="(max-width: 760px) 100vw, 728px" type="image/webp" /><img src="/assets/images/letters/how-to-write-a-ux-case-study.jpg" class="letter__cover" alt="A man fits the last glowing piece into a tall cracked stone page, with more broken pieces on the floor behind him" width="1536" height="1024" fetchpriority="high" decoding="async" /></picture>
+    <aside class="letter-answer" aria-label="The short answer"><div class="letter-answer__head"><p class="letter-answer__title">The short answer</p></div><div class="letter-answer__bubble"><p class="letter-answer__text">Write down the problem, your decision and what changed first, because you don&#39;t need files for that. Then recover old pages from the Wayback Machine, rebuild one flow as a working prototype, record short clips of it, and label everything you recreated.</p><div class="letter-answer__foot">The full breakdown is below ↓</div></div></aside>
+    <nav class="letter-toc" aria-label="In this letter">
+        <p class="letter-toc__label">In this letter</p>
+        <ol><li><a href="#start-with-what-you-remember">Start with what you remember</a></li><li><a href="#find-your-old-design-work-in-the-wayback-machine">Find your old design work in the Wayback Machine</a></li><li><a href="#rebuild-one-flow-with-claude">Rebuild one flow with Claude</a></li><li><a href="#record-short-videos-of-the-prototype">Record short videos of the prototype</a></li><li><a href="#say-what-you-recreated">Say what you recreated</a></li><li><a href="#bonus-turn-the-prototype-back-into-a-figma-file">Bonus: turn the prototype back into a Figma file</a></li><li><a href="#write-the-case-study-in-15-minutes">Write the case study in 15 minutes</a></li><li><a href="#ux-case-study-faq">UX case study FAQ</a></li></ol>
+      </nav>
+    <div class="letter__body">
+<p>When I left EverydayHappy, I never thought to grab my old Sketch files. I&#39;d designed the ads, landing pages, emails and packaging for that brand, and conversion went up 20%. The site has since gone offline. I always wanted to bring that project back, and for years it just felt like a loss.</p>
+<p>I&#39;d tried the Wayback Machine before. It was tedious as hell. The landing page was in there with my wording and the products, but the fonts, the background and a lot of the spacing were missing.</p>
+<p>I tried again this year with Claude, and it&#39;s now <a href="/casestudies/everydayhappy/">a full case study</a> with videos of the store working. Here&#39;s how to write a UX case study for one of your old projects, even if all you have left is what you remember.</p>
+<aside class="lm-card lm-card--inline" aria-label="Free Claude Skill: The 15 Minute Case Study">
+  <p class="lm-card__label">Free Claude Skill</p>
+  <a class="lm-card__media" href="/roi-case-study-template/" tabindex="-1" aria-hidden="true" data-track-event="letters_lead_magnet_click" data-track-location="inline_case-study"><img src="/assets/images/lead-magnets/15-minute-case-study-cover-wide.webp?v=regen" alt="" width="1200" height="800" loading="lazy" decoding="async" /></a>
+  <p class="lm-card__title">The 15 Minute Case Study</p>
+  <p class="lm-card__desc">Turn rough project notes into a case study that proves what changed.</p>
+  <form class="lm-card__form" data-lead-form data-subscribe-api="/api/subscribe/roi-case-study/" data-success-redirect="/roi-case-study-skill/thank-you/" data-track-prefix="roi_skill" data-lead-magnet-location="inline_how-to-write-a-ux-case-study" novalidate>
+    <label class="screen-reader-text" for="lmf-1-name">First name</label>
+    <input id="lmf-1-name" class="lm-card__input" type="text" name="firstName" placeholder="First name" autocomplete="given-name" required data-lead-first-name>
+    <label class="screen-reader-text" for="lmf-1-email">Email address</label>
+    <input id="lmf-1-email" class="lm-card__input" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required data-lead-email>
+    <button type="submit" class="lm-card__submit" data-lead-submit data-track-location="inline_case-study"><span data-lead-label>Send me the skill</span> <span aria-hidden="true">&rarr;</span></button>
+    <p class="lm-card__error" data-lead-error role="alert" hidden></p>
+    <p class="lm-card__note">Goes to your inbox. Unsubscribe anytime.</p>
+  </form>
+</aside>
+<h2 id="start-with-what-you-remember">Start with what you remember</h2>
+<p>Do this before you look for a single screenshot. Write down what was wrong, what you tried, what you decided and what happened after.</p>
+<p>I remembered the landing page that won: babies and products together, with a 1‑2‑3 section. That became the middle of the case study.</p>
+<p>Rough notes are fine. If you get stuck here, use <a href="/roi-case-study-template/" data-track-event="letters_roi_skill_click" data-track-location="body_roi-skill" data-track-param-page-slug="how-to-write-a-ux-case-study" data-track-param-placement="inline">The 15 Minute Case Study</a>. It&#39;s a free guide and a Claude skill I made. You paste in your notes and it asks what changed and why you made the calls you made, before you write a sentence. You finish with a draft, and you&#39;ll know which screens you need to go find.</p>
+<p>If you&#39;d rather fill in a blank structure yourself, use my <a href="/letters/ux-case-study-template/">UX case study template</a>. There are finished ones to copy from in these <a href="/letters/ux-case-study-examples/">UX case study examples</a>.</p>
+<h2 id="find-your-old-design-work-in-the-wayback-machine">Find your old design work in the Wayback Machine</h2>
+<p>Put the old URL into the <a href="https://web.archive.org/" target="_blank" rel="noopener noreferrer">Wayback Machine</a> and check more than one date. Some saves are more broken than others.</p>
+<style>.letter__dots { margin: 24px 0; border-radius: var(--ds-radius-md); overflow: hidden; background: radial-gradient(120% 90% at 50% 45%, #4A1A2C 0%, #2C0B19 55%, #1D0711 100%); }
+.letter__dots .cs-dots { display: block; width: 100%; height: auto; }
+.letter__dots .cs-dots .d { fill: rgb(252 247 244 / .3); } .letter__dots .cs-dots .s { fill: #FCF7F4; } .letter__dots .cs-dots .a { fill: #D16D54; }
+.cs-dots [class*="w-"] { transform-box: fill-box; transform-origin: center; } .cs-dots .k-lens { transform-box: view-box; transform-origin: 0 0; } .cs-dots .w-hid { opacity: 0; } .cs-dots:is(.is-in, .is-waiting) .w-hid { animation: none; opacity: 0; }
+.cs-dots--lost.is-live :is(.k-bit, .k-btn, .k-lens, .k-pop) { animation: ld-out 9s linear infinite; }
+.cs-dots--lost.is-live .k-bit { animation-name: ld-bit; animation-delay: var(--l); }
+.cs-dots--lost.is-live .k-btn { animation-name: ld-btn; } .cs-dots--lost.is-live .k-lens { animation-name: ld-lens; } .cs-dots--lost.is-live .k-pop { animation-name: ld-pop; }
+@keyframes ld-bit { 0%, 8% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.5,0,.8,.5); } 11% { transform: rotate(calc(var(--r) * -.05)); opacity: 1; animation-timing-function: cubic-bezier(.4,0,.3,1); } 24% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: .22; animation-timing-function: ease-in-out; } 38% { transform: translate(calc(var(--x) * 1.08), calc(var(--y) * 1.08 + 3px)) rotate(calc(var(--r) * 1.12)); opacity: .22; animation-timing-function: cubic-bezier(.3,.9,.3,1); } 44% { transform: scale(1.12); opacity: 1; animation-timing-function: ease-in-out; } 47% { transform: scale(.97); opacity: 1; } 49%, 100% { transform: none; opacity: 1; } }
+@keyframes ld-lens { 0%, 30% { transform: translate(20px, 60px) scale(.4); opacity: 0; animation-timing-function: cubic-bezier(.2,.7,.3,1); } 34% { transform: translate(56px, 58px) scale(1.1); opacity: 1; animation-timing-function: ease-in-out; } 37% { transform: translate(64px, 60px); opacity: 1; animation-timing-function: ease-in-out; } 43% { transform: translate(118px, 50px) rotate(-8deg); opacity: 1; animation-timing-function: ease-in-out; } 49% { transform: translate(172px, 62px); opacity: 1; animation-timing-function: ease-in-out; } 53% { transform: translate(174px, 112px) rotate(10deg); opacity: 1; animation-timing-function: ease-in-out; } 59% { transform: translate(120px, 120px); opacity: 1; animation-timing-function: ease-in-out; } 65% { transform: translate(66px, 114px) rotate(-6deg); opacity: 1; animation-timing-function: ease-in-out; } 70% { transform: translate(100px, 96px); opacity: 1; animation-timing-function: cubic-bezier(.6,0,.9,.4); } 74%, 100% { transform: translate(140px, 80px) scale(.3); opacity: 0; } }
+@keyframes ld-btn { 0%, 15% { transform: none; opacity: 1; animation-timing-function: ease-in-out; } 17% { transform: rotate(-6deg); opacity: 1; } 19% { transform: rotate(6deg); opacity: 1; animation-timing-function: cubic-bezier(.5,0,.8,.5); } 25% { transform: translateY(70px) rotate(40deg); opacity: 0; } 72.9% { transform: scale(.2); opacity: 0; } 73% { transform: scale(.2); opacity: 1; animation-timing-function: cubic-bezier(.2,.7,.3,1); } 77% { transform: scale(1.45) rotate(-5deg); opacity: 1; animation-timing-function: ease-in-out; } 80% { transform: scale(.88) rotate(3deg); opacity: 1; animation-timing-function: ease-in-out; } 83% { transform: scale(1.06); opacity: 1; animation-timing-function: ease-in-out; } 86%, 100% { transform: none; opacity: 1; } }
+@keyframes ld-pop { 0%, 75% { transform: none; opacity: 0; animation-timing-function: cubic-bezier(.2,.7,.3,1); } 75.5% { opacity: 1; } 81% { transform: translate(var(--x), var(--y)); opacity: 1; animation-timing-function: cubic-bezier(.6,0,.9,.4); } 88%, 100% { transform: translate(calc(var(--x) * 1.15), calc(var(--y) + 14px)); opacity: 0; } }
+.cs-dots.is-paused * { animation-play-state: paused !important; }</style><div class="letter__dots"><svg class="cs-dots cs-dots--lost" viewBox="0 0 240 160" width="1536" height="1024" role="img" aria-label="A web page made of dots falls apart, then a magnifying glass passes over the pieces and they click back into place"><g class="w-p w-o k-bit" style="--x:-22.96px;--y:-24.14px;--r:-9deg;--l:0.15s"><circle class="d" cx="68" cy="20" r="1.05"/><circle class="d" cx="72" cy="20" r="1.05"/><circle class="d" cx="76" cy="20" r="1.05"/><circle class="d" cx="80" cy="20" r="1.05"/><circle class="d" cx="84" cy="20" r="1.05"/><circle class="d" cx="88" cy="20" r="1.05"/><circle class="d" cx="92" cy="20" r="1.05"/><circle class="d" cx="96" cy="20" r="1.05"/><circle class="d" cx="100" cy="20" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:-14.33px;--y:-28.89px;--r:-13deg;--l:0.47s"><circle class="d" cx="104" cy="20" r="1.05"/><circle class="d" cx="108" cy="20" r="1.05"/><circle class="d" cx="112" cy="20" r="1.05"/><circle class="d" cx="116" cy="20" r="1.05"/><circle class="d" cx="120" cy="20" r="1.05"/><circle class="d" cx="124" cy="20" r="1.05"/><circle class="d" cx="128" cy="20" r="1.05"/><circle class="d" cx="132" cy="20" r="1.05"/><circle class="d" cx="136" cy="20" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:30.88px;--y:-38.24px;--r:0deg;--l:0.8s"><circle class="d" cx="140" cy="20" r="1.05"/><circle class="d" cx="144" cy="20" r="1.05"/><circle class="d" cx="148" cy="20" r="1.05"/><circle class="d" cx="152" cy="20" r="1.05"/><circle class="d" cx="156" cy="20" r="1.05"/><circle class="d" cx="160" cy="20" r="1.05"/><circle class="d" cx="164" cy="20" r="1.05"/><circle class="d" cx="168" cy="20" r="1.05"/><circle class="d" cx="172" cy="20" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:-14.58px;--y:-12.5px;--r:-2deg;--l:0.15s"><circle class="d" cx="68" cy="32" r="1.05"/><circle class="d" cx="72" cy="32" r="1.05"/><circle class="d" cx="76" cy="32" r="1.05"/><circle class="d" cx="80" cy="32" r="1.05"/><circle class="d" cx="84" cy="32" r="1.05"/><circle class="d" cx="88" cy="32" r="1.05"/><circle class="d" cx="92" cy="32" r="1.05"/><circle class="d" cx="96" cy="32" r="1.05"/><circle class="d" cx="100" cy="32" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:-15.3px;--y:-13.11px;--r:-57deg;--l:0.47s"><circle class="d" cx="104" cy="32" r="1.05"/><circle class="d" cx="108" cy="32" r="1.05"/><circle class="d" cx="112" cy="32" r="1.05"/><circle class="d" cx="116" cy="32" r="1.05"/><circle class="d" cx="120" cy="32" r="1.05"/><circle class="d" cx="124" cy="32" r="1.05"/><circle class="d" cx="128" cy="32" r="1.05"/><circle class="d" cx="132" cy="32" r="1.05"/><circle class="d" cx="136" cy="32" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:39.69px;--y:-16.62px;--r:8deg;--l:0.8s"><circle class="d" cx="140" cy="32" r="1.05"/><circle class="d" cx="144" cy="32" r="1.05"/><circle class="d" cx="148" cy="32" r="1.05"/><circle class="d" cx="152" cy="32" r="1.05"/><circle class="d" cx="156" cy="32" r="1.05"/><circle class="d" cx="160" cy="32" r="1.05"/><circle class="d" cx="164" cy="32" r="1.05"/><circle class="d" cx="168" cy="32" r="1.05"/><circle class="d" cx="172" cy="32" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:-35.75px;--y:36.29px;--r:-8deg;--l:2.15s"><circle class="d" cx="68" cy="140" r="1.05"/><circle class="d" cx="72" cy="140" r="1.05"/><circle class="d" cx="76" cy="140" r="1.05"/><circle class="d" cx="80" cy="140" r="1.05"/><circle class="d" cx="84" cy="140" r="1.05"/><circle class="d" cx="88" cy="140" r="1.05"/><circle class="d" cx="92" cy="140" r="1.05"/><circle class="d" cx="96" cy="140" r="1.05"/><circle class="d" cx="100" cy="140" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:1.6px;--y:17.54px;--r:41deg;--l:1.83s"><circle class="d" cx="104" cy="140" r="1.05"/><circle class="d" cx="108" cy="140" r="1.05"/><circle class="d" cx="112" cy="140" r="1.05"/><circle class="d" cx="116" cy="140" r="1.05"/><circle class="d" cx="120" cy="140" r="1.05"/><circle class="d" cx="124" cy="140" r="1.05"/><circle class="d" cx="128" cy="140" r="1.05"/><circle class="d" cx="132" cy="140" r="1.05"/><circle class="d" cx="136" cy="140" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:17.43px;--y:33.12px;--r:-39deg;--l:1.5s"><circle class="d" cx="140" cy="140" r="1.05"/><circle class="d" cx="144" cy="140" r="1.05"/><circle class="d" cx="148" cy="140" r="1.05"/><circle class="d" cx="152" cy="140" r="1.05"/><circle class="d" cx="156" cy="140" r="1.05"/><circle class="d" cx="160" cy="140" r="1.05"/><circle class="d" cx="164" cy="140" r="1.05"/><circle class="d" cx="168" cy="140" r="1.05"/><circle class="d" cx="172" cy="140" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:-47.38px;--y:-9.98px;--r:-15deg;--l:0s"><circle class="d" cx="68" cy="24" r="1.05"/><circle class="d" cx="68" cy="28" r="1.05"/><circle class="d" cx="68" cy="36" r="1.05"/><circle class="d" cx="68" cy="40" r="1.05"/><circle class="d" cx="68" cy="44" r="1.05"/><circle class="d" cx="68" cy="48" r="1.05"/><circle class="d" cx="68" cy="52" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:-37.94px;--y:-7.99px;--r:-7deg;--l:0s"><circle class="d" cx="68" cy="56" r="1.05"/><circle class="d" cx="68" cy="60" r="1.05"/><circle class="d" cx="68" cy="64" r="1.05"/><circle class="d" cx="68" cy="68" r="1.05"/><circle class="d" cx="68" cy="72" r="1.05"/><circle class="d" cx="68" cy="76" r="1.05"/><circle class="d" cx="68" cy="80" r="1.05"/><circle class="d" cx="68" cy="84" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:-41.12px;--y:16.63px;--r:22deg;--l:2.3s"><circle class="d" cx="68" cy="88" r="1.05"/><circle class="d" cx="68" cy="92" r="1.05"/><circle class="d" cx="68" cy="96" r="1.05"/><circle class="d" cx="68" cy="100" r="1.05"/><circle class="d" cx="68" cy="104" r="1.05"/><circle class="d" cx="68" cy="108" r="1.05"/><circle class="d" cx="68" cy="112" r="1.05"/><circle class="d" cx="68" cy="116" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:-54.19px;--y:23.2px;--r:-9deg;--l:2.3s"><circle class="d" cx="68" cy="120" r="1.05"/><circle class="d" cx="68" cy="124" r="1.05"/><circle class="d" cx="68" cy="128" r="1.05"/><circle class="d" cx="68" cy="132" r="1.05"/><circle class="d" cx="68" cy="136" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:43.52px;--y:-21.3px;--r:-39deg;--l:0.95s"><circle class="d" cx="172" cy="24" r="1.05"/><circle class="d" cx="172" cy="28" r="1.05"/><circle class="d" cx="172" cy="36" r="1.05"/><circle class="d" cx="172" cy="40" r="1.05"/><circle class="d" cx="172" cy="44" r="1.05"/><circle class="d" cx="172" cy="48" r="1.05"/><circle class="d" cx="172" cy="52" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:30.2px;--y:5.72px;--r:54deg;--l:0.95s"><circle class="d" cx="172" cy="56" r="1.05"/><circle class="d" cx="172" cy="60" r="1.05"/><circle class="d" cx="172" cy="64" r="1.05"/><circle class="d" cx="172" cy="68" r="1.05"/><circle class="d" cx="172" cy="72" r="1.05"/><circle class="d" cx="172" cy="76" r="1.05"/><circle class="d" cx="172" cy="80" r="1.05"/><circle class="d" cx="172" cy="84" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:63.09px;--y:21.31px;--r:21deg;--l:1.35s"><circle class="d" cx="172" cy="88" r="1.05"/><circle class="d" cx="172" cy="92" r="1.05"/><circle class="d" cx="172" cy="96" r="1.05"/><circle class="d" cx="172" cy="100" r="1.05"/><circle class="d" cx="172" cy="104" r="1.05"/><circle class="d" cx="172" cy="108" r="1.05"/><circle class="d" cx="172" cy="112" r="1.05"/><circle class="d" cx="172" cy="116" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:21.64px;--y:17.96px;--r:-43deg;--l:1.35s"><circle class="d" cx="172" cy="120" r="1.05"/><circle class="d" cx="172" cy="124" r="1.05"/><circle class="d" cx="172" cy="128" r="1.05"/><circle class="d" cx="172" cy="132" r="1.05"/><circle class="d" cx="172" cy="136" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:-19.55px;--y:-31.61px;--r:68deg;--l:0.11s"><circle class="s" cx="76" cy="26" r="1.35"/><circle class="s" cx="80" cy="26" r="1.35"/><circle class="s" cx="84" cy="26" r="1.35"/></g><g class="w-p w-o k-bit" style="--x:-22px;--y:-14.15px;--r:-62deg;--l:0.13s"><circle class="d" cx="76" cy="44" r="1.05"/><circle class="d" cx="76" cy="48" r="1.05"/><circle class="d" cx="76" cy="52" r="1.05"/><circle class="d" cx="76" cy="56" r="1.05"/><circle class="d" cx="76" cy="60" r="1.05"/><circle class="d" cx="80" cy="44" r="1.05"/><circle class="d" cx="84" cy="44" r="1.05"/><circle class="d" cx="88" cy="44" r="1.05"/><circle class="d" cx="92" cy="44" r="1.05"/><circle class="d" cx="96" cy="44" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:-10.4px;--y:-10.85px;--r:-5deg;--l:0.39s"><circle class="d" cx="100" cy="44" r="1.05"/><circle class="d" cx="104" cy="44" r="1.05"/><circle class="s" cx="104" cy="60" r="1.35"/><circle class="d" cx="108" cy="44" r="1.05"/><circle class="s" cx="108" cy="56" r="1.35"/><circle class="s" cx="108" cy="60" r="1.35"/><circle class="d" cx="112" cy="44" r="1.05"/><circle class="s" cx="112" cy="56" r="1.35"/><circle class="s" cx="112" cy="60" r="1.35"/><circle class="d" cx="116" cy="44" r="1.05"/><circle class="d" cx="116" cy="48" r="1.05"/><circle class="s" cx="116" cy="52" r="1.35"/><circle class="s" cx="116" cy="56" r="1.35"/><circle class="s" cx="116" cy="60" r="1.35"/></g><g class="w-p w-o k-bit" style="--x:-7.33px;--y:-6.37px;--r:-71deg;--l:0.17s"><circle class="d" cx="76" cy="64" r="1.05"/><circle class="d" cx="76" cy="68" r="1.05"/><circle class="d" cx="76" cy="72" r="1.05"/><circle class="d" cx="76" cy="76" r="1.05"/><circle class="d" cx="76" cy="80" r="1.05"/><circle class="d" cx="80" cy="80" r="1.05"/><circle class="s" cx="84" cy="80" r="1.35"/><circle class="s" cx="88" cy="76" r="1.35"/><circle class="s" cx="88" cy="80" r="1.35"/><circle class="s" cx="92" cy="72" r="1.35"/><circle class="s" cx="92" cy="76" r="1.35"/><circle class="s" cx="92" cy="80" r="1.35"/><circle class="s" cx="96" cy="68" r="1.35"/><circle class="s" cx="96" cy="72" r="1.35"/><circle class="s" cx="96" cy="76" r="1.35"/><circle class="s" cx="96" cy="80" r="1.35"/></g><g class="w-p w-o k-bit" style="--x:0.71px;--y:2.69px;--r:55deg;--l:0.37s"><circle class="s" cx="100" cy="64" r="1.35"/><circle class="s" cx="100" cy="68" r="1.35"/><circle class="s" cx="100" cy="72" r="1.35"/><circle class="s" cx="100" cy="76" r="1.35"/><circle class="s" cx="100" cy="80" r="1.35"/><circle class="s" cx="104" cy="64" r="1.35"/><circle class="s" cx="104" cy="68" r="1.35"/><circle class="s" cx="104" cy="72" r="1.35"/><circle class="s" cx="104" cy="76" r="1.35"/><circle class="s" cx="104" cy="80" r="1.35"/><circle class="s" cx="108" cy="64" r="1.35"/><circle class="s" cx="108" cy="68" r="1.35"/><circle class="s" cx="108" cy="72" r="1.35"/><circle class="s" cx="108" cy="76" r="1.35"/><circle class="s" cx="108" cy="80" r="1.35"/><circle class="s" cx="112" cy="64" r="1.35"/><circle class="s" cx="112" cy="68" r="1.35"/><circle class="s" cx="112" cy="72" r="1.35"/><circle class="s" cx="112" cy="76" r="1.35"/><circle class="s" cx="112" cy="80" r="1.35"/><circle class="s" cx="116" cy="64" r="1.35"/><circle class="s" cx="116" cy="68" r="1.35"/><circle class="s" cx="116" cy="72" r="1.35"/><circle class="s" cx="116" cy="76" r="1.35"/><circle class="s" cx="116" cy="80" r="1.35"/></g><g class="w-p w-o k-bit" style="--x:-7.97px;--y:-18.54px;--r:-63deg;--l:0.16s"><circle class="s" cx="84" cy="52" r="1.35"/><circle class="s" cx="88" cy="52" r="1.35"/><circle class="s" cx="84" cy="56" r="1.35"/><circle class="s" cx="88" cy="56" r="1.35"/></g><g class="w-p w-o k-bit" style="--x:13.23px;--y:-6.05px;--r:-53deg;--l:0.71s"><circle class="s" cx="128" cy="46" r="1.35"/><circle class="s" cx="132" cy="46" r="1.35"/><circle class="s" cx="136" cy="46" r="1.35"/><circle class="s" cx="140" cy="46" r="1.35"/><circle class="s" cx="144" cy="46" r="1.35"/><circle class="s" cx="148" cy="46" r="1.35"/><circle class="s" cx="152" cy="46" r="1.35"/><circle class="s" cx="156" cy="46" r="1.35"/><circle class="s" cx="160" cy="46" r="1.35"/><circle class="s" cx="164" cy="46" r="1.35"/><circle class="s" cx="128" cy="50" r="1.35"/><circle class="s" cx="132" cy="50" r="1.35"/><circle class="s" cx="136" cy="50" r="1.35"/><circle class="s" cx="140" cy="50" r="1.35"/><circle class="s" cx="144" cy="50" r="1.35"/><circle class="s" cx="148" cy="50" r="1.35"/><circle class="s" cx="152" cy="50" r="1.35"/><circle class="s" cx="156" cy="50" r="1.35"/><circle class="s" cx="160" cy="50" r="1.35"/><circle class="s" cx="164" cy="50" r="1.35"/></g><g class="w-p w-o k-bit" style="--x:-4.08px;--y:-5.38px;--r:-65deg;--l:0.62s"><circle class="d" cx="128" cy="60" r="1.05"/><circle class="d" cx="132" cy="60" r="1.05"/><circle class="d" cx="136" cy="60" r="1.05"/><circle class="d" cx="140" cy="60" r="1.05"/><circle class="d" cx="144" cy="60" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:13.43px;--y:2.38px;--r:-55deg;--l:0.8s"><circle class="d" cx="148" cy="60" r="1.05"/><circle class="d" cx="152" cy="60" r="1.05"/><circle class="d" cx="156" cy="60" r="1.05"/><circle class="d" cx="160" cy="60" r="1.05"/><circle class="d" cx="164" cy="60" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:-5.26px;--y:-14.49px;--r:-14deg;--l:0.68s"><circle class="d" cx="128" cy="67" r="1.05"/><circle class="d" cx="132" cy="67" r="1.05"/><circle class="d" cx="136" cy="67" r="1.05"/><circle class="d" cx="140" cy="67" r="1.05"/><circle class="d" cx="144" cy="67" r="1.05"/><circle class="d" cx="148" cy="67" r="1.05"/><circle class="d" cx="152" cy="67" r="1.05"/><circle class="d" cx="156" cy="67" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:-19.16px;--y:1.49px;--r:38deg;--l:2.16s"><circle class="s" cx="84" cy="98" r="1.35"/><circle class="s" cx="80" cy="102" r="1.35"/><circle class="s" cx="84" cy="102" r="1.35"/><circle class="s" cx="84" cy="106" r="1.35"/><circle class="s" cx="84" cy="110" r="1.35"/><circle class="s" cx="80" cy="114" r="1.35"/><circle class="s" cx="84" cy="114" r="1.35"/><circle class="s" cx="88" cy="114" r="1.35"/></g><g class="w-p w-o k-bit" style="--x:-16.2px;--y:31.45px;--r:33deg;--l:2.15s"><circle class="d" cx="76" cy="124" r="1.05"/><circle class="d" cx="80" cy="124" r="1.05"/><circle class="d" cx="84" cy="124" r="1.05"/><circle class="d" cx="88" cy="124" r="1.05"/><circle class="d" cx="92" cy="124" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:-37.13px;--y:12px;--r:57deg;--l:2.17s"><circle class="d" cx="76" cy="130" r="1.05"/><circle class="d" cx="80" cy="130" r="1.05"/><circle class="d" cx="84" cy="130" r="1.05"/><circle class="d" cx="88" cy="130" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:-15.66px;--y:6.76px;--r:-71deg;--l:1.84s"><circle class="s" cx="114" cy="98" r="1.35"/><circle class="s" cx="118" cy="98" r="1.35"/><circle class="s" cx="122" cy="98" r="1.35"/><circle class="s" cx="122" cy="102" r="1.35"/><circle class="s" cx="114" cy="106" r="1.35"/><circle class="s" cx="118" cy="106" r="1.35"/><circle class="s" cx="122" cy="106" r="1.35"/><circle class="s" cx="114" cy="110" r="1.35"/><circle class="s" cx="114" cy="114" r="1.35"/><circle class="s" cx="118" cy="114" r="1.35"/><circle class="s" cx="122" cy="114" r="1.35"/></g><g class="w-p w-o k-bit" style="--x:-3.56px;--y:21.82px;--r:61deg;--l:1.84s"><circle class="d" cx="110" cy="124" r="1.05"/><circle class="d" cx="114" cy="124" r="1.05"/><circle class="d" cx="118" cy="124" r="1.05"/><circle class="d" cx="122" cy="124" r="1.05"/><circle class="d" cx="126" cy="124" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:-5.52px;--y:29.78px;--r:24deg;--l:1.86s"><circle class="d" cx="110" cy="130" r="1.05"/><circle class="d" cx="114" cy="130" r="1.05"/><circle class="d" cx="118" cy="130" r="1.05"/><circle class="d" cx="122" cy="130" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:36.71px;--y:14.61px;--r:70deg;--l:1.53s"><circle class="s" cx="148" cy="98" r="1.35"/><circle class="s" cx="152" cy="98" r="1.35"/><circle class="s" cx="156" cy="98" r="1.35"/><circle class="s" cx="156" cy="102" r="1.35"/><circle class="s" cx="148" cy="106" r="1.35"/><circle class="s" cx="152" cy="106" r="1.35"/><circle class="s" cx="156" cy="106" r="1.35"/><circle class="s" cx="156" cy="110" r="1.35"/><circle class="s" cx="148" cy="114" r="1.35"/><circle class="s" cx="152" cy="114" r="1.35"/><circle class="s" cx="156" cy="114" r="1.35"/></g><g class="w-p w-o k-bit" style="--x:25.71px;--y:27.64px;--r:43deg;--l:1.53s"><circle class="d" cx="144" cy="124" r="1.05"/><circle class="d" cx="148" cy="124" r="1.05"/><circle class="d" cx="152" cy="124" r="1.05"/><circle class="d" cx="156" cy="124" r="1.05"/><circle class="d" cx="160" cy="124" r="1.05"/></g><g class="w-p w-o k-bit" style="--x:28.75px;--y:35.96px;--r:49deg;--l:1.55s"><circle class="d" cx="144" cy="130" r="1.05"/><circle class="d" cx="148" cy="130" r="1.05"/><circle class="d" cx="152" cy="130" r="1.05"/><circle class="d" cx="156" cy="130" r="1.05"/></g><g class="w-p w-o k-btn"><circle class="a" cx="128" cy="76" r="1.35"/><circle class="a" cx="128" cy="80" r="1.35"/><circle class="a" cx="128" cy="84" r="1.35"/><circle class="a" cx="132" cy="76" r="1.35"/><circle class="a" cx="132" cy="80" r="1.35"/><circle class="a" cx="132" cy="84" r="1.35"/><circle class="a" cx="136" cy="76" r="1.35"/><circle class="a" cx="136" cy="80" r="1.35"/><circle class="a" cx="136" cy="84" r="1.35"/><circle class="a" cx="140" cy="76" r="1.35"/><circle class="a" cx="140" cy="80" r="1.35"/><circle class="a" cx="140" cy="84" r="1.35"/><circle class="a" cx="144" cy="76" r="1.35"/><circle class="a" cx="144" cy="80" r="1.35"/><circle class="a" cx="144" cy="84" r="1.35"/><circle class="a" cx="148" cy="76" r="1.35"/><circle class="a" cx="148" cy="80" r="1.35"/><circle class="a" cx="148" cy="84" r="1.35"/><circle class="a" cx="152" cy="76" r="1.35"/><circle class="a" cx="152" cy="80" r="1.35"/><circle class="a" cx="152" cy="84" r="1.35"/></g><g class="w-p w-hid k-lens"><circle class="a" cx="14" cy="0" r="1.35"/><circle class="a" cx="13.16" cy="4.79" r="1.35"/><circle class="a" cx="10.72" cy="9" r="1.35"/><circle class="a" cx="7" cy="12.12" r="1.35"/><circle class="a" cx="2.43" cy="13.79" r="1.35"/><circle class="a" cx="-2.43" cy="13.79" r="1.35"/><circle class="a" cx="-7" cy="12.12" r="1.35"/><circle class="a" cx="-10.72" cy="9" r="1.35"/><circle class="a" cx="-13.16" cy="4.79" r="1.35"/><circle class="a" cx="-14" cy="0" r="1.35"/><circle class="a" cx="-13.16" cy="-4.79" r="1.35"/><circle class="a" cx="-10.72" cy="-9" r="1.35"/><circle class="a" cx="-7" cy="-12.12" r="1.35"/><circle class="a" cx="-2.43" cy="-13.79" r="1.35"/><circle class="a" cx="2.43" cy="-13.79" r="1.35"/><circle class="a" cx="7" cy="-12.12" r="1.35"/><circle class="a" cx="10.72" cy="-9" r="1.35"/><circle class="a" cx="13.16" cy="-4.79" r="1.35"/><circle class="a" cx="12.5" cy="12.5" r="1.35"/><circle class="a" cx="15.9" cy="15.9" r="1.35"/><circle class="a" cx="19.3" cy="19.3" r="1.35"/><circle class="a" cx="22.7" cy="22.7" r="1.35"/><circle class="a" cx="26.1" cy="26.1" r="1.35"/></g><circle class="a w-p w-o w-hid k-pop" cx="140" cy="80" r="1.6" style="--x:-24px;--y:-10px"/><circle class="s w-p w-o w-hid k-pop" cx="140" cy="80" r="1.6" style="--x:-14px;--y:-19px"/><circle class="a w-p w-o w-hid k-pop" cx="140" cy="80" r="1.6" style="--x:0px;--y:-22px"/><circle class="s w-p w-o w-hid k-pop" cx="140" cy="80" r="1.6" style="--x:14px;--y:-18px"/><circle class="a w-p w-o w-hid k-pop" cx="140" cy="80" r="1.6" style="--x:25px;--y:-8px"/><circle class="s w-p w-o w-hid k-pop" cx="140" cy="80" r="1.6" style="--x:-20px;--y:12px"/><circle class="a w-p w-o w-hid k-pop" cx="140" cy="80" r="1.6" style="--x:21px;--y:13px"/></svg></div>
+
+<p>I&#39;d completely forgotten how many versions of that landing page I made. I only remembered the winner. If you ran tests, the losing versions are worth finding, because they show what you tried before you got there.</p>
+<p>It won&#39;t have much from behind a login. For that, try:</p>
+<ul>
+<li>Old emails you still have</li>
+<li>Decks you presented</li>
+<li>App store screenshots</li>
+<li>Launch posts and help docs</li>
+<li>Someone you worked with who might have kept something</li>
+</ul>
+<aside class="aud-cold letter-signup letter-signup--float" aria-label="Newsletter">
+  <div class="letter-signup__inner">
+    <p class="ds-eyebrow letter-signup__eyebrow">The ROI of Design</p>
+    <p class="letter-signup__title">Get credit for the work you <span class="letter-signup__mark">already</span> ship.</p>
+    <p class="letter-signup__body">Every Saturday: how to turn your design work into numbers execs actually fund.</p>
+    <form class="letter-signup__form" data-newsletter-form data-track-location="letters_inline" method="post" action="https://app.kit.com/forms/4969496/subscriptions" novalidate>
+      <input type="hidden" name="fields[signup_source]" value="letters_inline" data-signup-source />
+      <label class="screen-reader-text" for="nl-letters_inline">Email address</label>
+      <div class="letter-signup__field">
+        <input id="nl-letters_inline" class="letter-signup__input" name="email_address" type="email" autocomplete="email" placeholder="Enter your email address..." required />
+        <button class="letter-signup__btn" type="submit">Subscribe <span aria-hidden="true">&rarr;</span></button>
+      </div>
+      <p class="letter-signup__error" data-newsletter-error role="alert" aria-live="polite"></p>
+    </form>
+  </div>
+</aside>
+<h2 id="rebuild-one-flow-with-claude">Rebuild one flow with Claude</h2>
+<p>Give Claude whatever you found: screenshots, text, even a photo of a slide. I&#39;d use something like this.</p>
+<figure class="cb is-first-active" data-code-block>
+  <div class="cb-bar">
+    <div class="cb-tabs" role="tablist" aria-label="Code files"><button type="button" role="tab" class="cb-tab" id="cb-1-tab" aria-controls="cb-1" aria-selected="true" tabindex="0"><svg class="cb-tab__icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg><span>rebuild-prompt.md</span></button></div>
+    <button type="button" class="cb-copy" aria-label="Copy code"><svg class="cb-copy__icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="cb-copy__done" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span class="cb-copy__label">Copy</span></button>
+  </div>
+  <div class="cb-panel" role="tabpanel" id="cb-1" aria-labelledby="cb-1-tab"><div class="cb-scroll" tabindex="0"><pre class="cb-pre" data-lang="markdown"><code><span class="cb-line"><span>These are screenshots and text from an old page I designed.</span></span><span class="cb-line"><span>Rebuild it as a working HTML prototype.</span></span><span class="cb-line"><span></span></span><span class="cb-line"><span><span class="cb-tok-mark">-</span> Keep the original wording, prices and order.</span></span><span class="cb-line"><span><span class="cb-tok-mark">-</span> Use sample data for anything that looks like a real customer.</span></span><span class="cb-line"><span><span class="cb-tok-mark">-</span> List everything you had to guess, so I can correct it.</span></span></code></pre></div></div>
+  <span class="cb-status screen-reader-text" role="status" aria-live="polite"></span>
+</figure>
+<p>Go through that list and fix what it got wrong. One flow is plenty. For the store, I did the homepage, a kit page, the cart and checkout.</p>
+<h2 id="record-short-videos-of-the-prototype">Record short videos of the prototype</h2>
+<p>Screen record yourself clicking through it. I used five clips: the landing page, the store, the mobile store and two emails. This is the store.</p>
+<figure style="margin:24px 0">
+<video src="/assets/images/case-studies/everydayhappy/store.mp4" poster="/assets/images/case-studies/everydayhappy/store.webp" width="2400" height="1500" controls muted playsinline preload="none" style="display:block;width:100%;height:auto;border-radius:12px" aria-label="The rebuilt EverydayHappy store: a parent opens the Diaper Care Kit, picks a size, adds the free trial and checks out"></video>
+<figcaption style="margin-top:10px;font-size:14px;line-height:1.5;color:var(--ds-color-muted)">The banners are my originals, with the type reset. The kit page, cart and checkout are recreated.</figcaption>
+</figure>
+
+<h2 id="say-what-you-recreated">Say what you recreated</h2>
+<p>My captions say which parts are original and which I rebuilt. I also don&#39;t have the old dashboards, so the case study says I can&#39;t show the baseline behind that 20%.</p>
+<p>If the work was confidential, check what you signed before you post any of it.</p>
+<h2 id="bonus-turn-the-prototype-back-into-a-figma-file">Bonus: turn the prototype back into a Figma file</h2>
+<p>I didn&#39;t do this one for EverydayHappy, but I&#39;ve taken other sites I built with Claude into Figma, and it&#39;s a perfect fit here. Once the prototype looks right, import it into Figma as editable layers and you have a source file again. Expect to rename layers and rebuild the components. It still beats redrawing every screen from a blurry screenshot.</p>
+<h2 id="write-the-case-study-in-15-minutes">Write the case study in 15 minutes</h2>
+<p>You can do the first step today, with no files at all. Pick the project, spend five minutes writing down everything you remember, and paste it into <a href="/roi-case-study-template/" data-track-event="letters_roi_skill_click" data-track-location="body_roi-skill" data-track-param-page-slug="how-to-write-a-ux-case-study" data-track-param-placement="inline">The 15 Minute Case Study</a>. It&#39;ll push you on what changed and why, then turn your answers into a case study you can show your manager or put on your site. Add the screens when you find them.</p>
+<h2 id="ux-case-study-faq">UX case study FAQ</h2>
+<div class="letter-faq">
+<details class="letter-faq__item" name="letter-faq" id="how-do-you-write-a-ux-case-study-without-the-original-files" open><summary class="letter-faq__q"><span>How do you write a UX case study without the original files?</span><svg class="letter-faq__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="letter-faq__a"><p>Start with the problem, the decision you made and what changed. Then recover what you can from the Wayback Machine, old emails and decks, rebuild the one flow that shows your decision, and label it as recreated.</p></div></details>
+<details class="letter-faq__item" name="letter-faq" id="how-long-should-a-ux-case-study-be"><summary class="letter-faq__q"><span>How long should a UX case study be?</span><svg class="letter-faq__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="letter-faq__a"><p>Five to seven minutes to read is plenty for most projects. I put a short summary at the top of mine, with the problem, the decision and the impact, for anyone who only has a minute.</p></div></details>
+<details class="letter-faq__item" name="letter-faq" id="is-it-ok-to-recreate-old-designs-for-a-case-study"><summary class="letter-faq__q"><span>Is it OK to recreate old designs for a case study?</span><svg class="letter-faq__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="letter-faq__a"><p>Yes, if you say so. Put it in the caption, keep the original wording where you have it, and don&#39;t add results you can&#39;t back up.</p></div></details>
+<details class="letter-faq__item" name="letter-faq" id="can-you-write-a-case-study-about-work-under-an-nda"><summary class="letter-faq__q"><span>Can you write a case study about work under an NDA?</span><svg class="letter-faq__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="letter-faq__a"><p>Check what you signed first, and ask if you&#39;re not sure. If you get the go-ahead, use sample data, leave out anything that was never public, and write about the decision more than the screens.</p></div></details>
+<details class="letter-faq__item" name="letter-faq" id="what-if-you-dont-have-the-numbers-anymore"><summary class="letter-faq__q"><span>What if you don&#39;t have the numbers anymore?</span><svg class="letter-faq__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="letter-faq__a"><p>Say that. Use what you can stand behind, like the goal you were given or the result you were told, and be clear about what&#39;s missing. There&#39;s more on this in my letter on <a href="/letters/roi-of-design/">the ROI of design</a>.</p></div></details>
+</div>
+
+<aside class="letter-cta letter-cta--art" aria-label="Get the 15 Minute Case Study">
+  <div class="letter-cta__text">
+  <p class="ds-eyebrow letter-cta__eyebrow">Free Claude Skill</p>
+  <p class="letter-cta__title">Show what your last project was worth.</p>
+  <p class="letter-cta__body">The 15 Minute Case Study. Paste your rough notes, answer the hard questions, walk away with the business story.</p>
+  <a class="letter-cta__btn" href="/roi-case-study-template/" data-track-event="letters_cta_click" data-track-location="case-study">Get the 15 Minute Case Study &rarr;</a>
+  </div><div class="letter-cta__art" aria-hidden="true"><div class="cta-card cta-card--chat">
+    <div class="cta-card__head"><span class="cta-card__dot"></span>The 15 Minute Case Study</div>
+    <div class="cta-msg cta-msg--ai">What actually changed after you shipped?</div>
+    <div class="cta-msg cta-msg--you">Billing tickets dropped by about half.</div>
+    <div class="cta-msg cta-msg--ai">From what baseline, over how long?</div>
+    <div class="cta-step cta-step--done cta-step--result"><span class="cta-step__ico"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cta-step__text"><span class="cta-step__title">Business story drafted</span><span class="cta-step__meta">Decision &middot; tradeoff &middot; result</span></span></div>
+  </div></div>
+</aside>
+    </div>
+    <footer class="letter__author">
+      <img class="letter__avatar letter__avatar--lg" src="/assets/images/tyler-white-avatar-v2.jpg" alt="" width="64" height="64" loading="lazy" />
+      <div>
+        <p class="letter__author-name">Tyler White</p>
+        <p class="letter__author-bio">Director of Product Design. 16 years in design, writing about how design decisions turn into revenue, retention and the seat at the table. Creator of Builder Kickoff™.</p>
+      </div>
+    </footer>
+  </article>
+  <div class="letter__side"><aside class="lm-card lm-card--sidebar" aria-label="Free Claude Skill: The 15 Minute Case Study">
+  <p class="lm-card__label">Free Claude Skill</p>
+  <a class="lm-card__media" href="/roi-case-study-template/" tabindex="-1" aria-hidden="true" data-track-event="letters_lead_magnet_click" data-track-location="sidebar_case-study"><img src="/assets/images/lead-magnets/15-minute-case-study-cover-wide.webp?v=regen" alt="" width="1200" height="800" loading="lazy" decoding="async" /></a>
+  <p class="lm-card__title">The 15 Minute Case Study</p>
+  <p class="lm-card__desc">Turn rough project notes into a case study that proves what changed.</p>
+  <form class="lm-card__form" data-lead-form data-subscribe-api="/api/subscribe/roi-case-study/" data-success-redirect="/roi-case-study-skill/thank-you/" data-track-prefix="roi_skill" data-lead-magnet-location="sidebar_how-to-write-a-ux-case-study" novalidate>
+    <label class="screen-reader-text" for="lmf-2-name">First name</label>
+    <input id="lmf-2-name" class="lm-card__input" type="text" name="firstName" placeholder="First name" autocomplete="given-name" required data-lead-first-name>
+    <label class="screen-reader-text" for="lmf-2-email">Email address</label>
+    <input id="lmf-2-email" class="lm-card__input" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required data-lead-email>
+    <button type="submit" class="lm-card__submit" data-lead-submit data-track-location="sidebar_case-study"><span data-lead-label>Send me the skill</span> <span aria-hidden="true">&rarr;</span></button>
+    <p class="lm-card__error" data-lead-error role="alert" hidden></p>
+    <p class="lm-card__note">Goes to your inbox. Unsubscribe anytime.</p>
+  </form>
+</aside></div>
+  </div>
+  <section class="letters-related" aria-labelledby="related-heading">
+        <h2 id="related-heading" class="letters-label">Keep reading</h2>
+        <ul class="letters-list"><li class="letters-list__item" data-topic="case-studies">
+  <a class="letters-list__link" href="/letters/funnel-analysis/">
+    <span class="letters-list__text">
+      <span class="letters-list__title">Funnel analysis: how to find where you're losing customers</span>
+      <span class="letters-list__sub">We broke analytics. It took me 15 years to figure out why.</span>
+      <span class="letters-list__meta"><time datetime="2026-11-30">Nov 30, 2026</time> · Case Studies</span>
+    </span>
+    <img src="/assets/images/letters/funnel-analysis.jpg" class="letters-list__thumb" alt="" loading="lazy" decoding="async" width="320" height="200" />
+  </a>
+</li><li class="letters-list__item" data-topic="case-studies">
+  <a class="letters-list__link" href="/letters/roi-of-design/">
+    <span class="letters-list__text">
+      <span class="letters-list__title">The ROI of design: how to calculate it for one feature, not the whole industry</span>
+      <span class="letters-list__sub">Every article on design ROI quotes the same industry stats. Your CFO doesn't care about 300 other companies. Here's the math for the thing you actually shipped.</span>
+      <span class="letters-list__meta"><time datetime="2026-10-26">Oct 26, 2026</time> · Case Studies</span>
+    </span>
+    <picture><source srcset="/assets/images/letters/roi-of-design-v2-800.webp 800w, /assets/images/letters/roi-of-design-v2.webp 1536w" sizes="320px" type="image/webp" /><img src="/assets/images/letters/roi-of-design-v2.jpg" class="letters-list__thumb" alt="" loading="lazy" decoding="async" width="320" height="200" /></picture>
+  </a>
+</li><li class="letters-list__item" data-topic="case-studies">
+  <a class="letters-list__link" href="/letters/design-rationale/">
+    <span class="letters-list__text">
+      <span class="letters-list__title">Design rationale: how to explain design decisions without defending them</span>
+      <span class="letters-list__sub">Engineers don't justify their linter in a design review. Some design calls deserve the same treatment. The rest need one clear line, not a slide deck.</span>
+      <span class="letters-list__meta"><time datetime="2026-09-16">Sep 16, 2026</time> · Case Studies</span>
+    </span>
+    <picture><source srcset="/assets/images/letters/design-rationale-v2-800.webp 800w, /assets/images/letters/design-rationale-v2.webp 1536w" sizes="320px" type="image/webp" /><img src="/assets/images/letters/design-rationale-v2.jpg" class="letters-list__thumb" alt="" loading="lazy" decoding="async" width="320" height="200" /></picture>
+  </a>
+</li></ul>
+      </section>
+</main>
+<script>
+(function () {
+  var btn = document.querySelector("[data-share-url]");
+  if (!btn) return;
+  btn.addEventListener("click", async function () {
+    var url = btn.getAttribute("data-share-url");
+    try {
+      if (navigator.share) { await navigator.share({ title: document.title, url: url }); return; }
+      await navigator.clipboard.writeText(url);
+      btn.textContent = "Link copied";
+      setTimeout(function () { btn.textContent = "Share"; }, 2000);
+    } catch (_) {}
+  });
+})();
+</script>
+<script src="/assets/js/code-block.js?v=0a038c1a" defer></script>
+<script src="/assets/js/letter-faq.js?v=22e4ceb3" defer></script>
+<script>(function(){var n=[].slice.call(document.querySelectorAll(".cs-dots"));if(!n.length||!("IntersectionObserver" in window)||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;n.forEach(function(el){el.classList.add("is-waiting");});var io=new IntersectionObserver(function(es){es.forEach(function(e){var el=e.target,k=[].indexOf.call(el.parentNode.parentNode.children,el.parentNode);if(e.isIntersecting&&!el.seen){el.seen=1;el.classList.remove("is-waiting");el.classList.add("is-in");setTimeout(function(){el.classList.remove("is-in");el.classList.add("is-live");},el.matches(".cs-dots--notebooks")?2400:1700+(k%3)*1100);}el.classList.toggle("is-paused",!!el.seen&&!e.isIntersecting);});},{threshold:0.2});n.forEach(function(el){io.observe(el);});})();</script>
+<!-- partial:footer hide="portfolio strategy" -->
+<footer class="site-footer" role="contentinfo">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <img class="site-footer__wordmark" src="/wp-content/uploads/2025/12/logo-mrtylerwhite-1.svg" width="69" height="20" alt="Mr. Tyler White" />
+      <p class="site-footer__tagline">Product design, growth systems, and prototypes that help teams make better decisions.</p>
+    </div>
+    <nav class="site-footer__col" aria-label="Explore">
+      <span class="site-footer__col-heading">Explore</span>
+      <a href="/about/">About Me</a>
+      <a href="/newsletter/">Newsletter</a>
+      <a href="/letters/">Letters</a>
+      <a href="https://www.designtablepodcast.com/" target="_blank" rel="noopener noreferrer">Podcast</a>
+      <a href="/builder-kickoff/">Builder Kickoff™</a>
+    </nav>
+    <nav class="site-footer__col" aria-label="Resources">
+      <span class="site-footer__col-heading">Resources</span>
+      <a href="/resume/">Resume</a>
+      <a href="https://cal.com/mrtylerwhite/30min" target="_blank" rel="noopener noreferrer" data-track-event="connect_click" data-track-location="nav">Let&#8217;s Connect</a>
+      <a href="https://www.designtablepodcast.com/" target="_blank" rel="noopener noreferrer">The Design Table</a>
+      <a href="/funnel-simulator/">The Funnel Simulator</a>
+      <a href="/roi-case-study-template/">The 15 Minute Case Study</a>
+    </nav>
+    <div class="site-footer__cta-block site-footer__cta-block--contact">
+      <span class="site-footer__col-heading">Get in touch</span>
+      <p class="site-footer__cta-copy">Questions about any of this work? Email is the fastest way to reach me.</p>
+      <a href="mailto:tyler@mrtylerwhite.com" class="site-footer__cta-btn" data-track-event="email_click" data-track-location="footer">tyler@mrtylerwhite.com</a>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <p class="site-footer__copy">&#169; 2026 Tyler White. Made with taste, caffeine, and a suspicious number of prototypes.</p>
+    <nav class="site-footer__legal" aria-label="Legal">
+      <a href="/privacy-policy/">Privacy Policy</a>
+      <a href="/privacy-policy/#cookies" data-cookie-settings>Cookie settings</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/js/scroll-reveal.js?v=7b2f550e" defer></script>
+<!-- /partial:footer -->
+</div>
+<script src="/assets/js/mobile-menu-a11y.js?v=2b161847" defer></script>
+<script src="/assets/js/newsletter-form.js?v=964b1b2c" defer></script>
+<script src="/assets/js/bot-guard.js?v=d3a63a47" defer></script>
+<script src="/assets/js/lead-form.js?v=35322f2d" defer></script>
+<script src="/assets/js/gtm-defer.js?v=85c4a58c" defer></script>
+<script src="/assets/js/analytics.js?v=7dde7cd6" defer></script>
+<script src="/assets/js/consent.js?v=d179c46d" defer></script>
+</body>
+</html>

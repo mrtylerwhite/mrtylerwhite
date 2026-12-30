@@ -47,7 +47,8 @@
  *                (the sidebar card and the end CTA stay)
  *   draft        true = built (for preview) but noindex and left out of lists
  *
- * In the body, `<!-- offer:<lead-magnet-slug> -->` places that lead magnet's card
+ * In the body, `<!-- dots:lost-files | alt text -->` places an animated dot drawing (scripts/letter-dots.mjs) and
+ * `<!-- offer:<lead-magnet-slug> -->` places that lead magnet's card
  * right there (e.g. offer:prd-template) instead of the automatic spot lower down,
  * `<!-- newsletter -->` places the inline signup and
  * `<!-- cta -->` places the call-to-action block. Without markers the signup
@@ -62,6 +63,7 @@ import { marked } from "marked";
 import { LEAD_MAGNETS, DEFAULT_LEAD_MAGNET } from "./lead-magnets.mjs";
 import { dots } from "./dot-icons.mjs";
 import { dotsCss, DOTS_JS } from "./dot-loops.mjs";
+import { letterDots } from "./letter-dots.mjs";
 import { parseStat, kpiStrip, dashboard, loadDashboards, DASH_JS } from "./case-study-dashboard.mjs";
 
 // Cache-busting: Vercel serves CSS/JS with max-age=86400, so an unchanged URL keeps
@@ -1485,6 +1487,7 @@ function renderBody(post) {
   html = faqAccordion(html);
   html = html.replace(/<!-- roi-calculator -->/g, ROI_CALCULATOR);
   html = html.replace(/<!-- kickoff-calculator -->/g, KICKOFF_CALCULATOR);
+  html = html.replace(/<!-- dots:([a-z-]+) \| ([^>]+?) -->/g, (mm, name, alt) => letterDots(name, esc(alt)));
   html = html.replace(/<!-- figure:([a-z0-9-]+) -->/g, (mm, name) => {
     if (!FIGURES[name]) throw new Error(`${post.slug}: unknown figure "${name}"`);
     return FIGURES[name];
@@ -1780,7 +1783,7 @@ ${html}
   });
 })();
 </script>
-${html.includes("data-code-block") ? `<script src="${asset("/assets/js/code-block.js")}" defer></script>\n` : ""}${html.includes("letter-fig") ? `<script src="${asset("/assets/js/letter-figures.js")}" defer></script>\n` : ""}${html.includes("letter-video") ? `<script src="${asset("/assets/js/letter-video.js")}" defer></script>\n` : ""}${html.includes("letter-faq__item") ? `<script src="${asset("/assets/js/letter-faq.js")}" defer></script>\n` : ""}${html.includes("data-roi-calc") ? `<script src="${asset("/assets/js/roi-calculator.js")}" defer></script>\n` : ""}${html.includes("data-kickoff-cost") ? `<script src="${asset("/assets/js/kickoff-cost.js")}" defer></script>\n` : ""}${shellClose}`;
+${html.includes("data-code-block") ? `<script src="${asset("/assets/js/code-block.js")}" defer></script>\n` : ""}${html.includes("letter-fig") ? `<script src="${asset("/assets/js/letter-figures.js")}" defer></script>\n` : ""}${html.includes("letter-video") ? `<script src="${asset("/assets/js/letter-video.js")}" defer></script>\n` : ""}${html.includes("letter-faq__item") ? `<script src="${asset("/assets/js/letter-faq.js")}" defer></script>\n` : ""}${html.includes("data-roi-calc") ? `<script src="${asset("/assets/js/roi-calculator.js")}" defer></script>\n` : ""}${html.includes("letter__dots") ? DOTS_JS : ""}${html.includes("data-kickoff-cost") ? `<script src="${asset("/assets/js/kickoff-cost.js")}" defer></script>\n` : ""}${shellClose}`;
 }
 
 function listItem(post) {

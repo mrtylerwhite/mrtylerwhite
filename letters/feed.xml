@@ -6,6 +6,13 @@
   <atom:link href="https://www.mrtylerwhite.com/letters/feed.xml" rel="self" type="application/rss+xml" />
   <description>Tyler White on proving what design is worth: PRDs and kickoffs, case studies that show impact, and AI workflows for product designers.</description>
   <item>
+    <title>How to write a UX case study when you've lost the files</title>
+    <link>https://www.mrtylerwhite.com/letters/how-to-write-a-ux-case-study/</link>
+    <guid isPermaLink="true">https://www.mrtylerwhite.com/letters/how-to-write-a-ux-case-study/</guid>
+    <pubDate>Wed, 30 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Lost your design files? Here's how I rebuilt an old project into a UX case study with the Wayback Machine, Claude and a free 15 minute template.</description>
+  </item>
+  <item>
     <title>Design became the bottleneck. Here's how to fix it in one meeting</title>
     <link>https://www.mrtylerwhite.com/letters/design-bottleneck/</link>
     <guid isPermaLink="true">https://www.mrtylerwhite.com/letters/design-bottleneck/</guid>

@@ -202,6 +202,10 @@ Yes, if you can say what you learned and what you'd do differently. A failed pro
 
 Describe the decisions and the shape of the impact without the confidential detail. "Reduced support tickets for the feature by roughly a third" is usually fine. Ask if you're unsure.
 
+### What if I lost the original designs?
+
+You can still write it. Here's [how I rebuilt a case study without the files](/letters/how-to-write-a-ux-case-study/), using the Wayback Machine and Claude.
+
 ### What if I don't have metrics?
 
 Use expected impact with conservative math, and say clearly that it's an estimate. Then make measuring the outcome part of your next project.
