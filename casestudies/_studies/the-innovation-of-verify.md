@@ -112,7 +112,7 @@ Each release lifted adoption of the new feature 20 to 30% over our baseline.
 
 Measuring that was rough at first. Google Analytics was the only tracking we had, and it couldn't see much of what people did inside the product. So I made the case for a proper product analytics tool, so every release could be tracked against the one before it.
 
-![The Verify 2023.4 release announcement on screen: an animated speed gauge above the headline and two improvements](/assets/images/case-studies/verify/verify-release-real.mp4 "<b>The real one.</b> The Verify 2023.4 announcement, filmed off my screen while I previewed it in Chameleon.")
+![My monitor and desk, with the Verify 2023.4 release announcement on screen: an animated speed gauge above the headline and two improvements](/assets/images/case-studies/verify/verify-release-real.mp4 "<b>The real one.</b> The Verify 2023.4 announcement, filmed off my monitor while I previewed it in Chameleon. {tall}")
 
 ![An in-context tour on the Prep step points to Full Page Graphics Compare, then the Inspect button, then Difference Types on the results](/assets/images/case-studies/verify/verify-tour.mp4 "<b>In context.</b> A beacon marks the new setting. Two tips explain it when you get there, then close.")
 
