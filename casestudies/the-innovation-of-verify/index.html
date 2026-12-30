@@ -33,8 +33,8 @@
   <link rel="preload" as="style" href="https://use.typekit.net/fks5kmr.css" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://use.typekit.net/fks5kmr.css" /></noscript>
   <link rel="stylesheet" href="/assets/css/dist/letters.critical.css?v=ec6ef706" />
-  <link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=032bcde8" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=032bcde8" /></noscript>
+  <link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=d8cdcb33" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=d8cdcb33" /></noscript>
   <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=2990995c" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="/assets/css/system/site-footer.css?v=2990995c" /></noscript>
   <link rel="preload" as="image" href="/assets/images/case-studies/verify/verify-e2e.webp" fetchpriority="high" />
@@ -183,6 +183,10 @@ html.is-portfolio [data-upsell] { display: none !important; }
 </div>
 
 <p class="cs-loop-step"><span>03</span> Build toward it</p>
+<h2 id="bring-users-into-the-wireframes">Bring users into the wireframes</h2>
+<p>Most teams thank people for the interview and disappear. I kept users involved from the first interviews through ideation and wireframing, so they helped shape the flow while it was still boxes and sticky notes.</p>
+<figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><img src="/wp-content/uploads/2023/11/Frame-282-2.webp" alt="Wireflow of the OCR and inspection flow with sticky-note questions on every edge case" width="2553" height="1499" style="max-width:2553px" loading="lazy" decoding="async" /></span><span class="cs-cap"><b>Wireflows first.</b> Every edge case got a sticky note before any UI: missing text layers, OCR timeouts, errors, what happens when a selection fails.</span></span><!--/shot--></figure>
+<p>From there it went to Figma prototypes and small proofs of concept, and every feature was validated with end users.</p>
 <h2 id="upload-prep-compare-report">Upload, prep, compare, report</h2>
 <ul>
 <li><strong>A linear inspection flow</strong> that guides users through each stage.</li>
@@ -191,13 +195,11 @@ html.is-portfolio [data-upsell] { display: none !important; }
 <li><strong>An annotated report,</strong> so the review ends in a document compliance can sign off on.</li>
 </ul>
 <figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/verify/verify-report.mp4?v=60e7cd5e" poster="/assets/images/case-studies/verify/verify-report.webp?v=c35fe827" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="Creating a report: append a summary, then the annotated PDF with numbered results"></video></span><span class="cs-cap"><b>The hand-off.</b> Every result and comment that wasn&#39;t discarded lands on the artwork, numbered, with a summary page in front.</span></span><!--/shot--></figure>
-<p>Behind it: double diamond to define the problem, several rounds of wireframes, Figma prototypes, small proofs of concept, and validation of every feature with end users.</p>
-<figure class="cs-media"><img src="/wp-content/uploads/2023/11/Frame-282-2.webp" alt="Wireflow of the OCR and inspection flow with sticky-note questions on every edge case" width="2553" height="1499" style="max-width:2553px" loading="lazy" decoding="async" /></figure>
 <p class="cs-loop-step"><span>04</span> Check your aim</p>
 <h2 id="we-shipped-it-then-scrapped-it">We shipped it, then scrapped it</h2>
-<p>Graphic inspection is a major use case. Documents come in different shapes and sizes and are rarely 1:1, which makes selecting and matching graphics hard.</p>
-<p>Our first version shipped a manual tool for it. Depending on the user&#39;s comfort with software, it became a major source of frustration.</p>
-<figure class="cs-media"><img src="/wp-content/uploads/2023/11/Rectangle-36-1.webp" alt="First version: drawing and pairing graphic zones by hand" width="1650" height="858" style="max-width:1650px" loading="lazy" decoding="async" /></figure>
+<p>Graphic inspection is a major use case. These are CPG and pharma files: packaging labels, cartons and inserts. They come in different shapes and sizes and are rarely 1:1, which makes selecting and matching graphics hard.</p>
+<p>Our MVP was a miss because it was too manual. Reviewers dragged a box around a graphic, the tool tried to auto-match it in the other file, and then they had to click again to confirm the match. Some files had 15 or more images, so that was the same drag, check and click for every single one.</p>
+<figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/verify/verify-mvp.mp4?v=d5afe29e" poster="/assets/images/case-studies/verify/verify-mvp.webp?v=afa7d729" width="2000" height="1250" autoplay muted loop playsinline preload="metadata" aria-label="Recreation of the first version: dragging a box around each graphic on a flat pharma carton, then confirming its match on the new version, 15 times"></video></span><span class="cs-cap"><b>Version one, recreated.</b> Drag, wait for the match, click to confirm. This sample pharma carton has 15 graphics, so do it 15 times.</span></span><!--/shot--></figure>
 <p>The feedback was blunt: just make the software do it. So we scrapped the shipped feature and rebuilt it as fully automated matching that hands users the results directly.</p>
 <figure class="cs-media"><span class="cs-shot"><span class="cs-canvas"><video class="cs-clip" src="/assets/images/case-studies/verify/verify-compare.mp4?v=521d492c" poster="/assets/images/case-studies/verify/verify-compare.webp?v=00c8589c" width="2400" height="1500" autoplay muted loop playsinline preload="metadata" aria-label="Comparison results: the removed GF badge is matched and flagged on both files, then content changes are filtered by type"></video></span><span class="cs-cap"><b>Rebuilt.</b> Graphics compare finds and pairs every graphic on its own. A removed badge shows on both files. Every difference gets a type, so reviewers filter straight to content changes.</span></span><!--/shot--></figure>
 <p>Every feature after that followed three rules.</p>

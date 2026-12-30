@@ -2078,6 +2078,12 @@ function renderStudyBody(study) {
       ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${text}</a>`
       : `<a href="${esc(href)}">${text}</a>`;
   };
+  // Media on a quiet panel with a centred caption. A caption ending in {mid} makes a narrower panel, for a single piece of the product.
+  const shot = (media, title) => {
+    const mid = /\s*\{mid\}\s*$/.test(title || "");
+    const cap = title ? `<span class="cs-cap">${String(title).replace(/\s*\{mid\}\s*$/, "").replace(/&lt;(\/?b)&gt;/g, "<$1>").replace(/&amp;(#\d+;)/g, "&$1")}</span>` : "";
+    return `<span class="cs-shot${mid ? " cs-shot--mid" : ""}"><span class="cs-canvas">${media}</span>${cap}</span><!--/shot-->`;
+  };
   // Real pixel size: width/height stop layout shift, and max-width keeps a small image from being upscaled (blurry).
   renderer.image = ({ href, text, title }) => {
     // ![alt](/clip.mp4) → silent looping clip; the same-name .webp is its poster and its size.
@@ -2086,19 +2092,17 @@ function renderStudyBody(study) {
       const pd = imageSize(poster);
       const pAttr = pd ? ` poster="${esc(bust(poster))}" width="${pd.w}" height="${pd.h}"` : "";
       const clip = `<video class="cs-clip" src="${esc(bust(href))}"${pAttr} autoplay muted loop playsinline preload="metadata" aria-label="${String(text).replace(/"/g, "&quot;")}"></video>`;
-      // A caption ending in {mid} makes a narrower panel, for a single piece of the product.
-      const mid = /\s*\{mid\}\s*$/.test(title || "");
-      const cap = title ? `<span class="cs-cap">${String(title).replace(/\s*\{mid\}\s*$/, "").replace(/&lt;(\/?b)&gt;/g, "<$1>").replace(/&amp;(#\d+;)/g, "&$1")}</span>` : "";
-      return `<span class="cs-shot${mid ? " cs-shot--mid" : ""}"><span class="cs-canvas">${clip}</span>${cap}</span><!--/shot-->`;
+      return shot(clip, title);
     }
     const dim = imageSize(href);
     const size = dim ? ` width="${dim.w}" height="${dim.h}" style="max-width:${dim.w}px"` : "";
-    return `<img src="${esc(href)}" alt="${esc(text)}"${size} loading="lazy" decoding="async" />`;
+    const img = `<img src="${esc(href)}" alt="${esc(text)}"${size} loading="lazy" decoding="async" />`;
+    return title ? shot(img, title) : img;   // a still with a caption gets the same panel as a clip
   };
   let html = marked.parse(study.body, { renderer, gfm: true });
   // A paragraph holding only images becomes a figure: one wide shot, or a grid.
   html = html.replace(/<p>((?:\s*(?:<img [^>]+>|<video [^>]+><\/video>|<span class="cs-shot[^>]*>[\s\S]*?<!--\/shot-->)\s*)+)<\/p>/g, (mm, imgs) => {
-    const n = (imgs.match(/<img |<span class="cs-shot[^>]*>|<video (?![^>]*cs-clip)/g) || []).length;
+    const n = (imgs.replace(/(<span class="cs-shot[^>]*>)[\s\S]*?<!--\/shot-->/g, "$1").match(/<img |<span class="cs-shot[^>]*>|<video (?![^>]*cs-clip)/g) || []).length;
     return `<figure class="cs-media${n > 1 ? ` cs-media--grid cs-media--${Math.min(n, 4)}` : ""}">${imgs.trim()}</figure>`;
   });
   // A paragraph that is just one link reads as a button.

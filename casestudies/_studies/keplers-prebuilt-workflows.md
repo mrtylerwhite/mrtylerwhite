@@ -78,7 +78,7 @@ Three principles came out of that rule.
 <div><!-- cs-dots:progress --><p class="cs-k">Never leave them guessing</p><p>Every wait says what's happening, every limit says why, and the product tells you when it's done.</p></div>
 </div>
 
-![The original Figma flow: task, data, target, budget, training, best model, deploy, predict and API](/assets/images/case-studies/kepler-gen/figma-flow.webp "<b>The whole flow, in order.</b> Eight steps from a business question to predictions, each tested with analysts before it got a final visual design.")
+![The original Figma flow: task, data, target, budget, training, best model, deploy, predict and API](/assets/images/case-studies/kepler-gen/figma-flow.webp "<b>The whole flow, in order.</b> Eight steps from a business question to predictions.")
 
 I rebuilt the flow as a working prototype from the original Figma files, in the original Kepler style, with real data in place of placeholder copy. The clips below are from it.
 
