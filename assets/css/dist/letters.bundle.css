@@ -4351,6 +4351,9 @@ img.letters-feature__art {
   font-weight: 400;
   color: var(--ds-color-muted);
 }
+.cs-meta dd .cs-meta__site { display: inline-flex; align-items: center; gap: 3px; margin-top: 6px; font-size: 14px; font-weight: 500; line-height: 1.4; }
+.cs-meta__site svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.cs-meta__site:hover svg { transform: translate(1px, -1px); }
 .cs-hero {
   position: relative;
   margin: 32px calc(50% - min(50vw - 24px, 560px)) 0;

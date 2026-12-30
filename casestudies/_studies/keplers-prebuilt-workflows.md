@@ -8,6 +8,7 @@ eyebrow: "AI/ML · No-code"
 subtitle: "Machine learning was locked behind technical skill. Business analysts waited days or weeks on data science to run models they couldn't run themselves."
 client: "Stradigi AI"
 clientDesc: "Kepler, an ML platform"
+clientUrl: "https://www.stradigi.ai/"
 role: "Director of Product Design"
 focus: "Prebuilt ML workflows"
 heroVideo: "/assets/images/case-studies/kepler-gen/gen-e2e.mp4"
@@ -80,7 +81,7 @@ Three principles came out of that rule.
 
 ![The original Figma flow: task, data, target, budget, training, best model, deploy, predict and API](/assets/images/case-studies/kepler-gen/figma-flow.webp "<b>The whole flow, in order.</b> Eight steps from a business question to predictions.")
 
-I rebuilt the flow as a working prototype from the original Figma files, in the original Kepler style, with real data in place of placeholder copy. The clips below are from it.
+I rebuilt the flow as a working prototype from the original Figma files, with realistic sample data in place of placeholder copy. The interface is refreshed; the flow is the original. The clips below are from it.
 
 ![Picking a tabular classification workflow, then a dataset; files that can't be used explain why](/assets/images/case-studies/kepler-gen/gen-data.mp4 "<b>Question, then data.</b> Pick the question you're asking, then a dataset. Files Kepler can't use say why, instead of failing three steps later.") ![Choosing churned as the target; the ID column is left out and missing values are explained](/assets/images/case-studies/kepler-gen/gen-target.mp4 "<b>Pick a target.</b> Choose what to predict. Kepler picks the columns to learn from, leaves out IDs, and explains missing values instead of asking you to clean them.")
 

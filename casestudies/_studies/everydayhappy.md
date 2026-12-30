@@ -71,7 +71,7 @@ Some parents filled a cart and left. I built the abandoned cart flow and designe
 
 The store and the order emails carried the same look: one orange button, one teal, plenty of white. The trial confirmation had its own section on what happens next, with when the first paid kit ships and how long you have to cancel.
 
-![On an iPhone: swiping between kits, scrolling to the products, opening the bubble bath two pack and adding it to the cart](/assets/images/case-studies/everydayhappy/mobile-store.mp4 "<b>Mobile store, redrawn for today&#39;s iPhone.</b> The offers, products and prices are from the original store. The layout is refreshed.") ![On an iPhone: the free trial confirmation email scrolls to a three step timeline: kit arrives, seven days to decide, first monthly kit ships](/assets/images/case-studies/everydayhappy/trial-email.mp4 "<b>Trial confirmation, refreshed.</b> Same terms as the original email, redrawn as a timeline so parents can see what happens when.")
+![On an iPhone: swiping between kits, scrolling to the products, opening the bubble bath two pack and adding it to the cart](/assets/images/case-studies/everydayhappy/mobile-store.mp4 "<b>Mobile store, redrawn for today&#39;s iPhone.</b> The offers, products and prices are from the original store. The layout is refreshed.") ![The free trial confirmation email scrolls to a three step timeline: kit arrives, seven days to decide, first monthly kit ships](/assets/images/case-studies/everydayhappy/trial-email.mp4 "<b>Trial confirmation, refreshed.</b> Same terms as the original email, redrawn as a timeline so parents can see what happens when.")
 
 ## The box had to keep the promise
 
