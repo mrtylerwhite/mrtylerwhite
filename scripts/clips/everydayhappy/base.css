@@ -1,0 +1,9 @@
+@font-face{font-family:M;font-weight:300;src:url(m300.woff2)}@font-face{font-family:M;font-weight:900;src:url(m900.woff2)}
+@font-face{font-family:F;font-weight:300;src:url(f300.woff2)}@font-face{font-family:F;font-weight:400;src:url(f400.woff2)}@font-face{font-family:F;font-weight:500;src:url(f500.woff2)}@font-face{font-family:F;font-weight:600;src:url(f600.woff2)}@font-face{font-family:F;font-weight:700;src:url(f700.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:100vw;height:100vh;overflow:hidden}body{font-family:F;color:#313945;background:#fff;-webkit-font-smoothing:antialiased;position:relative}
+.wm{font-family:M;font-weight:300;letter-spacing:-.02em;color:#313945}.wm b{font-weight:900}
+.stripe{height:5px;background:linear-gradient(90deg,#0b6470 0 25%,#1eb19a 25% 50%,#f45c07 50% 75%,#f5b041 75%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:#f45c07;color:#fff;font-weight:600;border-radius:8px;white-space:nowrap}
+.scr{position:absolute;inset:0;background:#fff;overflow:hidden}
+#cur{position:absolute;left:0;top:0;width:24px;z-index:99;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}#cur svg{display:block}
+#ring{position:absolute;left:0;top:0;width:40px;height:40px;margin:-20px;border-radius:50%;background:rgba(49,57,69,.22);z-index:98;opacity:0}
