@@ -148,7 +148,8 @@ def gen(b):
     s.cover("cover", s.marks["predict"] / FPS - 1.2)
     s.save("gen-e2e", s.n / FPS - 1.2)
 
-with sync_playwright() as p:
-    b = p.chromium.launch(); want = sys.argv[1:] or ["build", "connect", "status", "data", "reuse", "lab", "gen"]
-    for n in want: globals()[n](b)
-    b.close()
+if __name__ == "__main__":
+  with sync_playwright() as p:
+      b = p.chromium.launch(); want = sys.argv[1:] or ["build", "connect", "status", "data", "reuse", "lab", "gen"]
+      for n in want: globals()[n](b)
+      b.close()
