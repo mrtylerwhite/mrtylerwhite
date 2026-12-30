@@ -61,6 +61,7 @@ import crypto from "crypto";
 import { marked } from "marked";
 import { LEAD_MAGNETS, DEFAULT_LEAD_MAGNET } from "./lead-magnets.mjs";
 import { dots } from "./dot-icons.mjs";
+import { dotsCss, DOTS_JS } from "./dot-loops.mjs";
 import { parseStat, kpiStrip, dashboard, loadDashboards, DASH_JS } from "./case-study-dashboard.mjs";
 
 // Cache-busting: Vercel serves CSS/JS with max-age=86400, so an unchanged URL keeps
@@ -173,7 +174,7 @@ const OUT_DIR = path.join(ROOT, "letters");
 
 // Case study clips: play only while on screen; reduced motion keeps the poster still.
 // Chat bubbles and small diagrams play once, when they scroll into view.
-const CS_CHAT_JS = `<script>(function(){var n=[].slice.call(document.querySelectorAll(".cs-chat,.cs-dots"));if(!n.length||!("IntersectionObserver" in window)||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;n.forEach(function(el){el.classList.add("is-waiting");});var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove("is-waiting");e.target.classList.add("is-in");io.unobserve(e.target);}});},{threshold:0.4});n.forEach(function(el){io.observe(el);});})();</script>\n`;
+const CS_CHAT_JS = `<script>(function(){var n=[].slice.call(document.querySelectorAll(".cs-chat"));if(!n.length||!("IntersectionObserver" in window)||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;n.forEach(function(el){el.classList.add("is-waiting");});var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove("is-waiting");e.target.classList.add("is-in");io.unobserve(e.target);}});},{threshold:0.4});n.forEach(function(el){io.observe(el);});})();</script>\n`;
 const CS_CLIP_JS = `<script>(function(){var v=[].slice.call(document.querySelectorAll("video.cs-clip"));if(!v.length)return;var still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(window.matchMedia&&matchMedia("(max-width: 640px)").matches)v.forEach(function(el){var d=el.dataset;if(d.mSrc){el.poster=d.mPoster;el.width=d.mW;el.height=d.mH;el.src=d.mSrc;}});v.forEach(function(el){el.removeAttribute("autoplay");el.pause();});if(still||!("IntersectionObserver" in window)){if(!still)v.forEach(function(el){el.play().catch(function(){});});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.play().catch(function(){});}else{e.target.pause();}});},{threshold:0.35});v.forEach(function(el){io.observe(el);});})();</script>\n`;
 
 // Pixel size of a local PNG, JPEG or WebP (no dependency). Returns null when unknown.
@@ -2266,7 +2267,7 @@ ${studyBodyHtml}
   });
 })();
 </script>
-${studyBodyHtml.includes("cs-chart") ? `<script src="${asset("/assets/js/letter-figures.js")}" defer></script>\n` : ""}${studyBodyHtml.includes("cs-dash") ? DASH_JS : ""}${studyBodyHtml.includes("cs-clip") ? CS_CLIP_JS : ""}${CS_CARD_JS}${/cs-chat|cs-dots/.test(studyBodyHtml) ? CS_CHAT_JS : ""}${shellClose}`;
+${studyBodyHtml.includes("cs-chart") ? `<script src="${asset("/assets/js/letter-figures.js")}" defer></script>\n` : ""}${studyBodyHtml.includes("cs-dash") ? DASH_JS : ""}${studyBodyHtml.includes("cs-clip") ? CS_CLIP_JS : ""}${CS_CARD_JS}${studyBodyHtml.includes("cs-chat") ? CS_CHAT_JS : ""}${studyBodyHtml.includes("cs-dots") ? dotsCss([...studyBodyHtml.matchAll(/cs-dots--([a-z]+)/g)].map((m) => m[1])) + DOTS_JS : ""}${shellClose}`;
 }
 
 if (fs.existsSync(STUDIES_DIR)) {
