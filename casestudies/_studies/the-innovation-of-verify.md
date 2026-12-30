@@ -112,11 +112,13 @@ Each release lifted adoption of the new feature 20 to 30% over our baseline.
 
 Measuring that was rough at first. Google Analytics was the only tracking we had, and it couldn't see much of what people did inside the product. So I made the case for a proper product analytics tool, so every release could be tracked against the one before it.
 
+![The Verify 2023.4 release announcement on screen: an animated speed gauge above the headline and two improvements](/assets/images/case-studies/verify/verify-release-real.mp4 "<b>The real one.</b> The Verify 2023.4 announcement, filmed off my screen while I previewed it in Chameleon.")
+
 ![An in-context tour on the Prep step points to Full Page Graphics Compare, then the Inspect button, then Difference Types on the results](/assets/images/case-studies/verify/verify-tour.mp4 "<b>In context.</b> A beacon marks the new setting. Two tips explain it when you get there, then close.")
 
-I owned the NPS tool as well as Chameleon, so a low score never just sat in a report. It opened an in-app invite: $50 for a 45-minute interview, so I could hear what wasn't working.
+I owned the NPS tool as well as Chameleon, so a low score never just sat in a report. It opened an in-app invite: $50 for a 45-minute interview, so I could hear what wasn't working. That one invite brought in about three user interviews a week.
 
-![In-app invite shown after a low NPS score, offering $50 for a 45-minute user interview](/wp-content/uploads/2023/11/Rectangle-36-2.png)
+![A customer scores Verify a 3 on the NPS survey, an in-app invite offers $50 for a 45-minute interview, and they book it](/assets/images/case-studies/verify/verify-nps.mp4 "<b>From a low score to a conversation.</b> The invite opened right after a low score, while the problem was fresh. The invite is my original design; the survey and confirmation are recreated.")
 
 ## Teach it your brand names once
 
