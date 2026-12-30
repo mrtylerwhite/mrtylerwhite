@@ -174,7 +174,7 @@ const OUT_DIR = path.join(ROOT, "letters");
 // Case study clips: play only while on screen; reduced motion keeps the poster still.
 // Chat bubbles and small diagrams play once, when they scroll into view.
 const CS_CHAT_JS = `<script>(function(){var n=[].slice.call(document.querySelectorAll(".cs-chat,.cs-dots"));if(!n.length||!("IntersectionObserver" in window)||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;n.forEach(function(el){el.classList.add("is-waiting");});var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove("is-waiting");e.target.classList.add("is-in");io.unobserve(e.target);}});},{threshold:0.4});n.forEach(function(el){io.observe(el);});})();</script>\n`;
-const CS_CLIP_JS = `<script>(function(){var v=[].slice.call(document.querySelectorAll("video.cs-clip"));if(!v.length)return;var still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;v.forEach(function(el){el.removeAttribute("autoplay");el.pause();});if(still||!("IntersectionObserver" in window)){if(!still)v.forEach(function(el){el.play().catch(function(){});});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.play().catch(function(){});}else{e.target.pause();}});},{threshold:0.35});v.forEach(function(el){io.observe(el);});})();</script>\n`;
+const CS_CLIP_JS = `<script>(function(){var v=[].slice.call(document.querySelectorAll("video.cs-clip"));if(!v.length)return;var still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(window.matchMedia&&matchMedia("(max-width: 640px)").matches)v.forEach(function(el){var d=el.dataset;if(d.mSrc){el.poster=d.mPoster;el.width=d.mW;el.height=d.mH;el.src=d.mSrc;}});v.forEach(function(el){el.removeAttribute("autoplay");el.pause();});if(still||!("IntersectionObserver" in window)){if(!still)v.forEach(function(el){el.play().catch(function(){});});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.play().catch(function(){});}else{e.target.pause();}});},{threshold:0.35});v.forEach(function(el){io.observe(el);});})();</script>\n`;
 
 // Pixel size of a local PNG, JPEG or WebP (no dependency). Returns null when unknown.
 // Cache-busting for media that gets re-encoded under the same name (clips, posters).
@@ -2091,7 +2091,12 @@ function renderStudyBody(study) {
       const poster = href.replace(/\.mp4$/i, ".webp");
       const pd = imageSize(poster);
       const pAttr = pd ? ` poster="${esc(bust(poster))}" width="${pd.w}" height="${pd.h}"` : "";
-      const clip = `<video class="cs-clip" src="${esc(bust(href))}"${pAttr} autoplay muted loop playsinline preload="metadata" aria-label="${String(text).replace(/"/g, "&quot;")}"></video>`;
+      // Optional portrait cut for phones: /clip-m.mp4 + /clip-m.webp beside the wide one. CS_CLIP_JS swaps it in under 640px.
+      const mHref = href.replace(/\.mp4$/i, "-m.mp4");
+      const mPoster = href.replace(/\.mp4$/i, "-m.webp");
+      const md = fs.existsSync(path.join(ROOT, mHref)) ? imageSize(mPoster) : null;
+      const mAttr = md ? ` data-m-src="${esc(bust(mHref))}" data-m-poster="${esc(bust(mPoster))}" data-m-w="${md.w}" data-m-h="${md.h}"` : "";
+      const clip = `<video class="cs-clip" src="${esc(bust(href))}"${pAttr}${mAttr} autoplay muted loop playsinline preload="metadata" aria-label="${String(text).replace(/"/g, "&quot;")}"></video>`;
       return shot(clip, title);
     }
     const dim = imageSize(href);
