@@ -169,7 +169,7 @@ html.is-portfolio body li.site-nav-workshop:not(.site-nav-connect),
 html.is-portfolio body #top-menu li#menu-item-4000,
 html.is-portfolio .letter-offer,
 html.is-portfolio .letter-cta,
-html.is-portfolio .site-footer__cta-block,
+html.is-portfolio .site-footer__cta-block:not(.site-footer__cta-block--contact),
 html.is-portfolio [data-upsell] { display: none !important; }
 </style>
 <!-- /partial:head -->
@@ -259,19 +259,19 @@ html.is-portfolio [data-upsell] { display: none !important; }
     <div class="csx__wrap">
       <div class="csx-group__head">
         <h2 id="csx-work">Selected <br>work</h2>
-        <p class="csx-group__intro">Four products. Each case study starts with the number it&nbsp;moved.</p>
+        <p class="csx-group__intro">Four case studies across three products, with the results up&nbsp;front.</p>
       </div>
       <div class="csx-cards csx-cards--lf">
-        <a class="csx-card" href="/casestudies/notch-financial/" data-track-event="case_study_click" data-track-location="cs_grid" data-clip>
-          <div class="csx-card__media csx-card__media--canvas"><div class="csx-card__zoom"><img src="/assets/images/case-studies/notch/autopay-toggle.webp?v=f55ff568" width="2880" height="1800" alt="Notch: a supplier turns on AutoPay for a customer, with the preferred card preselected" loading="eager" decoding="async"><video class="csx-card__clip" muted loop playsinline preload="none" data-src="/assets/images/case-studies/notch/autopay-toggle.mp4?v=bfd4fd64" aria-hidden="true"></video></div><span class="csx-card__pill" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>View case study</span></div>
-          <div class="csx-card__row">
-            <div class="csx-card__txt"><h3>Cash flow, unstuck: the product decision behind a 30% jump in payment method capture</h3><p>Notch Financial · Fintech payments portal</p></div>
-          </div>
-        </a>
         <a class="csx-card" href="/casestudies/the-innovation-of-verify/" data-track-event="case_study_click" data-track-location="cs_grid" data-clip>
           <div class="csx-card__media csx-card__media--canvas"><div class="csx-card__zoom"><img src="/assets/images/case-studies/verify/cover.webp?v=09c96013" width="1600" height="1000" alt="Verify single file inspection: results linked to highlights on a cold brew can label" loading="eager" decoding="async"><video class="csx-card__clip" muted loop playsinline preload="none" data-src="/assets/images/case-studies/verify/verify-compare.mp4?v=521d492c" aria-hidden="true"></video></div><span class="csx-card__pill" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>View case study</span></div>
           <div class="csx-card__row">
             <div class="csx-card__txt"><h3>A new product line to $1.1M ARR in year one</h3><p>GlobalVision Verify · Founding product designer</p></div>
+          </div>
+        </a>
+        <a class="csx-card" href="/casestudies/notch-financial/" data-track-event="case_study_click" data-track-location="cs_grid" data-clip>
+          <div class="csx-card__media csx-card__media--canvas"><div class="csx-card__zoom"><img src="/assets/images/case-studies/notch/autopay-toggle.webp?v=f55ff568" width="2880" height="1800" alt="Notch: a supplier turns on AutoPay for a customer, with the preferred card preselected" loading="eager" decoding="async"><video class="csx-card__clip" muted loop playsinline preload="none" data-src="/assets/images/case-studies/notch/autopay-toggle.mp4?v=bfd4fd64" aria-hidden="true"></video></div><span class="csx-card__pill" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>View case study</span></div>
+          <div class="csx-card__row">
+            <div class="csx-card__txt"><h3>Cash flow, unstuck: the access rule that got customers to put a payment method on file</h3><p>Notch Financial · Fintech payments portal</p></div>
           </div>
         </a>
         <a class="csx-card" href="/casestudies/kepler-pipeline-builder/" data-track-event="case_study_click" data-track-location="cs_grid" data-clip>
@@ -295,41 +295,35 @@ html.is-portfolio [data-upsell] { display: none !important; }
     <div class="csx__wrap">
       <div class="csx-group__head">
         <h2 id="csx-how-heading">One loop, <br>every&nbsp;project.</h2>
-        <p class="csx-group__intro">Every case study above follows the same six steps. The numbered labels inside each one point back&nbsp;here.</p>
+        <p class="csx-group__intro">Every case study above follows the same five steps. The numbered labels inside each one point back&nbsp;here.</p>
       </div>
       <ol class="csx-steps">
         <li class="csx-step">
           <span class="csx-step__n">01</span>
           <h3>Find the target</h3>
-          <p>One appetite, three non-goals, one decision sentence: we will ship X for Y by&nbsp;Z.</p>
+          <p>One appetite, three non-goals and one decision sentence, written into <a href="/letters/product-brief-template/">a brief</a> everyone builds&nbsp;against.</p>
           <a class="csx-step__link" href="/casestudies/notch-financial/#automated-invoices-still-paid-by-check" data-track-event="case_study_click" data-track-location="cs_process">See it in Notch <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         </li>
         <li class="csx-step">
           <span class="csx-step__n">02</span>
-          <h3>Write it down</h3>
-          <p>A decision brief everyone builds against, so the target doesn&#8217;t drift one &#8220;quick question&#8221; at a&nbsp;time.</p>
-          <a class="csx-step__link" href="/letters/product-brief-template/" data-track-event="case_study_click" data-track-location="cs_process">The brief I use <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        </li>
-        <li class="csx-step">
-          <span class="csx-step__n">03</span>
           <h3>Prove it&#8217;s worth hitting</h3>
           <p>Two real insights with a source, and the number I expect to move. Written down before design&nbsp;starts.</p>
           <a class="csx-step__link" href="/casestudies/the-innovation-of-verify/#just-make-the-software-do-it-for-me" data-track-event="case_study_click" data-track-location="cs_process">See it in Verify <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         </li>
         <li class="csx-step">
-          <span class="csx-step__n">04</span>
+          <span class="csx-step__n">03</span>
           <h3>Build toward it</h3>
           <p>A working prototype in five days, checked against the decision sentence every single&nbsp;day.</p>
           <a class="csx-step__link" href="/prototypes/notch-portal/" data-track-event="case_study_click" data-track-location="cs_process">Try a prototype <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         </li>
         <li class="csx-step">
-          <span class="csx-step__n">05</span>
+          <span class="csx-step__n">04</span>
           <h3>Check your aim</h3>
           <p>A quality pass before handoff, and visual QA before I call it done. Even if that means scrapping what&nbsp;shipped.</p>
           <a class="csx-step__link" href="/casestudies/the-innovation-of-verify/#we-shipped-it-then-scrapped-it" data-track-event="case_study_click" data-track-location="cs_process">See it in Verify <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         </li>
         <li class="csx-step">
-          <span class="csx-step__n">06</span>
+          <span class="csx-step__n">05</span>
           <h3>Did you hit it?</h3>
           <p>Two weeks after customers can use it, predicted next to actual. Then one call: keep, iterate, investigate or&nbsp;stop.</p>
           <a class="csx-step__link" href="/casestudies/notch-financial/#results" data-track-event="case_study_click" data-track-location="cs_process">See it in Notch <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
@@ -360,9 +354,10 @@ html.is-portfolio [data-upsell] { display: none !important; }
         <p class="csx-about__eyebrow">About me</p>
         <h2 id="csx-about-heading">The person behind the work, <em>in ten&nbsp;seconds.</em></h2>
         <ul class="csx-about__list" role="list">
-          <li><strong>Who I am.</strong>A builder. Before I design anything, I ask if the problem is worth fixing and what it&rsquo;s worth. 16 years building SaaS&nbsp;products.</li>
+          <li><strong>Who I am.</strong>Tyler White, a builder. Before I design anything, I ask if the problem is worth fixing and what it&rsquo;s worth. 16 years building SaaS&nbsp;products.</li>
           <li><strong>What I do.</strong>I design products that move a number, then build the prototype that proves it before anyone writes production code.</li>
           <li><strong>What I’ve moved.</strong>Founding designer on a product line that reached $1.1M ARR in year one. Every feature release lifted adoption 20 to 30% over baseline.</li>
+          <li><strong>How I lead.</strong>I grew the design team at Stradigi AI from one to three, and led it through research, design systems and usability&nbsp;testing.</li>
           <li><strong>Outside work.</strong>I write the ROI of Design newsletter and co-host The Design Table Podcast.</li>
         </ul>
         <a class="csx-btn csx-btn--solid" href="/resume/" data-track-event="resume_click" data-track-location="cs_about">View resume</a>
@@ -463,8 +458,8 @@ html.is-portfolio [data-upsell] { display: none !important; }
       <h2 id="csx-exit-heading">Want the full story? <br>Let&#8217;s&nbsp;talk.</h2>
       <p>Happy to walk through any of these, numbers and missteps&nbsp;included.</p>
       <div class="csx-hero__ctas">
-        <a class="csx-btn csx-btn--solid" href="https://www.linkedin.com/in/mrtylerwhite/" target="_blank" rel="noopener noreferrer" data-track-event="connect_click" data-track-location="cs_exit">Let&#8217;s connect <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        <a class="csx-btn csx-btn--ghost" href="/resume/" data-track-event="resume_click" data-track-location="cs_exit">View resume</a>
+        <a class="csx-btn csx-btn--solid" href="mailto:tyler@mrtylerwhite.com" data-track-event="email_click" data-track-location="cs_exit">Email me <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="csx-btn csx-btn--ghost" href="https://www.linkedin.com/in/mrtylerwhite/" target="_blank" rel="noopener noreferrer" data-track-event="connect_click" data-track-location="cs_exit">LinkedIn</a>
       </div>
     </div>
   </section>
@@ -546,7 +541,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
 </div>
 
 
-			<!-- partial:footer -->
+			<!-- partial:footer hide="strategy" -->
 <footer class="site-footer" role="contentinfo">
   <div class="site-footer__inner">
     <div class="site-footer__brand">
@@ -570,10 +565,10 @@ html.is-portfolio [data-upsell] { display: none !important; }
       <a href="/funnel-simulator/">The Funnel Simulator</a>
       <a href="/roi-case-study-template/">The 15 Minute Case Study</a>
     </nav>
-    <div class="site-footer__cta-block">
-      <span class="site-footer__col-heading">Free Strategy Call</span>
-      <p class="site-footer__cta-copy">Want help turning messy product, growth, or design problems into a clearer plan? Book a 30-minute call and we&#8217;ll figure out where the biggest leverage is.</p>
-      <a href="https://cal.com/mrtylerwhite/30min" class="site-footer__cta-btn" target="_blank" rel="noopener noreferrer">Book a free strategy call</a>
+    <div class="site-footer__cta-block site-footer__cta-block--contact">
+      <span class="site-footer__col-heading">Get in touch</span>
+      <p class="site-footer__cta-copy">Questions about any of this work? Email is the fastest way to reach me.</p>
+      <a href="mailto:tyler@mrtylerwhite.com" class="site-footer__cta-btn" data-track-event="email_click" data-track-location="footer">tyler@mrtylerwhite.com</a>
     </div>
   </div>
   <div class="site-footer__bottom">

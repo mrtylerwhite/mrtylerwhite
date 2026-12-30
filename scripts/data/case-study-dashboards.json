@@ -35,12 +35,12 @@
       ]
     },
     "insight": "Notch already had the automation. One access rule got customers to use it.",
-    "note": "The +30%, +25% and 10 to 20% are reported results. Capture was tracked from invites sent to payment methods collected over the first two months. The portal was new, so there was no earlier number, and the target came from benchmarks.",
+    "note": "The +30%, +25% and 10 to 20% are reported results. Capture was tracked from invites sent to payment methods collected over the first two months. The original baseline isn't available anymore, and the target came from desk research.",
     "method": {
       "kicker": "Payment method capture",
       "value": "+30%",
       "unitLabel": "",
-      "range": "First two months after launch",
+      "range": "Reported, first two months after launch",
       "steps": [
         [
           "Portal invites sent",
@@ -62,7 +62,7 @@
         ],
         [
           "Baseline",
-          "None. The portal was new"
+          "Not available anymore"
         ],
         [
           "Target",

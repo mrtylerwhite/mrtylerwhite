@@ -168,7 +168,7 @@ html.is-portfolio body li.site-nav-workshop:not(.site-nav-connect),
 html.is-portfolio body #top-menu li#menu-item-4000,
 html.is-portfolio .letter-offer,
 html.is-portfolio .letter-cta,
-html.is-portfolio .site-footer__cta-block,
+html.is-portfolio .site-footer__cta-block:not(.site-footer__cta-block--contact),
 html.is-portfolio [data-upsell] { display: none !important; }
 </style>
 <!-- /partial:head -->
@@ -260,7 +260,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
           <div class="rv-role"><p class="rv-role__title">Director of Product Design <span>Sep 2026 – Present</span></p>
           <p>I own product design strategy and I'm growing a team of designers who work as builders across the whole lifecycle. The job is connecting design, product, engineering, customers and the business around outcomes we can measure. My first-30-days initiative was bringing in Chameleon for in-app onboarding and launches.</p></div>
           <div class="rv-role"><p class="rv-role__title">Principal Product Designer <span>May 2026 – Sep 2026</span></p>
-          <p>I led design across onboarding, advisor workflows, AI-powered experiences and enterprise systems. I also ran a 100-person head-to-head benchmark against a market leader. 80% preferred our new format, and the readout fed sales and adoption campaigns.</p></div>
+          <p>I led design across onboarding, advisor workflows, AI-powered experiences and enterprise systems.</p></div>
           <div class="rv-role"><p class="rv-role__title">Senior Product Designer <span>Nov 2024 – May 2026</span></p>
           <p>I owned advisor activation and time to first value, cutting onboarding friction until the path to value was obvious. I built the activation and adoption analytics product and engineering actually use, plus reusable patterns that sped up delivery. Design reviews moved from taste to arguments tied to a business outcome. Promoted twice in under two years.</p></div>
         </div>
@@ -269,7 +269,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
       <article class="rv-job">
         <div class="rv-job__meta"><h3>Notch</h3><p>Fintech payments<br>Toronto, remote</p><p class="rv-dates">Mar 2024 – Oct 2024</p></div>
         <div class="rv-prose">
-          <p class="rv-role__title">Senior Product Designer</p>
+          <p class="rv-role__title">Senior Product Designer, acting PM</p>
           <p>I designed the customer portal and the invite flow that asked for a payment method before invoice access, and payment method capture went up 30%. A manual, supplier-driven billing process became self-serve setup with wallets and AutoPay, which cut collections overhead. I also designed the error handling and business logic for a Stripe to Adyen migration that shipped without a broken payment day.</p>
         </div>
       </article>
@@ -287,7 +287,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
         <div class="rv-job__meta"><h3>Stradigi AI</h3><p>ML platform (Kepler)<br>Montreal</p><p class="rv-dates">Mar 2016 – May 2020</p></div>
         <div class="rv-prose">
           <div class="rv-role"><p class="rv-role__title">Director of Product Design <span>Feb 2018 – May 2020</span></p>
-          <p>I owned UX for Kepler, a visual pipeline builder and guided workflows that let analysts run models without code. Typical ML projects went from weeks to days. I led a small team across design systems, research, usability testing and prototyping while the company raised a $53M CAD Series A.</p></div>
+          <p>I owned UX for Kepler, a visual pipeline builder and guided workflows that let analysts run models without code. Typical ML projects went from weeks to days. I grew the design team from one to three and led it across design systems, research, usability testing and prototyping while the company raised a $53M CAD Series A.</p></div>
           <div class="rv-role"><p class="rv-role__title">Product Designer <span>Mar 2016 – Feb 2018</span></p>
           <p>I designed web, mobile and internal products through the agency-to-SaaS pivot and built the patterns that became the design system.</p></div>
         </div>
@@ -340,7 +340,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
 </div>
 </div>
 
-			<!-- partial:footer -->
+			<!-- partial:footer hide="strategy" -->
 <footer class="site-footer" role="contentinfo">
   <div class="site-footer__inner">
     <div class="site-footer__brand">
@@ -364,10 +364,10 @@ html.is-portfolio [data-upsell] { display: none !important; }
       <a href="/funnel-simulator/">The Funnel Simulator</a>
       <a href="/roi-case-study-template/">The 15 Minute Case Study</a>
     </nav>
-    <div class="site-footer__cta-block">
-      <span class="site-footer__col-heading">Free Strategy Call</span>
-      <p class="site-footer__cta-copy">Want help turning messy product, growth, or design problems into a clearer plan? Book a 30-minute call and we&#8217;ll figure out where the biggest leverage is.</p>
-      <a href="https://cal.com/mrtylerwhite/30min" class="site-footer__cta-btn" target="_blank" rel="noopener noreferrer">Book a free strategy call</a>
+    <div class="site-footer__cta-block site-footer__cta-block--contact">
+      <span class="site-footer__col-heading">Get in touch</span>
+      <p class="site-footer__cta-copy">Questions about any of this work? Email is the fastest way to reach me.</p>
+      <a href="mailto:tyler@mrtylerwhite.com" class="site-footer__cta-btn" data-track-event="email_click" data-track-location="footer">tyler@mrtylerwhite.com</a>
     </div>
   </div>
   <div class="site-footer__bottom">

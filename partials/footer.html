@@ -21,12 +21,17 @@
       <a href="/funnel-simulator/"{{aria /funnel-simulator/}}>The Funnel Simulator</a>
 {{^hide-case-study}}      <a href="/roi-case-study-template/"{{aria /roi-case-study-template/}}>The 15 Minute Case Study</a>
 {{/hide-case-study}}    </nav>
-    <div class="site-footer__cta-block">
+{{^hide-strategy}}    <div class="site-footer__cta-block">
       <span class="site-footer__col-heading">Free Strategy Call</span>
       <p class="site-footer__cta-copy">Want help turning messy product, growth, or design problems into a clearer plan? Book a 30-minute call and we&#8217;ll figure out where the biggest leverage is.</p>
       <a href="https://cal.com/mrtylerwhite/30min" class="site-footer__cta-btn" target="_blank" rel="noopener noreferrer">Book a free strategy call</a>
     </div>
-  </div>
+{{/hide-strategy}}{{#hide-strategy}}    <div class="site-footer__cta-block site-footer__cta-block--contact">
+      <span class="site-footer__col-heading">Get in touch</span>
+      <p class="site-footer__cta-copy">Questions about any of this work? Email is the fastest way to reach me.</p>
+      <a href="mailto:tyler@mrtylerwhite.com" class="site-footer__cta-btn" data-track-event="email_click" data-track-location="footer">tyler@mrtylerwhite.com</a>
+    </div>
+{{/hide-strategy}}  </div>
   <div class="site-footer__bottom">
     <p class="site-footer__copy">&#169; 2026 Tyler White. Made with taste, caffeine, and a suspicious number of prototypes.</p>
     <nav class="site-footer__legal" aria-label="Legal">

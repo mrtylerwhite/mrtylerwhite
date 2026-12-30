@@ -91,7 +91,7 @@ html.is-portfolio body li.site-nav-workshop:not(.site-nav-connect),
 html.is-portfolio body #top-menu li#menu-item-4000,
 html.is-portfolio .letter-offer,
 html.is-portfolio .letter-cta,
-html.is-portfolio .site-footer__cta-block,
+html.is-portfolio .site-footer__cta-block:not(.site-footer__cta-block--contact),
 html.is-portfolio [data-upsell] { display: none !important; }
 </style>
 <!-- /partial:head -->
@@ -228,7 +228,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
   </li><li class="cs-card">
     <a class="cs-card__link" href="/casestudies/notch-financial/" data-clip data-track-event="case_study_more_click">
       <span class="cs-card__media"><span class="cs-card__zoom"><img src="/assets/images/case-studies/notch/autopay-toggle.webp?v=f55ff568" alt="" loading="lazy" decoding="async" /><video muted loop playsinline preload="none" data-src="/assets/images/case-studies/notch/autopay-toggle.mp4?v=bfd4fd64" aria-hidden="true"></video></span></span>
-      <span class="cs-card__title">Cash flow, unstuck: the product decision behind a 30% jump in payment method capture</span>
+      <span class="cs-card__title">Cash flow, unstuck: the access rule that got customers to put a payment method on file</span>
       <span class="cs-card__meta">Notch Financial · Fintech payments portal</span>
     </a>
   </li></ul>
@@ -250,7 +250,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
 </script>
 <script src="/assets/js/letter-figures.js?v=d73a4a52" defer></script>
 <script>(function(){var c=[].slice.call(document.querySelectorAll(".cs-card__link[data-clip]"));if(!c.length||!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;function play(a){var v=a.querySelector("video");if(!v.src)v.src=v.getAttribute("data-src");var p=v.play();if(p&&p.then)p.then(function(){a.classList.add("is-playing");}).catch(function(){});}function stop(a){a.classList.remove("is-playing");a.querySelector("video").pause();}if(matchMedia("(hover: none)").matches&&"IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){(e.isIntersecting?play:stop)(e.target);});},{threshold:.6});c.forEach(function(a){io.observe(a);});return;}c.forEach(function(a){["pointerenter","focus"].forEach(function(n){a.addEventListener(n,function(){play(a);});});["pointerleave","blur"].forEach(function(n){a.addEventListener(n,function(){stop(a);});});});})();</script>
-<!-- partial:footer hide="portfolio" -->
+<!-- partial:footer hide="portfolio strategy" -->
 <footer class="site-footer" role="contentinfo">
   <div class="site-footer__inner">
     <div class="site-footer__brand">
@@ -273,10 +273,10 @@ html.is-portfolio [data-upsell] { display: none !important; }
       <a href="/funnel-simulator/">The Funnel Simulator</a>
       <a href="/roi-case-study-template/">The 15 Minute Case Study</a>
     </nav>
-    <div class="site-footer__cta-block">
-      <span class="site-footer__col-heading">Free Strategy Call</span>
-      <p class="site-footer__cta-copy">Want help turning messy product, growth, or design problems into a clearer plan? Book a 30-minute call and we&#8217;ll figure out where the biggest leverage is.</p>
-      <a href="https://cal.com/mrtylerwhite/30min" class="site-footer__cta-btn" target="_blank" rel="noopener noreferrer">Book a free strategy call</a>
+    <div class="site-footer__cta-block site-footer__cta-block--contact">
+      <span class="site-footer__col-heading">Get in touch</span>
+      <p class="site-footer__cta-copy">Questions about any of this work? Email is the fastest way to reach me.</p>
+      <a href="mailto:tyler@mrtylerwhite.com" class="site-footer__cta-btn" data-track-event="email_click" data-track-location="footer">tyler@mrtylerwhite.com</a>
     </div>
   </div>
   <div class="site-footer__bottom">

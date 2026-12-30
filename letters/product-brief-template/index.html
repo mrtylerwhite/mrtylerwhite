@@ -108,7 +108,7 @@ html.is-portfolio body li.site-nav-workshop:not(.site-nav-connect),
 html.is-portfolio body #top-menu li#menu-item-4000,
 html.is-portfolio .letter-offer,
 html.is-portfolio .letter-cta,
-html.is-portfolio .site-footer__cta-block,
+html.is-portfolio .site-footer__cta-block:not(.site-footer__cta-block--contact),
 html.is-portfolio [data-upsell] { display: none !important; }
 </style>
 <!-- /partial:head -->
@@ -418,7 +418,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
 </script>
 <script src="/assets/js/code-block.js?v=0a038c1a" defer></script>
 <script src="/assets/js/letter-faq.js?v=22e4ceb3" defer></script>
-<!-- partial:footer hide="portfolio" -->
+<!-- partial:footer hide="portfolio strategy" -->
 <footer class="site-footer" role="contentinfo">
   <div class="site-footer__inner">
     <div class="site-footer__brand">
@@ -441,10 +441,10 @@ html.is-portfolio [data-upsell] { display: none !important; }
       <a href="/funnel-simulator/">The Funnel Simulator</a>
       <a href="/roi-case-study-template/">The 15 Minute Case Study</a>
     </nav>
-    <div class="site-footer__cta-block">
-      <span class="site-footer__col-heading">Free Strategy Call</span>
-      <p class="site-footer__cta-copy">Want help turning messy product, growth, or design problems into a clearer plan? Book a 30-minute call and we&#8217;ll figure out where the biggest leverage is.</p>
-      <a href="https://cal.com/mrtylerwhite/30min" class="site-footer__cta-btn" target="_blank" rel="noopener noreferrer">Book a free strategy call</a>
+    <div class="site-footer__cta-block site-footer__cta-block--contact">
+      <span class="site-footer__col-heading">Get in touch</span>
+      <p class="site-footer__cta-copy">Questions about any of this work? Email is the fastest way to reach me.</p>
+      <a href="mailto:tyler@mrtylerwhite.com" class="site-footer__cta-btn" data-track-event="email_click" data-track-location="footer">tyler@mrtylerwhite.com</a>
     </div>
   </div>
   <div class="site-footer__bottom">

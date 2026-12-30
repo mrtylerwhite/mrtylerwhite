@@ -1,19 +1,19 @@
 ---
 order: 1
 slug: notch-financial
-title: "Cash flow, unstuck: the product decision behind a 30% jump in payment method capture"
+title: "Cash flow, unstuck: the access rule that got customers to put a payment method on file"
 seoTitle: "Notch Financial Customer Portal Case Study"
-description: "How one access rule in Notch Financial's customer portal raised payment method capture 30% and made supplier cash flow predictable."
+description: "How one access rule in Notch Financial's customer portal got customers to put a payment method on file, so suppliers stopped chasing checks."
 eyebrow: "Fintech · B2B AR/AP"
 subtitle: "Notch had automation in place, but suppliers were still getting paid late. The fix was a rule the product had never enforced."
 client: "Notch Financial"
 clientDesc: "B2B AR/AP automation platform"
-role: "Design Lead, PM & Motion Design"
+role: "Senior Product Designer, acting PM"
 focus: "Customer portal"
 heroVideo: "/wp-content/uploads/2024/08/Payment-Portal-Jul3-optimized.mp4"
 heroCredit: "Promo video: I designed and animated it."
 poster: "/wp-content/uploads/2024/08/Case-Study-Copy-6-1.jpg"
-stats: "+30%|Payment method capture|credit-card|up:After launch ;; +25%|Cash flow predictability|trending-up|up:For suppliers ;; 10–20%|Lower transaction costs|receipt|down:Per transaction ;; 3|Functions shipping one rule|layers"
+stats: "+30%|Payment method capture|credit-card|up:Reported, first two months ;; +25%|Cash flow predictability|trending-up|up:For suppliers ;; 10–20%|Lower transaction costs|receipt|down:Per transaction ;; 3|Functions shipping one rule|layers"
 layout: "calm"
 cardImage: "/assets/images/case-studies/notch/autopay-toggle.webp"
 cardClip: "/assets/images/case-studies/notch/autopay-toggle.mp4"
@@ -24,7 +24,7 @@ cta: "case-study"
 <div class="cs-tldr">
 <div><p class="cs-k">The problem</p><p>Suppliers had automated invoicing, but most customers had no card or bank account on file. Payments still waited on checks and follow-ups.</p></div>
 <div><p class="cs-k">The decision</p><p>Customers register a payment method before they can see their invoices. One access rule, enforced across the invite, the email and sign-up.</p></div>
-<div><p class="cs-k">The impact</p><p>Payment method capture up 30%. Cash flow predictability up 25% for suppliers.</p></div>
+<div><p class="cs-k">The impact</p><p>Reported results: payment method capture up 30% in the first two months, and cash flow predictability up 25% for suppliers.</p></div>
 </div>
 
 <!-- loop:1 -->
@@ -37,7 +37,7 @@ On paper, the system worked. Invoices went out on time. Reminders were automated
 
 In reality, cash flow was unpredictable.
 
-Most suppliers didn't have a card or bank account on file for their customers. So payments still depended on follow-ups, checks and manual workarounds. The automation existed. Nothing made customers use it.
+Most suppliers didn't have a card or bank account on file for their customers. So payments still depended on follow-ups, checks and manual workarounds. That wasn't only Notch: in 2022, a third of B2B payments in the US and Canada were [still made by check](https://www.jpmorgan.com/content/dam/jpm/treasury-services/documents/digital-payments-survey.pdf). The automation existed. Nothing made customers use it.
 
 Here's what that looked like from the supplier's side. Row after row with an empty payment method column, and every empty cell was an invoice someone would have to chase.
 
@@ -45,7 +45,7 @@ Here's what that looked like from the supplier's side. Row after row with an emp
 
 The flows worked and the features were there. The late payments came from one thing the product allowed: **customers could see their invoices without ever putting a payment method on file.**
 
-I joined as the design lead. The head of product quit my first week, so I took on the PM role too.
+I joined as the senior product designer. The head of product quit my first week, so I took on the PM role too.
 
 <!-- loop:2 -->
 
@@ -127,7 +127,9 @@ I'd put a support-ticket and complaint metric in place before launch, not after.
 
 Same customer list, after. Cards on file and AutoPay on, so new invoices collect themselves.
 
-**How we measured it.** Over the first two months, we tracked portal invites sent against logins and payment methods collected. The portal was new, so there was no earlier number to beat. I set our target from desk research on similar strategies and used that benchmark as the north star.
+**How we measured it.** Google Analytics was the only tracking when I joined, so I pushed for something better. Over the first two months, we tracked portal invites sent against logins and payment methods collected, and I set our target from desk research on similar strategies.
+
+The +30% is the result we reported. I was there about six months and I don't have the baseline behind it anymore, so read it as direction, not a precise measurement. Next time the baseline gets written down before anything ships.
 
 ![The supplier's customer list after rollout, with payment methods and AutoPay on file](/assets/images/case-studies/notch/supplier-customers-after.mp4 "<b>After.</b> Filtered to AutoPay on: new invoices now collect without a follow-up.")
 
