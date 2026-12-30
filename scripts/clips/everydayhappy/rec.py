@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright as S
 page,name,w,h=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]); ff=float(sys.argv[5]) if len(sys.argv)>5 else 1; prev=len(sys.argv)>6
 d=f'fr_{name}'; shutil.rmtree(d,ignore_errors=True); os.makedirs(d)
 with S() as p:
-    b=p.chromium.launch(args=['--allow-file-access-from-files']); g=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1 if prev else 2); g.on('pageerror',lambda e:print('ERR',e))
+    b=p.chromium.launch(args=['--allow-file-access-from-files']); g=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1 if prev else (2.5 if w<500 else 2)); g.on('pageerror',lambda e:print('ERR',e))
     g.goto(f'file:///tmp/k/anim/src/{page}'); g.evaluate('document.fonts.ready'); g.wait_for_timeout(500); n=0
     k=10 if prev else 1
     while True:
