@@ -2091,6 +2091,9 @@ body.home #page-container .home-paths__links { display: flex; flex-wrap: wrap; g
 body.home #page-container .home-paths__links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #A9452B !important; font-weight: 600; text-decoration: none; }
 body.home #page-container .home-paths__links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 900px) { body.home #page-container .home-paths__list { grid-template-columns: 1fr; gap: 12px; } body.home #page-container .home-paths__card { padding: 22px 22px 14px; } }
+/* Method card fades out at the bottom, so the quote sits closer to it */
+body.home #page-container .home-hub-section:has(.home-hub--vps) .et_pb_row { padding-bottom: 0 !important; }
+body.home #page-container .home-hub-section:has(.home-hub--vps) + .home-hub-section .et_pb_row { padding-top: clamp(16px, 4vw, 48px) !important; }
 /* Laila's quote, same style as Nick's on the lead pages (Dec 30 2026) */
 body.home #page-container .home-quote__fig { max-width: 620px; margin: 0 auto; text-align: left; }
 body.home #page-container .home-quote__stars { display: flex; gap: 4px; margin: 0 0 12px; color: #F5B21B; }
@@ -2178,7 +2181,6 @@ body.home #page-container .home-quote__role { display: block; font-size: .875rem
 <span class="home-hero__cta-ring home-hero__field-ring"><span class="home-hero__form-row"><input id="home-lead-email" class="home-hero__input" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required data-lead-email><button id="cta_case_studies" type="submit" class="et_pb_button et_pb_button_0 et_pb_bg_layout_light home-hero__submit" data-lead-submit data-track-location="home_hero"><span class="home-hero__face" aria-hidden="true"><video autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="metadata" poster="/assets/video/home/tyler-face-poster.jpg?v=3" width="32" height="32"><source src="/assets/video/home/tyler-face-loop.mp4?v=3" type="video/mp4"></video></span><span class="home-hero__submit-label" data-lead-label>Get the&nbsp;<span class="home-hero__hide-sm">free&nbsp;</span>playbook</span></button></span></span>
 <p class="home-hero__form-error" data-lead-error role="alert" hidden></p>
 <p class="home-hero__cta-note">Free playbook from a Director of Product Design who built a product to $1.1M ARR in year&nbsp;one.</p>
-<p class="home-hero__cta-note home-hero__hiring">Hiring? See <a href="/case-studies/" data-track-event="hiring_click" data-track-location="home_hero">my work</a> or <a href="/resume/" data-track-event="hiring_click" data-track-location="home_hero">my&nbsp;resume</a>.</p>
 </form></div>
 			</div>
 			</div><div class="et_pb_column et_pb_column_1_3 et_pb_column_1  et_pb_css_mix_blend_mode_passthrough et-last-child">
