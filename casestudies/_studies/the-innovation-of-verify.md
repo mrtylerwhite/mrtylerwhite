@@ -62,6 +62,14 @@ I sat down with five to seven reviewers from pharmaceutical regulatory and compl
 
 <!-- loop:3 -->
 
+## Bring users into the wireframes
+
+Most teams thank people for the interview and disappear. I kept users involved from the first interviews through ideation and wireframing, so they helped shape the flow while it was still boxes and sticky notes.
+
+![Wireflow of the OCR and inspection flow with sticky-note questions on every edge case](/wp-content/uploads/2023/11/Frame-282-2.webp "<b>Wireflows first.</b> Every edge case got a sticky note before any UI: missing text layers, OCR timeouts, errors, what happens when a selection fails.")
+
+From there it went to Figma prototypes and small proofs of concept, and every feature was validated with end users.
+
 ## Upload, prep, compare, report
 
 - **A linear inspection flow** that guides users through each stage.
@@ -71,19 +79,15 @@ I sat down with five to seven reviewers from pharmaceutical regulatory and compl
 
 ![Creating a report: append a summary, then the annotated PDF with numbered results](/assets/images/case-studies/verify/verify-report.mp4 "<b>The hand-off.</b> Every result and comment that wasn't discarded lands on the artwork, numbered, with a summary page in front.")
 
-Behind it: double diamond to define the problem, several rounds of wireframes, Figma prototypes, small proofs of concept, and validation of every feature with end users.
-
-![Wireflow of the OCR and inspection flow with sticky-note questions on every edge case](/wp-content/uploads/2023/11/Frame-282-2.webp "<b>Wireflows first.</b> Every edge case got a sticky note before any UI: missing text layers, OCR timeouts, errors, what happens when a selection fails.")
-
 <!-- loop:4 -->
 
 ## We shipped it, then scrapped it
 
-Graphic inspection is a major use case. Documents come in different shapes and sizes and are rarely 1:1, which makes selecting and matching graphics hard.
+Graphic inspection is a major use case. These are CPG and pharma files: packaging labels, cartons and inserts. They come in different shapes and sizes and are rarely 1:1, which makes selecting and matching graphics hard.
 
-Our first version shipped a manual tool for it. Depending on the user's comfort with software, it became a major source of frustration.
+Our MVP was a miss because it was too manual. Reviewers dragged a box around a graphic, the tool tried to auto-match it in the other file, and then they had to click again to confirm the match. Some files had 15 or more images, so that was the same drag, check and click for every single one.
 
-![First version: drawing and pairing graphic zones by hand](/wp-content/uploads/2023/11/Rectangle-36-1.webp "<b>Version one.</b> Reviewers drew and paired every graphic zone themselves. Depending on their comfort with software, it was slow or impossible to use.")
+![Recreation of the first version: dragging a box around each graphic on a flat pharma carton, then confirming its match on the new version, 15 times](/assets/images/case-studies/verify/verify-mvp.mp4 "<b>Version one, recreated.</b> Drag, wait for the match, click to confirm. This sample pharma carton has 15 graphics, so do it 15 times.")
 
 The feedback was blunt: just make the software do it. So we scrapped the shipped feature and rebuilt it as fully automated matching that hands users the results directly.
 
@@ -111,7 +115,7 @@ Measuring that was rough at first. Google Analytics was the only tracking we had
 
 I owned the NPS tool as well as Chameleon, so a low score never just sat in a report. It opened an in-app invite: $50 for a 45-minute interview, so I could hear what wasn't working.
 
-![In-app invite shown after a low NPS score, offering $50 for a 45-minute user interview](/wp-content/uploads/2023/11/Rectangle-36-2.png "<b>Low score, follow-up.</b> A low NPS score opened an invite to a paid interview about the issues they were having.")
+![In-app invite shown after a low NPS score, offering $50 for a 45-minute user interview](/wp-content/uploads/2023/11/Rectangle-36-2.png)
 
 ## Teach it your brand names once
 
