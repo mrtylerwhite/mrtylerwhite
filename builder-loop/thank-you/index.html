@@ -84,6 +84,7 @@ html.is-portfolio .site-footer__cta-block:not(.site-footer__cta-block--contact),
 html.is-portfolio [data-upsell] { display: none !important; }
 </style>
 <!-- /partial:head -->
+<style>.fck-next__card + .fck-next__card{margin-top:20px}</style>
 </head>
 <body class="free-case-study-kit">
 
@@ -140,12 +141,22 @@ html.is-portfolio [data-upsell] { display: none !important; }
       </div>
     </section>
 
-    <!-- Builder Kickoff next step -->
-    <section class="fck-next" aria-labelledby="fck-next-heading">
+    <!-- Next steps: free call first, then Builder Kickoff -->
+    <section class="fck-next" aria-label="Next steps">
       <div class="fck-container fck-container--next">
         <div class="fck-next__card">
           <div class="fck-next__copy">
-            <h2 id="fck-next-heading" class="fck-next__title">The playbook shows you the loop. Builder Kickoff gets your team on it.</h2>
+            <h2 id="fck-call-heading" class="fck-next__title">Want help finding your&nbsp;number?</h2>
+            <p class="fck-next__body">Bring the feature you&#8217;re about to ship. In 30 minutes we&#8217;ll work out the number it should move and how you&#8217;ll check it two weeks&nbsp;later.</p>
+            <p class="fck-next__meta">Free · 30 minutes · Just you and me</p>
+          </div>
+          <div class="fck-next__actions">
+            <a href="https://cal.com/mrtylerwhite/30min" target="_blank" rel="noopener noreferrer" class="fck-next__cta" data-track-event="strategy_call_click" data-track-location="builder_loop_thank_you">Book a free call</a>
+          </div>
+        </div>
+        <div class="fck-next__card">
+          <div class="fck-next__copy">
+            <h2 id="fck-next-heading" class="fck-next__title">The playbook shows you the loop. Builder Kickoff gets your team&nbsp;on&nbsp;it.</h2>
             <p class="fck-next__body">A short recorded course on the session I run before every build, with the FigJam board, the team slide deck and the Decision Brief generator.</p>
             <p class="fck-next__meta">7 video lessons · About 20 minutes · Instant access</p>
           </div>
@@ -153,6 +164,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
             <a href="/builder-kickoff/?utm_source=site&amp;utm_medium=thank-you&amp;utm_campaign=builder-loop" class="fck-next__cta" data-track-event="builder_kickoff_upsell_click" data-track-location="builder_loop_thank_you">See how Builder Kickoff works</a>
           </div>
         </div>
+      </div>
     </section>
 
   </main>
