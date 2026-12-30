@@ -13,12 +13,13 @@ focus: "Product design, UI, motion"
 heroImage: "/wp-content/uploads/2020/11/feature-screen.webp"
 stats: "1|Question set every consultation follows|checks ;; 3|Inputs: sleep position, firmness, health|sliders ;; Every store|Same guided experience|store"
 note: "An earlier client project. It's here for the service design and in-store UX. I don't have post-launch sales data for it."
+layout: "calm"
 cta: "case-study"
 ---
 
 <!-- loop:1 -->
 
-## The real constraint
+## Every store needed its best salesperson
 
 Essentia makes mattresses from natural materials, with a layered sleep system that's hard to explain in a few minutes on a showroom floor.
 
@@ -28,7 +29,7 @@ The sales process worked when a great salesperson ran it. Essentia needed every 
 
 <!-- loop:2 -->
 
-## What we found
+## Watch the real consultation first
 
 We started on the floor of one of their stores, watching real consultations. What customers asked, how the salesperson answered, and how they used the proprietary tablet software that ran the whole process.
 
@@ -36,11 +37,11 @@ Then we went back to the studio and sketched how those conversations could becom
 
 <!-- loop:3 -->
 
-## The decision
+## Turn the best consultation into a question set
 
 Turn the best consultation into a guided question set that any rep can run.
 
-## What shipped
+## Three inputs, one recommendation
 
 A touchscreen experience on several TVs in each store. The salesperson walks the customer through a short set of questions: sleep position, firmness preference and health considerations. The system recommends the right mattress from the answers.
 

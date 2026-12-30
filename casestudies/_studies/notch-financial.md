@@ -14,6 +14,7 @@ heroVideo: "/wp-content/uploads/2024/08/Payment-Portal-Jul3-optimized.mp4"
 heroCredit: "Promo video: I designed and animated it."
 poster: "/wp-content/uploads/2024/08/Case-Study-Copy-6-1.jpg"
 stats: "+30%|Payment method capture|credit-card|up:After launch ;; +25%|Cash flow predictability|trending-up|up:For suppliers ;; 10–20%|Lower transaction costs|receipt|down:Per transaction ;; 3|Functions shipping one rule|layers"
+layout: "calm"
 cta: "case-study"
 ---
 
@@ -25,7 +26,7 @@ cta: "case-study"
 
 <!-- loop:1 -->
 
-## The real constraint
+## Automated invoices, still paid by check
 
 Notch Financial is an AP and AR automation platform. Suppliers use it to invoice their customers and collect payment.
 
@@ -45,7 +46,7 @@ I joined as the design lead. The head of product quit my first week, so I took o
 
 <!-- loop:2 -->
 
-## What we found
+## Suppliers had nothing to charge
 
 I interviewed seven to ten suppliers and went through support tickets to see why payments stayed late with automation in place. One thing came up in almost every conversation: suppliers were busy, and most of them did more than one job. Whatever they did in Notch had to pay off fast.
 
@@ -55,7 +56,7 @@ Three patterns pointed at the same gap.
 - **No digital method on file.** Most customers had only ever paid by check, so suppliers had nothing to charge even when they wanted to.
 - **No enforcement.** Automation handled invoicing. Nothing on the product side asked the customer for commitment.
 
-## Options we weighed
+## Chase, nudge or gate
 
 We had three paths, and we weighed each one against the cost to build.
 
@@ -67,7 +68,7 @@ I argued for the gate up front. Putting the ask first, with a clear reason to sa
 
 <!-- loop:3 -->
 
-## The decision
+## Add a payment method, then see your invoices
 
 Customers could no longer view their invoices without registering a payment method first.
 
@@ -75,13 +76,13 @@ Notch already had the automation. The rule closed the gap that let customers ski
 
 Every screen followed three principles.
 
-<div class="cs-principles">
-<div><p class="cs-k"><span>01</span>Commit first</p><p>Nothing past the gate until a payment method is on file.</p></div>
-<div><p class="cs-k"><span>02</span>Lead with access</p><p>Every touchpoint opens with what the customer gets: their invoices in one place. The ask comes second.</p></div>
-<div><p class="cs-k"><span>03</span>Set up once</p><p>One wallet across suppliers and one AutoPay toggle, so a single setup keeps paying.</p></div>
+<div class="cs-principles cs-principles--illo">
+<div><!-- cs-dots:gate --><p class="cs-k">Commit first</p><p>Nothing past the gate until a payment method is on file.</p></div>
+<div><!-- cs-dots:access --><p class="cs-k">Lead with access</p><p>Every touchpoint opens with what the customer gets: their invoices in one place. The ask comes second.</p></div>
+<div><!-- cs-dots:library --><p class="cs-k">Set up once</p><p>One wallet across suppliers and one AutoPay toggle, so a single setup keeps paying.</p></div>
 </div>
 
-## What shipped
+## One rule, enforced at every step
 
 A white-label customer portal that suppliers send to their customers through a branded invite. Every screen was built around that one rule.
 
@@ -107,9 +108,11 @@ I rebuilt both sides as a working prototype: the supplier dashboard and the cust
 
 The invite, the email and the registration page all had to enforce the same rule, or customers would find a way around it. I worked with product, engineering and go-to-market to ship it everywhere at once. Before launch, support and customer success got the reasoning and a ready answer, so customers who pushed back heard a clear explanation.
 
-Some suppliers pushed back too. They didn't want anything standing between their customers and their invoices. We took the expert position: we led with the outcome and recommended the rule instead of offering it as a setting. Suppliers who still didn't want it stayed out of the rollout, and we showed them the results from the suppliers who opted in.
-
 <!-- loop:4 -->
+
+## Some suppliers pushed back
+
+They didn't want anything standing between their customers and their invoices. We took the expert position: we led with the outcome and recommended the rule instead of offering it as a setting. Suppliers who still didn't want it stayed out of the rollout, and we showed them the results from the suppliers who opted in.
 
 ## What I'd do differently
 

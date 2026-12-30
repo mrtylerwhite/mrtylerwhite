@@ -2583,3 +2583,6 @@ body.prototype-ready .pr-hero__video.is-ready > [id^="vidalytics_embed"] {
    opacity 0 makes Chrome record LCP at the end of the animation. */
 @keyframes pr-hero-rise { from { transform: translateY(20px); } to { transform: none; } }
 body.prototype-ready .pr-hero__copy.ds-enter { animation-name: pr-hero-rise; }
+
+/* Site-wide phone side margin. */
+@media (max-width: 767px) { body.prototype-ready .pr-main .pr-container, body.page-id-3101 .pr-main .pr-container { width: calc(100% - 40px); } }

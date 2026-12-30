@@ -13,12 +13,13 @@ focus: "Branding, UX design"
 heroImage: "/wp-content/uploads/2020/10/ecp-hero.webp"
 stats: "600+|Eyelation locations|pin ;; 100,000+|Pairs sold before this project|store ;; 3 steps|Create store, invite patients, make sales|checks"
 note: "This project predates my B2B SaaS work. It's here for the white-label platform design and the multi-stakeholder UX, not for outcome metrics. I don't have post-launch numbers for it."
+layout: "calm"
 cta: "case-study"
 ---
 
 <!-- loop:1,2 -->
 
-## The real constraint
+## Help providers sell, never compete with them
 
 Eyelation had spent 10+ years placing prescription eyewear kiosks across the US. Eye care providers (ECPs) wanted the benefits of e-commerce. None of them wanted to build and run their own platform.
 
@@ -30,7 +31,7 @@ So the product had to work for the ECP and never compete with them.
 
 <!-- loop:3 -->
 
-## The decision
+## Give every provider their own store
 
 A white-label store per provider, with Eyelation doing the heavy lifting. Eyelation called it the "web order" program.
 
@@ -41,7 +42,7 @@ A white-label store per provider, with Eyelation doing the heavy lifting. Eyelat
 ![Eye care provider store profile](/wp-content/uploads/2020/10/ecp-profile-shot.webp)
 ![Mobile ordering flow for patients](/wp-content/uploads/2020/10/ecp-mobile-shots.webp)
 
-## The storefront
+## Design for the patients who buy online
 
 The audience: the roughly 20% of a practice's patients who want to buy glasses online.
 
@@ -54,7 +55,7 @@ ECP patients span every age. We branded and designed the storefront for 25 to 35
 ![Storefront product pages](/wp-content/uploads/2020/10/Hero-Copy-10-1.jpg)
 ![Storefront detail views](/wp-content/uploads/2020/10/Hero-Copy-8-1.jpg)
 
-## Under the hood: a CMS for providers
+## As simple as managing a contact list
 
 A custom CMS connected to the Magento storefront. Providers upload patient lists, send branded invites and track orders without technical help.
 

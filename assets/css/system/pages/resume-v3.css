@@ -85,3 +85,6 @@
   #main-content .rv-end { flex-direction: column; align-items: flex-start; }
   #main-content .rv-hero { border-radius: 16px; }
 }
+
+/* Site-wide phone side margin. */
+@media (max-width: 767px) { #main-content .rv { padding-inline: 20px; } }
