@@ -5,6 +5,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var app = $('#app');
+  var NW = 200, NH = 36; // block size, keep in step with .node in tight.css
   // Page zoom (browser zoom or a recording zoom): pointer and rect values are zoomed, CSS lengths are not.
   function PZ() { return parseFloat(getComputedStyle(document.documentElement).zoom) || 1; }
 
@@ -37,24 +38,25 @@
     data: ['Data sources', 'var(--c-data)'], prep: ['Preprocessing', 'var(--c-prep)'], trans: ['Transformers', 'var(--c-trans)'],
     est: ['Estimators', 'var(--c-est)'], model: ['Models', 'var(--c-model)'], code: ['Custom code', 'var(--c-code)']
   };
-  var TYPE = { df: 'dataframe', split: 'train / test split', model: 'trained model', metrics: 'metrics', preds: 'predictions' };
+  var TYPE = { df: 'dataframe', train: 'training set', test: 'test set', rows: 'rows to score', model: 'trained model', metrics: 'metrics', preds: 'predictions' };
 
-  /* Block catalog: in/out types decide what can connect. */
+  /* Block catalog: each block lists its inputs (top dots) and outputs (bottom dots). Types decide what can connect. */
+  function fits(out, inp) { return out === inp || (inp === 'rows' && (out === 'df' || out === 'test')); }
   var CATALOG = [
-    { k: 'csv', cat: 'data', name: 'Customer churn CSV', inp: null, out: 'df', props: [['Source', 'text', 'telco/customers_2019.csv', true], ['Delimiter', 'select', ',', false, [',', ';', 'tab']]], desc: 'Loads 7,043 customer rows with tenure, plan, charges and churn label.' },
-    { k: 'pg', cat: 'data', name: 'Postgres: transactions', inp: null, out: 'df', props: [['Connection', 'select', 'prod-readonly', true, ['prod-readonly', 'staging']], ['Query', 'text', 'select * from transactions', true]], desc: 'Reads billing transactions from the warehouse.' },
-    { k: 'dropna', cat: 'prep', name: 'Drop nulls', inp: 'df', out: 'df', props: [['Columns', 'text', 'total_charges', false]], desc: 'Removes rows with missing values in the chosen columns.' },
-    { k: 'fill', cat: 'prep', name: 'Fill missing values', inp: 'df', out: 'df', props: [['Strategy', 'select', 'median', true, ['mean', 'median', 'zero']], ['Columns', 'text', 'total_charges', false]], desc: 'Replaces missing values instead of dropping rows.' },
-    { k: 'norm', cat: 'prep', name: 'Normalize columns', inp: 'df', out: 'df', props: [['Method', 'select', 'z-score', true, ['z-score', 'min-max']], ['Columns', 'text', 'tenure, monthly_charges', false]], desc: 'Scales numeric columns so no feature dominates.' },
-    { k: 'split', cat: 'prep', name: 'Train / test split', inp: 'df', out: 'split', props: [['Test size', 'number', '0.2', true], ['Random seed', 'number', '42', true], ['Stratify on', 'text', 'churned', false]], desc: 'Holds back data to validate the model honestly.' },
-    { k: 'onehot', cat: 'trans', name: 'One-hot encode', inp: 'df', out: 'df', props: [['Columns', 'text', 'plan, region', true]], desc: 'Turns categorical columns into numeric indicator columns.' },
-    { k: 'pca', cat: 'trans', name: 'PCA', inp: 'df', out: 'df', props: [['Components', 'number', '8', true]], desc: 'Reduces correlated features to a few components.' },
-    { k: 'rf', cat: 'est', name: 'Random forest', inp: 'split', out: 'model', props: [['Estimators', 'number', '200', true], ['Max depth', 'number', '', true], ['Class weight', 'select', 'balanced', false, ['none', 'balanced']]], desc: 'Ensemble of decision trees. Good first baseline.' },
-    { k: 'xgb', cat: 'est', name: 'XGBoost', inp: 'split', out: 'model', props: [['Learning rate', 'number', '0.005', true], ['Max depth', 'number', '6', true], ['Rounds', 'number', '1000', true]], desc: 'Gradient boosted trees. Usually the strongest on tabular data.' },
-    { k: 'logreg', cat: 'est', name: 'Logistic regression', inp: 'split', out: 'model', props: [['C', 'number', '1.0', true]], desc: 'Simple, explainable linear model.' },
-    { k: 'eval', cat: 'model', name: 'Evaluate model', inp: 'model', out: 'metrics', props: [['Metric', 'select', 'accuracy', true, ['accuracy', 'f1', 'roc_auc']]], desc: 'Scores the trained model on the held-out test set.' },
-    { k: 'predict', cat: 'model', name: 'Predict', inp: 'model', out: 'preds', props: [['Threshold', 'number', '0.5', true]], desc: 'Scores new rows with the trained model.' },
-    { k: 'py', cat: 'code', name: 'Custom Python', inp: 'df', out: 'df', props: [['Code', 'textarea', "df['tenure_years'] = df['tenure'] / 12\nreturn df", true]], desc: 'Write your own transform. Save it as a block to reuse it.' }
+    { k: 'csv', cat: 'data', name: 'Customer churn CSV', ins: [], outs: ['df'], props: [['Source', 'text', 'telco/customers_2019.csv', true], ['Delimiter', 'select', ',', false, [',', ';', 'tab']]], desc: 'Loads 7,043 customer rows with tenure, plan, charges and churn label.' },
+    { k: 'pg', cat: 'data', name: 'Postgres: transactions', ins: [], outs: ['df'], props: [['Connection', 'select', 'prod-readonly', true, ['prod-readonly', 'staging']], ['Query', 'text', 'select * from transactions', true]], desc: 'Reads billing transactions from the warehouse.' },
+    { k: 'dropna', cat: 'prep', name: 'Drop nulls', ins: ['df'], outs: ['df'], props: [['Columns', 'text', 'total_charges', false]], desc: 'Removes rows with missing values in the chosen columns.' },
+    { k: 'fill', cat: 'prep', name: 'Fill missing values', ins: ['df'], outs: ['df'], props: [['Strategy', 'select', 'median', true, ['mean', 'median', 'zero']], ['Columns', 'text', 'total_charges', false]], desc: 'Replaces missing values instead of dropping rows.' },
+    { k: 'norm', cat: 'prep', name: 'Normalize columns', ins: ['df'], outs: ['df'], props: [['Method', 'select', 'z-score', true, ['z-score', 'min-max']], ['Columns', 'text', 'tenure, monthly_charges', false]], desc: 'Scales numeric columns so no feature dominates.' },
+    { k: 'split', cat: 'prep', name: 'Train / test split', ins: ['df'], outs: ['train', 'test'], props: [['Test size', 'number', '0.2', true], ['Random seed', 'number', '42', true], ['Stratify on', 'text', 'churned', false]], desc: 'Holds back data to validate the model honestly.' },
+    { k: 'onehot', cat: 'trans', name: 'One-hot encode', ins: ['df'], outs: ['df'], props: [['Columns', 'text', 'plan, region', true]], desc: 'Turns categorical columns into numeric indicator columns.' },
+    { k: 'pca', cat: 'trans', name: 'PCA', ins: ['df'], outs: ['df'], props: [['Components', 'number', '8', true]], desc: 'Reduces correlated features to a few components.' },
+    { k: 'rf', cat: 'est', name: 'Random forest', ins: ['train'], outs: ['model'], props: [['Estimators', 'number', '200', true], ['Max depth', 'number', '', true], ['Class weight', 'select', 'balanced', false, ['none', 'balanced']]], desc: 'Ensemble of decision trees. Good first baseline.' },
+    { k: 'xgb', cat: 'est', name: 'XGBoost', ins: ['train'], outs: ['model'], props: [['Learning rate', 'number', '0.005', true], ['Max depth', 'number', '6', true], ['Rounds', 'number', '1000', true]], desc: 'Gradient boosted trees. Usually the strongest on tabular data.' },
+    { k: 'logreg', cat: 'est', name: 'Logistic regression', ins: ['train'], outs: ['model'], props: [['C', 'number', '1.0', true]], desc: 'Simple, explainable linear model.' },
+    { k: 'eval', cat: 'model', name: 'Evaluate model', ins: ['model', 'test'], outs: ['metrics'], props: [['Metric', 'select', 'accuracy', true, ['accuracy', 'f1', 'roc_auc']]], desc: 'Scores the trained model on the held-out test set.' },
+    { k: 'predict', cat: 'model', name: 'Predict', ins: ['model', 'rows'], outs: ['preds'], props: [['Threshold', 'number', '0.5', true]], desc: 'Scores new rows with the trained model.' },
+    { k: 'py', cat: 'code', name: 'Custom Python', ins: ['df'], outs: ['df'], props: [['Code', 'textarea', "df['tenure_years'] = df['tenure'] / 12\nreturn df", true]], desc: 'Write your own transform. Save it as a block to reuse it.' }
   ];
   function spec(k, s) { return CATALOG.filter(function (c) { return c.k === k; })[0] || (s || S).custom.filter(function (c) { return c.k === k; })[0]; }
 
@@ -74,7 +76,7 @@
     s.pipelines = [
       mkPipe(s, 'Churn baseline', 'Training', 'Random forest on 2019 customers', 'trained', 2880, true),
       mkPipe(s, 'Churn v2 – XGBoost', 'Training', 'Boosted trees with one-hot plans', 'failed', 1440, false),
-      (function () { var p = mkPipe(s, 'Churn model lab', 'Training', '40 blocks: three sources, eight models compared', 'trained', 300, false); seedLab(p); return p; })(),
+      (function () { var p = mkPipe(s, 'Churn model lab', 'Training', '41 blocks: three sources, eight models compared', 'trained', 300, false); seedLab(p); return p; })(),
       mkPipe(s, 'Churn scoring', 'Inference', 'Weekly scoring of active customers', 'deployed', 600, false),
       mkPipe(s, 'Call volume weekly', 'Training', 'Forecast inbound calls', 'draft', 9000, false, 'Call volume forecast')
     ];
@@ -91,12 +93,13 @@
     return p;
   }
   function addNode(p, k, x, y) { var sp = spec(k); var n = { id: id(), k: k, x: x, y: y, vals: {}, st: '' }; sp.props.forEach(function (pr) { n.vals[pr[0]] = pr[2]; }); p.nodes.push(n); return n; }
+  function wire(p, a, b, out, inp) { p.edges.push({ id: id('e'), from: a.id, to: b.id, o: out || 0, i: inp || 0 }); }
   function seedDemo(p) {
-    var a = addNode(p, 'csv', 60, 30), b = addNode(p, 'fill', 380, 70), c = addNode(p, 'onehot', 170, 200), d = addNode(p, 'split', 520, 240), e = addNode(p, 'rf', 260, 380), f = addNode(p, 'eval', 600, 430);
+    var a = addNode(p, 'csv', 0, 0), b = addNode(p, 'fill', 0, 64), c = addNode(p, 'onehot', 0, 128), d = addNode(p, 'split', 0, 192), e = addNode(p, 'rf', 0, 256), f = addNode(p, 'eval', 0, 320); p.autofit = true;
     e.vals['Max depth'] = '12';
-    [[a, b], [b, c], [c, d], [d, e], [e, f]].forEach(function (x) { p.edges.push({ id: id('e'), from: x[0].id, to: x[1].id }); });
+    [[a, b], [b, c], [c, d], [d, e], [e, f], [d, f, 1, 1]].forEach(function (x) { wire(p, x[0], x[1], x[2], x[3]); });
   }
-  /* A 40-block experiment: three data sources, shared prep, models compared side by side. Laid out loosely, the way people actually leave a canvas. */
+  /* A 40-block experiment: three data sources, shared prep, models compared side by side. Columns line up, one model per column. */
   function seedLab(p) {
     var T = function (k, label, vals, kids) { return { k: k, label: label, vals: vals || {}, kids: kids || [] }; };
     var ev = function (l) { return T('eval', 'Evaluate · ' + l); }, pr = function (l) { return T('predict', 'Predict · ' + l); };
@@ -107,24 +110,26 @@
         T('split', 0, {}, [T('logreg', 0, {}, [ev('LogReg'), pr('LogReg')])]),
         T('pca', 0, {}, [T('split', 0, {}, [T('rf', 'RF on PCA', { 'Max depth': '8' }, [ev('RF PCA')]), T('xgb', 'XGB on PCA', {}, [ev('XGB PCA')])])])
       ])])])])]),
-      T('pg', 0, {}, [T('dropna', 0, {}, [T('py', 'Monthly spend', { Code: "df['spend'] = df.groupby('customer_id')['amount'].transform('sum')\nreturn df" }, [T('norm', 0, {}, [T('onehot', 0, {}, [
-        T('split', 0, {}, [T('xgb', 0, {}, [ev('Billing XGB'), pr('Billing XGB')]), T('rf', 0, { 'Max depth': '16' }, [ev('Billing RF')])])
+      T('pg', 'Transactions', {}, [T('dropna', 0, {}, [T('py', 'Monthly spend', { Code: "df['spend'] = df.groupby('customer_id')['amount'].transform('sum')\nreturn df" }, [T('norm', 0, {}, [T('onehot', 0, {}, [
+        T('split', 0, {}, [T('xgb', 0, {}, [ev('XGB'), pr('XGB')]), T('rf', 0, { 'Max depth': '16' }, [ev('RF')])])
       ])])])])]),
-      T('csv', 'Customers 2020', { Source: 'telco/customers_2020.csv' }, [T('dropna', 0, {}, [T('onehot', 0, {}, [T('split', 0, {}, [T('logreg', 0, { C: '0.5' }, [ev('2020 LogReg'), pr('2020 LogReg')])])])])])
+      T('csv', 'Customers 2020', { Source: 'telco/customers_2020.csv' }, [T('dropna', 0, {}, [T('onehot', 0, {}, [T('split', 0, {}, [T('logreg', 0, { C: '0.5' }, [ev('LogReg'), pr('LogReg')])])])])])
     ];
-    var leafX = 0, rnd = 7;
-    function jit(r) { rnd = (rnd * 9301 + 49297) % 233280; return Math.round((rnd / 233280 - .5) * r); }
-    function place(t, depth, parent, y0) {
-      var n = addNode(p, t.k, 0, 0); if (t.label) n.label = t.label; Object.keys(t.vals).forEach(function (k) { n.vals[k] = t.vals[k]; });
-      if (parent) p.edges.push({ id: id('e'), from: parent.id, to: n.id });
-      var x, leaves = t.kids.length > 1 && t.kids.every(function (c) { return !c.kids.length; });
-      if (leaves) { // outputs of one model stack under it, so the canvas stays readable
-        x = (leafX += 245);
-        t.kids.forEach(function (c, i) { var m = addNode(p, c.k, 0, 0); if (c.label) m.label = c.label; p.edges.push({ id: id('e'), from: n.id, to: m.id }); m.x = Math.round(x - 60 + i * 120 + jit(30)); m.y = Math.round(y0 + (depth + 1 + i) * 112 + jit(20)); });
-      } else { var xs = t.kids.map(function (c) { return place(c, depth + 1, n, y0); }); x = xs.length ? (xs[0] + xs[xs.length - 1]) / 2 : (leafX += 245); }
-      n.x = Math.round(x + jit(50)); n.y = Math.round(y0 + depth * 112 + jit(30)); return x;
+    var COL = NW + 32, ROW = 59, FAN = 14, leafX = 0; // columns leave a lane on each side for wires that pass a block
+    function place(t, y, parent, split) {
+      var n = addNode(p, t.k, 0, y); if (t.label) n.label = t.label; Object.keys(t.vals).forEach(function (k) { n.vals[k] = t.vals[k]; });
+      if (parent) wire(p, parent, n);
+      if (t.k === 'split') split = n;
+      var x, leaves = t.kids.length > 0 && t.kids.every(function (c) { return !c.kids.length; });
+      if (leaves) { // outputs of one model stack in its column, so the canvas reads top to bottom
+        x = leafX; leafX += COL;
+        t.kids.forEach(function (c, i) { var m = addNode(p, c.k, x, y + (i + 1) * ROW); if (c.label) m.label = c.label; wire(p, n, m); wire(p, split, m, 1, 1); });
+      } else { var dy = ROW + (t.kids.length > 1 ? FAN : 0), xs = t.kids.map(function (c) { return place(c, y + dy, n, split); }); if (xs.length) x = (xs[0] + xs[xs.length - 1]) / 2; else { x = leafX; leafX += COL; } }
+      n.x = Math.round(x); return x;
     }
-    place(trees[0], 0, null, 0); leafX += 80; var bx = leafX; place(trees[1], 0, null, 0); leafX = bx + 120; place(trees[2], 0, null, 1030);
+    var Y2 = ROW * 9.6 + FAN * 2;
+    place(trees[0], 0); var wide = leafX; leafX = 0; place(trees[1], Y2); leafX += COL; place(trees[2], Y2);
+    var off = Math.round((wide - leafX) / 2); p.nodes.forEach(function (n) { if (n.y >= Y2) n.x += off; });
     p.autofit = true;
   }
   S = fresh();
@@ -214,7 +219,7 @@
 
   /* ===================== BUILDER ===================== */
   var ui = { tab: 'public', q: '', closed: {}, sel: [], running: false, banner: null };
-  function openPipe(pid) { S.open = pid; S.route = 'builder'; ui.sel = []; ui.banner = null; ui.q = ''; render(); var p = pipe(); if (p && p.autofit) { p.autofit = false; fit(p); } }
+  function openPipe(pid) { if (ui.running) stopRun(true); S.open = pid; S.route = 'builder'; ui.sel = []; ui.banner = null; ui.q = ''; render(); var p = pipe(); if (p && p.autofit) { p.autofit = false; fit(p); } }
   function dirty(p) { p.saved = false; var s = $('#save-state'); if (s) s.textContent = 'Unsaved changes'; }
 
   function renderBuilder() {
@@ -265,11 +270,11 @@
     $$('[data-add]').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); var pos = freeSpot(p); var n = addNode(p, b.getAttribute('data-add'), pos[0], pos[1]); n.fresh = true; afterAdd(p, n); }); });
     $$('.lb').forEach(function (el) { el.addEventListener('pointerdown', function (e) { if (e.target.closest('.lb__add') || e.button !== 0) return; dragFromLib(e, el.getAttribute('data-k')); }); });
   }
-  function ico(cat) { return '<span class="ico" style="background:' + CAT[cat][1] + '">' + CAT_ICO[cat] + '</span>'; }
+  function ico(cat) { return '<span class="ico" style="--ic:' + CAT[cat][1] + '">' + CAT_ICO[cat] + '</span>'; }
   function freeSpot(p) {
-    if (!p.nodes.length) { var c = $('#canvas').getBoundingClientRect(), z = PZ(); return [Math.round((c.width / z / 2 - p.pan[0]) / p.zoom - 110), Math.round((c.height / z / 3 - p.pan[1]) / p.zoom)]; }
+    if (!p.nodes.length) { var c = $('#canvas').getBoundingClientRect(), z = PZ(); return [Math.round((c.width / z / 2 - p.pan[0]) / p.zoom - NW / 2), Math.round((c.height / z / 3 - p.pan[1]) / p.zoom)]; }
     var c2 = $('#canvas').getBoundingClientRect(), z2 = PZ(), k = (ui.addN = (ui.addN || 0) + 1) % 6;
-    return [Math.round(((c2.width / z2 / 2 - p.pan[0]) / p.zoom - 110 + (k % 3) * 60 - 60) / 10) * 10, Math.round(((c2.height / z2 / 2 - p.pan[1]) / p.zoom - 23 + Math.floor(k / 3) * 70 - 35) / 10) * 10];
+    return [Math.round(((c2.width / z2 / 2 - p.pan[0]) / p.zoom - NW / 2 + (k % 3) * 60 - 60) / 10) * 10, Math.round(((c2.height / z2 / 2 - p.pan[1]) / p.zoom - NH / 2 + Math.floor(k / 3) * 70 - 35) / 10) * 10];
   }
   function afterAdd(p, n) {
     dirty(p); ui.sel = [n.id]; p.trained = p.trained && false; renderCanvas(); renderProps(); renderSteps();
@@ -288,7 +293,7 @@
       cv.classList.remove('is-over'); if (gh) gh.remove(); if (!moved) return;
       var r = cv.getBoundingClientRect(), p = pipe();
       if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) return;
-      var z = PZ(), x = ((ev.clientX - r.left) / z - p.pan[0]) / p.zoom - 110, y = ((ev.clientY - r.top) / z - p.pan[1]) / p.zoom - 23;
+      var z = PZ(), x = ((ev.clientX - r.left) / z - p.pan[0]) / p.zoom - NW / 2, y = ((ev.clientY - r.top) / z - p.pan[1]) / p.zoom - NH / 2;
       var n = addNode(p, k, Math.round(x / 10) * 10, Math.round(y / 10) * 10); n.fresh = true; afterAdd(p, n);
     }
     document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up);
@@ -301,8 +306,8 @@
     $('#zl').textContent = Math.round(p.zoom * 100) + '%';
     $('#groups').innerHTML = p.groups.map(function (g) {
       var ns = g.nodes.map(function (k) { return node(p, k); }).filter(Boolean); if (!ns.length) return '';
-      var x0 = Math.min.apply(null, ns.map(function (n) { return n.x; })) - 20, y0 = Math.min.apply(null, ns.map(function (n) { return n.y; })) - 44, x1 = Math.max.apply(null, ns.map(function (n) { return n.x + 220; })) + 20, y1 = Math.max.apply(null, ns.map(function (n) { return n.y + 46; })) + 20;
-      return '<div class="cgroup" style="left:' + x0 + 'px;top:' + y0 + 'px;width:' + (x1 - x0) + 'px;height:' + (y1 - y0) + 'px"><div class="cgroup__h">' + ico('prep').replace('ico"', 'ico" style="width:20px;height:20px;background:var(--blue)"') + '<input data-g="' + g.id + '" value="' + esc(g.name) + '" aria-label="Group name"><button class="ibtn" data-ug="' + g.id + '" aria-label="Ungroup">' + I.x + '</button></div></div>';
+      var x0 = Math.min.apply(null, ns.map(function (n) { return n.x; })) - 20, y0 = Math.min.apply(null, ns.map(function (n) { return n.y; })) - 44, x1 = Math.max.apply(null, ns.map(function (n) { return n.x + NW; })) + 20, y1 = Math.max.apply(null, ns.map(function (n) { return n.y + NH; })) + 20;
+      return '<div class="cgroup" style="left:' + x0 + 'px;top:' + y0 + 'px;width:' + (x1 - x0) + 'px;height:' + (y1 - y0) + 'px"><div class="cgroup__h">' + ico('prep') + '<input data-g="' + g.id + '" value="' + esc(g.name) + '" aria-label="Group name"><button class="ibtn" data-ug="' + g.id + '" aria-label="Ungroup">' + I.x + '</button></div></div>';
     }).join('');
     $$('[data-g]').forEach(function (i) { i.addEventListener('change', function () { p.groups.filter(function (g) { return g.id === i.getAttribute('data-g'); })[0].name = i.value; dirty(p); }); i.addEventListener('pointerdown', function (e) { e.stopPropagation(); }); });
     $$('[data-ug]').forEach(function (b) { b.addEventListener('pointerdown', function (e) { e.stopPropagation(); }); b.addEventListener('click', function () { p.groups = p.groups.filter(function (g) { return g.id !== b.getAttribute('data-ug'); }); dirty(p); renderCanvas(); toast('Ungrouped'); }); });
@@ -310,26 +315,54 @@
       var sp = spec(n.k);
       var st = n.st === 'run' ? '<span class="spin"></span>' : n.st === 'ok' ? '<span style="color:var(--green)">' + I.check + '</span>' : n.st === 'err' ? '<span style="color:var(--red)">' + I.warn + '</span>' : '';
       return '<div class="node' + (ui.sel.indexOf(n.id) > -1 ? ' is-sel' : '') + (n.st === 'err' ? ' is-err' : '') + (n.fresh ? ' is-new' : '') + '" data-n="' + n.id + '" style="left:' + n.x + 'px;top:' + n.y + 'px" tabindex="0" aria-label="' + esc(sp.name) + ' block">' +
-        (sp.inp ? '<span class="port port--in" data-in="' + n.id + '"><span class="port__type">' + TYPE[sp.inp] + '</span></span>' : '') + ico(sp.cat) + '<span class="node__n">' + esc(n.label || sp.name) + '</span><span class="node__st">' + st + '</span><button class="ibtn" data-menu-btn data-nm="' + n.id + '" aria-label="Block actions">' + I.more + '</button>' +
-        (sp.out ? '<span class="port port--out" data-out="' + n.id + '"><span class="port__type">' + TYPE[sp.out] + '</span></span>' : '') + '</div>';
+        dots(n, sp.ins, 'in') + ico(sp.cat) + '<span class="node__n">' + esc(n.label || sp.name) + '</span><span class="node__st">' + st + '</span><button class="ibtn" data-menu-btn data-nm="' + n.id + '" aria-label="Block actions">' + I.more + '</button>' +
+        dots(n, sp.outs, 'out') + '</div>';
     }).join('');
     p.nodes.forEach(function (n) { delete n.fresh; });
     drawEdges(p);
     var empty = $('.canvas-empty'); if (empty) empty.remove();
     if (!p.nodes.length) { var e = document.createElement('div'); e.className = 'canvas-empty'; e.innerHTML = '<div><b>Start with a data source</b>Drag “Customer churn CSV” from the library onto the canvas.</div>'; $('#canvas').appendChild(e); }
   }
-  function portPos(n, which) { return [n.x + 110, which === 'in' ? n.y - 1 : n.y + 47]; }
-  function curve(a, b) { var dy = Math.max(40, Math.abs(b[1] - a[1]) / 2); return 'M' + a[0] + ' ' + a[1] + ' C' + a[0] + ' ' + (a[1] + dy) + ', ' + b[0] + ' ' + (b[1] - dy) + ', ' + b[0] + ' ' + b[1]; }
+  /* Dots share the block's width evenly: one sits in the middle, two at the thirds. */
+  function dots(n, types, side) { return types.map(function (ty, i) { return '<span class="port port--' + side + '" data-' + side + '="' + n.id + '" data-i="' + i + '" style="left:' + ((i + 1) / (types.length + 1) * 100).toFixed(2) + '%"><span class="port__type">' + TYPE[ty] + '</span></span>'; }).join(''); }
+  function portPos(n, side, i) { var c = spec(n.k)[side === 'in' ? 'ins' : 'outs'].length; return [n.x + NW * ((i || 0) + 1) / (c + 1), side === 'in' ? n.y : n.y + NH]; }
+  function poly(pts) { // right angles with a small radius
+    pts = pts.filter(function (q, i) { return !i || Math.abs(q[0] - pts[i - 1][0]) + Math.abs(q[1] - pts[i - 1][1]) > .5; });
+    var d = 'M' + pts[0].join(' ');
+    for (var i = 1; i < pts.length - 1; i++) {
+      var a = pts[i - 1], b = pts[i], c = pts[i + 1], l1 = Math.hypot(b[0] - a[0], b[1] - a[1]), l2 = Math.hypot(c[0] - b[0], c[1] - b[1]), q = Math.min(8, l1 / 2, l2 / 2);
+      d += ' L' + (b[0] - (b[0] - a[0]) / l1 * q) + ' ' + (b[1] - (b[1] - a[1]) / l1 * q) + ' Q' + b.join(' ') + ' ' + (b[0] + (c[0] - b[0]) / l2 * q) + ' ' + (b[1] + (c[1] - b[1]) / l2 * q);
+    }
+    return d + ' L' + pts[pts.length - 1].join(' ');
+  }
+  function curve(a, b) { // a wire that has to travel back up keeps the free curve
+    var dy = b[1] - a[1];
+    if (dy < 14) { var k = Math.max(40, Math.abs(dy) / 2); return 'M' + a[0] + ' ' + a[1] + ' C' + a[0] + ' ' + (a[1] + k) + ', ' + b[0] + ' ' + (b[1] - k) + ', ' + b[0] + ' ' + b[1]; }
+    return poly([a, [a[0], a[1] + dy / 2], [b[0], a[1] + dy / 2], b]);
+  }
+  /* Wires go around blocks, never behind them: first dots pass on the left, second dots on the right. */
+  function route(p, e, a, b) {
+    var s = portPos(a, 'out', e.o), t = portPos(b, 'in', e.i), dy = t[1] - s[1]; if (dy < 14) return curve(s, t);
+    var gap = dy, hit = [];
+    p.nodes.forEach(function (n) {
+      if (n === a) return; var g = n.y - s[1]; if (g > 6 && g < gap) gap = g;
+      if (n !== b && n.y > s[1] && n.y + NH < t[1] && t[0] > n.x - 6 && t[0] < n.x + NW + 6) hit.push(n);
+    });
+    var two = spec(a.k).outs.length > 1, y1 = s[1] + Math.min(24, gap / 2) + (two && gap > 30 ? (e.o ? -4 : 4) : 0);
+    if (!hit.length) return poly([s, [s[0], y1], [t[0], y1], t]);
+    var right = e.i > 0 || e.o > 0, xs = hit.map(function (n) { return n.x; }), lane = right ? Math.max.apply(null, xs) + NW + 11 : Math.min.apply(null, xs) - 11, y2 = t[1] - 11.5;
+    return poly([s, [s[0], y1], [lane, y1], [lane, y2], [t[0], y2], t]);
+  }
   function drawEdges(p, temp) {
     var svg = $('#edges'); if (!svg) return;
-    svg.innerHTML = p.edges.map(function (e) { var a = node(p, e.from), b = node(p, e.to); if (!a || !b) return ''; return '<path class="' + (ui.running && a.st === 'ok' && b.st === 'run' ? 'is-run' : (ui.sel.indexOf(a.id) > -1 || ui.sel.indexOf(b.id) > -1) ? 'is-ok' : '') + '" d="' + curve(portPos(a, 'out'), portPos(b, 'in')) + '"/>'; }).join('') + (temp || '');
+    svg.innerHTML = p.edges.map(function (e) { var a = node(p, e.from), b = node(p, e.to); if (!a || !b) return ''; return '<path class="' + (ui.running && a.st === 'ok' && b.st === 'run' ? 'is-run' : (ui.sel.indexOf(a.id) > -1 || ui.sel.indexOf(b.id) > -1) ? 'is-ok' : '') + '" d="' + route(p, e, a, b) + '"/>'; }).join('') + (temp || '');
   }
   function select(ids) { ui.sel = ids; $$('.node').forEach(function (el) { el.classList.toggle('is-sel', ids.indexOf(el.getAttribute('data-n')) > -1); }); drawEdges(pipe()); renderProps(); }
   function bindCanvas(p) {
     var cv = $('#canvas');
     cv.addEventListener('pointerdown', function (e) {
       if (e.button !== 0) return;
-      var out = e.target.closest('[data-out]'); if (out) { e.preventDefault(); return link(e, out.getAttribute('data-out')); }
+      var out = e.target.closest('[data-out]'); if (out) { e.preventDefault(); return link(e, out.getAttribute('data-out'), +out.getAttribute('data-i')); }
       var nm = e.target.closest('[data-nm]'); if (nm) return;
       var el = e.target.closest('.node');
       if (el) { e.preventDefault(); return moveNode(e, el.getAttribute('data-n')); }
@@ -351,8 +384,9 @@
   }
   function fit(p) {
     if (!p.nodes.length) { p.zoom = 1; p.pan = [40, 80]; renderCanvas(); return; }
-    var r0 = $('#canvas').getBoundingClientRect(), r = { width: r0.width / PZ(), height: r0.height / PZ() }, x0 = Math.min.apply(null, p.nodes.map(function (n) { return n.x; })) - 40, y0 = Math.min.apply(null, p.nodes.map(function (n) { return n.y; })) - 70, x1 = Math.max.apply(null, p.nodes.map(function (n) { return n.x + 220; })) + 40, y1 = Math.max.apply(null, p.nodes.map(function (n) { return n.y + 46; })) + 90;
-    var z = Math.min(1.25, Math.max(.3, Math.min(r.width / (x1 - x0), r.height / (y1 - y0)))); p.zoom = z; p.pan = [(r.width - (x1 - x0) * z) / 2 - x0 * z, (r.height - (y1 - y0) * z) / 2 - y0 * z + 10]; renderCanvas();
+    var r0 = $('#canvas').getBoundingClientRect(), r = { width: r0.width / PZ(), height: r0.height / PZ() }, x0 = Math.min.apply(null, p.nodes.map(function (n) { return n.x; })), y0 = Math.min.apply(null, p.nodes.map(function (n) { return n.y; })), x1 = Math.max.apply(null, p.nodes.map(function (n) { return n.x + NW; })), y1 = Math.max.apply(null, p.nodes.map(function (n) { return n.y + NH; }));
+    var T = 60, B = 58, X = 28, w = r.width - X * 2, h = r.height - T - B; // room for the toolbar and the step bar
+    var z = Math.min(1, Math.max(.3, Math.min(w / (x1 - x0), h / (y1 - y0)))); p.zoom = z; p.pan = [X + (w - (x1 - x0) * z) / 2 - x0 * z, T + (h - (y1 - y0) * z) / 2 - y0 * z]; renderCanvas();
   }
   function moveNode(e, nid) {
     var p = pipe(), n = node(p, nid), sx = e.clientX, sy = e.clientY, x0 = n.x, y0 = n.y, moved = false, el = $('.node[data-n="' + nid + '"]');
@@ -371,14 +405,14 @@
   }
 
   /* Typed connections, dragged port to port like Figma: compatible inputs light up blue, the rest go red; a bad drop says why. */
-  function link(e, fromId) {
-    var p = pipe(), a = node(p, fromId), sa = spec(a.k), cv = $('#canvas'), r = cv.getBoundingClientRect();
-    cv.classList.add('is-linking');
+  function link(e, fromId, oi) {
+    var p = pipe(), a = node(p, fromId), sa = spec(a.k), ot = sa.outs[oi], cv = $('#canvas'), r = cv.getBoundingClientRect();
+    cv.classList.add('is-linking'); var src = e.target.closest('[data-out]'); src.classList.add('is-from');
     $$('[data-in]').forEach(function (pt) {
       var b = node(p, pt.getAttribute('data-in')); if (b === a) { pt.classList.add('is-dim'); return; }
-      pt.classList.add(spec(b.k).inp === sa.out ? 'is-ok' : 'is-bad');
+      pt.classList.add(fits(ot, spec(b.k).ins[+pt.getAttribute('data-i')]) ? 'is-ok' : 'is-bad');
     });
-    var start = portPos(a, 'out');
+    var start = portPos(a, 'out', oi);
     function mv(ev) {
       var z = PZ(), w = [((ev.clientX - r.left) / z - p.pan[0]) / p.zoom, ((ev.clientY - r.top) / z - p.pan[1]) / p.zoom];
       var over = document.elementFromPoint(ev.clientX, ev.clientY), inPt = over && over.closest && over.closest('[data-in]');
@@ -386,33 +420,36 @@
       drawEdges(p, '<path class="' + cls + '" d="' + curve(start, w) + '"/>');
     }
     function up(ev) {
-      document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); cv.classList.remove('is-linking');
+      document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); cv.classList.remove('is-linking'); src.classList.remove('is-from');
       $$('[data-in]').forEach(function (pt) { pt.classList.remove('is-ok', 'is-bad', 'is-dim'); });
       var over = document.elementFromPoint(ev.clientX, ev.clientY), inPt = over && over.closest && over.closest('[data-in]');
-      if (!inPt) { var nd = over && over.closest && over.closest('.node'); if (nd && spec(node(p, nd.getAttribute('data-n')).k).inp) inPt = $('[data-in="' + nd.getAttribute('data-n') + '"]'); }
+      if (!inPt) { var nd = over && over.closest && over.closest('.node'); if (nd) { // dropped on the block itself: take the first dot that fits, a free one if there is one
+        var nk = nd.getAttribute('data-n'), pts = $$('[data-in="' + nk + '"]'), can = pts.filter(function (x) { return fits(ot, spec(node(p, nk).k).ins[+x.getAttribute('data-i')]); });
+        inPt = can.filter(function (x) { return !p.edges.some(function (y) { return y.to === nk && y.i === +x.getAttribute('data-i'); }); })[0] || can[0] || pts[0];
+      } }
       drawEdges(p); if (!inPt) return;
-      var b = node(p, inPt.getAttribute('data-in')), sb = spec(b.k);
+      var b = node(p, inPt.getAttribute('data-in')), sb = spec(b.k), ii = +inPt.getAttribute('data-i'), it = sb.ins[ii];
       if (b === a) return;
-      if (sb.inp !== sa.out) {
+      if (!fits(ot, it)) {
         var el = $('.node[data-n="' + b.id + '"]'); el.classList.remove('is-shake'); void el.offsetWidth; el.classList.add('is-shake');
-        toast('Can’t connect: “' + sb.name + '” needs a ' + TYPE[sb.inp] + ', “' + sa.name + '” outputs a ' + TYPE[sa.out] + '.' + hint(sa.out, sb.inp), true);
+        toast('Can’t connect: “' + sb.name + '” needs a ' + TYPE[it] + ' there, and this dot gives a ' + TYPE[ot] + '.' + hint(ot, it), true);
         return;
       }
       if (reaches(p, b.id, a.id)) { toast('That would create a loop. Data can’t flow back into a block it came from.', true); return; }
-      p.edges = p.edges.filter(function (x) { return x.to !== b.id; });
-      p.edges.push({ id: id('e'), from: a.id, to: b.id }); clearStatus(p); dirty(p); renderCanvas();
-      toast('Connected “' + sa.name + '” → “' + sb.name + '”');
+      p.edges = p.edges.filter(function (x) { return x.to !== b.id || x.i !== ii; });
+      wire(p, a, b, oi, ii); clearStatus(p); dirty(p); renderCanvas(); renderProps();
+      toast('Connected “' + sa.name + '” → “' + sb.name + '”' + (sa.outs.length + sb.ins.length > 2 ? ' (' + TYPE[ot] + ')' : ''));
     }
     document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up);
   }
-  function hint(out, inp) { if (out === 'df' && inp === 'split') return ' Add a Train / test split between them.'; if (out === 'split' && inp === 'df') return ' Prep the data before the split.'; if (inp === 'model') return ' Connect an estimator first.'; return ''; }
+  function hint(out, inp) { if (out === 'df' && (inp === 'train' || inp === 'test')) return ' Add a Train / test split between them.'; if (out === 'test' && inp === 'train') return ' Use the split’s other dot.'; if (out === 'train' && inp === 'test') return ' Score on data the model hasn’t seen: use the split’s other dot.'; if ((out === 'train' || out === 'test') && inp === 'df') return ' Prep the data before the split.'; if (inp === 'model') return ' Connect an estimator first.'; return ''; }
   function reaches(p, from, target) { var seen = {}, st = [from]; while (st.length) { var c = st.pop(); if (c === target) return true; if (seen[c]) continue; seen[c] = 1; p.edges.forEach(function (e) { if (e.from === c) st.push(e.to); }); } return false; }
   function clearStatus(p) { p.nodes.forEach(function (n) { n.st = ''; }); ui.banner = null; renderBanner(); }
 
   function nodeMenu(p, nid, btn) {
     var n = node(p, nid), sp = spec(n.k), m = $('#nmenu'), r = btn.getBoundingClientRect();
     select([nid]);
-    m.innerHTML = '<button data-a="viz"' + (sp.out === 'df' ? '' : ' disabled') + '>' + I.hist + 'Visualize output</button><button data-a="dup">Duplicate</button><button data-a="saveblk">Save as block</button><button data-a="rename">Rename</button><hr><button class="danger" data-a="del">Delete</button>';
+    m.innerHTML = '<button data-a="viz"' + (sp.outs[0] === 'df' ? '' : ' disabled') + '>' + I.hist + 'Visualize output</button><button data-a="dup">Duplicate</button><button data-a="saveblk">Save as block</button><button data-a="rename">Rename</button><hr><button class="danger" data-a="del">Delete</button>';
     openMenu(m, r.right / PZ() - 180, r.bottom / PZ() + 4);
     $$('[data-a]', m).forEach(function (a) { a.addEventListener('click', function () {
       if (a.disabled) return; closeMenus(); var act = a.getAttribute('data-a');
@@ -443,7 +480,7 @@
       $$('[data-x]', m).forEach(function (b) { b.addEventListener('click', closeModal); });
       var ok = function () {
         var name = i.value.trim(); if (!name) return;
-        var c = { k: id('c'), cat: sp.cat, name: name, inp: sp.inp, out: sp.out, desc: 'Saved from ' + p.name + '. ' + sp.desc, fresh: true, props: sp.props.map(function (pr) { var x = pr.slice(); x[2] = n.vals[pr[0]]; return x; }) };
+        var c = { k: id('c'), cat: sp.cat, name: name, ins: sp.ins, outs: sp.outs, desc: 'Saved from ' + p.name + '. ' + sp.desc, fresh: true, props: sp.props.map(function (pr) { var x = pr.slice(); x[2] = n.vals[pr[0]]; return x; }) };
         S.custom.push(c); ui.tab = 'project'; closeModal(); renderLib(); toast('“' + name + '” saved to the Project library');
       };
       i.addEventListener('keydown', function (e) { if (e.key === 'Enter') ok(); });
@@ -458,15 +495,17 @@
       var nIn = p.nodes.length, nE = p.edges.length;
       el.innerHTML = '<h2>Properties</h2>' + (ui.sel.length > 1 ? '<div class="props__empty"><b>' + ui.sel.length + ' blocks selected</b>Group them to keep related steps together.<div style="margin-top:12px"><button class="btn" id="grp">Group selected</button></div></div>'
         : '<div class="props__h">' + esc(p.name) + '</div><div class="props__body"><div class="props__meta"><span>Type</span><b>' + esc(p.type) + '</b><span>Blocks</span><b>' + nIn + '</b><span>Connections</span><b>' + nE + '</b><span>Runs</span><b>' + S.history.filter(function (h) { return h.pipe === p.name; }).length + '</b></div><label class="fld"><span>Description</span><textarea id="pdesc" placeholder="What is this experiment for?">' + esc(p.desc || '') + '</textarea></label>' +
-          '<div class="props__empty" style="padding:8px 0"><b>Tips</b><ul><li>Drag from a block’s bottom dot to another block’s top dot.</li><li>Blue dots accept the connection. Red ones would break the run.</li><li>Place blocks anywhere. Click one to edit its inputs here.</li><li>Shift-click to select several blocks, then group them.</li><li>Delete removes the selected block.</li></ul></div></div>');
+          '<div class="props__empty" style="padding:8px 0"><b>Tips</b><ul><li>Drag from a bottom dot to another block’s top dot.</li><li>Top dots are inputs, bottom dots are outputs. Some blocks have two.</li><li>Blue dots accept the connection. Red ones would break the run.</li><li>Place blocks anywhere. Click one to edit its inputs here.</li><li>Shift-click to select several blocks, then group them.</li><li>Delete removes the selected block.</li></ul></div></div>');
       var g = $('#grp'); if (g) g.addEventListener('click', function () { groupSel(p); });
       var d = $('#pdesc'); if (d) d.addEventListener('input', function () { p.desc = d.value; dirty(p); });
       return;
     }
     var n = node(p, ui.sel[0]); if (!n) return;
-    var sp = spec(n.k), up = p.edges.filter(function (e) { return e.to === n.id; })[0];
+    var sp = spec(n.k);
+    var ins = sp.ins.map(function (ty, i) { var up = p.edges.filter(function (e) { return e.to === n.id && e.i === i; })[0], src = up && node(p, up.from); return TYPE[ty] + (src ? ' · from ' + esc(src.label || spec(src.k).name) : ' · <span style="color:var(--red)">not connected</span>'); });
+    var meta = function (one, many, list) { return list.length ? list.map(function (x, i) { return '<span>' + (i ? '' : list.length > 1 ? many : one) + '</span><b>' + x + '</b>'; }).join('') : '<span>' + one + '</span><b>none</b>'; };
     el.innerHTML = '<h2>Properties</h2><div class="props__h">' + ico(sp.cat) + esc(n.label || sp.name) + '</div><div class="props__body"><p style="color:var(--muted);margin-bottom:6px">' + esc(sp.desc) + '</p>' +
-      '<div class="props__meta"><span>Input</span><b>' + (sp.inp ? TYPE[sp.inp] + (up ? ' · from ' + esc(spec(node(p, up.from).k).name) : ' · <span style="color:var(--red)">not connected</span>') : 'none') + '</b><span>Output</span><b>' + (sp.out ? TYPE[sp.out] : '–') + '</b></div>' +
+      '<div class="props__meta">' + meta('Input', 'Inputs', ins) + meta('Output', 'Outputs', sp.outs.map(function (ty) { return TYPE[ty]; })) + '</div>' +
       sp.props.map(function (pr, i) {
         var v = n.vals[pr[0]] == null ? '' : n.vals[pr[0]], req = pr[3], bad = req && n.st === 'err' && !String(v).trim();
         var input = pr[1] === 'select' ? '<select data-pi="' + i + '">' + pr[4].map(function (o) { return '<option' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>'
@@ -474,7 +513,7 @@
           : '<input data-pi="' + i + '" ' + (pr[1] === 'number' ? 'inputmode="decimal"' : '') + ' value="' + esc(v) + '" placeholder="' + (req ? 'Required' : 'Optional') + '">';
         return '<label class="fld' + (bad ? ' is-bad' : '') + '"><span>' + esc(pr[0]) + (req ? ' *' : '') + '</span>' + input + '</label>';
       }).join('') +
-      (sp.out === 'df' ? '<button class="link" id="vizbtn" style="margin-top:6px">' + I.hist + ' Visualize dataset</button>' : '') +
+      (sp.outs[0] === 'df' ? '<button class="link" id="vizbtn" style="margin-top:6px">' + I.hist + ' Visualize dataset</button>' : '') +
       '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn--ghost" id="sblk">Save as block</button><button class="btn btn--ghost" id="dblk" style="color:var(--red)">Delete</button></div></div>';
     $$('[data-pi]', el).forEach(function (f) { f.addEventListener('input', function () { var pr = sp.props[+f.getAttribute('data-pi')]; n.vals[pr[0]] = f.value; if (n.st) { n.st = ''; renderCanvas(); } f.closest('.fld').classList.remove('is-bad'); dirty(p); }); f.addEventListener('change', function () { dirty(p); }); });
     var vb = $('#vizbtn', el); if (vb) vb.addEventListener('click', function () { vizModal(p, n); });
@@ -507,7 +546,7 @@
     var problems = [];
     p.nodes.forEach(function (n) {
       var sp = spec(n.k);
-      if (sp.inp && !p.edges.some(function (e) { return e.to === n.id; })) problems.push([n, '“' + (n.label || sp.name) + '” has no input. Connect a ' + TYPE[sp.inp] + ' into it.']);
+      sp.ins.some(function (ty, i) { if (p.edges.some(function (e) { return e.to === n.id && e.i === i; })) return false; problems.push([n, '“' + (n.label || sp.name) + '” is missing its ' + TYPE[ty] + '. Connect one to its ' + (sp.ins.length > 1 ? (i ? 'right' : 'left') + ' ' : '') + 'top dot.']); return true; });
       sp.props.forEach(function (pr) { if (pr[3] && !String(n.vals[pr[0]] == null ? '' : n.vals[pr[0]]).trim() && !problems.some(function (x) { return x[0] === n; })) problems.push([n, '“' + (n.label || sp.name) + '” is missing “' + pr[0] + '”.']); });
     });
     if (p.type === 'Training' && !p.nodes.some(function (n) { return spec(n.k).cat === 'est'; })) problems.push([null, 'A training pipeline needs an estimator, like Random forest or XGBoost.']);
@@ -528,7 +567,7 @@
     var depth = Math.max.apply(null, order.map(function (n) { return lvl[n.id]; })) + 1, done = 0;
     order.forEach(function (n) {
       var t = lvl[n.id] * 650;
-      runT.push(setTimeout(function () { n.st = 'run'; renderCanvas(); ui.banner.pct = Math.round(done / order.length * 100); ui.banner.text = (n.label || spec(n.k).name) + '…'; renderBanner(); }, t));
+      runT.push(setTimeout(function () { if (!ui.banner || pipe() !== p) return; n.st = 'run'; renderCanvas(); ui.banner.pct = Math.round(done / order.length * 100); ui.banner.text = (n.label || spec(n.k).name) + '…'; renderBanner(); }, t));
       runT.push(setTimeout(function () { n.st = 'ok'; done++; renderCanvas(); }, t + 560));
     });
     runT.push(setTimeout(function () {
@@ -538,7 +577,7 @@
       var secs = Math.round((Date.now() - t0) / 1000 * 18), dur = Math.floor(secs / 60) + 'm ' + String(secs % 60).padStart(2, '0') + 's';
       p.runs++; if (p.type === 'Training') { p.trained = true; p.status = p.status === 'deployed' ? 'deployed' : 'trained'; }
       S.history.unshift({ pipe: p.name, type: p.type, n: S.history.filter(function (h) { return h.pipe === p.name; }).length + 1, when: ago(0), dur: dur, model: est ? spec(est.k).name : 'Random forest', metric: p.type === 'Inference' ? '7,043 rows scored' : metric, status: 'Succeeded', fresh: true });
-      ui.banner = p.type === 'Training' ? { kind: 'ok', text: 'Trained in ' + dur + ' · ' + metric + '. Saved to run history.', action: 'Request deployment', fn: function () { deployModal(p); } } : { kind: 'ok', text: 'Scored 7,043 rows in ' + dur + '.', action: 'Run history', fn: function () { historyModal(p.name); } };
+      ui.banner = p.type === 'Training' ? { kind: 'ok', text: 'Trained in ' + dur + ' · ' + metric, action: 'Request deployment', fn: function () { deployModal(p); } } : { kind: 'ok', text: 'Scored 7,043 rows in ' + dur + '.', action: 'Run history', fn: function () { historyModal(p.name); } };
       renderBanner(); renderSteps(); dirty(p);
     }, depth * 650 + 200));
   }
@@ -553,21 +592,21 @@
   /* Visualize a block's output: column histograms; nulls disappear once a cleaning block runs upstream. */
   var COLS = ['customer_id', 'tenure', 'plan', 'region', 'monthly_charges', 'total_charges', 'support_calls', 'churned'];
   var PLANS = ['basic', 'plus', 'premium'], REG = ['east', 'west', 'north', 'south'];
-  function rows(n, cleaned, encoded) {
+  function rows(n, up) { // same customers before and after: fill puts the median in, drop removes the row
     var out = [], seed = 7;
     function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
     for (var i = 0; i < n; i++) {
-      var t = Math.floor(rnd() * 72) + 1, m = +(20 + rnd() * 90).toFixed(2), tot = rnd() < .12 && !cleaned ? null : +(t * m * (0.9 + rnd() * .2)).toFixed(2);
+      var t = Math.floor(rnd() * 72) + 1, m = +(20 + rnd() * 90).toFixed(2), gone = rnd() < .12, tot = +(t * m * (0.9 + rnd() * .2)).toFixed(2);
+      if (gone) tot = up.indexOf('fill') > -1 ? 1412.65 : null;
       var r = { customer_id: 'C' + (10342 + i * 7), tenure: t, plan: PLANS[Math.floor(rnd() * 3)], region: REG[Math.floor(rnd() * 4)], monthly_charges: m, total_charges: tot, support_calls: Math.floor(rnd() * rnd() * 9), churned: rnd() < .27 ? 1 : 0 };
-      if (encoded) { r['plan_' + r.plan] = 1; }
-      out.push(r);
+      if (tot !== null || up.indexOf('dropna') < 0) out.push(r);
     }
     return out;
   }
-  function upstream(p, n) { var ks = [], c = n; while (c) { ks.push(c.k); var e = p.edges.filter(function (x) { return x.to === c.id; })[0]; c = e ? node(p, e.from) : null; } return ks; }
+  function upstream(p, n) { var ks = [], c = n; while (c) { ks.push(c.k); var e = p.edges.filter(function (x) { return x.to === c.id && !x.i; })[0]; c = e ? node(p, e.from) : null; } return ks; }
   function vizModal(p, n) {
     var up = upstream(p, n), cleaned = up.indexOf('dropna') > -1 || up.indexOf('fill') > -1, encoded = up.indexOf('onehot') > -1;
-    var data = rows(60, cleaned, false), cols = COLS.concat(encoded ? ['plan_basic', 'plan_plus', 'plan_premium'] : []);
+    var data = rows(60, up), cols = COLS.concat(encoded ? ['plan_basic', 'plan_plus', 'plan_premium'] : []);
     if (encoded) data.forEach(function (r) { ['basic', 'plus', 'premium'].forEach(function (k) { r['plan_' + k] = r.plan === k ? 1 : 0; }); });
     var sel = 'total_charges';
     function stats(c) {
@@ -582,7 +621,7 @@
       $('.viz__t', m).innerHTML = '<table><thead><tr>' + cols.map(function (c) { var st = stats(c); return '<th data-col="' + c + '" class="' + (c === sel ? 'is-on' : '') + '" style="padding:0"><div class="hist">' + st.bins.slice(0, 14).map(function (b) { return '<i style="height:' + Math.round(b / st.max * 100) + '%;' + (st.nulls ? 'background:var(--red)' : '') + '"></i>'; }).join('') + '</div><div style="padding:6px 12px">' + c + (st.nulls ? ' <span style="color:var(--red)">• ' + st.nulls + '</span>' : '') + '</div></th>'; }).join('') + '</tr></thead><tbody>' +
         data.slice(0, 40).map(function (r) { return '<tr>' + cols.map(function (c) { var v = r[c]; return '<td class="' + (v == null ? 'is-null' : '') + '">' + (v == null ? 'null' : esc(v)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
       $('.viz__side', m).innerHTML = '<h3>' + sel + '</h3><span style="color:var(--muted)">' + (s.num ? 'Numeric' : 'Categorical') + ' column</span><div class="big">' + s.bins.map(function (b) { return '<i style="height:' + Math.round(b / s.max * 100) + '%"></i>'; }).join('') + '</div><div class="kv"><span>Rows</span><b>' + data.length + '</b><span>Missing</span><b class="' + (s.nulls ? 'bad' : '') + '">' + s.nulls + '</b><span>Unique</span><b>' + s.uniq + '</b>' + (s.num ? '<span>Mean</span><b>' + s.mean.toFixed(2) + '</b>' : '') + '</div>' +
-        (s.nulls ? '<p style="margin-top:14px;color:var(--muted)">' + s.nulls + ' rows are missing ' + sel + '. Add <b style="color:#fff">Drop nulls</b> or <b style="color:#fff">Fill missing values</b> before this block.</p>' : cleaned && sel === 'total_charges' ? '<p style="margin-top:14px;color:#9be34d">No missing values. The cleaning step upstream handled it.</p>' : '');
+        (s.nulls ? '<p style="margin-top:14px;color:var(--muted)">' + s.nulls + ' rows are missing ' + sel + '. Add <b style="color:#fff">Drop nulls</b> or <b style="color:#fff">Fill missing values</b> before this block.</p>' : cleaned && sel === 'total_charges' ? '<p style="margin-top:14px;color:var(--green)">No missing values. The cleaning step upstream handled it.</p>' : '');
       $$('[data-col]', m).forEach(function (th) { th.addEventListener('click', function () { sel = th.getAttribute('data-col'); paint(m); }); });
     }
     modal('<div class="m-h">Output of “' + esc(n.label || spec(n.k).name) + '” · sample of 7,043 rows<button class="ibtn" data-x aria-label="Close">' + I.x + '</button></div><div class="viz"><div class="viz__t"></div><div class="viz__side"></div></div>', 'modal--wide', function (m) { $('[data-x]', m).addEventListener('click', closeModal); paint(m); });

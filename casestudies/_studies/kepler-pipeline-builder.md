@@ -10,6 +10,7 @@ subtitle: "Stradigi AI built machine learning for clients, one contract at a tim
 layout: "calm"
 client: "Stradigi AI"
 clientDesc: "ML agency turned product company"
+clientUrl: "https://www.stradigi.ai/"
 role: "Lead Product & Motion Design"
 focus: "Internal pipeline builder"
 heroVideo: "/wp-content/uploads/2022/11/TylerWhite-KeplerTeaser-optimized.mp4"
@@ -93,7 +94,9 @@ Three principles guided the builder.
 <div><!-- cs-dots:library --><p class="cs-k">Solve once</p><p>New code becomes a block in the library, so each project starts further ahead than the last.</p></div>
 </div>
 
-![Creating a pipeline, dropping three blocks anywhere on the canvas, then dragging from port to port to connect them](/assets/images/case-studies/kepler/kepler-build.mp4 "<b>Blocks.</b> Drop blocks anywhere on the canvas. Drag from one block's output dot to another's input to connect them, the way you'd wire a prototype in Figma.")
+The clips below are from a working prototype I rebuilt for this case study. The interface is refreshed; the flows are the originals.
+
+![Creating a pipeline, dropping three blocks anywhere on the canvas, then dragging from port to port to connect them](/assets/images/case-studies/kepler/kepler-build.mp4 "<b>Blocks.</b> Drop blocks anywhere on the canvas. Drag from one block's output dot to another's input to connect them, the way you'd wire a prototype in Figma. Some blocks take or give more than one thing: a split hands out a training set and a test set.")
 
 ## Start with the messiest part
 
@@ -115,7 +118,7 @@ The tool needed a process around it. When a client raised a problem, the team ch
 
 ![Saving a configured block to the project library, then grouping two blocks](/assets/images/case-studies/kepler/kepler-reuse.mp4 "<b>Solved once, reused after.</b> A configured block saves to the Project library for every pipeline in the project. Related steps group together.")
 
-![A 40-block experiment: clicking blocks updates the properties panel, a block is moved, then the pipeline runs branch by branch](/assets/images/case-studies/kepler/kepler-lab.mp4 "<b>At full size.</b> A real experiment runs 40 blocks or more: several sources, shared prep, models compared side by side. Click any block and the right panel shows its inputs. Independent branches run at the same time.")
+![A 41-block experiment: clicking blocks updates the properties panel, then the view zooms in and the pipeline runs branch by branch](/assets/images/case-studies/kepler/kepler-lab.mp4 "<b>At full size.</b> A real experiment runs 40 blocks or more: several sources, shared prep, models compared side by side. Click any block and the right panel shows its inputs. Independent branches run at the same time.")
 
 <!-- loop:4 -->
 

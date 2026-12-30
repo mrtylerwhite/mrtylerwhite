@@ -133,7 +133,7 @@
       '<div class="kv"><span>Unique values</span><b>' + fmt(col.uniq) + '</b><span>Missing</span><b style="' + (col.miss ? 'color:var(--red)' : '') + '">' + col.miss + '</b>' + (col.mean ? '<span>Average</span><b>' + col.mean + '</b>' : '') + (col.top ? '<span>Most common</span><b>' + col.top + '</b>' : '') + '</div>' +
       (col.miss ? '<div class="hint">' + I.spark + '<span>' + col.miss + ' rows are missing a value. Kepler fills them in during training, so you don’t have to clean this file.</span></div>' : col.id ? '<div class="hint">' + I.info + '<span>IDs are unique to each row, so they can’t predict anything. Left out automatically.</span></div>' : col.target ? '<div class="hint">' + I.spark + '<span>Yes / No with enough of each answer. A good target for classification.</span></div>' : '') +
       '</div></div></div></div>' +
-      foot(tgt ? 'Predicting <b>' + tgt + '</b> from <b>' + feats.length + ' columns</b>' : 'Choose the column to predict', 'data', 'prefs', 'Training preferences', !!tgt && feats.length > 0);
+      foot(tgt ? 'Predicting <b>' + tgt + '</b> from <b>' + feats.length + ' columns</b>' : 'Choose the column to predict', 'data', 'prefs', 'Set budget', !!tgt && feats.length > 0);
   }
   /* 4. Training preferences */
   function est() { var b = S.budget, f = 1 - Math.exp(-(b - 1350) / 3600), o = S.opt === 'Accuracy' ? .02 : S.opt === 'Speed' ? -.025 : 0; return { acc: Math.min(.95, .79 + .11 * f + o), mins: Math.round((6 + 52 * f) * (S.opt === 'Speed' ? .6 : S.opt === 'Accuracy' ? 1.3 : 1)) }; }
