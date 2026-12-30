@@ -14,6 +14,9 @@ heroVideo: "/assets/images/case-studies/verify/verify-e2e.mp4"
 poster: "/assets/images/case-studies/verify/verify-e2e.webp"
 stats: "$1.1M|ARR from a new product line|dollar|up:Year one ;; +20–30%|Feature adoption vs baseline|click|up:Per release ;; <10 min|Average document review time|timer|down:From days ;; 8 months|To a production release|calendar"
 layout: "calm"
+cardImage: "/assets/images/case-studies/verify/cover.webp"
+cardClip: "/assets/images/case-studies/verify/verify-compare.mp4"
+cardMeta: "GlobalVision Verify · Founding product designer"
 cta: "case-study"
 ---
 
@@ -56,8 +59,6 @@ I sat down with five to seven reviewers from pharmaceutical regulatory and compl
 <div class="cs-chat__msg"><img class="cs-chat__who" src="/assets/images/case-studies/verify/avatar-reviewer.webp" width="40" height="40" alt="Reviewer:"><p>Just make the software do it for me.</p></div>
 <p class="cs-chat__by">A compliance reviewer. We heard it again and again in interviews.</p>
 </div>
-
-![An in-app prompt inviting Verify users to a paid interview session](/wp-content/uploads/2023/11/Rectangle-36-2.png "<b>Research, recruited in the product.</b> An in-app prompt offered a paid session to the reviewers using Verify every day.")
 
 <!-- loop:3 -->
 
@@ -107,6 +108,10 @@ Each release lifted adoption of the new feature 20 to 30% over our baseline.
 Measuring that was rough at first. Google Analytics was the only tracking we had, and it couldn't see much of what people did inside the product. So I made the case for a proper product analytics tool, so every release could be tracked against the one before it.
 
 ![An in-context tour on the Prep step points to Full Page Graphics Compare, then the Inspect button, then Difference Types on the results](/assets/images/case-studies/verify/verify-tour.mp4 "<b>In context.</b> A beacon marks the new setting. Two tips explain it when you get there, then close.")
+
+I owned the NPS tool as well as Chameleon, so a low score never just sat in a report. It opened an in-app invite: $50 for a 45-minute interview, so I could hear what wasn't working.
+
+![In-app invite shown after a low NPS score, offering $50 for a 45-minute user interview](/wp-content/uploads/2023/11/Rectangle-36-2.png "<b>Low score, follow-up.</b> A low NPS score opened an invite to a paid interview about the issues they were having.")
 
 ## Teach it your brand names once
 

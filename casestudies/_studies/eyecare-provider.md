@@ -14,6 +14,7 @@ heroImage: "/wp-content/uploads/2020/10/ecp-hero.webp"
 stats: "600+|Eyelation locations|pin ;; 100,000+|Pairs sold before this project|store ;; 3 steps|Create store, invite patients, make sales|checks"
 note: "This project predates my B2B SaaS work. It's here for the white-label platform design and the multi-stakeholder UX, not for outcome metrics. I don't have post-launch numbers for it."
 layout: "calm"
+cardMeta: "Eyelation · White-label e-commerce"
 cta: "case-study"
 ---
 

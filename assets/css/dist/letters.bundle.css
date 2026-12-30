@@ -2114,7 +2114,7 @@ body.ds-standalone-nav #main-header #logo {
    Type and colour come from the design system (tokens.css, headings.css).
 ───────────────────────────────────────────────────────────────────────────── */
 
-.letters-page #page-container {
+body.letters-page { margin: 0; } .letters-page #page-container {
   background: var(--ds-color-page);
 }
 
@@ -3349,7 +3349,7 @@ img.letters-feature__art {
 
 @media (max-width: 720px) {
   .letters,
-  .letter { padding: 112px 12px 72px; } /* 12px + 8px body margin = the site's 20px side margin */
+  .letter { padding: 112px 20px 72px; }
   .letters-feature { min-height: 360px; }
   /* With a cover: drawing on top, text below it, nothing overlapping */
   .letters-feature:has(img.letters-feature__art) { min-height: 0; flex-direction: column; align-items: stretch; }
@@ -4715,43 +4715,27 @@ a.cs-kpi:hover .cs-kpi__go { background: var(--cs-accent); color: var(--cs-fg); 
   padding: 0;
   list-style: none;
 }
-.cs-card__link {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  text-decoration: none;
-  color: inherit;
+.cs-card__link { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+.cs-card__media { position: relative; display: block; aspect-ratio: 4 / 3; margin-bottom: 14px; border-radius: 16px; overflow: hidden; isolation: isolate; background: var(--ds-color-dark) url("/assets/images/case-studies/scenes/dusk.webp") center / cover; }
+.cs-card:nth-child(even) .cs-card__media { background-image: url("/assets/images/case-studies/scenes/dawn.webp"); }
+.cs-card__zoom { position: absolute; inset: 0; transition: transform .6s cubic-bezier(.22,1,.36,1); }
+.cs-card__link:hover .cs-card__zoom, .cs-card__link:focus-visible .cs-card__zoom { transform: scale(1.035); }
+.cs-card__zoom::before {
+  content: ""; position: absolute; left: 7%; top: 13.57%; width: 86%; aspect-ratio: 86 / 54.65; border-radius: 16px;
+  background: linear-gradient(160deg, rgba(255,255,255,.44), rgba(255,255,255,.16) 45%, rgba(255,255,255,.28)); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.4), inset 0 1px 0 rgba(255,255,255,.6), 0 18px 40px -20px rgba(35,9,20,.5);
 }
-.cs-card__img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  margin-bottom: 8px;
-  border-radius: var(--ds-radius-md);
-  background: var(--ds-color-surface-inset);
-  box-shadow: 0 0 0 1px rgba(35,9,20,0.06);
-  transition: transform 0.4s var(--ds-ease-out);
-}
-.cs-card__link:hover .cs-card__img { transform: translateY(-3px); }
-.cs-card__eyebrow {
-  font-family: var(--ds-font-mono);
-  font-size: 11px;
-  line-height: 16px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--letters-gold);
-}
-.cs-card__title {
-  font-size: 17px;
-  line-height: 1.35;
-  font-weight: 600;
-  color: var(--ds-color-text-strong);
-}
+.cs-card__zoom img, .cs-card__zoom video { position: absolute; left: 8.2%; top: 15.17%; width: 83.6%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 11px; transition: opacity .3s ease; }
+.cs-card__zoom video { opacity: 0; }
+.cs-card__link.is-playing video { opacity: 1; }
+.cs-card__title { font-size: 17px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; color: var(--ds-color-text-strong); }
+.cs-card__meta { margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--ds-color-muted); }
+@media (prefers-reduced-motion: reduce) { .cs-card__zoom { transition: none; } }
 .cs-card__link:hover .cs-card__title { text-decoration: underline; text-decoration-color: var(--letters-gold); }
 @media (max-width: 720px) {
   .cs-media { margin-left: 0; margin-right: 0; padding: 8px; border-radius: var(--ds-radius-lg); }
   .cs-media--2, .cs-media--3 { grid-template-columns: 1fr; }
-  .cs-more__list { grid-template-columns: 1fr; }
+  .cs-more__list { grid-template-columns: 1fr; gap: 36px; }
 }
 
 /* ── FAQ accordion (Tailark Quartz faqs-1, one column) ───────────────────── */

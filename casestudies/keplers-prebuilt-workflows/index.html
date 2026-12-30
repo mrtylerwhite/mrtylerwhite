@@ -32,11 +32,11 @@
   <link rel="preconnect" href="https://p.typekit.net" crossorigin />
   <link rel="preload" as="style" href="https://use.typekit.net/fks5kmr.css" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://use.typekit.net/fks5kmr.css" /></noscript>
-  <link rel="stylesheet" href="/assets/css/dist/letters.critical.css?v=a785fdc5" />
-  <link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=062fc17f" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=062fc17f" /></noscript>
-  <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="/assets/css/system/site-footer.css?v=e21d8b23" /></noscript>
+  <link rel="stylesheet" href="/assets/css/dist/letters.critical.css?v=ec6ef706" />
+  <link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=04256d74" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/assets/css/dist/letters.bundle.css?v=04256d74" /></noscript>
+  <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=2990995c" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/assets/css/system/site-footer.css?v=2990995c" /></noscript>
   <link rel="preload" as="image" href="/assets/images/case-studies/kepler-gen/gen-predict.webp" fetchpriority="high" />
 <!-- partial:head -->
 <style id="page-transitions">
@@ -250,15 +250,15 @@ html.is-portfolio [data-upsell] { display: none !important; }
     <h2 id="more-heading" class="letters-label">More case studies</h2>
     <ul class="cs-more__list"><li class="cs-card">
     <a class="cs-card__link" href="/casestudies/eyecare-provider/" data-track-event="case_study_more_click">
-      <img class="cs-card__img" src="/wp-content/uploads/2020/10/ecp-hero.webp" alt="" loading="lazy" decoding="async" />
-      <span class="cs-card__eyebrow">Eyelation</span>
+      <span class="cs-card__media"><span class="cs-card__zoom"><img src="/wp-content/uploads/2020/10/ecp-hero.webp?v=da15ef93" alt="" loading="lazy" decoding="async" /></span></span>
       <span class="cs-card__title">Online eyewear sales for eye care providers, without building a store</span>
+      <span class="cs-card__meta">Eyelation · White-label e-commerce</span>
     </a>
   </li><li class="cs-card">
     <a class="cs-card__link" href="/casestudies/guroo-chat-app/" data-track-event="case_study_more_click">
-      <img class="cs-card__img" src="/wp-content/uploads/2020/10/Guroo-5.webp" alt="" loading="lazy" decoding="async" />
-      <span class="cs-card__eyebrow">Guroo</span>
+      <span class="cs-card__media"><span class="cs-card__zoom"><img src="/wp-content/uploads/2020/10/Guroo-5.webp?v=8a98034c" alt="" loading="lazy" decoding="async" /></span></span>
       <span class="cs-card__title">Designing for connection: a safer dating app MVP</span>
+      <span class="cs-card__meta">Guroo · Consumer MVP</span>
     </a>
   </li></ul>
   </section>
@@ -390,6 +390,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
 })();
 </script>
 <script>(function(){var v=[].slice.call(document.querySelectorAll("video.cs-clip"));if(!v.length)return;var still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;v.forEach(function(el){el.removeAttribute("autoplay");el.pause();});if(still||!("IntersectionObserver" in window)){if(!still)v.forEach(function(el){el.play().catch(function(){});});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.play().catch(function(){});}else{e.target.pause();}});},{threshold:0.35});v.forEach(function(el){io.observe(el);});})();</script>
+<script>(function(){var c=[].slice.call(document.querySelectorAll(".cs-card__link[data-clip]"));if(!c.length||!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;function play(a){var v=a.querySelector("video");if(!v.src)v.src=v.getAttribute("data-src");var p=v.play();if(p&&p.then)p.then(function(){a.classList.add("is-playing");}).catch(function(){});}function stop(a){a.classList.remove("is-playing");a.querySelector("video").pause();}if(matchMedia("(hover: none)").matches&&"IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){(e.isIntersecting?play:stop)(e.target);});},{threshold:.6});c.forEach(function(a){io.observe(a);});return;}c.forEach(function(a){["pointerenter","focus"].forEach(function(n){a.addEventListener(n,function(){play(a);});});["pointerleave","blur"].forEach(function(n){a.addEventListener(n,function(){stop(a);});});});})();</script>
 <script>(function(){var n=[].slice.call(document.querySelectorAll(".cs-chat,.cs-dots"));if(!n.length||!("IntersectionObserver" in window)||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;n.forEach(function(el){el.classList.add("is-waiting");});var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove("is-waiting");e.target.classList.add("is-in");io.unobserve(e.target);}});},{threshold:0.4});n.forEach(function(el){io.observe(el);});})();</script>
 <!-- partial:footer hide="portfolio" -->
 <footer class="site-footer" role="contentinfo">

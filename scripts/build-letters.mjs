@@ -2156,16 +2156,18 @@ function studyHero(study) {
   return "";
 }
 
+// Same cover as the home page and /case-studies/: the product in a glass window on a wallpaper, playing on hover or in view.
 function studyCard(study) {
-  const img = study.poster || study.heroImage;
+  const img = study.cardImage || study.poster || study.heroImage;
   return `<li class="cs-card">
-    <a class="cs-card__link" href="/casestudies/${study.slug}/" data-track-event="case_study_more_click">
-      ${img ? `<img class="cs-card__img" src="${esc(img)}" alt="" loading="lazy" decoding="async" />` : ""}
-      <span class="cs-card__eyebrow">${esc(study.client)}</span>
+    <a class="cs-card__link" href="/casestudies/${study.slug}/"${study.cardClip ? " data-clip" : ""} data-track-event="case_study_more_click">
+      <span class="cs-card__media"><span class="cs-card__zoom">${img ? `<img src="${asset(img)}" alt="" loading="lazy" decoding="async" />` : ""}${study.cardClip ? `<video muted loop playsinline preload="none" data-src="${asset(study.cardClip)}" aria-hidden="true"></video>` : ""}</span></span>
       <span class="cs-card__title">${esc(study.title)}</span>
+      <span class="cs-card__meta">${esc(study.cardMeta || study.client)}</span>
     </a>
   </li>`;
 }
+const CS_CARD_JS = `<script>(function(){var c=[].slice.call(document.querySelectorAll(".cs-card__link[data-clip]"));if(!c.length||!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;function play(a){var v=a.querySelector("video");if(!v.src)v.src=v.getAttribute("data-src");var p=v.play();if(p&&p.then)p.then(function(){a.classList.add("is-playing");}).catch(function(){});}function stop(a){a.classList.remove("is-playing");a.querySelector("video").pause();}if(matchMedia("(hover: none)").matches&&"IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){(e.isIntersecting?play:stop)(e.target);});},{threshold:.6});c.forEach(function(a){io.observe(a);});return;}c.forEach(function(a){["pointerenter","focus"].forEach(function(n){a.addEventListener(n,function(){play(a);});});["pointerleave","blur"].forEach(function(n){a.addEventListener(n,function(){stop(a);});});});})();</script>\n`;
 
 function studyPage(study, more) {
   const studyBodyHtml = renderStudyBody(study);
@@ -2255,7 +2257,7 @@ ${studyBodyHtml}
   });
 })();
 </script>
-${studyBodyHtml.includes("cs-chart") ? `<script src="${asset("/assets/js/letter-figures.js")}" defer></script>\n` : ""}${studyBodyHtml.includes("cs-dash") ? DASH_JS : ""}${studyBodyHtml.includes("cs-clip") ? CS_CLIP_JS : ""}${/cs-chat|cs-dots/.test(studyBodyHtml) ? CS_CHAT_JS : ""}${shellClose}`;
+${studyBodyHtml.includes("cs-chart") ? `<script src="${asset("/assets/js/letter-figures.js")}" defer></script>\n` : ""}${studyBodyHtml.includes("cs-dash") ? DASH_JS : ""}${studyBodyHtml.includes("cs-clip") ? CS_CLIP_JS : ""}${CS_CARD_JS}${/cs-chat|cs-dots/.test(studyBodyHtml) ? CS_CHAT_JS : ""}${shellClose}`;
 }
 
 if (fs.existsSync(STUDIES_DIR)) {

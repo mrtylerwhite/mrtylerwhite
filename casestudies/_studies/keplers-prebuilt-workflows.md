@@ -14,6 +14,9 @@ heroVideo: "/assets/images/case-studies/kepler-gen/gen-e2e.mp4"
 poster: "/assets/images/case-studies/kepler-gen/gen-predict.webp"
 stats: "Days|Typical ML project time|timer|down:From weeks ;; 0|Lines of code asked of analysts|code ;; 30–40|People interviewed, analysts and data scientists|search"
 layout: "calm"
+cardImage: "/assets/images/case-studies/kepler-gen/cover.webp"
+cardClip: "/assets/images/case-studies/kepler-gen/gen-e2e.mp4"
+cardMeta: "Kepler · No-code workflows for analysts"
 cta: "case-study"
 ---
 

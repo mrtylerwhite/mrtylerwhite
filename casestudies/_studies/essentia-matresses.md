@@ -14,6 +14,8 @@ heroImage: "/wp-content/uploads/2020/11/feature-screen.webp"
 stats: "1|Question set every consultation follows|checks ;; 3|Inputs: sleep position, firmness, health|sliders ;; Every store|Same guided experience|store"
 note: "An earlier client project. It's here for the service design and in-store UX. I don't have post-launch sales data for it."
 layout: "calm"
+cardImage: "/wp-content/uploads/2020/11/tile-essensia.webp"
+cardMeta: "Essentia · In-store retail"
 cta: "case-study"
 ---
 
