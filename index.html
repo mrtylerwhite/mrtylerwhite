@@ -2075,6 +2075,23 @@ body.home #page-container :is(.home-bento__btn, .home-close__btn) { min-height: 
   body.home #page-container .hcs { gap: 32px; }
   body.home #page-container .home-hub--proof-intro { padding-bottom: 32px !important; }
 }
+/* ── Portrait, letter fold and paths (Dec 30 2026) ── */
+body.home #page-container .hero-cntn img.home-hero__portrait { display: block; width: 112px !important; height: 112px !important; margin: 0 auto 20px !important; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px #2C0B19, 0 0 0 5px #D16D54; }
+body.home #page-container .hero-cntn #cta_case_studies.home-hero__submit { padding-left: 1.25rem !important; }
+body.home #page-container .home-letter__more > summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; list-style: none; color: #A9452B; font-size: 1.0625rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+body.home #page-container .home-letter__more > summary::-webkit-details-marker { display: none; }
+body.home #page-container .home-letter__more > summary:focus-visible { outline: 2px solid #D16D54; outline-offset: 4px; border-radius: 4px; }
+body.home #page-container .home-letter__more[open] > summary { display: none; }
+body.home #page-container .home-paths .home-hub__title { text-align: left; margin-bottom: 32px !important; }
+body.home #page-container .home-paths__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0 !important; list-style: none !important; }
+body.home #page-container .home-paths__card { display: flex; flex-direction: column; margin: 0; padding: 28px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px rgba(44,11,25,.1), 0 1px 2px rgba(44,11,25,.05); text-align: left; list-style: none; }
+body.home #page-container #main-content .home-paths .home-paths__card h3 { margin: 0 0 8px; padding: 0; font-family: Inter, system-ui, sans-serif !important; font-size: 1.25rem !important; font-weight: 600 !important; line-height: 1.3 !important; letter-spacing: -0.015em !important; text-transform: none !important; color: #2C0B19 !important; }
+body.home #page-container .home-paths__card p { margin: 0 0 16px; padding: 0; font-size: 1rem; line-height: 1.55; color: #5D4A52; }
+body.home #page-container .home-paths__links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: auto; }
+body.home #page-container .home-paths__links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #A9452B !important; font-weight: 600; text-decoration: none; }
+body.home #page-container .home-paths__links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 900px) { body.home #page-container .home-paths__list { grid-template-columns: 1fr; gap: 12px; } body.home #page-container .home-paths__card { padding: 22px 22px 14px; } }
+@media (max-width: 767px) { body.home #page-container .hero-cntn img.home-hero__portrait { width: 96px !important; height: 96px !important; margin-bottom: 16px !important; } body.home #page-container .hero-cntn #cta_case_studies.home-hero__submit { padding: 0 1.1rem !important; } }
 </style>
 </head>
 <body data-rsssl=1 class="home wp-singular page-template-default page page-id-42 custom-background wp-theme-Divi et_divi_100_custom_hamburger_menu et_divi_100_custom_hamburger_menu--style-2 et_divi_100_custom_hamburger_menu--type-1 et_button_no_icon et_button_custom_icon et_pb_button_helper_class et_fixed_nav et_show_nav et_primary_nav_dropdown_animation_fade et_secondary_nav_dropdown_animation_fade et_header_style_left et_pb_svg_logo et_pb_footer_columns4 et_cover_background et_pb_gutter osx et_pb_gutters3 et_pb_pagebuilder_layout et_no_sidebar et_divi_theme et-db">
@@ -2141,8 +2158,8 @@ body.home #page-container :is(.home-bento__btn, .home-close__btn) { min-height: 
 				
 				
 				
-				<div class="et_pb_text_inner"><p class="home-hero__callout ds-reveal">If you build product and you&#8217;ve ever thought this:</p><h1 class="home-hero__quote"><span class="home-hero__line">&#8220;We ship every&nbsp;sprint.</span> <span class="home-hero__line">Nobody checks if it&nbsp;worked.&#8221;</span></h1>
-<p class="home-hero__sub ds-reveal ds-reveal-d2">I lead design like a product team. Write down the number it should move, ship, then check it two weeks later. That&#8217;s the Builder&nbsp;Loop.</p></div>
+				<div class="et_pb_text_inner"><img class="home-hero__portrait ds-reveal" src="/assets/images/home/tyler-portrait.webp" alt="Tyler White, smiling in his studio" width="340" height="340" fetchpriority="high" decoding="async"><p class="home-hero__callout ds-reveal">If you build product and you&#8217;ve ever thought this:</p><h1 class="home-hero__quote"><span class="home-hero__line">&#8220;We ship every&nbsp;sprint.</span> <span class="home-hero__line">Nobody checks if it&nbsp;worked.&#8221;</span></h1>
+<p class="home-hero__sub ds-reveal ds-reveal-d2">I help product designers prove their work paid off. Pick a number, ship, then check it two weeks&nbsp;later.</p></div>
 			</div><div class="et_pb_module et_pb_code et_pb_code_0  et_pb_text_align_left ds-reveal ds-reveal-d4">
 				
 				
@@ -2150,7 +2167,7 @@ body.home #page-container :is(.home-bento__btn, .home-close__btn) { min-height: 
 				
 				<div class="et_pb_code_inner"><form class="home-hero__form" data-lead-form data-subscribe-api="/api/subscribe/builder-loop/" data-success-redirect="/builder-loop/thank-you/" data-track-prefix="builder_loop" novalidate>
 <label class="screen-reader-text" for="home-lead-email">Email address</label>
-<span class="home-hero__cta-ring home-hero__field-ring"><span class="home-hero__form-row"><input id="home-lead-email" class="home-hero__input" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required data-lead-email><button id="cta_case_studies" type="submit" class="et_pb_button et_pb_button_0 et_pb_bg_layout_light home-hero__submit" data-lead-submit data-track-location="home_hero"><span class="home-hero__face" aria-hidden="true"><video autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="metadata" poster="/assets/video/home/tyler-face-poster.jpg?v=3" width="32" height="32"><source src="/assets/video/home/tyler-face-loop.mp4?v=3" type="video/mp4"></video></span><span class="home-hero__submit-label" data-lead-label>Get the&nbsp;<span class="home-hero__hide-sm">free&nbsp;</span>playbook</span></button></span></span>
+<span class="home-hero__cta-ring home-hero__field-ring"><span class="home-hero__form-row"><input id="home-lead-email" class="home-hero__input" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required data-lead-email><button id="cta_case_studies" type="submit" class="et_pb_button et_pb_button_0 et_pb_bg_layout_light home-hero__submit" data-lead-submit data-track-location="home_hero"><span class="home-hero__submit-label" data-lead-label>Get the&nbsp;<span class="home-hero__hide-sm">free&nbsp;</span>playbook</span></button></span></span>
 <p class="home-hero__form-error" data-lead-error role="alert" hidden></p>
 <p class="home-hero__cta-note">Free playbook from a Director of Product Design who built a product to $1.1M ARR in year&nbsp;one.</p>
 <p class="home-hero__cta-note home-hero__hiring">Hiring? See <a href="/case-studies/" data-track-event="hiring_click" data-track-location="home_hero">my work</a> or <a href="/resume/" data-track-event="hiring_click" data-track-location="home_hero">my&nbsp;resume</a>.</p>
@@ -2204,6 +2221,8 @@ body.home #page-container :is(.home-bento__btn, .home-close__btn) { min-height: 
 <p class="home-letter__hi">Hey,</p>
 <p>A month into my first design job, the CEO came by and asked me one question. &#8220;Do you like your job?&#8221;</p>
 <p>I said yes. We both knew that wasn&#8217;t the real question. I was making Google ads for an e-commerce shop, and every single one came back with notes. My strategy was to copy the last designer&#8217;s ads, slap my own little twist on top and hope nobody noticed. Everybody noticed.</p>
+<details class="home-letter__more">
+<summary data-track-event="home_letter_expand">Keep reading</summary>
 <p>So I stopped copying. I looked at what other shops were running, made my own call and tested it against the old version. That&#8217;s a tiny A/B test, before I knew that was a thing. It worked. Two months later the senior designer quit, I was the only designer left, and I ended up leading design there.</p>
 <p>You&#8217;d think that question would have stuck with me. I still spent the next decade measuring my work by how it looked. I helped build a product from zero to $1.1M ARR in its first year and never wrote down design&#8217;s part in it. If anyone had asked what design added, I had nothing to point to, and that was on me. Great look for a designer.</p>
 <p>You&#8217;ve probably watched the same movie on your team. A feature ships, everyone moves on, and a quarter later someone asks if it worked. The room goes quiet. Then somebody goes digging for whatever number makes it look good and builds the case study around it. That&#8217;s setting your renovation budget after the contractor hands you the&nbsp;bill.</p>
@@ -2211,6 +2230,22 @@ body.home #page-container :is(.home-bento__btn, .home-close__btn) { min-height: 
 <p>The playbook is free. Eight short lessons in Notion. Pick one thing you&#8217;re about to ship and run it through the loop. Write the number down before you build, and nobody ever has to guess what your work was worth.</p>
 <p class="home-letter__sig"><img src="/wp-content/uploads/2020/04/signature.svg?v=black1" alt="Tyler White signature" width="240" height="88" loading="lazy" decoding="async"></p>
 <p class="home-letter__cta"><a href="/builder-loop/" data-track-event="builder_loop_cta_click" data-track-location="home_letter">Get the free playbook</a></p>
+</details>
+</section></div>
+			</div>
+			</div>
+			</div>
+			</div><div class="et_pb_section home-hub-section home-hub-section--cream home-paths-section et_section_regular">
+				<div class="et_pb_row">
+				<div class="et_pb_column et_pb_column_4_4 et_pb_css_mix_blend_mode_passthrough et-last-child">
+				<div class="et_pb_module et_pb_code">
+				<div class="et_pb_code_inner"><section class="home-hub home-paths" aria-labelledby="home-paths-heading">
+<h2 class="home-hub__title" id="home-paths-heading">What brings <br>you&nbsp;here?</h2>
+<ul class="home-paths__list">
+<li class="home-paths__card"><h3>I want to prove my design&nbsp;worked</h3><p>The Builder Loop playbook. Eight short lessons in Notion, and it&#8217;s&nbsp;free.</p><div class="home-paths__links"><a href="/builder-loop/" data-track-event="home_path_click" data-track-location="home_paths">Get the free&nbsp;playbook <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div></li>
+<li class="home-paths__card"><h3>I need my team to agree before we&nbsp;build</h3><p>Builder Kickoff&#8482;. A 20-minute course and kit for running one session that ends in a decision. $97.</p><div class="home-paths__links"><a href="/builder-kickoff/" data-track-event="home_path_click" data-track-location="home_paths">See Builder&nbsp;Kickoff <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div></li>
+<li class="home-paths__card"><h3>I&#8217;m hiring a design&nbsp;leader</h3><p>Case studies with the numbers up front, and a two-page&nbsp;resume.</p><div class="home-paths__links"><a href="/case-studies/" data-track-event="home_path_click" data-track-location="home_paths">See my&nbsp;work <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a href="/resume/" data-track-event="home_path_click" data-track-location="home_paths">View&nbsp;resume <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div></li>
+</ul>
 </section></div>
 			</div>
 			</div>
