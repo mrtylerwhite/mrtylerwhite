@@ -40,6 +40,15 @@ DRAW.notebooks = () => {
   [0, 1, 2, 3].forEach((k) => { out.push(...block(44 + k * 7, 9.2, 3, 3, k === 3 ? "a" : "s", 0.8 + k * 0.18)); if (k < 3) out.push(...line([[48 + k * 7, 10.2], [49 + k * 7, 10.2], [50 + k * 7, 10.2]].map(([x, y]) => [x - 0.5, y]), "s", 0.9 + k * 0.18)); });
   return out;
 };
+// Homepage "What brings you here?" cards (index.html holds the rendered SVGs).
+Object.assign(DRAW, {
+  // a target line, and the bar that finally clears it
+  target: () => [...line(Array.from({ length: 10 }, (_, i) => [i, 2]), "s", 0, 0.03), ...block(0, 7, 2, 2, "d", 0.3), ...block(3.5, 6, 2, 3, "d", 0.4), ...block(7, 5, 2, 4, "d", 0.5), ...block(10.5, 0, 2, 9, "a", 0.7)],
+  // everyone around one decision
+  agree: () => [...ring(0, 0, "s"), ...ring(0, 6, "s", 0.1), ...ring(12, 3, "s", 0.2), ...line([[3.4, 2], [4.4, 2.7]], "d", 0.4), ...line([[3.4, 6], [4.4, 5.3]], "d", 0.4), ...line([[10.6, 4], [9.6, 4]], "d", 0.4), ...block(5.8, 3, 3, 3, "a", 0.7)],
+  // fifteen minutes on a clock
+  quarter: () => [...Array.from({ length: 24 }, (_, i) => { const a = (i / 24) * Math.PI * 2; return [4 + 4 * Math.sin(a), 4 - 4 * Math.cos(a), i <= 6 ? "a" : "d", i * 0.03]; }), ...line([[4, 4], [4, 3], [4, 2]], "s", 0.7), ...line([[5, 4], [6, 4]], "s", 0.8)],
+});
 export function dots(name) {
   const pts = DRAW[name] && DRAW[name]();
   if (!pts) throw new Error(`cs-dots: no drawing called "${name}"`);
