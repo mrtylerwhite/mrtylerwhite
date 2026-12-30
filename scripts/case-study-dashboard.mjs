@@ -60,15 +60,19 @@ function tile(t, i, { href, detail, id } = {}) {
     </${tag}>`;
 }
 
-// Top of the page: the teaser.
-export function kpiStrip(stats, hasDashboard, theme) {
+// Top of the page: number, label, one line of context. Same three lines in the same place on every card,
+// so a card without context never sits differently. The whole card links to the breakdown when there is one.
+export function kpiStrip(stats, hasDashboard, spec) {
   if (!stats.length) return "";
   const n = Math.min(stats.length, 4);
-  return `<section class="cs-kpis cs-kpis--${n}${theme === "dark" ? "" : " cs-light"}" aria-label="Results at a glance">
-    <div class="cs-kpis__bar"><p class="cs-kpis__title"><span class="cs-kpis__dot" aria-hidden="true"></span>Results at a glance</p>${hasDashboard ? `<a class="cs-kpis__more" href="#results-dashboard" data-track-event="case_study_kpi_click">Full breakdown${icon("down")}</a>` : ""}</div>
-    <div class="cs-kpis__grid">
-    ${stats.map((t, i) => tile(t, i, hasDashboard ? { href: `#kpi-${i + 1}` } : {})).join("\n    ")}
-    </div>
+  return `<section class="cs-stats cs-stats--${n}" style="--ch:${Math.max(6, ...stats.map((t) => String(t.value).length))}" aria-label="Results at a glance">
+    ${stats.map((t, i) => {
+      // Compact dashboards have no tile per stat: a card links to its chart tab when there is one.
+      const tab = spec?.compact ? spec.statTabs?.[i] ?? undefined : undefined;
+      const href = !hasDashboard ? "" : spec?.compact ? (tab === undefined ? "" : "#results-dashboard") : `#kpi-${i + 1}`;
+      const tag = href ? "a" : "div";
+      return `<${tag} class="cs-stat"${href ? ` href="${href}"${tab === undefined ? "" : ` data-tab="${tab}"`} data-track-event="case_study_kpi_click"` : ""}><span class="cs-stat__value">${esc(t.value)}</span><span class="cs-stat__label">${esc(t.label)}</span>${t.chip ? `<span class="cs-stat__note">${t.trend ? `<i aria-hidden="true">${t.trend === "up" ? "&#9650;" : "&#9660;"}</i>` : ""}${esc(t.chip)}</span>` : ""}</${tag}>`;
+    }).join("\n    ")}
   </section>`;
 }
 
@@ -108,7 +112,7 @@ function lineSvg(c, W, H, mobile) {
   s += `<path class="cs-draw" pathLength="1" d="${main}" stroke="var(--cs-chart)" stroke-width="2.5" stroke-dasharray="1" stroke-linecap="round" stroke-linejoin="round"/>`;
   const ex = x(n - 1), ey = y(c.main[n - 1]);
   s += `<g class="cs-ends"><circle class="cs-pop" cx="${f1(ex)}" cy="${f1(ey)}" r="5" fill="var(--cs-base)" stroke="var(--cs-chart)" stroke-width="2.5"/>`;
-  if (c.endMain) s += `<text x="${f1(ex - 10)}" y="${f1(ey - 10)}" text-anchor="end" font-size="12" font-weight="600" fill="var(--cs-chart-text)">${esc(c.endMain)}</text>`;
+  if (c.endMain) s += `<text x="${f1(ex - 10)}" y="${f1(c.main[n - 1] < c.main[n - 2] ? ey + 22 : ey - 10)}" text-anchor="end" font-size="12" font-weight="600" fill="var(--cs-chart-text)">${esc(c.endMain)}</text>`;
   if (c.base && c.endBase) {
     const by = y(c.base[n - 1]);
     s += `<circle cx="${f1(ex)}" cy="${f1(by)}" r="4" fill="var(--cs-base)" stroke="rgb(var(--cs-ink) / .45)" stroke-width="2"/><text x="${f1(ex - 10)}" y="${f1(by + 18)}" text-anchor="end" font-size="12" fill="rgb(var(--cs-ink) / .55)">${esc(c.endBase)}</text>`;
@@ -180,6 +184,25 @@ export function dashboard(study, stats, spec) {
   const tabs = spec.charts.length > 1
     ? `<div class="cs-dash__tabs" role="tablist" aria-label="Chart view">${spec.charts.map((c, i) => `<button type="button" role="tab" id="${slug}-tabbtn-${i}" aria-controls="${slug}-tab-${i}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ""}>${esc(c.tab)}</button>`).join("")}<span class="cs-dash__ind" aria-hidden="true"></span></div>`
     : "";
+  // Compact version: the interactive chart and the insight stay open, everything else folds away.
+  // The numbers already sit at the top of the page, so they aren't repeated here.
+  if (spec.compact) {
+    return `<figure class="cs-dash cs-dash--compact cs-light" id="results-dashboard" aria-label="${esc(study.client)} results">
+  <div class="cs-dash__frame">
+    <div class="cs-dash__main">
+      ${spec.method ? methodCard(spec.method) : `<div class="cs-dash__card cs-dash__chart">
+        ${tabs}
+        ${spec.charts.map((c, i) => chartPanel(c, i, slug)).join("\n        ")}
+      </div>`}
+      <div class="cs-dash__insight"><p class="cs-dash__badge">${icon("bulb")}Insight</p><p>${esc(spec.insight)}</p></div>
+    </div>
+    <div class="cs-dash__folds">
+      <details class="cs-dash__fold cs-dash__ledger"><summary>${esc(spec.ledger.title)}<span>${spec.ledger.items.length}</span></summary><ul>${spec.ledger.items.map(([name, tag]) => `<li>${icon("check", "cs-dash__check")}<span>${esc(name)}</span>${tag ? `<em>${esc(tag)}</em>` : ""}</li>`).join("")}</ul></details>
+      <details class="cs-dash__fold"><summary>How we know</summary><p>${esc(spec.note)}</p></details>
+    </div>
+  </div>
+</figure>`;
+  }
   return `<figure class="cs-dash${spec.theme === "dark" ? "" : " cs-light"}" id="results-dashboard" aria-label="${esc(study.client)} results dashboard">
   <div class="cs-dash__frame">
     <div class="cs-dash__head">
@@ -269,6 +292,14 @@ export const DASH_JS = `<script>
     window.addEventListener("resize", remeasure);
     window.addEventListener("load", remeasure);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
+  });
+
+  // Stat cards at the top open their own chart tab.
+  document.querySelectorAll(".cs-stat[data-tab]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var t = document.querySelectorAll("#results-dashboard [role=tab]")[+a.getAttribute("data-tab")];
+      if (t) t.click();
+    });
   });
 
   // Line scrubber: nearest point follows the pointer, with a tooltip.

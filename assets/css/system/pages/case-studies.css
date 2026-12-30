@@ -373,3 +373,15 @@ body.cs-v2 .csx-about__list strong { display: block; margin-bottom: .2rem; font:
 @media (prefers-reduced-motion: reduce) { body.cs-v2 .csx-about__video { display: none !important; } }
 @media (prefers-reduced-motion: reduce) and (min-width: 768px) { body.cs-v2 .csx-about::before { display: block; } }
 @media (max-width: 767px) { body.cs-v2 .csx-about::before, body.cs-v2 .csx-about::after { display: none; } }
+
+/* Card covers: the whole product in a glass window on a desktop scene. Cards only; case study pages stay quiet. */
+body.cs-v2 .csx-cards--lf .csx-card__media.csx-card__media--canvas { background: #2C0B19 url("/assets/images/case-studies/scenes/dusk.webp") center / cover; }
+body.cs-v2 .csx-cards--lf .csx-card:nth-child(4n+2) .csx-card__media--canvas,
+body.cs-v2 .csx-cards--lf .csx-card:nth-child(4n+3) .csx-card__media--canvas { background-image: url("/assets/images/case-studies/scenes/dawn.webp"); }
+body.cs-v2 .csx-cards--lf .csx-card__media--canvas .csx-card__zoom::before {
+  content: ""; position: absolute; left: 7%; top: 13.57%; width: 86%; aspect-ratio: 86 / 54.65; border-radius: 16px;
+  background: linear-gradient(160deg, rgba(255,255,255,.44), rgba(255,255,255,.16) 45%, rgba(255,255,255,.28)); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.4), inset 0 1px 0 rgba(255,255,255,.6), 0 18px 40px -20px rgba(35,9,20,.5);
+}
+body.cs-v2 .csx-cards--lf .csx-card__media--canvas img,
+body.cs-v2 .csx-cards--lf .csx-card__clip { left: 8.2%; top: 15.17%; width: 83.6%; border-radius: 11px; box-shadow: none; }

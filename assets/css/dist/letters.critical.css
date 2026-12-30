@@ -2028,7 +2028,8 @@ img.letters-feature__art {
 
 @media (max-width: 720px) {
   .letters,
-  .letter { padding: 112px 16px 72px; }
+  .letter { padding: 112px 12px 72px; } /* 12px + 8px body margin = the site's 20px side margin */
+}
 /* critical:start */
 /* Early offer: slim, topic-matched, just before a letter's first H2.
    Inside the critical markers so build-letters puts it in the above-the-fold CSS. */
@@ -2206,6 +2207,23 @@ img.letters-feature__art {
 }
 .cs-hero__sound:hover { background: rgba(44,11,25,0.85); }
 .cs-hero__sound[aria-pressed="true"] { bottom: 64px; }
+/* Results at a glance: number, label, context. Flat cards, always aligned. */
+.cs-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 24px calc(50% - min(50vw - 24px, 560px)) 0; }
+.cs-stats--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cs-stats--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cs-stats--1 { grid-template-columns: 1fr; }
+/* Numbers size to the longest value in the row, so nothing clips and all cards match. */
+.cs-stat { container-type: inline-size; display: flex; flex-direction: column; padding: 24px; border-radius: var(--ds-radius-md); background: var(--ds-color-surface-raised); color: inherit; text-decoration: none !important; transition: background .2s ease; }
+a.cs-stat:hover { background: #FFFDFB; }
+a.cs-stat:focus-visible { outline: 2px solid var(--ds-color-gold); outline-offset: 2px; }
+.cs-stat__value { font-family: var(--ds-font-display); font-weight: var(--ds-font-weight-heading); font-size: clamp(22px, calc(100cqi / (var(--ch) * .48)), 44px); line-height: 1; letter-spacing: -.01em; text-transform: uppercase; color: var(--ds-color-text-strong); font-variant-numeric: tabular-nums; }
+.cs-stat__label { margin-top: 10px; font: 500 15px/1.35 var(--ds-font-body); color: var(--ds-color-text-strong); text-wrap: pretty; }
+.cs-stat__note { margin-top: 4px; font: 400 14px/1.4 var(--ds-font-body); color: var(--ds-color-muted); }
+.cs-stat__note i { margin-right: 6px; font-style: normal; font-size: 9px; vertical-align: 1px; color: var(--ds-color-gold-deep); }
+@media (max-width: 720px) {
+  .cs-stats, .cs-stats--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 20px 0 0; }
+  .cs-stats--3 > :last-child { grid-column: 1 / -1; }
+  .cs-stat { padding: 18px 16px 20px; }
+  .cs-stat__label { font-size: 14px; } .cs-stat__note { font-size: 13px; }
+}
 /* KPI tiles: the dashboard teaser under the hero (and the tile row inside the results dashboard). */
 .cs-kpis {
   margin: 40px calc(50% - min(50vw - 24px, 560px)) 0;

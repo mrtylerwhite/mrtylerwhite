@@ -69,7 +69,11 @@
           "Benchmark from desk research on similar strategies"
         ]
       ]
-    }
+    },
+    "compact": true,
+    "statTabs": [
+      0
+    ]
   },
   "the-innovation-of-verify": {
     "title": "Verify results",
@@ -89,7 +93,7 @@
         "kicker": "Annual recurring revenue",
         "value": "$1.1M",
         "unitLabel": "",
-        "range": "Year one, by month",
+        "range": "Year one, by month. Illustrative curve.",
         "alt": "Verify's ARR grows from zero to 1.1 million dollars over twelve months, with the production release at month eight.",
         "main": [
           0,
@@ -232,7 +236,13 @@
       ]
     },
     "insight": "Compliance teams acted on the output because it showed its work. Every release came with a tour, so people found the new features.",
-    "note": "$1.1M ARR in year one and 8 months to production are reported results. The 20 to 30% adoption lift came from Google Analytics, our only tracking at the time. The ARR curve between the endpoints is drawn, and \"days\" is drawn as two working days."
+    "note": "$1.1M ARR in year one and 8 months to production are reported results. The 20 to 30% adoption lift came from Google Analytics, our only tracking at the time. The ARR curve between the endpoints is drawn, and \"days\" is drawn as two working days.",
+    "compact": true,
+    "statTabs": [
+      0,
+      null,
+      1
+    ]
   },
   "kepler-pipeline-builder": {
     "title": "Pipeline builder results",
@@ -252,7 +262,7 @@
         "kicker": "Weeks to deliver a client project",
         "value": "Months → weeks",
         "unitLabel": "",
-        "range": "Project by project",
+        "range": "Project by project. Illustrative curve.",
         "legend": [
           [
             "solid",
@@ -398,7 +408,12 @@
       ]
     },
     "insight": "Every solved problem became a block, so each new project started further ahead than the last.",
-    "note": "Months to weeks is how the team described the change after using the builder on client work. It wasn't tracked. The 30 to 40 notebooks per experiment came from watching the team work, and the project-by-project curve is drawn to show the shape."
+    "note": "Months to weeks is how the team described the change after using the builder on client work. It wasn't tracked. The 30 to 40 notebooks per experiment came from watching the team work, and the project-by-project curve is drawn to show the shape.",
+    "compact": true,
+    "statTabs": [
+      0,
+      1
+    ]
   },
   "keplers-prebuilt-workflows": {
     "title": "Guided workflow results",
@@ -417,7 +432,7 @@
         "kicker": "Days an analyst waits for a model",
         "value": "Weeks → days",
         "unitLabel": "",
-        "range": "Routine models, month by month",
+        "range": "Routine models, month by month. Illustrative curve.",
         "legend": [
           [
             "solid",
@@ -568,6 +583,10 @@
       ]
     },
     "insight": "Analysts wanted the answer. The workflow hid every step that didn't change it.",
-    "note": "Weeks before and a few days after are from the project. Two weeks stands in for \"weeks\" and three days for \"a few days\". The monthly curve is drawn to show the shape."
+    "note": "Weeks before and a few days after are from the project. Two weeks stands in for \"weeks\" and three days for \"a few days\". The monthly curve is drawn to show the shape.",
+    "compact": true,
+    "statTabs": [
+      0
+    ]
   }
 }

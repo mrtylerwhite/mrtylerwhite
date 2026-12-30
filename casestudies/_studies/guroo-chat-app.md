@@ -13,18 +13,19 @@ focus: "Product design, UI, design system"
 heroImage: "/wp-content/uploads/2020/10/Guroo-5.webp"
 stats: "30+|In-person research interviews|mic ;; 5|Principles that filtered every feature|checks ;; 1|MVP tested with the first user cohort|rocket"
 note: "An early-career consumer project. It's here for the research-driven concept work and UI craft, not business outcomes. Early testing was qualitative, so there are no conversion or retention numbers."
+layout: "calm"
 cta: "case-study"
 ---
 
 <!-- loop:1 -->
 
-## The real constraint
+## How do people decide to trust someone new?
 
 We were asked to design an MVP for Guroo, a dating app. First, we wanted to know how people decide to trust someone they've just met.
 
 <!-- loop:2 -->
 
-## What we found
+## Trust starts face to face
 
 We ran 30+ in-person interviews, including sessions on college campuses, about how people really meet.
 
@@ -36,7 +37,7 @@ Most dating apps skip the thing that builds that trust: **face-to-face conversat
 
 <!-- loop:3 -->
 
-## The decision
+## Put the first date inside the app
 
 Recreate the first date inside the app.
 
@@ -52,7 +53,7 @@ We tested the idea with wireframes and quick prototypes with the first users, th
 
 ![Guroo app screens](/wp-content/uploads/2020/10/grid-phone.jpg)
 
-## Meeting through friends
+## Meet through friends
 
 To widen the pool without losing trust, we added second-degree connections to the match card. Users meet friends of friends instead of strangers, and can invite friends by SMS.
 

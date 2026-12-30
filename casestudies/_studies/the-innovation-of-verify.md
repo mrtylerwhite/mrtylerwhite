@@ -13,6 +13,7 @@ focus: "Verify, 0 to 1"
 heroVideo: "/assets/images/case-studies/verify/verify-e2e.mp4"
 poster: "/assets/images/case-studies/verify/verify-e2e.webp"
 stats: "$1.1M|ARR from a new product line|dollar|up:Year one ;; +20–30%|Feature adoption vs baseline|click|up:Per release ;; <10 min|Average document review time|timer|down:From days ;; 8 months|To a production release|calendar"
+layout: "calm"
 cta: "case-study"
 ---
 
@@ -25,7 +26,7 @@ cta: "case-study"
 
 <!-- loop:1 -->
 
-## The real constraint
+## Review time went from hours to days
 
 Pharmaceutical documents move through several review stages: Regulatory Affairs, Compliance and outside authorities.
 
@@ -33,7 +34,7 @@ Before Verify, that review was manual proofreading across departments. Every rev
 
 Reviewers caught the errors. They couldn't keep up with the volume.
 
-## My role
+## Design the product, then own the launch
 
 Verify was a new product line, and I was its founding product designer. That meant defining how document inspection would be automated in a regulated environment: shaping the inspection workflow, deciding where automation could safely replace manual review, and validating that results met the trust bar of compliance and regulatory teams.
 
@@ -43,19 +44,39 @@ The video above shows the full flow: upload the approved Source and the New artw
 
 <!-- loop:2 -->
 
-## What we found
+## "Just make the software do it for me"
 
 I sat down with five to seven reviewers from pharmaceutical regulatory and compliance teams. Three findings shaped the product.
 
 1. **Reviewers compared documents side by side by hand,** sometimes for hours, because nothing did it for them.
 2. **Compliance teams had to trust the output before acting on it.** The tool had to show its work: flag each difference and label what kind it was, so reviewers knew what to look at first.
-3. **"Just make the software do it for me"** came up again and again. Reviewers didn't want to match graphics manually at all.
+3. **Nobody wanted to match graphics by hand.** The same request came up again and again.
+
+<div class="cs-chat">
+<div class="cs-chat__msg"><img class="cs-chat__who" src="/assets/images/case-studies/verify/avatar-reviewer.webp" width="40" height="40" alt="Reviewer:"><p>Just make the software do it for me.</p></div>
+<p class="cs-chat__by">A compliance reviewer. We heard it again and again in interviews.</p>
+</div>
 
 ![An in-app prompt inviting Verify users to a paid interview session](/wp-content/uploads/2023/11/Rectangle-36-2.png "<b>Research, recruited in the product.</b> An in-app prompt offered a paid session to the reviewers using Verify every day.")
 
-<!-- loop:3,4 -->
+<!-- loop:3 -->
 
-## The decision we had to reverse
+## Upload, prep, compare, report
+
+- **A linear inspection flow** that guides users through each stage.
+- **A Prep step** that asks what the reviewer cares about, so results only highlight relevant errors.
+- **Difference Types,** tags on every flagged difference that give reviewers the context to move faster.
+- **An annotated report,** so the review ends in a document compliance can sign off on.
+
+![Creating a report: append a summary, then the annotated PDF with numbered results](/assets/images/case-studies/verify/verify-report.mp4 "<b>The hand-off.</b> Every result and comment that wasn't discarded lands on the artwork, numbered, with a summary page in front.")
+
+Behind it: double diamond to define the problem, several rounds of wireframes, Figma prototypes, small proofs of concept, and validation of every feature with end users.
+
+![Wireflow of the OCR and inspection flow with sticky-note questions on every edge case](/wp-content/uploads/2023/11/Frame-282-2.webp "<b>Wireflows first.</b> Every edge case got a sticky note before any UI: missing text layers, OCR timeouts, errors, what happens when a selection fails.")
+
+<!-- loop:4 -->
+
+## We shipped it, then scrapped it
 
 Graphic inspection is a major use case. Documents come in different shapes and sizes and are rarely 1:1, which makes selecting and matching graphics hard.
 
@@ -69,26 +90,13 @@ The feedback was blunt: just make the software do it. So we scrapped the shipped
 
 Every feature after that followed three rules.
 
-<div class="cs-principles">
-<div><p class="cs-k"><span>01</span>The software does the work</p><p>If a reviewer has to match or compare by hand, the feature isn't done.</p></div>
-<div><p class="cs-k"><span>02</span>Show the work</p><p>Every flagged difference is typed and tied to its spot on the document, so compliance can act on it.</p></div>
-<div><p class="cs-k"><span>03</span>Only what matters</p><p>Reviewers say what they care about up front, and results show only those errors.</p></div>
+<div class="cs-principles cs-principles--illo">
+<div><!-- cs-dots:pair --><p class="cs-k">The software does the work</p><p>If a reviewer has to match or compare by hand, the feature isn't done.</p></div>
+<div><!-- cs-dots:flag --><p class="cs-k">Show the work</p><p>Every flagged difference is typed and tied to its spot on the document, so compliance can act on it.</p></div>
+<div><!-- cs-dots:focus --><p class="cs-k">Only what matters</p><p>Reviewers say what they care about up front, and results show only those errors.</p></div>
 </div>
 
-## What shipped
-
-- **A linear inspection flow** that guides users through each stage.
-- **A Prep step** that asks what the reviewer cares about, so results only highlight relevant errors.
-- **Difference Types,** tags on every flagged difference that give reviewers the context to move faster.
-- **An annotated report,** so the review ends in a document compliance can sign off on.
-
-![Creating a report: append a summary, then the annotated PDF with numbered results](/assets/images/case-studies/verify/verify-report.mp4 "<b>The hand-off.</b> Every result and comment that wasn't discarded lands on the artwork, numbered, with a summary page in front.")
-
-Behind it: double diamond to define the problem, several rounds of wireframes, Figma prototypes, small proofs of concept, and validation of every feature with end users.
-
-![Wireflow of the OCR and inspection flow with sticky-note questions on every edge case](/wp-content/uploads/2023/11/Frame-282-2.webp "<b>Wireflows first.</b> Every edge case got a sticky note before any UI: missing text layers, OCR timeouts, errors, what happens when a selection fails.")
-
-## Launching every feature in context
+## Launch it where people work
 
 Before Verify, releases went out with a changelog and not much else.
 
@@ -100,7 +108,7 @@ Measuring that was rough at first. Google Analytics was the only tracking we had
 
 ![An in-context tour on the Prep step points to Full Page Graphics Compare, then the Inspect button, then Difference Types on the results](/assets/images/case-studies/verify/verify-tour.mp4 "<b>In context.</b> A beacon marks the new setting. Two tips explain it when you get there, then close.")
 
-## After launch: one file, one dictionary
+## Teach it your brand names once
 
 Once comparisons worked, customers asked for two things. Check a single file without uploading a second one to compare against. And stop flagging their own brand names as spelling errors on every run.
 

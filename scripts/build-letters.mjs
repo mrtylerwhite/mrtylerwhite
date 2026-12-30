@@ -60,6 +60,7 @@ import { fileURLToPath } from "url";
 import crypto from "crypto";
 import { marked } from "marked";
 import { LEAD_MAGNETS, DEFAULT_LEAD_MAGNET } from "./lead-magnets.mjs";
+import { dots } from "./dot-icons.mjs";
 import { parseStat, kpiStrip, dashboard, loadDashboards, DASH_JS } from "./case-study-dashboard.mjs";
 
 // Cache-busting: Vercel serves CSS/JS with max-age=86400, so an unchanged URL keeps
@@ -111,7 +112,11 @@ function readCssPart(file, base) {
   // responsive padding that keeps the title under the nav. The rest is below
   // the fold (signup, related, figures, video).
   const marked = (fs.readFileSync(path.join(ROOT, "assets/css/system/pages/letters.css"), "utf8").match(/\/\* critical:start \*\/[\s\S]*?\/\* critical:end \*\//g) || []).join("\n");
-  const above = [...lettersCss.slice(0, 803), ...lettersCss.slice(1190, 1247), marked].join("\n");
+  // The slice can stop inside an @media block; close it so the marked rules below aren't swallowed by it.
+  const shell = [...lettersCss.slice(0, 803), ...lettersCss.slice(1190, 1247)].join("\n");
+  const bare = shell.replace(/\/\*[\s\S]*?\*\//g, "");
+  const open = (bare.match(/{/g) || []).length - (bare.match(/}/g) || []).length;
+  const above = [shell, "}".repeat(Math.max(0, open)), marked].join("\n");
   const blocking = [
     ["/assets/css/system/hamburger-icon.css", "/assets/css/system/"],
     ["/assets/css/system/tokens.css", "/assets/css/system/"],
@@ -167,6 +172,8 @@ const POSTS_DIR = path.join(ROOT, "letters", "_posts");
 const OUT_DIR = path.join(ROOT, "letters");
 
 // Case study clips: play only while on screen; reduced motion keeps the poster still.
+// Chat bubbles and small diagrams play once, when they scroll into view.
+const CS_CHAT_JS = `<script>(function(){var n=[].slice.call(document.querySelectorAll(".cs-chat,.cs-dots"));if(!n.length||!("IntersectionObserver" in window)||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;n.forEach(function(el){el.classList.add("is-waiting");});var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove("is-waiting");e.target.classList.add("is-in");io.unobserve(e.target);}});},{threshold:0.4});n.forEach(function(el){io.observe(el);});})();</script>\n`;
 const CS_CLIP_JS = `<script>(function(){var v=[].slice.call(document.querySelectorAll("video.cs-clip"));if(!v.length)return;var still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;v.forEach(function(el){el.removeAttribute("autoplay");el.pause();});if(still||!("IntersectionObserver" in window)){if(!still)v.forEach(function(el){el.play().catch(function(){});});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.play().catch(function(){});}else{e.target.pause();}});},{threshold:0.35});v.forEach(function(el){io.observe(el);});})();</script>\n`;
 
 // Pixel size of a local PNG, JPEG or WebP (no dependency). Returns null when unknown.
@@ -2079,8 +2086,10 @@ function renderStudyBody(study) {
       const pd = imageSize(poster);
       const pAttr = pd ? ` poster="${esc(bust(poster))}" width="${pd.w}" height="${pd.h}"` : "";
       const clip = `<video class="cs-clip" src="${esc(bust(href))}"${pAttr} autoplay muted loop playsinline preload="metadata" aria-label="${String(text).replace(/"/g, "&quot;")}"></video>`;
-      const cap = title ? `<span class="cs-cap">${String(title).replace(/&lt;(\/?b)&gt;/g, "<$1>").replace(/&amp;(#\d+;)/g, "&$1")}</span>` : "";
-      return `<span class="cs-shot"><span class="cs-canvas">${clip}</span>${cap}</span><!--/shot-->`;
+      // A caption ending in {mid} makes a narrower panel, for a single piece of the product.
+      const mid = /\s*\{mid\}\s*$/.test(title || "");
+      const cap = title ? `<span class="cs-cap">${String(title).replace(/\s*\{mid\}\s*$/, "").replace(/&lt;(\/?b)&gt;/g, "<$1>").replace(/&amp;(#\d+;)/g, "&$1")}</span>` : "";
+      return `<span class="cs-shot${mid ? " cs-shot--mid" : ""}"><span class="cs-canvas">${clip}</span>${cap}</span><!--/shot-->`;
     }
     const dim = imageSize(href);
     const size = dim ? ` width="${dim.w}" height="${dim.h}" style="max-width:${dim.w}px"` : "";
@@ -2088,8 +2097,8 @@ function renderStudyBody(study) {
   };
   let html = marked.parse(study.body, { renderer, gfm: true });
   // A paragraph holding only images becomes a figure: one wide shot, or a grid.
-  html = html.replace(/<p>((?:\s*(?:<img [^>]+>|<video [^>]+><\/video>|<span class="cs-shot">[\s\S]*?<!--\/shot-->)\s*)+)<\/p>/g, (mm, imgs) => {
-    const n = (imgs.match(/<img |<span class="cs-shot">|<video (?![^>]*cs-clip)/g) || []).length;
+  html = html.replace(/<p>((?:\s*(?:<img [^>]+>|<video [^>]+><\/video>|<span class="cs-shot[^>]*>[\s\S]*?<!--\/shot-->)\s*)+)<\/p>/g, (mm, imgs) => {
+    const n = (imgs.match(/<img |<span class="cs-shot[^>]*>|<video (?![^>]*cs-clip)/g) || []).length;
     return `<figure class="cs-media${n > 1 ? ` cs-media--grid cs-media--${Math.min(n, 4)}` : ""}">${imgs.trim()}</figure>`;
   });
   // A paragraph that is just one link reads as a button.
@@ -2111,6 +2120,8 @@ function renderStudyBody(study) {
       return `<div class="cs-tldr__item cs-tldr__item--${key}" role="listitem"><p class="cs-k">${TLDR_ICONS[key]}${label}</p>`;
     })
     .replace(/(cs-tldr__item--impact[\s\S]*?<p>)([\s\S]*?)(<\/p>)/, (m3, a, txt, c) => a + txt.replace(/((?:[+$]|&lt;)?\d[\d.,]*(?:\s?(?:to|–|-)\s?\d[\d.,]*)?(?:%|M| ?minutes?\b| ?min\b| ?months?\b| ?weeks?\b| ?days?\b)?(?: ARR)?)/g, "<strong>$1</strong>") + c));
+  // Dot illustrations: <!-- cs-dots:name --> (scripts/dot-icons.mjs).
+  html = html.replace(/<!--\s*cs-dots:([a-z-]+)\s*-->/g, (mm, name) => dots(name));
   // Charts: <!-- cs-chart:name --> pulls from scripts/data/case-study-charts.json (python3 scripts/build-case-study-charts.py).
   html = html.replace(/<!--\s*cs-chart:([a-z0-9-]+)\s*-->/g, (mm, name) => CS_CHARTS[name] || "");
   html = html.replace(/(?:<p>)?<!--\s*cs-dashboard\s*-->(?:<\/p>)?/g, () => dashboard(study, study.stats, CS_DASHBOARDS[study.slug]));
@@ -2187,7 +2198,7 @@ function studyPage(study, more) {
     ["Focus", esc(study.focus || "")],
     ["Read", `${study.readMins} min`],
   ].filter(([, v]) => v);
-  const stats = kpiStrip(study.stats, /<!--\s*cs-dashboard\s*-->/.test(study.body) && !!CS_DASHBOARDS[study.slug], CS_DASHBOARDS[study.slug]?.theme);
+  const stats = kpiStrip(study.stats, /<!--\s*cs-dashboard\s*-->/.test(study.body) && !!CS_DASHBOARDS[study.slug], CS_DASHBOARDS[study.slug]);
 
   return `${headCommon({
     title: String(study.titleSuffix) === "true" ? `${study.seoTitle} | Tyler White` : study.seoTitle,
@@ -2200,12 +2211,12 @@ function studyPage(study, more) {
     extraHead: study.poster || study.heroImage ? `  <link rel="preload" as="image" href="${esc(study.poster || study.heroImage)}" fetchpriority="high" />\n` : "",
   })}
 ${shellOpen("letters-page letter-page cs-page")}
-<main class="letter cs" id="main-content">
+<main class="letter cs${study.layout ? ` cs--${esc(study.layout)}` : ""}" id="main-content">
   <article class="letter__article">
     <header class="letter__header cs__header">
       <a class="letter__back ds-enter" href="/case-studies/" data-track-event="case_study_back_click"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>All case studies</a>
       ${study.eyebrow ? `<p class="cs__eyebrow ds-enter">${esc(study.eyebrow)}</p>` : ""}
-      <h1 class="letter__title ds-enter ds-enter-d1">${esc(study.title)}</h1>
+      <h1 class="letter__title ds-enter ds-enter-d1">${esc(study.headline || study.title)}</h1>
       ${study.subtitle ? `<p class="letter__subtitle ds-enter ds-enter-d1">${esc(study.subtitle)}</p>` : ""}
       <dl class="cs-meta ds-enter ds-enter-d2">
         ${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}
@@ -2244,7 +2255,7 @@ ${studyBodyHtml}
   });
 })();
 </script>
-${studyBodyHtml.includes("cs-chart") ? `<script src="${asset("/assets/js/letter-figures.js")}" defer></script>\n` : ""}${studyBodyHtml.includes("cs-dash") ? DASH_JS : ""}${studyBodyHtml.includes("cs-clip") ? CS_CLIP_JS : ""}${shellClose}`;
+${studyBodyHtml.includes("cs-chart") ? `<script src="${asset("/assets/js/letter-figures.js")}" defer></script>\n` : ""}${studyBodyHtml.includes("cs-dash") ? DASH_JS : ""}${studyBodyHtml.includes("cs-clip") ? CS_CLIP_JS : ""}${/cs-chat|cs-dots/.test(studyBodyHtml) ? CS_CHAT_JS : ""}${shellClose}`;
 }
 
 if (fs.existsSync(STUDIES_DIR)) {
