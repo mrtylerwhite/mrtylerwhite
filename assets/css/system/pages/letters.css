@@ -2534,6 +2534,7 @@ a.cs-kpi:hover .cs-kpi__go { background: var(--cs-accent); color: var(--cs-fg); 
 .cs--calm .cs-media .cs-canvas img { display: block; width: 100%; max-width: 100% !important; height: auto; margin: 0; }
 .cs--calm .cs-media .cs-canvas :is(video, img) { border-radius: 10px; box-shadow: 0 16px 36px -24px rgb(35 9 20 / .45); }
 .cs--calm .cs-shot--mid { max-width: 820px; margin-inline: auto; }
+.cs--calm .cs-shot--tall { max-width: 460px; margin-inline: auto; }
 .cs--calm .cs-cap { max-width: 60ch; margin: 14px auto 0; text-align: center; text-wrap: balance; }
 @media (max-width: 720px) {
   .cs--calm .cs-media:has(.cs-shot) { margin-inline: -8px; }

@@ -2078,11 +2078,11 @@ function renderStudyBody(study) {
       ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${text}</a>`
       : `<a href="${esc(href)}">${text}</a>`;
   };
-  // Media on a quiet panel with a centred caption. A caption ending in {mid} makes a narrower panel, for a single piece of the product.
+  // Media on a quiet panel with a centred caption. A caption ending in {mid} makes a narrower panel, for a single piece of the product; {tall} fits a portrait phone video.
   const shot = (media, title) => {
-    const mid = /\s*\{mid\}\s*$/.test(title || "");
-    const cap = title ? `<span class="cs-cap">${String(title).replace(/\s*\{mid\}\s*$/, "").replace(/&lt;(\/?b)&gt;/g, "<$1>").replace(/&amp;(#\d+;)/g, "&$1")}</span>` : "";
-    return `<span class="cs-shot${mid ? " cs-shot--mid" : ""}"><span class="cs-canvas">${media}</span>${cap}</span><!--/shot-->`;
+    const size = (/\s*\{(mid|tall)\}\s*$/.exec(title || "") || [])[1];
+    const cap = title ? `<span class="cs-cap">${String(title).replace(/\s*\{(?:mid|tall)\}\s*$/, "").replace(/&lt;(\/?b)&gt;/g, "<$1>").replace(/&amp;(#\d+;)/g, "&$1")}</span>` : "";
+    return `<span class="cs-shot${size ? ` cs-shot--${size}` : ""}"><span class="cs-canvas">${media}</span>${cap}</span><!--/shot-->`;
   };
   // Real pixel size: width/height stop layout shift, and max-width keeps a small image from being upscaled (blurry).
   renderer.image = ({ href, text, title }) => {
