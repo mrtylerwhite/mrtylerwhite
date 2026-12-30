@@ -1,0 +1,23 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css><style>body{background:#eef3f2}
+#note{position:absolute;left:300px;top:24px;width:600px;height:62px;background:#fff;border-radius:14px;display:flex;align-items:center;gap:14px;padding:0 18px;box-shadow:0 14px 30px -16px rgba(0,60,55,.4);z-index:5}#note .lg{width:36px;height:36px;border-radius:50%;background:#007983;color:#fff;display:grid;place-items:center;font-family:M;font-weight:900;font-size:15px}#note b{font-size:15px}#note small{display:block;font-size:12.5px;color:#7d8590;margin-top:2px}#note em{margin-left:auto;font-style:normal;font-size:12.5px;color:#8d939c}
+#em{position:absolute;left:270px;top:108px;width:660px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -36px rgba(0,60,55,.45)}
+.hd{background:#007983;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:20px 34px;font-size:13.5px}.hd .wm{color:#fff;font-size:27px}
+.ph{height:322px;position:relative;overflow:hidden;background:#fff}.ph img{width:100%;height:100%;object-fit:cover;object-position:0 40%;display:block}
+.bdy{position:relative;padding:38px 56px 40px;text-align:center;background:#faf9f5}.bdy h1{font-family:M;font-weight:300;font-size:37px;line-height:1.22;letter-spacing:-.025em;color:#0b4650;text-wrap:balance}.bdy h1 b{font-weight:900}.bdy p{font-size:18.5px;line-height:1.55;margin:14px auto 26px;color:#4d5662;max-width:470px;text-wrap:balance}.bdy .btn{width:340px;height:62px;font-size:21px;border-radius:10px;box-shadow:0 16px 26px -14px rgba(244,92,7,.75)}
+.q{background:#1f8f8a;color:#fff;padding:38px 60px 34px;text-align:center;position:relative;overflow:hidden}.q p{font-family:M;font-weight:300;font-size:20px;line-height:1.6;text-wrap:balance}.q small{display:block;margin-top:14px;color:#ffc861;font-size:15px;font-weight:600}
+.v{display:grid;grid-template-columns:repeat(3,1fr);padding:34px 40px 32px;text-align:center;font-size:16px;font-weight:600}.v i{width:62px;height:62px;border-radius:50%;border:2px solid;display:grid;place-items:center;margin:0 auto 11px}
+.ft{background:#ececec;display:flex;justify-content:space-between;align-items:center;padding:18px 34px;font-size:14px}.ft .btn{font-size:13.5px;height:32px;padding:0 18px;border-radius:20px}
+#site{z-index:10;visibility:hidden}iframe{border:0;width:1200px;height:750px;display:block}#site .top{height:70px;display:flex;align-items:center;padding:0 48px}</style><body>
+<div id=note><span class=lg>EH</span><div><b>There's a treat you forgot in your cart</b><small>EverydayHappy &lt;support@everydayhappy.com&gt;</small></div><em>Just now</em></div>
+<div id=em><div class=hd><span class=wm>Everyday<b>Happy</b></span><span>For personal service, call <b>1.844.805.0626</b></span></div><div class=stripe></div><div class=ph><img src=kit.jpg></div>
+<div class=bdy><h1>There's an Everyday<b>Happy</b> treat you forgot in your cart!</h1><p>You're just a few little clicks away from <b>your free trial</b> of EverydayHappy premium baby products.</p><span class=btn id=b>Get my free trial</span></div>
+<div class=q><p>This is awesome, it's changed the face of parenting. With my first baby, I was always running to the drugstore for last minute stuff. Now, on baby two, it's like that entire headache is just gone.</p><small>Marian E., Pittsburgh, PA</small></div>
+<div class=v><div><i style="color:#2f8f5b" data-i=heart data-s=28></i>Healthy</div><div><i style="color:#e2574f" data-i=leaf data-s=28></i>Happy</div><div><i style="color:#e79a2e" data-i=fly data-s=30></i>Beautiful</div></div>
+<div class=ft><span>Shop</span><span>Baby</span><span>Bath &amp; Body</span><span>FAQ's</span><span class=btn>Free Trial</span></div></div>
+<div class=scr id=site><img src=landshot.png style="width:1200px;display:block"></div>
+<div id=ring></div><div id=cur></div><script src=gsap.min.js></script><script src=eng.js></script><script src=icons.js></script><script>
+gsap.set('#em',{y:0});
+start(1010,560,function*(){set('.q>*',{opacity:0});set('.v i',{scale:0});yield 1.7;
+move([1000,430],.8);to('#em',{y:-330,duration:1.15,ease:'power2.inOut'},.1);to('#note',{y:-110,duration:.7,ease:'power2.in'},.1);ft('.q>*',{y:20,opacity:0},{y:0,opacity:1,stagger:.12,duration:.6},.7);yield 1.9;
+to('#em',{y:-690,duration:1.15,ease:'power2.inOut'});ft('.v i',{scale:0},{scale:1,stagger:.1,duration:.5,ease:'back.out(2)'},.8);yield 2.9;
+to('#em',{y:-330,duration:.95,ease:'power2.inOut'});yield 1.05;yield move('#b',.75,60,8);yield .2;yield tap('#b');set('#site',{visibility:'visible'},.12);ft('#site',{opacity:0,y:24},{opacity:1,y:0,duration:.5},.12);yield .5;move([820,300],.9);yield 2.1});</script>

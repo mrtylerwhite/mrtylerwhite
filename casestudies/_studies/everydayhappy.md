@@ -10,12 +10,13 @@ client: "EverydayHappy"
 clientDesc: "Baby subscription brand by JoMedia"
 role: "Web Designer, ads to packaging"
 focus: "Trial to subscription"
-heroImage: "/assets/images/case-studies/everydayhappy/trial-kit.webp"
+heroImage: "/assets/images/case-studies/everydayhappy/hero-box.webp"
 stats: "+20%|Conversion, every funnel and checkout|trending-up|up:Quarterly goal ;; $5.95|To try a kit, shipping only|receipt ;; 7 days|To cancel after the kit arrived|calendar ;; 1|Designer, from ad to box|users"
 layout: "calm"
-cardImage: "/assets/images/case-studies/everydayhappy/cover.webp"
+cardImage: "/assets/images/case-studies/everydayhappy/store.webp"
+cardClip: "/assets/images/case-studies/everydayhappy/store.mp4"
 cardMeta: "EverydayHappy · E-commerce subscription"
-note: "This work is from 2014 to 2016 and the site is offline. The product photos and store screenshots are originals. The landing page and cart email are rebuilt from archived copies and labelled that way."
+note: "The site is offline now. The photos and wording are originals. I rebuilt the screens from archived pages and refreshed the two emails, and each caption says what changed."
 cta: "case-study"
 ---
 
@@ -45,7 +46,7 @@ That range was the advantage. When an ad promised something, I could make sure t
 
 It was also scrappy. This is a product shoot on the office floor, on two sheets of packaging board.
 
-![EverydayHappy wipes, trial diapers, multivitamins, lotion, laundry detergent and cream photographed on white board on an office carpet](/assets/images/case-studies/everydayhappy/product-shoot.webp "<b>Original photo, 2015.</b> My product shoot setup: two sheets of packaging board on the office carpet. {mid}")
+![EverydayHappy wipes, trial diapers, multivitamins, lotion, laundry detergent and cream photographed on white board on an office carpet](/assets/images/case-studies/everydayhappy/product-shoot.webp "<b>Original photo.</b> My product shoot setup: two sheets of packaging board on the office carpet. {mid}")
 
 <!-- loop:3 -->
 
@@ -56,29 +57,21 @@ I tested landing pages against each other. The winner did two simple things.
 - **It showed babies and products together.** Parents saw who it was for and what they'd get in the same glance.
 - **It made the case in three steps.** The classic 1, 2, 3: save up to 40%, skip the store, pay as you go.
 
-![EverydayHappy landing page with the full product line, a free baby kit sign-up form and three numbered benefits](/assets/images/case-studies/everydayhappy/landing-page.webp "<b>Rebuilt from the archived page, January 2016.</b> The wording, colours and products are from the live page. The fonts, numbers and spacing are filled in where the archive lost them.")
+![A parent fills in the free baby kit form, then the page scrolls to three numbered benefits](/assets/images/case-studies/everydayhappy/landing.mp4 "<b>Rebuilt from the archived page.</b> The wording, colours and products are from the live page. I filled in the fonts, numbers and spacing the archive lost.")
 
-The home screen worked the same way: the offer in a ribbon, one kit, one orange button. The four-colour stripe from the packaging framed it, top and bottom.
+The store worked the same way: the offer in a ribbon, one kit, one orange button. The four-colour stripe from the packaging framed it, top and bottom.
 
-![EverydayHappy mobile home screen with the Monthly Diaper Care Kit banner, a Get Yours Now button and the line Products you need for a Healthy, Happy and Beautiful Life](/assets/images/case-studies/everydayhappy/home-screen.webp "<b>My original home screen.</b> Captured on a phone from the Wayback Machine, December 2016. {mid}")
-
-These are the three desktop banners that rotated at the top of the homepage, above the product line.
-
-![EverydayHappy store banner with a laughing baby lying beside shampoo, hand soap, baby cream and laundry detergent](/assets/images/case-studies/everydayhappy/store-family-care.webp "<b>My original banner.</b> Captured from the store homepage on the Wayback Machine, December 2016.")
-
-![EverydayHappy store banner for the monthly diaper care kit](/assets/images/case-studies/everydayhappy/store-diaper-care.webp "<b>Diaper Care Kit.</b> My original banner.") ![EverydayHappy store banner for the monthly wellness care kit](/assets/images/case-studies/everydayhappy/store-wellness.webp "<b>Wellness Care Kit.</b> My original banner.")
-
-![The EverydayHappy line together: diapers, wipes, soap, shampoo, lotion, baby cream, vitamins and laundry detergent](/assets/images/case-studies/everydayhappy/product-line.webp "<b>Original store image.</b> The product line, shown below the banners.")
+![The store homepage rotates through three kit banners, then a parent opens the Diaper Care Kit, picks size 3, adds the free trial and checks out](/assets/images/case-studies/everydayhappy/store.mp4 "<b>The store, rebuilt to click through.</b> The banners are my originals, with the type reset. The kit page, cart and checkout are recreated.")
 
 ## Bring back the people who left
 
 Some parents filled a cart and left. I built the abandoned cart flow and designed the email that went after them. It kept one job: get back to the free trial.
 
-![Recreated EverydayHappy abandoned cart email with the line There's an EverydayHappy treat you forgot in your cart](/assets/images/case-studies/everydayhappy/cart-email.webp "<b>Recreated from the original 2015 email code.</b> The main message is word for word. The images were lost, so the photo and button are rebuilt.")
+![The abandoned cart email arrives, scrolls past the trial kit and a customer quote, and the button leads back to the free trial page](/assets/images/case-studies/everydayhappy/cart-email.mp4 "<b>Original words, refreshed design.</b> The headline, message and customer quote are from the original email. The original images were lost, so I redesigned the layout for this case study.")
 
 The store and the order emails carried the same look: one orange button, one teal, plenty of white. The trial confirmation had its own section on what happens next, with when the first paid kit ships and how long you have to cancel.
 
-![EverydayHappy mobile store product page for a two pack of bubble bath](/assets/images/case-studies/everydayhappy/mobile-store.webp "<b>Original screenshot, 2016.</b> The mobile store, opened from Facebook.") ![EverydayHappy free trial confirmation email with order details and subscription terms](/assets/images/case-studies/everydayhappy/trial-email.webp "<b>Original email, 2016.</b> The logo is redrawn and the customer details are samples.")
+![Scrolling the mobile store, opening the bubble bath two pack and adding it to the cart](/assets/images/case-studies/everydayhappy/mobile-store.mp4 "<b>Mobile store.</b> The home screen and product page are my originals. The product grid is recreated.") ![The free trial confirmation email scrolls to a three step timeline: kit arrives, seven days to decide, first monthly kit ships](/assets/images/case-studies/everydayhappy/trial-email.mp4 "<b>Trial confirmation, refreshed.</b> Same terms as the original email, redrawn as a timeline so parents can see what happens when.")
 
 ## The box had to keep the promise
 
@@ -86,7 +79,9 @@ The kit was the first time a parent held the brand. It had to feel worth keeping
 
 I gave the whole line one system: a white label, one four-colour stripe, and one colour per product, so you could find the lotion without reading. The trial box got its own pattern of hearts, leaves, houses and butterflies, and a thank-you note inside the lid.
 
-![Open EverydayHappy trial box with five small bottles and a Hello Proud Parents note printed inside the lid](/assets/images/case-studies/everydayhappy/open-box.webp "<b>Original photo, 2015.</b> The Family Care trial box, from the store homepage. {mid}")
+![EverydayHappy trial box with a pattern of hearts, leaves, houses and butterflies beside five travel size products](/assets/images/case-studies/everydayhappy/trial-kit.webp "<b>Original photo.</b> The Family Care trial box and the five products inside.")
+
+![The EverydayHappy line together: diapers, wipes, soap, shampoo, lotion, baby cream, vitamins and laundry detergent](/assets/images/case-studies/everydayhappy/product-line.webp "<b>Original store image.</b> The full line, one system. {mid}")
 
 ![EverydayHappy Power Sponge box with the sponge in front](/assets/images/case-studies/everydayhappy/power-sponge.webp "<b>Home care.</b> Power Sponge.") ![EverydayHappy daily multivitamins in an amber bottle](/assets/images/case-studies/everydayhappy/multivitamins.webp "<b>Wellness.</b> Multivitamins.") ![Orange EverydayHappy pillbox](/assets/images/case-studies/everydayhappy/pillbox.webp "<b>Accessories.</b> Pillbox.")
 
