@@ -3,8 +3,10 @@
    - Nothing loads from YouTube until the block is near the screen, and the preview pauses off screen.
    - Sections are picked by hand: both hosts share the screen for the whole clip and Tyler does most of
      the talking (from the Riverside scene list, which runs 34.5s behind the YouTube timing).
-   - The real photo covers the video until YouTube's own title and buttons have faded, and again each
-     time it loops or resumes. It also stays if autoplay is refused, on errors, or with reduced motion.
+   - The video shows as soon as it plays. During the preview the iframe is twice as tall as the box
+     (see .home-pod__player iframe), so YouTube's title, controls and captions fall in the cropped
+     bars above and below the picture; its pause icon sits behind our button. After the click it's full size.
+   - The real photo stays if autoplay is refused, on errors, or with reduced motion.
    Talks to the player with YouTube's postMessage API, so no extra script is needed. */
 (function () {
   var box = document.querySelector('.home-pod__player');
@@ -22,7 +24,7 @@
     if (frame && frame.contentWindow) frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: args || [] }), HOST);
   }
 
-  // Photo back on top, then fade the video in once it has played for a while.
+  // Photo back on top, then fade the video in.
   function cover() { clearTimeout(timer); timer = 0; box.classList.remove('is-previewing'); }
   function revealAfter(ms) {
     cover();
@@ -61,11 +63,10 @@
     if (withSound || !info || typeof info !== 'object') return;
     if (typeof info.playerState === 'number') running = info.playerState === 1 || (running && info.playerState === 3);
     if (!running) cover();
-    else if (!timer) { hideCaptions(); revealAfter(5500); }
+    else if (!timer) { hideCaptions(); revealAfter(150); }
     if (info.currentTime > to && Date.now() - seekedAt > 3000) {
       seekedAt = Date.now();
-      revealAfter(4500);
-      setTimeout(function () { if (!withSound) send('seekTo', [from, true]); }, 400); // after the fade
+      send('seekTo', [from, true]);
     }
   });
 
@@ -87,5 +88,5 @@
     if (withSound) return;
     if (on && !frame) load(from, true);
     else if (frame) send(on ? 'playVideo' : 'pauseVideo');
-  }, { rootMargin: '700px 0px' }).observe(box);
+  }, { rootMargin: '1200px 0px' }).observe(box);
 })();

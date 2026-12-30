@@ -2162,9 +2162,9 @@ body.home #page-container .home-quote__role { display: block; font-size: .875rem
 body.home #page-container .home-pod { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 48px; align-items: center; text-align: left; }
 body.home #page-container .home-pod__player { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #2C0B19; box-shadow: 0 0 0 1px rgba(44,11,25,.1), 0 12px 32px -12px rgba(44,11,25,.25); }
 body.home #page-container .home-pod__player :is(.home-pod__still, iframe) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; margin: 0; border: 0; object-fit: cover; }
-body.home #page-container .home-pod__player iframe { opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+body.home #page-container .home-pod__player iframe[src] { top: -50%; bottom: auto; height: 200%; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
 body.home #page-container .home-pod__player:is(.is-previewing, .is-playing) iframe { opacity: 1; }
-body.home #page-container .home-pod__player.is-playing iframe { pointer-events: auto; }
+body.home #page-container .home-pod__player.is-playing iframe { top: 0; height: 100%; pointer-events: auto; }
 body.home #page-container .home-pod__player.is-playing .home-pod__start { display: none; }
 body.home #page-container .home-pod__start { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 body.home #page-container .home-pod__ring { display: inline-block; padding: 2px; border-radius: 14px; background: conic-gradient(from var(--pod-angle), transparent 25%, #D16D54, #F4BEB1 75%, transparent); box-shadow: 0 10px 28px rgba(0,0,0,.35); transition: transform .2s ease; }
@@ -2615,7 +2615,7 @@ body.home #page-container #main-content .hcs-row h3, .hcs-row h3 { margin: 0 !im
 <p>I co-host The Design Table, a weekly show on design that moves the numbers. Start with this one: what ten years of ads, landing pages and checkouts taught each of&nbsp;us.</p>
 <p class="home-pod__links"><span>47&nbsp;min</span><a href="https://www.youtube.com/watch?v=CQt1Ym1lEz4" target="_blank" rel="noopener noreferrer" data-track-event="podcast_episode_click" data-track-location="home_podcast">YouTube</a><a href="https://open.spotify.com/episode/0G60pXMpQ2HC0ofdFaJGwU" target="_blank" rel="noopener noreferrer" data-track-event="podcast_episode_click" data-track-location="home_podcast">Spotify</a></p>
 </div>
-<script src="/assets/js/podcast-preview.js?v=2" defer></script>
+<script src="/assets/js/podcast-preview.js?v=3" defer></script>
 </section></div>
 			</div>
 			</div>
