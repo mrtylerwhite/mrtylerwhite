@@ -1,5 +1,4 @@
-// Animated dot covers for letters (front matter: coverDots: <name>). Same family as the case study dot icons.
-// The still version of each drawing is the cover image used in lists and share tags.
+// Animated dot drawings for letters: <!-- dots:<name> | alt text --> in the body. Same family as the case study dot icons.
 const f = (n) => +n.toFixed(2);
 const DIGIT = { 1: ["010", "110", "010", "010", "111"], 2: ["111", "001", "111", "100", "111"], 3: ["111", "001", "111", "001", "111"] };
 let seed = 7; const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
@@ -40,7 +39,7 @@ function lostFiles() {
   const pops = [[-24, -10, "a"], [-14, -19, "s"], [0, -22, "a"], [14, -18, "s"], [25, -8, "a"], [-20, 12, "s"], [21, 13, "a"]]
     .map(([x, y, k]) => `<circle class="${k} w-p w-o w-hid k-pop" cx="140" cy="80" r="1.6" style="--x:${x}px;--y:${y}px"/>`).join("");
   const svg = `<svg class="cs-dots cs-dots--lost" viewBox="0 0 240 160" width="1536" height="1024" role="img" aria-label="%ALT%">${body}<g class="w-p w-o k-btn">${btn.map(c).join("")}</g><g class="w-p w-hid k-lens">${lens.map(c).join("")}</g>${pops}</svg>`;
-  const css = `.letter__dots { margin: 24px 0 0; border-radius: var(--ds-radius-md); overflow: hidden; background: radial-gradient(120% 90% at 50% 45%, #4A1A2C 0%, #2C0B19 55%, #1D0711 100%); }
+  const css = `.letter__dots { margin: 24px 0; border-radius: var(--ds-radius-md); overflow: hidden; background: radial-gradient(120% 90% at 50% 45%, #4A1A2C 0%, #2C0B19 55%, #1D0711 100%); }
 .letter__dots .cs-dots { display: block; width: 100%; height: auto; }
 .letter__dots .cs-dots .d { fill: rgb(252 247 244 / .3); } .letter__dots .cs-dots .s { fill: #FCF7F4; } .letter__dots .cs-dots .a { fill: #D16D54; }
 .cs-dots [class*="w-"] { transform-box: fill-box; transform-origin: center; } .cs-dots .k-lens { transform-box: view-box; transform-origin: 0 0; } .cs-dots .w-hid { opacity: 0; } .cs-dots:is(.is-in, .is-waiting) .w-hid { animation: none; opacity: 0; }
@@ -56,7 +55,7 @@ function lostFiles() {
 }
 const COVERS = { "lost-files": lostFiles };
 export function letterDots(name, alt) {
-  if (!COVERS[name]) throw new Error(`coverDots: no drawing called "${name}"`);
+  if (!COVERS[name]) throw new Error(`dots: no drawing called "${name}"`);
   const { svg, css } = COVERS[name]();
   return `<style>${css}</style><div class="letter__dots">${svg.replace("%ALT%", alt)}</div>`;
 }

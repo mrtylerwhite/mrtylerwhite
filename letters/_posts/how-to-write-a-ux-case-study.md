@@ -8,8 +8,7 @@ slug: how-to-write-a-ux-case-study
 date: 2026-12-30
 topic: case-studies
 cover: /assets/images/letters/how-to-write-a-ux-case-study.jpg
-coverDots: lost-files
-coverAlt: "A web page made of dots falls apart, then a magnifying glass passes over the pieces and they click back into place"
+coverAlt: "A man fits the last glowing piece into a tall cracked stone page, with more broken pieces on the floor behind him"
 keyword: how to write a ux case study
 cta: case-study
 leadMagnet: case-study
@@ -34,6 +33,8 @@ If you'd rather fill in a blank structure yourself, use my [UX case study templa
 ## Find your old design work in the Wayback Machine
 
 Put the old URL into the [Wayback Machine](https://web.archive.org/) and check more than one date. Some saves are more broken than others.
+
+<!-- dots:lost-files | A web page made of dots falls apart, then a magnifying glass passes over the pieces and they click back into place -->
 
 I'd completely forgotten how many versions of that landing page I made. I only remembered the winner. If you ran tests, the losing versions are worth finding, because they show what you tried before you got there.
 

@@ -31,8 +31,6 @@
  *   offer        optional one-line pitch for the case study early offer (letters no longer show it)
  *   cover        optional image path (1536x1024); lists fall back to a typographic tile
  *   coverAlt     alt text for the cover on the letter page and in share tags
- *   coverDots    animated dot drawing shown on the page instead of the cover image (scripts/letter-dots.mjs);
- *                cover stays the still version for lists and share tags
  *   coverSize    WxH of the cover when it isn't 1536x1024 (e.g. 1200x800)
  *   socialTitle  og:/twitter: title, used as written (defaults to the <title>)
  *   socialDescription  og:/twitter: description (defaults to description)
@@ -49,7 +47,8 @@
  *                (the sidebar card and the end CTA stay)
  *   draft        true = built (for preview) but noindex and left out of lists
  *
- * In the body, `<!-- offer:<lead-magnet-slug> -->` places that lead magnet's card
+ * In the body, `<!-- dots:lost-files | alt text -->` places an animated dot drawing (scripts/letter-dots.mjs) and
+ * `<!-- offer:<lead-magnet-slug> -->` places that lead magnet's card
  * right there (e.g. offer:prd-template) instead of the automatic spot lower down,
  * `<!-- newsletter -->` places the inline signup and
  * `<!-- cta -->` places the call-to-action block. Without markers the signup
@@ -1488,6 +1487,7 @@ function renderBody(post) {
   html = faqAccordion(html);
   html = html.replace(/<!-- roi-calculator -->/g, ROI_CALCULATOR);
   html = html.replace(/<!-- kickoff-calculator -->/g, KICKOFF_CALCULATOR);
+  html = html.replace(/<!-- dots:([a-z-]+) \| ([^>]+?) -->/g, (mm, name, alt) => letterDots(name, esc(alt)));
   html = html.replace(/<!-- figure:([a-z0-9-]+) -->/g, (mm, name) => {
     if (!FIGURES[name]) throw new Error(`${post.slug}: unknown figure "${name}"`);
     return FIGURES[name];
@@ -1728,7 +1728,7 @@ function postPage(post, related) {
     ogType: "article",
     noindex: post.draft === true,
     jsonld,
-    extraHead: (post.coverDots ? "" : coverPreload(post.cover)) + (post.answer ? ANSWER_CSS : "") + (html.includes("data-code-block") || html.includes("tk-invc")
+    extraHead: coverPreload(post.cover) + (post.answer ? ANSWER_CSS : "") + (html.includes("data-code-block") || html.includes("tk-invc")
       ? `  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap" />
@@ -1751,7 +1751,7 @@ ${shellOpen("letters-page letter-page")}
         <button type="button" class="letter__share" data-share-url="${canonical}">Share</button>
       </div>
     </header>
-    ${post.coverDots ? letterDots(post.coverDots, esc(post.coverAlt || "")) : post.cover ? coverPicture(post.cover, `class="letter__cover" alt="${esc(post.coverAlt || "")}" width="${post.coverW}" height="${post.coverH}" fetchpriority="high" decoding="async"`) : ""}
+    ${post.cover ? coverPicture(post.cover, `class="letter__cover" alt="${esc(post.coverAlt || "")}" width="${post.coverW}" height="${post.coverH}" fetchpriority="high" decoding="async"`) : ""}
     ${post.answer ? `<aside class="letter-answer" aria-label="The short answer"><div class="letter-answer__head"><p class="letter-answer__title">The short answer</p></div><div class="letter-answer__bubble"><p class="letter-answer__text">${marked.parseInline(post.answer)}</p><div class="letter-answer__foot">The full breakdown is below ↓</div></div></aside>` : ""}
     ${tocHtml}
     <div class="letter__body">
@@ -1783,7 +1783,7 @@ ${html}
   });
 })();
 </script>
-${html.includes("data-code-block") ? `<script src="${asset("/assets/js/code-block.js")}" defer></script>\n` : ""}${html.includes("letter-fig") ? `<script src="${asset("/assets/js/letter-figures.js")}" defer></script>\n` : ""}${html.includes("letter-video") ? `<script src="${asset("/assets/js/letter-video.js")}" defer></script>\n` : ""}${html.includes("letter-faq__item") ? `<script src="${asset("/assets/js/letter-faq.js")}" defer></script>\n` : ""}${html.includes("data-roi-calc") ? `<script src="${asset("/assets/js/roi-calculator.js")}" defer></script>\n` : ""}${post.coverDots ? DOTS_JS : ""}${html.includes("data-kickoff-cost") ? `<script src="${asset("/assets/js/kickoff-cost.js")}" defer></script>\n` : ""}${shellClose}`;
+${html.includes("data-code-block") ? `<script src="${asset("/assets/js/code-block.js")}" defer></script>\n` : ""}${html.includes("letter-fig") ? `<script src="${asset("/assets/js/letter-figures.js")}" defer></script>\n` : ""}${html.includes("letter-video") ? `<script src="${asset("/assets/js/letter-video.js")}" defer></script>\n` : ""}${html.includes("letter-faq__item") ? `<script src="${asset("/assets/js/letter-faq.js")}" defer></script>\n` : ""}${html.includes("data-roi-calc") ? `<script src="${asset("/assets/js/roi-calculator.js")}" defer></script>\n` : ""}${html.includes("letter__dots") ? DOTS_JS : ""}${html.includes("data-kickoff-cost") ? `<script src="${asset("/assets/js/kickoff-cost.js")}" defer></script>\n` : ""}${shellClose}`;
 }
 
 function listItem(post) {
