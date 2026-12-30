@@ -173,6 +173,10 @@ const OUT_DIR = path.join(ROOT, "letters");
 
 // Case study clips: play only while on screen; reduced motion keeps the poster still.
 // Chat bubbles and small diagrams play once, when they scroll into view.
+// Reveal on scroll: each block below the fold starts soft and low, then settles as it comes into view (same motion as .ds-enter
+// on page load). Blocks that arrive together are staggered.
+// Waits for load, so late styles and media can't shift what counts as below the fold. Chats, the dashboard and dot drawings keep their own entrances.
+const CS_REVEAL_JS = `<script>(function(){if(!("IntersectionObserver" in window)||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;var done;function start(){if(done)return;done=1;var n=[].slice.call(document.querySelectorAll(".cs-stats>*,.cs-note,.cs-tldr__item,.cs__body>*:not(.cs-tldr):not(.cs-chat):not(.cs-dash):not(.cs-media--grid),.cs__body>.cs-media--grid>*,.letter__author,.cs-more>h2,.cs-card")).filter(function(el){return el.getBoundingClientRect().top>innerHeight*.92;});if(!n.length)return;n.forEach(function(el){el.classList.add("cs-hold");});var io=new IntersectionObserver(function(es){var i=0;es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;io.unobserve(t);t.style.setProperty("--rd",(e.boundingClientRect.bottom<0?0:Math.min(i++,5)*80)+"ms");t.classList.add("cs-rise");t.classList.remove("cs-hold");t.addEventListener("animationend",function f(ev){if(ev.target!==t)return;t.classList.remove("cs-rise");t.style.removeProperty("--rd");t.removeEventListener("animationend",f);});});},{rootMargin:"100000px 0px -7% 0px"});n.forEach(function(el){io.observe(el);});}if(document.readyState==="complete")start();else{addEventListener("load",start);setTimeout(start,1500);}})();</script>\n`;
 const CS_CHAT_JS = `<script>(function(){var n=[].slice.call(document.querySelectorAll(".cs-chat,.cs-dots"));if(!n.length||!("IntersectionObserver" in window)||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;n.forEach(function(el){el.classList.add("is-waiting");});var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove("is-waiting");e.target.classList.add("is-in");io.unobserve(e.target);}});},{threshold:0.4});n.forEach(function(el){io.observe(el);});})();</script>\n`;
 const CS_CLIP_JS = `<script>(function(){var v=[].slice.call(document.querySelectorAll("video.cs-clip"));if(!v.length)return;var still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;v.forEach(function(el){el.removeAttribute("autoplay");el.pause();});if(still||!("IntersectionObserver" in window)){if(!still)v.forEach(function(el){el.play().catch(function(){});});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.play().catch(function(){});}else{e.target.pause();}});},{threshold:0.35});v.forEach(function(el){io.observe(el);});})();</script>\n`;
 
@@ -2257,7 +2261,7 @@ ${studyBodyHtml}
   });
 })();
 </script>
-${studyBodyHtml.includes("cs-chart") ? `<script src="${asset("/assets/js/letter-figures.js")}" defer></script>\n` : ""}${studyBodyHtml.includes("cs-dash") ? DASH_JS : ""}${studyBodyHtml.includes("cs-clip") ? CS_CLIP_JS : ""}${CS_CARD_JS}${/cs-chat|cs-dots/.test(studyBodyHtml) ? CS_CHAT_JS : ""}${shellClose}`;
+${studyBodyHtml.includes("cs-chart") ? `<script src="${asset("/assets/js/letter-figures.js")}" defer></script>\n` : ""}${studyBodyHtml.includes("cs-dash") ? DASH_JS : ""}${studyBodyHtml.includes("cs-clip") ? CS_CLIP_JS : ""}${CS_REVEAL_JS}${CS_CARD_JS}${/cs-chat|cs-dots/.test(studyBodyHtml) ? CS_CHAT_JS : ""}${shellClose}`;
 }
 
 if (fs.existsSync(STUDIES_DIR)) {
