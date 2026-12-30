@@ -2155,19 +2155,30 @@ body.home #page-container .home-quote figcaption { display: flex; align-items: c
 body.home #page-container .home-quote figcaption img { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px rgba(35, 9, 20, .08); }
 body.home #page-container .home-quote__name { display: block; font-size: 1rem; font-weight: 500; color: #2C0B19; }
 body.home #page-container .home-quote__role { display: block; font-size: .875rem; color: #6B5A60; }
-/* Podcast: one hand-picked episode, plays in place (Dec 30 2026) */
+/* Podcast: one hand-picked episode. Muted looping preview, click restarts it from 0:00 with sound
+   (assets/js/podcast-preview.js). Button = small version of the Builder Kickoff "Click to listen" box. */
+@property --pod-angle { syntax: "<angle>"; inherits: true; initial-value: 0turn; }
+@keyframes pod-spin { to { --pod-angle: 1turn; } }
 body.home #page-container .home-pod { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 48px; align-items: center; text-align: left; }
 body.home #page-container .home-pod__player { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #2C0B19; box-shadow: 0 0 0 1px rgba(44,11,25,.1), 0 12px 32px -12px rgba(44,11,25,.25); }
-body.home #page-container .home-pod__player button { display: block; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; }
-body.home #page-container .home-pod__player :is(img, iframe) { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
-body.home #page-container .home-pod__player button:focus-visible { outline: 3px solid #D16D54; outline-offset: -3px; }
-body.home #page-container .home-pod__play { position: absolute; left: 20px; bottom: 20px; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #FCF7F4; color: #2C0B19; box-shadow: 0 6px 20px rgba(44,11,25,.35); transition: transform .2s ease; }
-body.home #page-container .home-pod__player button:hover .home-pod__play { transform: scale(1.06); }
+body.home #page-container .home-pod__player :is(.home-pod__still, iframe) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; margin: 0; border: 0; object-fit: cover; }
+body.home #page-container .home-pod__player iframe { opacity: 0; pointer-events: none; transition: opacity .6s ease; }
+body.home #page-container .home-pod__player:is(.is-previewing, .is-playing) iframe { opacity: 1; }
+body.home #page-container .home-pod__player.is-playing iframe { pointer-events: auto; }
+body.home #page-container .home-pod__player.is-playing .home-pod__start { display: none; }
+body.home #page-container .home-pod__start { position: absolute; inset: 0; z-index: 2; display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 100%; margin: 0; padding: 0 0 20px; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+body.home #page-container .home-pod__ring { display: inline-block; padding: 2px; border-radius: 14px; background: conic-gradient(from var(--pod-angle), transparent 25%, #D16D54, #F4BEB1 75%, transparent); box-shadow: 0 10px 28px rgba(0,0,0,.35); transition: transform .2s ease; }
+body.home #page-container .home-pod__box { display: flex; align-items: center; gap: 8px; padding: 10px 16px 10px 13px; border-radius: 12px; background: rgba(0,0,0,.6); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); color: #fff; font-family: var(--ds-font-body); font-size: .9375rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+body.home #page-container .home-pod__box svg { flex: none; width: 20px; height: 20px; }
+body.home #page-container .home-pod__start:hover .home-pod__ring { transform: scale(1.03); }
+body.home #page-container .home-pod__start:focus-visible { outline: none; }
+body.home #page-container .home-pod__start:focus-visible .home-pod__ring { outline: 2px solid #fff; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) { body.home #page-container .home-pod__ring { animation: pod-spin 3s linear infinite; } }
 body.home #page-container .home-pod .home-hub__title { text-align: left; }
 body.home #page-container .home-pod__copy p { margin: 0 0 16px; padding: 0; font-size: 1.125rem; line-height: 1.55; color: #5D4A52; }
 body.home #page-container .home-pod__copy p.home-pod__links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin: 0; font-size: 1rem; }
 body.home #page-container .home-pod__links a { display: inline-flex; align-items: center; min-height: 44px; color: #A9452B !important; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 860px) { body.home #page-container .home-pod { grid-template-columns: minmax(0, 1fr); gap: 24px; } body.home #page-container .home-pod__copy p { font-size: 1.0625rem; } body.home #page-container .home-pod__play { left: 14px; bottom: 14px; width: 52px; height: 52px; } }
+@media (max-width: 860px) { body.home #page-container .home-pod { grid-template-columns: minmax(0, 1fr); gap: 24px; } body.home #page-container .home-pod__copy p { font-size: 1.0625rem; } body.home #page-container .home-pod__start { padding-bottom: 12px; } body.home #page-container .home-pod__box { padding: 8px 13px 8px 10px; font-size: .875rem; } }
 </style>
 </head>
 <body data-rsssl=1 class="home wp-singular page-template-default page page-id-42 custom-background wp-theme-Divi et_divi_100_custom_hamburger_menu et_divi_100_custom_hamburger_menu--style-2 et_divi_100_custom_hamburger_menu--type-1 et_button_no_icon et_button_custom_icon et_pb_button_helper_class et_fixed_nav et_show_nav et_primary_nav_dropdown_animation_fade et_secondary_nav_dropdown_animation_fade et_header_style_left et_pb_svg_logo et_pb_footer_columns4 et_cover_background et_pb_gutter osx et_pb_gutters3 et_pb_pagebuilder_layout et_no_sidebar et_divi_theme et-db">
@@ -2597,13 +2608,13 @@ body.home #page-container #main-content .hcs-row h3, .hcs-row h3 { margin: 0 !im
 				<div class="et_pb_column et_pb_column_4_4 et_pb_css_mix_blend_mode_passthrough et-last-child">
 				<div class="et_pb_module et_pb_code">
 				<div class="et_pb_code_inner"><section class="home-hub home-pod" aria-labelledby="home-pod-heading">
-<div class="home-pod__player" data-yt="hYFelEtKEiQ"><button type="button" aria-label="Play episode 77 of The Design Table: Business Skills for Product Designers" data-track-event="podcast_play" data-track-location="home_podcast"><img src="/assets/images/home/podcast-ep-77.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="home-pod__play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></button></div>
+<div class="home-pod__player" data-yt="CQt1Ym1lEz4"><img class="home-pod__still" src="/assets/images/home/podcast-tyler-nick.webp" alt="Tyler White and Nick Groeneveld recording The Design Table" width="1280" height="720" loading="lazy" decoding="async"><button type="button" class="home-pod__start" aria-label="Play 10 Years of Conversion Secrets from the beginning, with sound" data-track-event="podcast_play" data-track-location="home_podcast"><span class="home-pod__ring"><span class="home-pod__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>Click to listen</span></span></button></div>
 <div class="home-pod__copy">
 <h2 class="home-hub__title" id="home-pod-heading">Rather <br>listen?</h2>
-<p>I co-host The Design Table, a weekly show on design that moves the numbers. Start with this one: how to tie your work to a number before you open&nbsp;Figma.</p>
-<p class="home-pod__links"><span>29&nbsp;min</span><a href="https://www.youtube.com/watch?v=hYFelEtKEiQ" target="_blank" rel="noopener noreferrer" data-track-event="podcast_episode_click" data-track-location="home_podcast">YouTube</a><a href="https://open.spotify.com/episode/71yfaIspvNSJbqOdGqOhna" target="_blank" rel="noopener noreferrer" data-track-event="podcast_episode_click" data-track-location="home_podcast">Spotify</a><a href="https://podcasts.apple.com/us/podcast/id1803162380?i=1000809074810" target="_blank" rel="noopener noreferrer" data-track-event="podcast_episode_click" data-track-location="home_podcast">Apple&nbsp;Podcasts</a></p>
+<p>I co-host The Design Table, a weekly show on design that moves the numbers. Start with this one: what ten years of ads, landing pages and checkouts taught each of&nbsp;us.</p>
+<p class="home-pod__links"><span>47&nbsp;min</span><a href="https://www.youtube.com/watch?v=CQt1Ym1lEz4" target="_blank" rel="noopener noreferrer" data-track-event="podcast_episode_click" data-track-location="home_podcast">YouTube</a><a href="https://open.spotify.com/episode/0G60pXMpQ2HC0ofdFaJGwU" target="_blank" rel="noopener noreferrer" data-track-event="podcast_episode_click" data-track-location="home_podcast">Spotify</a></p>
 </div>
-<script>(function(){var p=document.querySelector(".home-pod__player"),b=p&&p.querySelector("button");if(!b)return;b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+p.getAttribute("data-yt")+"?autoplay=1&rel=0&playsinline=1";f.title="The Design Table, episode 77";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;p.innerHTML="";p.appendChild(f);f.focus();});})();</script>
+<script src="/assets/js/podcast-preview.js" defer></script>
 </section></div>
 			</div>
 			</div>
