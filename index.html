@@ -2043,16 +2043,19 @@ body.home #page-container .home-about__links a:hover { border-color: #D16D54; }
 @font-face { font-family: "Hero Fallback"; font-weight: 100 900; src: local("Arial-BoldMT"), local("Arial Bold"), local("Arial"), local("Liberation Sans Bold"), local("Roboto-Bold"), local("Roboto Bold"), local("Roboto"); size-adjust: 69.6%; }
 body.home #page-container #main-content .hero-cntn .et_pb_text_0 h1.home-hero__quote { font-family: "alternate-gothic-atf", "Hero Fallback", "Arial Narrow", Arial, sans-serif !important; }
 /* Hero (Dec 30 2026): copy on the left, the looping clip with its two cards on the right.
-   Below 981px it stacks: copy, the clip (a slightly shorter portrait so the form stays close), then the form. */
+   Below 981px it stacks: copy, the form (so the ask follows the promise), then the clip. */
 /* Background chart is off (data-variant="none"): it ran through the copy and doubled the card's chart. */
 body.home #page-container .hero-cntn .home-hero__input, body.home #page-container .hero-cntn .home-hero__input::placeholder { text-align: left !important; }
+/* Says what the email box is for, right above it */
+body.home #page-container .hero-cntn .home-hero__form p.home-hero__offer { margin: 0 0 12px !important; padding: 0 !important; font-size: 18px !important; line-height: 1.35 !important; font-weight: 600; letter-spacing: -0.01em; color: #FAF7F2 !important; text-align: center; text-wrap: balance; }
+@media (min-width: 981px) { body.home #page-container .hero-cntn .home-hero__form p.home-hero__offer { text-align: left; } }
 body.home #page-container .hero-cntn .home-hero__bars[hidden] { display: none !important; }
 body.home #page-container .hero-cntn .home-hero__clip { z-index: 2; animation: home-hero-clip-in 0.9s ease-out 0.15s both; }
 @keyframes home-hero-clip-in { from { opacity: 0; } to { opacity: 1; } }
 /* The still behind the video is its first frame; the video only shows once a real frame is painted. */
 body.home #page-container .hero-cntn .home-hero__clip video { opacity: 0; transition: opacity 0.35s ease-out; }
 body.home #page-container .hero-cntn .home-hero__clip .is-live video { opacity: 1; }
-@media (max-width: 980px) { body.home #page-container .hero-cntn .home-hero__clip { animation-delay: 0.7s; } } /* after the headline, before the form */
+@media (max-width: 980px) { body.home #page-container .hero-cntn .home-hero__clip { animation-delay: 0.7s; } } /* after the headline */
 @media (prefers-reduced-motion: reduce) { body.home #page-container .hero-cntn .home-hero__clip { animation: none; } }
 /* Clean clip: no cards, numbers or caption. Two hand-drawn touches:
    the signature on the clip (a signed photo) and a pen stroke under "worked". */
@@ -2097,8 +2100,8 @@ body.home #page-container .home-about__grid { display: block; }
   body.home #page-container .hero-cntn .et_pb_row_0.et_pb_row::after { display: none !important; }
   body.home #page-container .hero-cntn .et_pb_column_0 { display: contents !important; }
   body.home #page-container .hero-cntn .et_pb_text_0.et_pb_module { order: 1; margin-bottom: 2em !important; } /* also set in home-deferred.css, which lands late */
-  body.home #page-container .hero-cntn .home-hero__clip { order: 2; margin: -4px auto 8px; width: 100%; max-width: 264px; }
-  body.home #page-container .hero-cntn .et_pb_code_0 { order: 3; width: 100% !important; }
+  body.home #page-container .hero-cntn .home-hero__clip { order: 3; margin: 28px auto 8px; width: 100%; max-width: 264px; }
+  body.home #page-container .hero-cntn .et_pb_code_0 { order: 2; width: 100% !important; }
   body.home #page-container .hero-cntn .home-hero__clip .home-about__frame { aspect-ratio: 5 / 6; background-position: 50% 40%; }
   body.home #page-container .hero-cntn .home-hero__clip .home-about__frame video { object-position: 50% 40%; }
   body.home #page-container .hero-cntn .home-hero__sign { width: 104px; height: 48px; right: 12px; bottom: 10px; }
@@ -2329,9 +2332,10 @@ body.home #page-container .home-pod__links a { display: inline-flex; align-items
 				
 				<div class="et_pb_code_inner"><form class="home-hero__form" data-lead-form data-subscribe-api="/api/subscribe/builder-loop/" data-success-redirect="/builder-loop/thank-you/" data-track-prefix="builder_loop" novalidate>
 <label class="screen-reader-text" for="home-lead-email">Email address</label>
+<p class="home-hero__offer">The Builder Loop playbook. It’s&nbsp;free.</p>
 <span class="home-hero__cta-ring home-hero__field-ring"><span class="home-hero__form-row"><input id="home-lead-email" class="home-hero__input" type="email" name="email" placeholder="What&#8217;s your email?" autocomplete="email" inputmode="email" required data-lead-email><button id="cta_case_studies" type="submit" class="et_pb_button et_pb_button_0 et_pb_bg_layout_light home-hero__submit" data-lead-submit data-track-location="home_hero"><span class="home-hero__submit-label" data-lead-label>Get the&nbsp;<span class="home-hero__hide-sm">free&nbsp;</span>playbook</span></button></span></span>
 <p class="home-hero__form-error" data-lead-error role="alert" hidden></p>
-<p class="home-hero__cta-note">Free playbook from a Director of Product Design who built a product to $1.1M ARR in year&nbsp;one.</p>
+<p class="home-hero__cta-note">Eight short lessons from a Director of Product Design who built a product to $1.1M ARR in year&nbsp;one.</p>
 </form></div>
 			</div>
 			</div><figure class="home-about__media home-hero__clip" role="img" aria-label="Tyler White talking to the camera, signed T. White">
