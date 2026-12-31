@@ -39,7 +39,7 @@
   body.roi-case-study-template .rcst-hero .rcst-form__input::placeholder { color: rgba(250, 247, 242, 0.6); }
   body.roi-case-study-template .rcst-hero .rcst-form__input:focus { border-color: #E48063; box-shadow: 0 0 0 3px rgba(228, 128, 99, 0.25); }
   body.roi-case-study-template .rcst-hero .rcst-form__error { color: #F4BEB1; }
-  body.roi-case-study-template .rcst-hero .rcst-form__note { color: rgba(250, 247, 242, 0.72); }
+  body.roi-case-study-template .rcst-hero .rcst-form__note { color: rgba(250, 247, 242, 0.72); text-wrap: balance; }
   body.roi-case-study-template .rcst-hero .bl-ring {
     display: block; margin-top: 4px; padding: 2px; border-radius: 999px;
     background: conic-gradient(from var(--border-angle), transparent 25%, #D16D54, #F4BEB1 75%, transparent);
@@ -47,10 +47,10 @@
   }
   body.roi-case-study-template .rcst-hero .bl-ring .rcst-form__submit {
     display: block; width: 100%; margin-top: 0;
-    background: #0B0205; color: #ffffff;
+    background: #FAF7F2; color: #230914; /* cream like the homepage: lighter than the card it sits on */
     box-shadow: none;
   }
-  body.roi-case-study-template .rcst-hero .bl-ring .rcst-form__submit:hover { background: #1A070F; }
+  body.roi-case-study-template .rcst-hero .bl-ring .rcst-form__submit:hover { background: #ffffff; }
   /* Inputs + button line up with the cover image edges */
   body.roi-case-study-template .rcst-hero .rcst-form__body { padding-left: 0; padding-right: 0; }
   body.roi-case-study-template .rcst-hero .rcst-form--success .bl-ring .rcst-form__submit { background: #15803d; color: #fff; }
@@ -76,7 +76,7 @@
 
   /* Looping face video inside the button (same as the homepage hero button) */
   body.roi-case-study-template .rcst-hero .rcst-form__submit { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
-  body.roi-case-study-template .rcst-hero .bl-face { flex: none; width: 32px; height: 32px; border-radius: 50%; overflow: hidden; background: #2C0B19; box-shadow: 0 0 0 2px rgba(250, 247, 242, 0.18); }
+  body.roi-case-study-template .rcst-hero .bl-face { flex: none; width: 32px; height: 32px; border-radius: 50%; overflow: hidden; background: #2C0B19; box-shadow: 0 0 0 2px rgba(35, 9, 20, 0.12); }
   body.roi-case-study-template .rcst-hero .bl-face video { display: block; width: 100%; height: 100%; object-fit: cover; }
 
   /* Fix: keep the button a flex row (the ring rule set it to block) and size the face as a box */
