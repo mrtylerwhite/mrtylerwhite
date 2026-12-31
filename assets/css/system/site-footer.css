@@ -321,7 +321,7 @@
 
 .site-footer__copy {
   font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.48);
+  color: rgba(255, 255, 255, 0.62);
   margin: 0;
   padding: 0;
 }
@@ -334,14 +334,14 @@
 .site-footer__legal a,
 .site-footer__legal a:visited {
   font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.62);
   text-decoration: none;
   transition: color 0.15s ease;
 }
 
 .site-footer__legal a:hover,
 .site-footer__legal a:focus-visible {
-  color: rgba(255, 255, 255, 0.25) !important;
+  color: rgba(255, 255, 255, 0.62) !important;
   text-decoration: underline;
   text-decoration-color: rgba(255, 255, 255, 0.2);
   text-underline-offset: 3px;
@@ -369,7 +369,7 @@
 }
 
 #page-container .site-footer__copy {
-  color: rgba(255, 255, 255, 0.48) !important;
+  color: rgba(255, 255, 255, 0.62) !important;
 }
 
 #page-container .site-footer__col a,
@@ -385,7 +385,7 @@
 #page-container .site-footer__legal a:hover,
 #page-container .site-footer__legal a:focus-visible,
 #page-container .site-footer__legal a:active {
-  color: rgba(255, 255, 255, 0.25) !important;
+  color: rgba(255, 255, 255, 0.62) !important;
 }
 
 #page-container .site-footer__cta-btn,

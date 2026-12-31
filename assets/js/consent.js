@@ -104,7 +104,7 @@
     ".mtw-consent__label{margin:0 0 12px;font-family:var(--ds-font-mono,'JetBrains Mono',ui-monospace,monospace);font-size:12px;line-height:16px;" +
     "letter-spacing:.1667em;text-transform:uppercase;color:rgba(46,11,26,.5)}" +
     ".mtw-consent__text{margin:0 0 16px;padding:0}" +
-    ".mtw-consent__text a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(46,11,26,.35)}" +
+    ".mtw-consent__text a{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(46,11,26,.35)}" +
     ".mtw-consent__actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}" +
     ".mtw-consent__btn{appearance:none;border:0;cursor:pointer;min-height:44px;padding:10px 16px;border-radius:999px;" +
     "font:500 14px/1.2 var(--ds-font-body,Inter,system-ui,sans-serif);letter-spacing:.0107em;transition:background-color .2s,scale .15s}" +
@@ -138,14 +138,14 @@
     card.setAttribute("aria-modal", "false");
     card.setAttribute("aria-labelledby", "mtw-consent-label");
     card.innerHTML =
-      '<p class="mtw-consent__label" id="mtw-consent-label">Cookies, briefly</p>' +
-      '<p class="mtw-consent__text"><span class="mtw-consent__long">I use Google Analytics to see which pages help and where people drop off. ' +
-      "No ads, and your data is never sold. OK to turn it on?</span>" +
-      '<span class="mtw-consent__short">Analytics cookies help me see what&#8217;s useful. No ads.</span> ' +
+      '<p class="mtw-consent__label" id="mtw-consent-label">Did it work?</p>' +
+      '<p class="mtw-consent__text"><span class="mtw-consent__long">I tell designers to check if their work worked. Cookies are how I check mine. ' +
+      "Google Analytics only. No ads, and I never sell your data.</span>" +
+      '<span class="mtw-consent__short">I tell designers to check if it worked. Cookies are how I check. Analytics only, no&nbsp;ads.</span> ' +
       '<a href="/privacy-policy/#cookies">Privacy policy</a></p>' +
       '<div class="mtw-consent__actions">' +
       '<button type="button" class="mtw-consent__btn mtw-consent__btn--no" data-consent="denied">No thanks</button>' +
-      '<button type="button" class="mtw-consent__btn mtw-consent__btn--yes" data-consent="granted">Accept</button>' +
+      '<button type="button" class="mtw-consent__btn mtw-consent__btn--yes" data-consent="granted">Go ahead</button>' +
       "</div>";
     card.addEventListener("click", function (e) {
       var btn = e.target.closest("[data-consent]");
