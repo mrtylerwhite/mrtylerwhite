@@ -12,6 +12,7 @@ coverAlt: "A man fits the last glowing piece into a tall cracked stone page, wit
 keyword: how to write a ux case study
 cta: case-study
 leadMagnet: case-study
+homeFeatured: true
 ---
 
 I hear this from designers all the time: "I can't show my old work. I don't have the files."
