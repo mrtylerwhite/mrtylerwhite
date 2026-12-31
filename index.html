@@ -2060,6 +2060,8 @@ body.home #page-container .hero-cntn .home-hero__clip { z-index: 2; animation: h
 /* The still behind the video is its first frame; the video only shows once a real frame is painted. */
 body.home #page-container .hero-cntn .home-hero__clip video { opacity: 0; transition: opacity 0.35s ease-out; }
 body.home #page-container .hero-cntn .home-hero__clip .is-live video { opacity: 1; }
+/* Low Power Mode: iOS refuses video autoplay, so the same loop runs as an animated image instead. */
+body.home #page-container .hero-cntn .home-hero__moving { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 40%; pointer-events: none; }
 @media (max-width: 980px) { body.home #page-container .hero-cntn .home-hero__clip { animation-delay: 0.7s; } } /* after the headline */
 @media (prefers-reduced-motion: reduce) { body.home #page-container .hero-cntn .home-hero__clip { animation: none; } }
 /* Clean clip: no cards, numbers or caption. Two hand-drawn touches:
@@ -3449,13 +3451,26 @@ document.addEventListener("click", function (e) {
   var v = fig.querySelector('video');
   var frame = fig.querySelector('.home-about__frame');
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var visible = false, waitingForTap = false;
+  var visible = false, waitingForTap = false, moving = null;
+  // Autoplay refused (iOS Low Power Mode): animated images still run there, so show the loop as one.
+  function showMoving() {
+    var c = navigator.connection;
+    if (moving || still || (c && c.saveData)) return;
+    moving = new Image();
+    moving.className = 'home-hero__moving';
+    moving.alt = '';
+    moving.setAttribute('aria-hidden', 'true');
+    moving.onload = function () { if (moving && v.paused) frame.insertBefore(moving, v); };
+    moving.onerror = function () { moving = null; };
+    moving.src = '/assets/video/home/tyler-hero-loop.webp';
+  }
   if (v) {
     // Muted must be a property, set before any play(), for iOS to allow autoplay.
     v.muted = true; v.defaultMuted = true; v.playsInline = true;
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
     v.addEventListener('playing', function () {
       frame.classList.remove('is-still');
+      if (moving) setTimeout(function () { if (moving && !v.paused) { moving.remove(); moving = null; } }, 600);
       // Reveal only after the first frame is painted, so phones never flash black.
       function live() { frame.classList.add('is-live'); }
       if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(live); else setTimeout(live, 120);
@@ -3482,6 +3497,7 @@ document.addEventListener("click", function (e) {
       p.catch(function (err) {
         if (err && err.name === 'AbortError') return; // paused or reloaded mid-play: harmless
         frame.classList.add('is-still');
+        showMoving();
         retryOnTap();
       });
     }
@@ -3495,6 +3511,10 @@ document.addEventListener("click", function (e) {
       tryPlay();
     } else { v.pause(); }
   }
+  // Phones pause the clip when you leave the tab or app: start it again on the way back.
+  function resume() { if (visible && !still && v && v.paused && document.visibilityState === 'visible') tryPlay(); }
+  document.addEventListener('visibilitychange', resume);
+  window.addEventListener('pageshow', resume);
   // Signature: write it when it scrolls into view. Already visible on load (laptops): wait for the
   // headline (strokes start at 2s). Scrolled to later (phones): start almost right away.
   var sign = fig.querySelector('.home-hero__sign');
