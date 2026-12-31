@@ -910,14 +910,6 @@ body.home #page-container .home-bento__btn--white {
 
 
 
-/* Tyler's face, looping and silent, inside the hero button (Dec 2026) */
-body.home #page-container .hero-cntn #cta_case_studies.home-hero__submit { display: inline-flex !important; align-items: center; gap: 10px; padding-left: 8px !important; }
-body.home #page-container .hero-cntn .home-hero__face { flex: none; width: 32px; height: 32px; border-radius: 50%; overflow: hidden; background: #2C0B19; box-shadow: 0 0 0 2px rgba(35,9,20,.10); }
-body.home #page-container .hero-cntn .home-hero__face video { display: block; width: 100%; height: 100%; object-fit: cover; }
-@media screen and (max-width: 767px) {
-  body.home #page-container .hero-cntn #cta_case_studies.home-hero__submit { gap: 8px; padding-left: 6px !important; }
-  body.home #page-container .hero-cntn .home-hero__face { width: 28px; height: 28px; }
-}
 
 /* No orphans (Dec 2026) */
 body.home #page-container h1, body.home #page-container h2, body.home #page-container h3, body.home #page-container .home-hero__line { text-wrap: balance; }
@@ -2047,8 +2039,9 @@ body.home #page-container .home-about__links a:hover { border-color: #D16D54; }
 </style>
 <style id="home-hero-split">
 /* Hero (Dec 30 2026): copy on the left, the looping clip with its two cards on the right.
-   Below 981px it stacks: copy, the clip (cropped short so the form stays close), then the form. */
+   Below 981px it stacks: copy, the clip (a slightly shorter portrait so the form stays close), then the form. */
 /* Background chart is off (data-variant="none"): it ran through the copy and doubled the card's chart. */
+body.home #page-container .hero-cntn .home-hero__input, body.home #page-container .hero-cntn .home-hero__input::placeholder { text-align: left !important; }
 body.home #page-container .hero-cntn .home-hero__bars[hidden] { display: none !important; }
 body.home #page-container .hero-cntn .home-hero__clip { z-index: 2; }
 /* Clean clip: no cards, numbers or caption. Two hand-drawn touches:
@@ -2094,14 +2087,26 @@ body.home #page-container .home-about__grid { display: block; }
   body.home #page-container .hero-cntn .et_pb_row_0.et_pb_row::after { display: none !important; }
   body.home #page-container .hero-cntn .et_pb_column_0 { display: contents !important; }
   body.home #page-container .hero-cntn .et_pb_text_0 { order: 1; }
-  body.home #page-container .hero-cntn .home-hero__clip { order: 2; margin: -4px auto 8px; width: 100%; max-width: 300px; }
+  body.home #page-container .hero-cntn .home-hero__clip { order: 2; margin: -4px auto 8px; width: 100%; max-width: 264px; }
   body.home #page-container .hero-cntn .et_pb_code_0 { order: 3; width: 100% !important; }
-  body.home #page-container .hero-cntn .home-hero__clip .home-about__frame { aspect-ratio: 6 / 5; }
-  body.home #page-container .hero-cntn .home-hero__clip .home-about__frame video { object-position: 50% 22%; }
+  body.home #page-container .hero-cntn .home-hero__clip .home-about__frame { aspect-ratio: 5 / 6; }
+  body.home #page-container .hero-cntn .home-hero__clip .home-about__frame video { object-position: 50% 40%; }
   body.home #page-container .hero-cntn .home-hero__sign { width: 104px; height: 48px; right: 12px; bottom: 10px; }
 }
 @media (max-width: 767px) {
   body.home #page-container .home-about__cols { grid-template-columns: 1fr; gap: 0.25rem; }
+  /* Form runs the full column so the placeholder fits on small phones */
+  body.home #page-container .hero-cntn .et_pb_code_0 .et_pb_code_inner { padding-left: 0 !important; padding-right: 0 !important; }
+  body.home #page-container .hero-cntn .home-hero__form { max-width: 420px; }
+  body.home #page-container .hero-cntn .home-hero__input { padding-right: 4px !important; }
+}
+@media (max-width: 389px) {
+  body.home #page-container .hero-cntn .home-hero__input { padding-left: 0.875rem !important; text-overflow: ellipsis; }
+  body.home #page-container .hero-cntn .home-hero__input::placeholder { font-size: 14px; }
+  body.home #page-container .hero-cntn #cta_case_studies.home-hero__submit { padding: 0 0.75rem !important; }
+}
+@media (max-width: 345px) {
+  body.home #page-container .hero-cntn .home-hero__input::placeholder { font-size: 12px; }
 }
 </style>
 <style id="home-spacing">
@@ -2278,7 +2283,6 @@ body.home #page-container .home-pod__links a { display: inline-flex; align-items
 			</div> <!-- .container -->
 					</header>
 <!-- /partial:header --> <!-- #main-header -->
-<script>(function(){var v=document.querySelector(".home-hero__face video");if(v&&window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();}})();</script>
 <script>/* The page opens on the dark hero: start the nav in its on-dark style before first paint */document.getElementById("main-header").classList.add("main-header--on-dark");</script>
 			<div id="et-main-area">
 	
@@ -2314,7 +2318,7 @@ body.home #page-container .home-pod__links a { display: inline-flex; align-items
 				
 				<div class="et_pb_code_inner"><form class="home-hero__form" data-lead-form data-subscribe-api="/api/subscribe/builder-loop/" data-success-redirect="/builder-loop/thank-you/" data-track-prefix="builder_loop" novalidate>
 <label class="screen-reader-text" for="home-lead-email">Email address</label>
-<span class="home-hero__cta-ring home-hero__field-ring"><span class="home-hero__form-row"><input id="home-lead-email" class="home-hero__input" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required data-lead-email><button id="cta_case_studies" type="submit" class="et_pb_button et_pb_button_0 et_pb_bg_layout_light home-hero__submit" data-lead-submit data-track-location="home_hero"><span class="home-hero__face" aria-hidden="true"><video autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="metadata" poster="/assets/video/home/tyler-face-poster.jpg?v=3" width="32" height="32"><source src="/assets/video/home/tyler-face-loop.mp4?v=3" type="video/mp4"></video></span><span class="home-hero__submit-label" data-lead-label>Get the&nbsp;<span class="home-hero__hide-sm">free&nbsp;</span>playbook</span></button></span></span>
+<span class="home-hero__cta-ring home-hero__field-ring"><span class="home-hero__form-row"><input id="home-lead-email" class="home-hero__input" type="email" name="email" placeholder="What&#8217;s your email?" autocomplete="email" inputmode="email" required data-lead-email><button id="cta_case_studies" type="submit" class="et_pb_button et_pb_button_0 et_pb_bg_layout_light home-hero__submit" data-lead-submit data-track-location="home_hero"><span class="home-hero__submit-label" data-lead-label>Get the&nbsp;<span class="home-hero__hide-sm">free&nbsp;</span>playbook</span></button></span></span>
 <p class="home-hero__form-error" data-lead-error role="alert" hidden></p>
 <p class="home-hero__cta-note">Free playbook from a Director of Product Design who built a product to $1.1M ARR in year&nbsp;one.</p>
 </form></div>
