@@ -2057,10 +2057,12 @@ body.home #page-container .hero-cntn .home-hero__clip .is-live video { opacity: 
 /* Clean clip: no cards, numbers or caption. Two hand-drawn touches:
    the signature on the clip (a signed photo) and a pen stroke under "worked". */
 body.home #page-container .hero-cntn .home-hero__sign { position: absolute; z-index: 1; right: 18px; bottom: 16px; width: 124px; height: 58px; overflow: visible; }
-/* Signed on load: a mask traces the real pen path, stroke by stroke (--t start, --d length). */
-body.home #page-container .hero-cntn .home-hero__sign mask path { stroke-dasharray: 1 2; stroke-dashoffset: 1.05; animation: home-hero-sign var(--d) cubic-bezier(0.45, 0.1, 0.5, 0.95) var(--t) forwards; }
+/* Signed once it is on screen (script home-about-clips-js): a mask traces the real pen path, stroke by stroke (--t start, --d length). */
+body.home #page-container .hero-cntn .home-hero__sign mask path { stroke-dasharray: 1 2; stroke-dashoffset: 1.05; }
+body.home #page-container .hero-cntn .home-hero__sign.is-signing mask path { animation: home-hero-sign var(--d) cubic-bezier(0.45, 0.1, 0.5, 0.95) calc(var(--t) + var(--sign-lead, 0s)) forwards; }
+@media (scripting: none) { body.home #page-container .hero-cntn .home-hero__sign mask path { stroke-dashoffset: 0; } }
 @keyframes home-hero-sign { to { stroke-dashoffset: 0; } }
-@media (prefers-reduced-motion: reduce) { body.home #page-container .hero-cntn .home-hero__sign mask path { animation: none; stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { body.home #page-container .hero-cntn .home-hero__sign mask path, body.home #page-container .hero-cntn .home-hero__sign.is-signing mask path { animation: none; stroke-dashoffset: 0; } }
 body.home #page-container #main-content .hero-cntn h1 .home-hero__mark { position: relative; display: inline-block; font: inherit !important; letter-spacing: inherit !important; text-transform: inherit !important; line-height: inherit !important; margin: 0 !important; padding: 0 !important; color: #FAF7F2 !important; -webkit-text-fill-color: #FAF7F2; }
 body.home #page-container .hero-cntn .home-hero__mark svg { position: absolute; left: -2%; top: 96%; width: 96%; height: 0.24em; overflow: visible; }
 body.home #page-container .hero-cntn .home-hero__mark path { fill: none; stroke: #D16D54; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; animation: home-hero-pen 1s cubic-bezier(0.5, 0, 0.2, 1) 1.5s forwards; }
@@ -3503,7 +3505,24 @@ document.addEventListener("click", function (e) {
       tryPlay();
     } else { v.pause(); }
   }
-  if (!('IntersectionObserver' in window)) { show(true); return; }
+  // Signature: write it when it scrolls into view. Already visible on load (laptops): wait for the
+  // headline (strokes start at 2s). Scrolled to later (phones): start almost right away.
+  var sign = fig.querySelector('.home-hero__sign');
+  function signNow() { sign.classList.add('is-signing'); }
+  if (!('IntersectionObserver' in window)) { show(true); if (sign) signNow(); return; }
+  if (sign) {
+    var first = true;
+    var signSeen = new IntersectionObserver(function (entries) {
+      var on = entries[entries.length - 1].isIntersecting;
+      if (on) {
+        if (!first && performance.now() > 2000) sign.style.setProperty('--sign-lead', '-1.7s');
+        signNow();
+        signSeen.disconnect();
+      }
+      first = false;
+    }, { threshold: 0.9, rootMargin: '0px 0px -6% 0px' });
+    signSeen.observe(sign);
+  }
   new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { show(e.isIntersecting); });
   }, { rootMargin: '200px 0px' }).observe(fig);
