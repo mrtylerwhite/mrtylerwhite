@@ -2051,7 +2051,14 @@ body.home #page-container .home-about__links a:hover { border-color: #D16D54; }
 /* Background chart is off (data-variant="none"): it ran through the copy and doubled the card's chart. */
 body.home #page-container .hero-cntn .home-hero__bars[hidden] { display: none !important; }
 body.home #page-container .hero-cntn .home-hero__clip { z-index: 2; }
-/* Clean clip with a plain caption: no cards or numbers on the video. */
+/* Clean clip with a plain caption: no cards or numbers on the video. Two hand-drawn touches:
+   the signature on the clip (a signed photo) and a pen stroke under "worked". */
+body.home #page-container .hero-cntn .home-hero__sign { position: absolute; z-index: 1; right: 18px; bottom: 16px; width: 124px !important; height: auto !important; margin: 0; filter: brightness(0) invert(1) !important; opacity: 0.92; }
+body.home #page-container #main-content .hero-cntn h1 .home-hero__mark { position: relative; display: inline-block; font: inherit !important; letter-spacing: inherit !important; text-transform: inherit !important; line-height: inherit !important; margin: 0 !important; padding: 0 !important; color: #FAF7F2 !important; -webkit-text-fill-color: #FAF7F2; }
+body.home #page-container .hero-cntn .home-hero__mark svg { position: absolute; left: -2%; top: 96%; width: 96%; height: 0.24em; overflow: visible; }
+body.home #page-container .hero-cntn .home-hero__mark path { fill: none; stroke: #D16D54; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; animation: home-hero-pen 1s cubic-bezier(0.5, 0, 0.2, 1) 1.5s forwards; }
+@keyframes home-hero-pen { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { body.home #page-container .hero-cntn .home-hero__mark path { animation: none; stroke-dashoffset: 0; } }
 body.home #page-container .hero-cntn .home-hero__clip .home-about__frame { border-radius: 6px; }
 body.home #page-container .hero-cntn .home-hero__cap { margin: 12px 0 0; font-size: 14px; line-height: 1.4; text-align: left; color: rgba(250,247,242,0.62); }
 body.home #page-container .hero-cntn .home-hero__clip .home-about__frame { box-shadow: 0 0 0 1px rgba(250,247,242,0.1), 0 40px 80px -32px rgba(0,0,0,0.8); }
@@ -2287,7 +2294,7 @@ body.home #page-container .home-pod__links a { display: inline-flex; align-items
 				
 				
 				
-				<div class="et_pb_text_inner"><p class="home-hero__callout ds-reveal">If you build product and you&#8217;ve ever thought this:</p><h1 class="home-hero__quote"><span class="home-hero__line">&#8220;We ship every&nbsp;sprint.</span> <span class="home-hero__line">Nobody checks if it&nbsp;worked.&#8221;</span></h1>
+				<div class="et_pb_text_inner"><p class="home-hero__callout ds-reveal">If you build product and you&#8217;ve ever thought this:</p><h1 class="home-hero__quote"><span class="home-hero__line">&#8220;We ship every&nbsp;sprint.</span> <span class="home-hero__line">Nobody checks if it&nbsp;<span class="home-hero__mark">worked.&#8221;<svg viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M5 13 C42 7 96 5 152 6.5 C205 8 258 7.5 294 4.5 C246 9 176 12 118 15.5 C92 17 70 19 58 21.5 C104 18.5 168 17 226 19"/></svg></span></span></h1>
 <p class="home-hero__sub ds-reveal ds-reveal-d2">I help product designers prove their work paid off. Pick a number, ship, then check it two weeks&nbsp;later.</p></div>
 			</div><div class="et_pb_module et_pb_code et_pb_code_0  et_pb_text_align_left ds-reveal ds-reveal-d4">
 				
@@ -2302,7 +2309,7 @@ body.home #page-container .home-pod__links a { display: inline-flex; align-items
 </form></div>
 			</div>
 			</div><figure class="home-about__media home-hero__clip">
-<div class="home-about__frame"><video muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" poster="/assets/video/home/tyler-about-poster.jpg" width="720" height="900" aria-hidden="true"><source src="/assets/video/home/tyler-about.mp4" type="video/mp4"></video></div>
+<div class="home-about__frame"><video muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" poster="/assets/video/home/tyler-about-poster.jpg" width="720" height="900" aria-hidden="true"><source src="/assets/video/home/tyler-about.mp4" type="video/mp4"></video><img class="home-hero__sign" src="/wp-content/uploads/2020/04/signature.svg?v=black1" alt="" width="133" height="62"></div>
 <figcaption class="home-hero__cap">Tyler White, 16 years in&nbsp;startups</figcaption>
 </figure><div class="et_pb_column et_pb_column_1_3 et_pb_column_1  et_pb_css_mix_blend_mode_passthrough et-last-child">
 				
