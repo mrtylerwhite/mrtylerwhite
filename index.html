@@ -2110,13 +2110,18 @@ body.home #page-container .home-about__grid { display: block; }
   body.home #page-container .hero-cntn .home-hero__form { max-width: 420px; }
   body.home #page-container .hero-cntn .home-hero__input { padding-right: 4px !important; }
 }
+@media (max-width: 429px) {
+  body.home #page-container .hero-cntn .home-hero__input::placeholder { font-size: 15px; }
+  body.home #page-container .hero-cntn #cta_case_studies.home-hero__submit { padding: 0 0.8rem !important; }
+}
 @media (max-width: 389px) {
   body.home #page-container .hero-cntn .home-hero__input { padding-left: 0.875rem !important; text-overflow: ellipsis; }
-  body.home #page-container .hero-cntn .home-hero__input::placeholder { font-size: 14px; }
+  body.home #page-container .hero-cntn .home-hero__input::placeholder { font-size: 13px; }
   body.home #page-container .hero-cntn #cta_case_studies.home-hero__submit { padding: 0 0.75rem !important; }
 }
 @media (max-width: 345px) {
-  body.home #page-container .hero-cntn .home-hero__input::placeholder { font-size: 12px; }
+  body.home #page-container .hero-cntn .home-hero__input::placeholder { font-size: 11px; }
+  body.home #page-container .hero-cntn #cta_case_studies.home-hero__submit { font-size: 13px !important; padding: 0 0.6rem !important; }
 }
 </style>
 <style id="home-spacing">
@@ -2329,7 +2334,7 @@ body.home #page-container .home-pod__links a { display: inline-flex; align-items
 				
 				<div class="et_pb_code_inner"><form class="home-hero__form" data-lead-form data-subscribe-api="/api/subscribe/builder-loop/" data-success-redirect="/builder-loop/thank-you/" data-track-prefix="builder_loop" novalidate>
 <label class="screen-reader-text" for="home-lead-email">Email address</label>
-<span class="home-hero__cta-ring home-hero__field-ring"><span class="home-hero__form-row"><input id="home-lead-email" class="home-hero__input" type="email" name="email" placeholder="What&#8217;s your email?" autocomplete="email" inputmode="email" required data-lead-email><button id="cta_case_studies" type="submit" class="et_pb_button et_pb_button_0 et_pb_bg_layout_light home-hero__submit" data-lead-submit data-track-location="home_hero"><span class="home-hero__submit-label" data-lead-label>Get the&nbsp;<span class="home-hero__hide-sm">free&nbsp;</span>playbook</span></button></span></span>
+<span class="home-hero__cta-ring home-hero__field-ring"><span class="home-hero__form-row"><input id="home-lead-email" class="home-hero__input" type="email" name="email" placeholder="Your best email" autocomplete="email" inputmode="email" required data-lead-email><button id="cta_case_studies" type="submit" class="et_pb_button et_pb_button_0 et_pb_bg_layout_light home-hero__submit" data-lead-submit data-track-location="home_hero"><span class="home-hero__submit-label" data-lead-label>Send me the&nbsp;playbook</span></button></span></span>
 <p class="home-hero__form-error" data-lead-error role="alert" hidden></p>
 <p class="home-hero__cta-note">Free playbook from a Director of Product Design who built a product to $1.1M ARR in year&nbsp;one.</p>
 </form></div>
