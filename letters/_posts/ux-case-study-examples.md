@@ -1,7 +1,7 @@
 ---
 title: UX case study examples that prove what the work was worth
 seoTitle: UX Case Study Examples (Real Ones, With Results)
-description: "From a Director of Product Design: real UX case studies with results, what the strong ones have in common, and the slide about what went wrong."
+description: "From a design leader: real UX case studies with results, what the strong ones have in common, and the slide about what went wrong."
 subtitle: Most case studies describe what got built. The ones that land show what changed because of it. Here's what separates them, with before-and-after examples.
 answer: Strong UX case study examples are organized around decisions, not the timeline. The headline is the result, the screens are evidence, there's an honest section on what went wrong, and the number appears where it explains the decision.
 slug: ux-case-study-examples
