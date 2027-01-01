@@ -67,7 +67,7 @@ body.custom-background { background-color: #f9f9fe; }
 <link rel="stylesheet" href="/assets/css/dist/home-deferred.css?v=f5e6be48" media="print" onload="this.media='all'" />
 <noscript><link rel="stylesheet" href="/assets/css/dist/home-deferred.css?v=f5e6be48" /></noscript>
 <style id="home-no-divi-animation">body.home .et_animated{opacity:1 !important;animation:none !important}</style>
-<link rel="preload" href="/assets/fonts/instrument-serif/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/instrument-serif/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preconnect" href="https://use.typekit.net" crossorigin />
 <link rel="preconnect" href="https://p.typekit.net" crossorigin />
 <link rel="preload" as="style" href="https://use.typekit.net/fks5kmr.css" fetchpriority="low" onload="this.onload=null;this.rel='stylesheet'" />
@@ -946,7 +946,14 @@ body.home #page-container .hero-cntn .home-press__track img.is-tall { height: 32
 }
 
 /* ── Hero A (Dec 2026): reader-quote headline + inline playbook signup ── */
-body.home #page-container .hero-cntn .et_pb_text_0 .home-hero__callout { color: #E48063 !important; font-size: clamp(1rem, 1.6vw, 1.25rem) !important; font-weight: 600; margin: 0 auto 1rem !important; text-align: center; max-width: 52ch; }
+body.home #page-container .hero-cntn .et_pb_text_0 .home-hero__callout { color: #E48063 !important; font-family: "Instrument Serif", Georgia, serif !important; font-style: italic !important; font-size: clamp(1.625rem, 2.25vw, 2rem) !important; font-weight: 400 !important; line-height: 1.15 !important; letter-spacing: -0.01em !important; margin: 0 auto .5rem !important; text-align: center; max-width: none; }
+/* Serif italic is for this one line only (matches the title lockup on social posts). Short version on phones. */
+body.home .home-hero__callout-short { display: none; }
+@media (max-width: 600px) {
+  body.home .home-hero__callout-full { display: none; }
+  body.home .home-hero__callout-short { display: inline; }
+  body.home #page-container .hero-cntn .et_pb_text_0 .home-hero__callout { font-size: 1.75rem !important; }
+}
 body.home #page-container #main-content .hero-cntn .et_pb_text_0 h1.home-hero__quote { font-size: max(3.25rem, min(calc(min(92vw, 1180px) / 10.5), 7rem)) !important; margin-top: 0 !important; }
 body.home #page-container .hero-cntn .home-hero__form { width: 100%; max-width: 560px; margin: 0 auto; box-sizing: border-box; }
 body.home #page-container .hero-cntn .home-hero__field-ring { display: block !important; width: 100%; }
@@ -2337,7 +2344,7 @@ body.home #page-container .home-pod__links a { display: inline-flex; align-items
 				
 				
 				
-				<div class="et_pb_text_inner"><p class="home-hero__callout ds-reveal">If you build product and you&#8217;ve ever thought this:</p><h1 class="home-hero__quote"><span class="home-hero__line">&#8220;We ship every&nbsp;sprint.</span> <span class="home-hero__line">Nobody checks if it&nbsp;<span class="home-hero__mark">worked.&#8221;<svg viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M5 13 C42 7 96 5 152 6.5 C205 8 258 7.5 294 4.5 C246 9 176 12 118 15.5 C92 17 70 19 58 21.5 C104 18.5 168 17 226 19"/></svg></span></span></h1>
+				<div class="et_pb_text_inner"><p class="home-hero__callout ds-reveal"><span class="home-hero__callout-full">If you build product and you&#8217;ve</span><span class="home-hero__callout-short">If you&#8217;ve</span> ever thought this:</p><h1 class="home-hero__quote"><span class="home-hero__line">&#8220;We ship every&nbsp;sprint.</span> <span class="home-hero__line">Nobody checks if it&nbsp;<span class="home-hero__mark">worked.&#8221;<svg viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M5 13 C42 7 96 5 152 6.5 C205 8 258 7.5 294 4.5 C246 9 176 12 118 15.5 C92 17 70 19 58 21.5 C104 18.5 168 17 226 19"/></svg></span></span></h1>
 <p class="home-hero__sub ds-reveal ds-reveal-d2">I help product designers prove their work paid off. Pick a number, ship, then check it two weeks&nbsp;later.</p></div>
 			</div><div class="et_pb_module et_pb_code et_pb_code_0  et_pb_text_align_left ds-reveal ds-reveal-d4">
 				
