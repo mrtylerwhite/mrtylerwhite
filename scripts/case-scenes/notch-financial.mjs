@@ -53,11 +53,11 @@ const tick = `<u>${I.ok}</u>`;
 const FILTER = [[500, "to", ".act"], [1300, "tap", "s1"], [1800, "to", ".m3"], [2600, "tap", "s2"], [2900, "add", "s3"], [4200, "hide"]];
 
 export const scenes = {
-  before: scene({ id: "before", full: true, k: "Before", h: "Every empty cell was an invoice someone had to chase", p: ["Filter a supplier&#8217;s list down to the customers with <b>nothing on file</b>, and there they are. No card, no bank account, nothing to charge."],
+  before: scene({ id: "before", full: true, k: "Before", h: "Every empty cell was an invoice someone had to chase", p: ["Filter to the customers with <b>nothing on file</b>. No card, no bank account, nothing to charge."],
     back: customers({ label: "Payment method|No payment method", page: ["1-8 of 12", "1-4 of 4"], menu: `<span class="m1">All${tick}</span><span class="m2">Has payment method</span><span class="m3">No payment method${tick}</span><span class="m4">Expired card on file</span>` }),
     steps: FILTER }),
 
-  invite: scene({ id: "invite", full: true, k: "Step 1 &middot; Supplier", h: "Invite everyone with nothing on file", p: ["Select the customers, send one branded invite. It only counts customers who still need a method, so <b>nobody who&#8217;s already set up gets nagged</b>."],
+  invite: scene({ id: "invite", full: true, k: "Step 1 &middot; Supplier", h: "Invite everyone with nothing on file", p: ["Suppliers send one branded invite from their own dashboard, so <b>they control how customers get onboarded</b>. Anyone already set up never gets nagged."],
     back: customers({ label: "Payment method|No payment method", rows: CUSTOMERS.filter((c) => !c[3]), page: ["1-4 of 4", "1-4 of 4"], clear: " show", extra: `<span class="sel"><span><span class="cs">4 customers selected</span></span><span class="go bs">Send Payment Portal Invitation (4)</span>${I.x}</span>${toast("Payment portal invitations successfully sent to 4 customers!")}` }),
     steps: [[700, "to", ".all"], [1600, "tap", "s1"], [2500, "to", ".go"], [3500, "tap", "s2"], [5000, "hide"]] }),
 
@@ -70,7 +70,7 @@ export const scenes = {
     back: bills({ extra: `${setup}${cardEntry}${toast("You&#8217;ve successfully attached your pre-authorized payment method")}` }),
     steps: [[600, "to", ".m-set .xx"], [1400, "tap", "s0"], [2500, "to", ".op2"], [3200, "tap", "s1"], [3900, "to", ".m-set .go"], [4600, "tap", "s2"], [5300, "to", ".num"], [5900, "tap", "s3"], [6900, "to", ".cv"], [7300, "tap", "s4"], [8300, "to", ".go2"], [8900, "tap", "s5"], [10200, "hide"]] }),
 
-  wallet: scene({ id: "wallet", full: true, k: "Step 4 &middot; Shared wallet", h: "Add it once. Use it for every supplier.", p: ["Customers who pay several suppliers keep every method in one wallet, so <b>the second and third capture get easier</b>."],
+  wallet: scene({ id: "wallet", full: true, k: "Step 4 &middot; Shared wallet", h: "Add it once. Use it for every supplier.", p: ["Every method lives in one wallet, so <b>the second and third capture get easier</b>."],
     back: settings,
     steps: [[600, "to", ".ad"], [1400, "tap", "s1"], [2100, "to", ".op1"], [2700, "tap", "s2"], [3300, "to", ".m-set .go"], [3900, "tap", "s3"], [5100, "to", ".ag"], [5900, "tap", "s4"], [7200, "hide"]] }),
 
@@ -83,7 +83,7 @@ export const scenes = {
     back: customers({ rows: SET_UP, typed: "pizz", page: ["1-8 of 12", "1-1 of 1"], extra: `${drawer}${toast("Auto payment method successfully updated")}` }),
     steps: [[500, "to", ".sx-se"], [1200, "tap", "s1"], [1900, "add", "s2"], [2400, "to", "[data-c=\"1\"] .nm"], [3100, "tap", "s3"], [3900, "to", ".sw"], [4700, "tap", "s4"], [5700, "to", ".go"], [6500, "tap", "s5"], [7900, "hide"]] }),
 
-  after: scene({ id: "after", full: true, k: "After", h: "Same list. Now it collects itself.", p: ["Filter to AutoPay on, and every row has a method and nobody to chase. <b>New invoices collect without a follow-up.</b>"],
+  after: scene({ id: "after", full: true, k: "After", h: "Same list. Now it collects itself.", p: ["Every row has a method and nobody to chase. <b>New invoices collect without a follow-up.</b>"],
     back: customers({ label2: "AutoPay|AutoPay on", rows: SET_UP, page: ["1-8 of 12", "1-6 of 6"], menu: `<span class="m1">All${tick}</span><span class="m3">AutoPay on${tick}</span><span class="m4">AutoPay off</span>` }),
     steps: FILTER }),
 };
