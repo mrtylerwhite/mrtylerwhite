@@ -2673,17 +2673,22 @@ body.home #page-container .hfr .rs q { gap: .5rem; margin-top: .25rem; font-size
   body.home #page-container .hfr .lab { width: 20rem; height: 11.99rem; --z0: translate(0, 4.5rem) scale(1); --z1: translate(-13.5rem, -5.25rem) scale(2.1); }
   body.home #page-container .hfr .st--v .fr { left: auto; right: 0; top: 12.25rem; width: 16.75rem; } body.home #page-container .hfr .rs .cd.x3 { display: none; } body.home #page-container .hfr .st--v .cu { left: -1.75rem; }
 }
+/* Glass frames: blur whatever sits behind, with a lit edge */
+body.home #page-container .hfr .fr { padding: .4375rem; border-radius: 1.0625rem; background: linear-gradient(140deg, rgba(255,255,255,.38), rgba(255,255,255,.12) 38%, rgba(255,255,255,.1) 62%, rgba(255,255,255,.26)), rgba(96,40,60,.42); -webkit-backdrop-filter: blur(16px) saturate(1.7); backdrop-filter: blur(16px) saturate(1.7); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.42), inset 0 1px 1px rgba(255,255,255,.6), inset 0 -1px 1px rgba(255,255,255,.22), 0 40px 80px -20px rgba(0,0,0,.75), 0 12px 24px -8px rgba(0,0,0,.45); }
+/* Link states never recolour the app art */
+body.home #page-container .hfr .st:is(:link, :visited, :hover, :focus, :active) .ar { color: #fff; } body.home #page-container .hfr .st .ar .rs, body.home #page-container .hfr .st .ar .rs .ct, body.home #page-container .hfr .st .ar .rs .ct span { color: #fff !important; } body.home #page-container .hfr .st .ar .n .in, body.home #page-container .hfr .st .ar .mo { color: #1B1B1F; }
 /* Hierarchy: section title first, case titles second */
 body.home #page-container .case-work .home-hub__title.home-hub__title--proof { font-size: var(--ds-size-h1) !important; line-height: var(--ds-leading-h1) !important; }
 body.home #page-container .hfr h3:is(h3, #_, #_ #_) { font-size: 2rem !important; line-height: 2.375rem !important; }
 @media (max-width: 860px) {
   body.home #page-container .hfr h3:is(h3, #_, #_ #_) { font-size: 1.5rem !important; line-height: 1.875rem !important; letter-spacing: -.018em !important; }
   body.home #page-container .hfr .d { margin-top: .625rem; font-size: 1rem; line-height: 1.5rem; } body.home #page-container .hfr .go { margin-top: 1rem; } body.home #page-container .hfr .ar { margin-top: 2rem; }
-  body.home #page-container .hfr .fr { zoom: .84; }
+  body.home #page-container .hfr .fr { transform: scale(.84); transform-origin: 0 0; } body.home #page-container .hfr .st--v .fr { transform-origin: 100% 0; }
   body.home #page-container .hfr .mo .pn > span { padding: 1.125rem; } body.home #page-container .hfr .wl { padding: 0 1.125rem; } body.home #page-container .hfr .wl .tb { margin: 0 -1.125rem .875rem; padding: 0 1.125rem; } body.home #page-container .hfr .wl .ok { left: 1.125rem; right: 1.125rem; bottom: 1.125rem; }
   body.home #page-container .hfr .rs { padding: 1.125rem; } body.home #page-container .hfr .rs .tb { margin: .625rem -1.125rem 0; }
-  body.home #page-container .hfr .st--n .fr { left: .875rem; top: 5.5rem; width: 17rem; } body.home #page-container .hfr .st--n .ar { height: 28.5rem; } body.home #page-container .hfr .st--n .bk { left: 0; height: 28.5rem; }
-  body.home #page-container .hfr .st--v .fr { right: .875rem; top: 15rem; width: 17.25rem; } body.home #page-container .hfr .st--v .ar { height: 35rem; } body.home #page-container .hfr .st--v .bk { width: 33.75rem; height: 27rem; }
+  body.home #page-container .hfr .st--n .fr { left: 0; top: 7rem; width: 17rem; } body.home #page-container .hfr .st--n .ar { height: 25rem; } body.home #page-container .hfr .st--n .bk { left: 3.25rem; height: 22.5rem; }
+  body.home #page-container .hfr .n .tr { grid-template-columns: .75rem 3rem 3.25rem 4.25rem 6rem; }
+  body.home #page-container .hfr .st--v .fr { right: 0; top: 12.75rem; width: 17.25rem; } body.home #page-container .hfr .st--v .ar { height: 35rem; } body.home #page-container .hfr .st--v .bk { width: 32.5rem; height: 26rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
 body.home #page-container .hfr .pl .ar * { animation-duration: 8s; animation-fill-mode: both; animation-timing-function: cubic-bezier(.3,.7,.2,1); } body.home #page-container .hfr .pl.wt .ar * { animation-play-state: paused !important; }
