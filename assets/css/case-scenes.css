@@ -1,6 +1,8 @@
 /* Case study scenes (theme: scenes). The product redrawn in HTML on the home page maroon.
    Markup: scripts/case-scenes/<slug>.mjs. Player: assets/js/case-scenes.js. */
 /* zone + layout */
+/* full-width sections are 100vw, which is wider than the page when a browser shows its scrollbar */
+#main-content.cs--scenes { overflow-x: clip; }
 #main-content .sx-zone { position:relative; width:100vw; margin-left:calc(50% - 50vw); margin-block:4.5rem; padding-block:5rem; background:#240814; color:#fff; overflow:hidden; overflow:clip; }
 #main-content .sx-lead { box-sizing:border-box; width:min(100% - 3rem,67.5rem); margin:0 auto 4rem; }
 #main-content .sx-lead h2 { margin:0 !important; max-width:14em !important; font-family:var(--ds-font-display) !important; font-weight:var(--ds-font-weight-heading) !important; font-size:var(--ds-size-h1) !important; line-height:var(--ds-leading-h1) !important; letter-spacing:-.01em !important; text-transform:uppercase !important; color:#fff !important; }
