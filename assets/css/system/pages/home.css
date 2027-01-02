@@ -688,6 +688,18 @@ body.home #page-container .loop-cta > span { font-size: 0.9375rem; line-height: 
   body.home #page-container .loop-card:nth-child(even) .loop-card__copy { padding: 1.5rem 1.5rem 1.25rem; }
   body.home #page-container .loop-cta { flex-direction: column; align-items: flex-start; gap: 0.875rem; margin-top: 1.75rem; }
 }
+/* One column: the text always comes first, then the picture */
+@media (max-width: 700px) {
+  body.home #page-container .loop-card .loop-card__copy, body.home #page-container .loop-card:nth-child(even) .loop-card__copy { order: -1; padding: 1.5rem 1.5rem 1.25rem; }
+  body.home #page-container .loop-card--1 .loop-card__art { margin-top: -1rem; }
+  body.home #page-container .loop-card--3 .loop-card__art { height: 19.75rem; }
+  body.home #page-container .a3 .win { top: 2px; padding-top: 4px; border-radius: 14px; }
+  body.home #page-container .a3::after { display: none; }
+  body.home #page-container .cm.c3 { bottom: 18px; }
+  body.home #page-container .loop-card--5 .loop-card__art { height: 18.25rem; }
+  body.home #page-container .a5 .sf { top: 2px; bottom: 44px; border-radius: 26px 0 0 26px; }
+}
+
 
 /* ── Case study proof intro ─────────────────────────────────────── */
 body.home #page-container .home-hub--proof-intro {
