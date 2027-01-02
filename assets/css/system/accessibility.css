@@ -139,3 +139,12 @@ button.mobile_menu_bar.mobile_menu_bar_toggle:focus {
 #page-container #cta_newsletter:focus-visible {
   outline-color: var(--a11y-focus) !important;
 }
+
+/* ── Form fields: one focus ring, never two (Jan 2027) ──
+   These fields already show a copper ring that follows their shape, so the global outline is off.
+   Pill forms (homepage, newsletter) put the ring on the whole pill, not on the input inside it. */
+:is(.home-hero__input, .nl-saasify-input, .letter-signup__input, .lm-card__input, .rcst-form__input):not(#x#x#x):is(:focus, :focus-visible) { outline: none !important; }
+.home-hero__input:not(#x#x#x), .home-hero__input:not(#x#x#x):focus { background: transparent !important; box-shadow: none !important; border-radius: 999px !important; }
+.lm-card__input:not(#x#x#x):focus { border-color: #D16D54 !important; box-shadow: 0 0 0 3px rgba(209, 109, 84, .25) !important; }
+/* High-contrast mode drops box-shadows, so give the outline back there */
+@media (forced-colors: active) { :is(.home-hero__input, .nl-saasify-input, .letter-signup__input, .lm-card__input, .rcst-form__input):not(#x#x#x):focus { outline: 2px solid CanvasText !important; } }

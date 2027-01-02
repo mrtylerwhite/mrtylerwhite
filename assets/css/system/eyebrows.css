@@ -47,3 +47,30 @@
 :is(#page-container, #main-content, body) .csx-about__eyebrow.csx-about__eyebrow:not(.x-none) { margin-bottom: 7px !important; }
 :is(#page-container, #main-content, body) .cs__body .cs-loop-step.cs-loop-step { margin-bottom: 25px !important; }
 @media (max-width: 720px) { :is(#page-container, #main-content, body) .cs__body .cs-loop-step.cs-loop-step { margin-bottom: 19px !important; } }
+
+/* ── Site-wide eyebrow style (Jan 2027) ──
+   Every line above a headline is Instrument Serif italic in sentence case, matching the homepage hero and the
+   title lockup on social posts. Colour stays with each section. Small data labels (Client, Role, dates, step
+   numbers, badges) are not eyebrows and stay mono. :not(#x#x#x) only lifts specificity over page styles. */
+:is(.ds-eyebrow, .home-hub__eyebrow, .csx-about__eyebrow, .rcst-eyebrow, .cs__eyebrow, .cs-loop-step, .rv-eyebrow, .tk-kicker, .tk-eyebrow, .sx-ey, .hfr .ey):not(#x#x#x) {
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  font-size: 1.5rem !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+  text-wrap: balance;
+  padding: 0 !important; /* Divi adds 1em under every p */
+}
+/* Above a page title */
+:is(.ds-eyebrow, .rcst-eyebrow, .cs__eyebrow, .rv-eyebrow, .tk-kicker):not(#x#x#x):has(+ h1) { font-size: clamp(1.625rem, 2.25vw, 2rem) !important; }
+/* Above smaller headings: product scenes, loop steps, promo cards */
+:is(.sx-ey, .hfr .ey, .cs-loop-step, .letter-cta__eyebrow, .letter-signup__eyebrow):not(#x#x#x) { font-size: 1.375rem !important; }
+:is(.sx-ey, .hfr .ey):not(#x#x#x) { margin-bottom: .375rem !important; }
+/* Same copper everywhere (these two were grey), and no dot before the line */
+:is(.rcst-eyebrow, .tk-eyebrow):not(#x#x#x) { color: #D16D54 !important; }
+.rcst-hero .rcst-eyebrow:not(#x#x#x) { color: #E48063 !important; }
+.tk-eyebrow:not(#x#x#x) { display: block !important; margin-bottom: 10px !important; }
+.tk-eyebrow:not(#x#x#x)::before { content: none !important; }
+:is(.tk-eyebrow, .tk-kicker, .home-hub__eyebrow):not(#x#x#x) + :is(h1, h2) { margin-top: 0 !important; }
