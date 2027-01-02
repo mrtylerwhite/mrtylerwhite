@@ -552,26 +552,26 @@ body.home #page-container .loop-card.is-play.is-wait .loop-card__art * { animati
 body.home #page-container .loop-card--2 .ty { display: inline-block; overflow: hidden; vertical-align: bottom; font-weight: 400; }
 body.home #page-container .loop-card--5 .kv b { font-variant-numeric: tabular-nums; }
 body.home #page-container .home-quote { padding-top: clamp(4rem, 7vw, 5rem); }
-@keyframes loop-hand-1 { 0% { transform: translate(150px, 84px) rotate(14deg); } 62% { transform: translate(-7px, -6px) rotate(-5deg); } 78% { transform: none; } 88% { transform: scale(.8); } 100% { transform: none; } }
-@keyframes loop-hand-5 { 0% { transform: translate(46px, 92px) rotate(12deg); } 62% { transform: translate(-4px, -7px) rotate(-5deg); } 78% { transform: none; } 88% { transform: scale(.8); } 100% { transform: none; } }
+@keyframes loop-hand-1 { 0% { transform: translate(150px, 84px) rotate(8deg); } 68% { transform: translate(-3px, -2px) rotate(-2deg); } 80% { transform: none; } 89% { transform: scale(.9); } 100% { transform: none; } }
+@keyframes loop-hand-5 { 0% { transform: translate(46px, 92px) rotate(7deg); } 68% { transform: translate(-2px, -3px) rotate(-2deg); } 80% { transform: none; } 89% { transform: scale(.9); } 100% { transform: none; } }
 @keyframes loop-row { from { background-color: transparent; } }
-@keyframes loop-star { 0% { transform: none; } 30% { transform: scale(1.75) rotate(-28deg); } 55% { transform: scale(.85) rotate(16deg); } 75% { transform: scale(1.15) rotate(-6deg); } 100% { transform: none; } }
-@keyframes loop-pop { 0% { opacity: 0; transform: translateY(10px) scale(.5); } 45% { opacity: 1; transform: translateY(-4px) scale(1.1); } 68% { transform: translateY(1px) scale(.96); } 84% { transform: scale(1.02); } 100% { transform: none; } }
+@keyframes loop-star { 0% { transform: none; } 40% { transform: scale(1.35) rotate(-14deg); } 72% { transform: scale(.96) rotate(4deg); } 100% { transform: none; } }
+@keyframes loop-pop { 0% { opacity: 0; transform: translateY(8px) scale(.86); } 55% { opacity: 1; transform: translateY(-1.5px) scale(1.03); } 100% { transform: none; } }
 @keyframes loop-focus { from { box-shadow: 0 0 0 1px #E4E4E7, 0 0 0 0 rgba(138, 67, 88, 0); } }
 @keyframes loop-type { 0% { max-width: 0; } 33% { max-width: .64em; } 66% { max-width: 1.28em; } 100% { max-width: 3em; } }
-@keyframes loop-rise { 0% { opacity: 0; transform: translateY(26px) scale(.85) rotate(3deg); } 48% { opacity: 1; transform: translateY(-6px) scale(1.04) rotate(-1.5deg); } 72% { transform: translateY(2px) scale(.985) rotate(.6deg); } 100% { transform: none; } }
-@keyframes loop-slide { 0% { opacity: 0; transform: translateX(-10px); } 60% { opacity: 1; transform: translateX(3px); } 100% { transform: none; } }
-@keyframes loop-face { 0%, 20% { transform: scale(.4) rotate(-25deg); } 55% { transform: scale(1.16) rotate(10deg); } 76% { transform: scale(.95) rotate(-4deg); } 100% { transform: none; } }
-@keyframes loop-stamp { 0% { opacity: 0; transform: scale(2.1) rotate(-22deg); } 40% { opacity: 1; transform: scale(.86) rotate(5deg); } 66% { transform: scale(1.1) rotate(-3deg); } 100% { transform: none; } }
-@keyframes loop-nudge { 0%, 100% { transform: none; } 30% { transform: translateY(2.5px) scale(.992); } 62% { transform: translateY(-1.5px) scale(1.003); } }
+@keyframes loop-rise { 0% { opacity: 0; transform: translateY(18px) scale(.95) rotate(1.2deg); } 58% { opacity: 1; transform: translateY(-2.5px) scale(1.012) rotate(-.4deg); } 100% { transform: none; } }
+@keyframes loop-slide { 0% { opacity: 0; transform: translateX(-7px); } 100% { transform: none; } }
+@keyframes loop-face { 0%, 20% { transform: scale(.75) rotate(-10deg); } 62% { transform: scale(1.06) rotate(3deg); } 100% { transform: none; } }
+@keyframes loop-stamp { 0% { opacity: 0; transform: scale(1.35) rotate(-8deg); } 55% { opacity: 1; transform: scale(.96) rotate(1.5deg); } 100% { transform: none; } }
+@keyframes loop-nudge { 0%, 100% { transform: none; } 40% { transform: translateY(1px); } }
 @keyframes loop-in { from { opacity: 0; } }
-@keyframes loop-box { 0% { border-color: #CFCFD4; background-color: #fff; transform: none; } 25% { border-color: #CFCFD4; background-color: #fff; transform: scale(.72); } 55% { transform: scale(1.28); } 78% { transform: scale(.93); } 100% { transform: none; } }
-@keyframes loop-rd { 0% { border-color: #D0D0D5; background-color: #fff; transform: none; } 25% { border-color: #D0D0D5; background-color: #fff; transform: scale(.72); } 55% { transform: scale(1.3); } 78% { transform: scale(.93); } 100% { transform: none; } }
-@keyframes loop-tick { 0% { opacity: 0; transform: scale(.2) rotate(-30deg); } 60% { opacity: 1; transform: scale(1.3) rotate(6deg); } 100% { transform: none; } }
-@keyframes loop-bubble { 0% { opacity: 0; transform: translateY(22px) scale(.45) rotate(-7deg); } 42% { opacity: 1; transform: translateY(-5px) scale(1.07) rotate(2.5deg); } 64% { transform: translateY(2px) scale(.965) rotate(-1.2deg); } 82% { transform: scale(1.015) rotate(.5deg); } 100% { transform: none; } }
+@keyframes loop-box { 0% { border-color: #CFCFD4; background-color: #fff; transform: none; } 25% { border-color: #CFCFD4; background-color: #fff; transform: scale(.88); } 62% { transform: scale(1.1); } 100% { transform: none; } }
+@keyframes loop-rd { 0% { border-color: #D0D0D5; background-color: #fff; transform: none; } 25% { border-color: #D0D0D5; background-color: #fff; transform: scale(.88); } 62% { transform: scale(1.1); } 100% { transform: none; } }
+@keyframes loop-tick { 0% { opacity: 0; transform: scale(.5) rotate(-12deg); } 65% { opacity: 1; transform: scale(1.1) rotate(2deg); } 100% { transform: none; } }
+@keyframes loop-bubble { 0% { opacity: 0; transform: translateY(16px) scale(.84) rotate(-2.5deg); } 52% { opacity: 1; transform: translateY(-2px) scale(1.025) rotate(.7deg); } 78% { transform: translateY(.5px) scale(.994); } 100% { transform: none; } }
 @keyframes loop-draw { 0% { clip-path: inset(0 100% 0 0); } 46% { clip-path: inset(0 58% 0 0); } 56% { clip-path: inset(0 58% 0 0); } 100% { clip-path: inset(0 0 0 0); } }
-@keyframes loop-dot { 0% { opacity: 0; transform: scale(0); } 45% { opacity: 1; transform: scale(1.8); } 70% { transform: scale(.8); } 100% { transform: none; } }
-@keyframes loop-tip { 0% { opacity: 0; transform: translateY(-60%) scale(.5); } 45% { opacity: 1; transform: translateY(-128%) scale(1.09); } 70% { transform: translateY(-107%) scale(.97); } 100% { transform: translateY(-112%); } }
+@keyframes loop-dot { 0% { opacity: 0; transform: scale(.3); } 55% { opacity: 1; transform: scale(1.3); } 100% { transform: none; } }
+@keyframes loop-tip { 0% { opacity: 0; transform: translateY(-88%) scale(.86); } 55% { opacity: 1; transform: translateY(-117%) scale(1.025); } 100% { transform: translateY(-112%); } }
 /* Builder Loop cards: one close-up per step */
 body.home #page-container .home-vps { grid-template-columns: 1fr; gap: 2.5rem; }
 body.home #page-container .home-vps__intro { max-width: 40rem; }
