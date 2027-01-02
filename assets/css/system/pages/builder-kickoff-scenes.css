@@ -172,3 +172,7 @@ body.prototype-ready .bk-card__copy h3 { display: flex; gap: .625rem; margin: 0 
 @media (max-width: 767px) { .bk-cards { grid-template-columns: 1fr; gap: 1rem; } .bk-art { --k: 1; } .bk-card__copy { padding: 1.5rem 1.5rem 1.25rem; } }
 @media (max-width: 385px) { .bk-art { --k: .9; } .bk-sort { --k: .93; } }
 @media (max-width: 350px) { .bk-art, .bk-sort { --k: .8; } }
+
+/* Cursors slide in from off-canvas: never let them widen the page */
+.pr-problem, .pr-final { overflow: hidden; overflow: clip; }
+@media (max-width: 359px) { .bk-mess { zoom: .84; } }
