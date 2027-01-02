@@ -58,6 +58,7 @@
   <link rel="stylesheet" href="/assets/css/system/pages/prototype-ready.css?v=080c6267" />
   <link rel="stylesheet" href="/assets/css/system/components/video-unmute.css?v=86c2ae5c" />
   <link rel="stylesheet" href="/assets/css/system/site-footer.css?v=87a83126" />
+  <link rel="stylesheet" href="/assets/css/system/pages/builder-kickoff-scenes.css?v=c8062132" />
   <link rel="stylesheet" href="/assets/css/system/pages/builder-kickoff-split.css?v=37cf4432" />
 <!-- partial:head -->
 <style id="page-transitions">
@@ -141,7 +142,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
         <div class="pr-split__intro pr-hero__copy ds-enter">
           <p class="ds-eyebrow">Step one of the Builder Loop</p>
           <h1 class="pr-hero__title">Stop redoing your designs after handoff. <br>Get everyone aligned in one&nbsp;meeting.</h1>
-          <p class="pr-hero__sub">A 60-minute kickoff that gets product, engineering and design to agree before anyone opens Figma. Learn it in 20&nbsp;minutes.</p>
+          <p class="pr-hero__sub">A 60-minute kickoff that gets <span class="bk-tag bk-tag--priya"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l16 7-7 2.500L10.500 20z"/></svg>product</span>, <span class="bk-tag bk-tag--dana"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l16 7-7 2.500L10.500 20z"/></svg>engineering</span> and <span class="bk-tag bk-tag--tyler"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l16 7-7 2.500L10.500 20z"/></svg>design</span> to agree before anyone opens Figma. Learn it in 20&nbsp;minutes.</p>
         </div>
 
         <!-- Buy card: sticky on desktop, follows the lesson list -->
@@ -486,6 +487,9 @@ html.is-portfolio [data-upsell] { display: none !important; }
             <p class="pr-body">The first time I ran it properly, I designed the whole feature the next day and presented it the day after. PMs, engineers, everyone. Zero pushback. I&#8217;ll be honest, that&#8217;s the extreme case. Most of the time it just saves you the fight you&#8217;d have three weeks later.</p>
           </div>
 
+          <div class="bk-mess bk-live" aria-hidden="true"><div class="bk-nt bk-g" style="left:0px;top:18px;rotate:-4deg;--i:0">The version I&#8217;m proud of<small>Design</small></div><div class="bk-nt bk-v" style="left:150px;top:0px;rotate:3deg;--i:1">The API can&#8217;t do that<small>Engineering</small></div><div class="bk-nt bk-y" style="left:76px;top:140px;rotate:2deg;--i:2">Wait, it&#8217;s due Friday<small>Product</small></div><div class="cu cu-tyler" style="left:88px;top:112px;--i:0"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M4 3l16 7-7 2.500L10.500 20z"/></svg><span>Tyler</span></div><div class="cu cu-dana" style="left:236px;top:98px;--i:1"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M4 3l16 7-7 2.500L10.500 20z"/></svg><span>Dana</span></div><div class="cu cu-priya" style="left:170px;top:236px;--i:2"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M4 3l16 7-7 2.500L10.500 20z"/></svg><span>Priya</span></div></div>
+
+
         </div>
       </div>
     </section>
@@ -499,38 +503,24 @@ html.is-portfolio [data-upsell] { display: none !important; }
           <p class="ds-eyebrow">The method</p>
           <h2 id="components-heading">Four steps. <em>Shown in the course.</em></h2>
         </div>
-        <div class="pr-component-grid ds-reveal">
-
-          <div class="pr-component-card">
-            <div class="pr-component-card__num" aria-hidden="true">01</div>
-            <h3 class="pr-component-card__heading">Commit the appetite</h3>
-            <p class="pr-component-card__body">First, the team names the problem and the KPI, then agrees on what it's worth: one sprint, two, or more. Everyone's time is the investment. Scope has to fit it.</p>
-            <span class="pr-component-card__time">Lesson 2</span>
-          </div>
-
-          <div class="pr-component-card">
-            <div class="pr-component-card__num" aria-hidden="true">02</div>
-            <h3 class="pr-component-card__heading">Map it and make the call</h3>
-            <p class="pr-component-card__body">Screenshots of the current flow go on the FigJam board. Everyone adds stickies for changes, constraints, edge cases and open questions. Then every sticky goes into in scope, maybe, or out. </p>
-            <span class="pr-component-card__time">Lesson 3</span>
-          </div>
-
-          <div class="pr-component-card">
-            <div class="pr-component-card__num" aria-hidden="true">03</div>
-            <h3 class="pr-component-card__heading">Turn the transcript into a PRD</h3>
-            <p class="pr-component-card__body">Record the meeting. The Claude skill turns the transcript into a PRD with success metrics, the bet, and the ROI case built in. You start from a first draft you&nbsp;edit.</p>
-            <p class="pr-component-card__body">Example: a checkout redesign lifts trial-to-paid from 10% to 10.5% across 1,000 trials a year. That&#8217;s 5 more customers. At $50K ACV, it&#8217;s $250K in new revenue. That's the kind of ROI case the skill builds from what your team actually said in the room.</p>
-            <span class="pr-component-card__time">Lesson 4</span>
-          </div>
-
-          <div class="pr-component-card">
-            <div class="pr-component-card__num" aria-hidden="true">04</div>
-            <h3 class="pr-component-card__heading">Prototype for engineering</h3>
-            <p class="pr-component-card__body">Engineering needs something to react to. The same transcript becomes a prototype prompt for Claude, so the next conversation starts from a working&nbsp;screen.</p>
-            <span class="pr-component-card__time">Lesson 5</span>
-          </div>
-
-        </div>
+        <ol class="bk-cards ds-reveal" role="list">
+          <li class="bk-card">
+            <div class="bk-card__copy"><h3><span>1</span>Commit the appetite</h3><p>First, the team names the problem and the KPI, then agrees on what it's worth: one sprint, two, or more. Everyone's time is the investment. Scope has to fit it.</p><p class="bk-card__lesson">Lesson 2</p></div>
+            <div class="bk-art" aria-hidden="true"><div class="bk-1"><div class="bk-st"><div class="sec"><span class="tag">Effort Commitment</span><h6>How much effort are we willing to invest?</h6><div class="bk-nt bk-o" style="left:16px">1 sprint</div><div class="bk-nt bk-o" style="left:150px">2 sprints</div><div class="bk-nt bk-o" style="left:284px">Other / TBD</div><i class="d" style="left:34px;top:140px;--i:0"></i><i class="d" style="left:62px;top:150px;--i:1"></i><i class="d" style="left:42px;top:171px;--i:3"></i><i class="d" style="left:82px;top:133px;--i:4"></i><i class="d" style="left:102px;top:166px;--i:7"></i><i class="d" style="left:214px;top:158px;--i:2"></i></div><div class="tm"><svg class="ic" width="15" height="15" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.500 1.500M9 2h6"/></svg>2:14</div><div class="cu cu-dana " style="left:137px;top:190px;--i:1;"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M4 3l16 7-7 2.500L10.500 20z"/></svg><span>Dana</span></div><div class="cu cu-marcus " style="left:258px;top:176px;--i:2;"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M4 3l16 7-7 2.500L10.500 20z"/></svg><span>Marcus</span></div><div class="bk-cm bk-cm--l"><img class="fc " src="/assets/images/personas/dana.webp" alt="" width="32" height="32" loading="lazy"><p><b>Dana</b> <em>Engineering</em><br>One sprint. That&#8217;s the bet.</p></div></div></div></div>
+          </li>
+          <li class="bk-card">
+            <div class="bk-card__copy"><h3><span>2</span>Map it and make the call</h3><p>Screenshots of the current flow go on the FigJam board. Everyone adds stickies for changes, constraints, edge cases and open questions. Then every sticky goes into in scope, maybe, or out.</p><p class="bk-card__lesson">Lesson 3</p></div>
+            <div class="bk-art" aria-hidden="true"><div class="bk-2"><div class="bk-st"><div class="bk-win"><div class="nav"><b><i>A</i>Acme</b><p>General</p><p class="on">Members</p><p>Billing</p><p>Security</p><p>Integrations</p></div><div class="mn"><div class="tp"><h6>Members</h6><span class="btn">Invite</span></div><div class="tr"><img class="fc " src="/assets/images/home/tyler-avatar.webp" alt="" width="32" height="32" loading="lazy"><p><b>Tyler White</b><br><em>tyler@example.com</em></p><span>Admin</span></div><div class="pd"><b>Pending invites</b><br><em>None yet</em></div></div></div><div class="bk-nt bk-g n1" style="--i:0"><b>CHANGE</b>Ask right after setup<small>Tyler</small></div><div class="bk-nt bk-v n2" style="--i:1"><b>CONSTRAINT</b>Must work on mobile web<small>Dana</small></div><div class="bk-nt bk-y n3" style="--i:2"><b>EDGE CASE</b>The invite lands in spam<small>Marcus</small></div><div class="bk-nt bk-p n4" style="--i:3"><b>QUESTION</b>Five emails at once?<small>Priya</small></div><div class="cu cu-dana " style="left:60px;top:276px;--i:1;"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M4 3l16 7-7 2.500L10.500 20z"/></svg><span>Dana</span></div><div class="cu cu-tyler " style="left:279px;top:172px;--i:0;"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M4 3l16 7-7 2.500L10.500 20z"/></svg><span>Tyler</span></div><div class="cu cu-marcus " style="left:166px;top:285px;--i:2;"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M4 3l16 7-7 2.500L10.500 20z"/></svg><span>Marcus</span></div></div></div></div>
+          </li>
+          <li class="bk-card">
+            <div class="bk-card__copy"><h3><span>3</span>Turn the transcript into a PRD</h3><p>Record the meeting. The Claude skill turns the transcript into a PRD with success metrics, the bet, and the ROI case built in. You start from a first draft you&nbsp;edit.</p><p>Example: a checkout redesign lifts trial-to-paid from 10% to 10.5% across 1,000 trials a year. That&#8217;s 5 more customers. At $50K ACV, it&#8217;s $250K in new revenue. That's the kind of ROI case the skill builds from what your team actually said in the room.</p><p class="bk-card__lesson">Lesson 4</p></div>
+            <div class="bk-art" aria-hidden="true"><div class="bk-3"><div class="bk-sf"></div><div class="bk-st"><div class="bk-win"><div class="bar"><span>PRDs</span><em>/</em><span class="cr">Checkout redesign</span><span class="av"><img class="fc " src="/assets/images/personas/priya.webp" alt="" width="32" height="32" loading="lazy"><img class="fc " src="/assets/images/personas/dana.webp" alt="" width="32" height="32" loading="lazy"><img class="fc " src="/assets/images/personas/marcus.webp" alt="" width="32" height="32" loading="lazy"></span><span class="sh">Share</span></div><div class="pg"><h6>Checkout redesign</h6><div class="h3"><img class="fc at" src="/assets/images/personas/marcus.webp" alt="" width="32" height="32" loading="lazy">ROI Analysis &amp; Bet Summary</div><div class="tb"><div class="rw hd"><span>Metric</span><span>Estimate</span><span>Notes</span></div><div class="rw" style="--i:0"><span>New customers</span><span>5</span><span>0.5% of 1,000 trials</span></div><div class="rw" style="--i:1"><span>Expected ARR</span><span><mark>$250K</mark></span><span>5 at $50K ACV</span></div></div><div class="h3 mv">MVP Requirements</div><div class="ck"><i></i>One-page checkout</div><div class="ck"><i></i>Saved payment method</div></div></div><div class="bk-cm bk-cm--l"><img class="fc " src="/assets/images/personas/priya.webp" alt="" width="32" height="32" loading="lazy"><p><b>Priya</b> <em>2m</em><br>That&#8217;s the number I gave in the room.</p></div></div></div></div>
+          </li>
+          <li class="bk-card">
+            <div class="bk-card__copy"><h3><span>4</span>Prototype for engineering</h3><p>Engineering needs something to react to. The same transcript becomes a prototype prompt for Claude, so the next conversation starts from a working&nbsp;screen.</p><p class="bk-card__lesson">Lesson 5</p></div>
+            <div class="bk-art" aria-hidden="true"><div class="bk-4"><div class="bk-st"><div class="bk-win"><div class="bar"><i></i><i></i><i></i><span>localhost:3000/setup/invite</span></div><div class="pg"><h6>Invite your teammates</h6><p class="sb">Add up to 3 people. We&#8217;ll email them a link.</p><div class="f"><img class="fc " src="/assets/images/personas/sam.webp" alt="" width="32" height="32" loading="lazy">sam@example.com<svg class="ic" width="13" height="13" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></div><div class="f er"><span class="ty">marcus@example.com</span><i class="ca"></i><svg class="ic" width="13" height="13" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></div><p class="ms">Marcus is already in this workspace.</p><div class="ft"><span>Skip for now</span><span class="go">Send 1 invite</span></div></div></div><img class="fc sp" src="/assets/images/personas/priya.webp" alt="" width="32" height="32" loading="lazy"><div class="bk-cm"><img class="fc " src="/assets/images/personas/dana.webp" alt="" width="32" height="32" loading="lazy"><p><b>Dana</b> <em>2m</em><br>We already have this field. Reuse it.</p></div><div class="cu cu-marcus " style="left:267px;top:251px;--i:2;"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M4 3l16 7-7 2.500L10.500 20z"/></svg><span>Marcus</span></div></div></div></div>
+          </li>
+        </ol>
 
       </div>
     </section>
@@ -615,71 +605,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
             <p class="pr-body">You walk into a messy room and walk out with the plan. On your next project, that’s where you start.</p>
           </div>
 
-          <div class="pr-kanban3" aria-hidden="true">
-            <div class="pr-kanban3__mask">
-              <div class="pr-kanban3__board">
-                <div class="pr-kanban3__header">
-                  <div class="pr-kanban3__title">
-                    <span class="pr-kanban3__dot"></span>
-                    <span>Before Figma</span>
-                  </div>
-                  <svg class="pr-kanban3__more" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
-                </div>
-
-                <div class="pr-kanban3__cards">
-                  <div class="pr-kanban3__card">
-                    <div class="pr-kanban3__card-top">
-                      <div class="pr-kanban3__card-title">Frame the idea</div>
-                      <svg class="pr-kanban3__flag pr-kanban3__flag--high" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
-                    </div>
-                    <p class="pr-kanban3__card-desc">Agree on the problem first</p>
-                    <div class="pr-kanban3__card-meta">
-                      <div class="pr-kanban3__avatars">
-                        <span class="pr-kanban3__avatar"><img src="/assets/images/prototype-ready/tyler-host.png" alt="" width="20" height="20" loading="lazy" decoding="async" /></span>
-                        <span class="pr-kanban3__avatar pr-kanban3__avatar--initials">PM</span>
-                      </div>
-                      <div class="pr-kanban3__stats">
-                        <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>4</span>
-                        <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>2</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="pr-kanban3__card">
-                    <div class="pr-kanban3__card-top">
-                      <div class="pr-kanban3__card-title">Build the business case</div>
-                      <svg class="pr-kanban3__flag pr-kanban3__flag--med" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
-                    </div>
-                    <p class="pr-kanban3__card-desc">Tie the work to a number the team signed off on</p>
-                    <div class="pr-kanban3__card-meta">
-                      <div class="pr-kanban3__avatars">
-                        <span class="pr-kanban3__avatar pr-kanban3__avatar--initials">LD</span>
-                      </div>
-                      <div class="pr-kanban3__stats">
-                        <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>2</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="pr-kanban3__card">
-                    <div class="pr-kanban3__card-top">
-                      <div class="pr-kanban3__card-title">Walk out with the plan</div>
-                      <svg class="pr-kanban3__flag" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
-                    </div>
-                    <p class="pr-kanban3__card-desc">Leave with a scoped decision you can build</p>
-                    <div class="pr-kanban3__card-meta">
-                      <div class="pr-kanban3__avatars">
-                        <span class="pr-kanban3__avatar"><img src="/assets/images/prototype-ready/tyler-host.png" alt="" width="20" height="20" loading="lazy" decoding="async" /></span>
-                      </div>
-                      <div class="pr-kanban3__stats">
-                        <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>1</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <div class="bk-sort" aria-hidden="true"><div class="bk-art bk-st" style="overflow:visible;margin-top:0"><div class="col c1"><b><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>In scope</b></div><div class="col c2"><b><svg viewBox="0 0 24 24"><path d="M12 5v9M12 19h.010"/></svg>Maybe</b></div><div class="col c3"><b><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>Out of scope</b></div><div class="bk-nt bk-g" style="left:19px;top:50px;--x:120px;--y:70px;--r:-9deg;--i:0">Ask right after setup</div><div class="bk-nt bk-g" style="left:19px;top:118px;--x:76px;--y:52px;--r:7deg;--i:2">Add 1 to 3 teammates</div><div class="bk-nt bk-y" style="left:19px;top:186px;--x:128px;--y:-16px;--r:-5deg;--i:4">Invalid email</div><div class="bk-nt bk-y" style="left:19px;top:254px;--x:84px;--y:-76px;--r:10deg;--i:6">Already a member</div><div class="bk-nt bk-g" style="left:130px;top:50px;--x:-26px;--y:104px;--r:6deg;--i:3">Many emails in one field</div><div class="bk-nt bk-g" style="left:241px;top:50px;--x:-84px;--y:118px;--r:-7deg;--i:1">Roles and permissions</div><div class="bk-nt bk-g" style="left:241px;top:118px;--x:-150px;--y:40px;--r:8deg;--i:5">SSO</div><div class="bk-nt bk-g" style="left:241px;top:186px;--x:-98px;--y:-62px;--r:-10deg;--i:7">Bulk import</div><div class="bk-nt bk-y" style="left:241px;top:254px;--x:-142px;--y:-70px;--r:5deg;--i:8">Resend from the app</div><div class="cu cu-marcus drag" style="left:70px;top:157px;--i:2;--x:76px;--y:52px;--r:0deg"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M4 3l16 7-7 2.500L10.500 20z"/></svg><span>Marcus</span></div><div class="cu cu-dana drag" style="left:276px;top:89px;--i:1;--x:-84px;--y:118px;--r:0deg"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M4 3l16 7-7 2.500L10.500 20z"/></svg><span>Dana</span></div><div class="cu cu-priya drag" style="left:268px;top:218px;--i:7;--x:-98px;--y:-62px;--r:0deg"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M4 3l16 7-7 2.500L10.500 20z"/></svg><span>Priya</span></div><div class="say"><small>The decision<span><img class="fc " src="/assets/images/personas/priya.webp" alt="" width="32" height="32" loading="lazy"><img class="fc " src="/assets/images/personas/marcus.webp" alt="" width="32" height="32" loading="lazy"><img class="fc " src="/assets/images/personas/dana.webp" alt="" width="32" height="32" loading="lazy"></span></small>We will ship a self-serve invite flow for new workspace admins within two weeks, without roles, SSO or bulk import.</div></div></div>
         </div>
 
       </div>
@@ -785,6 +711,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
                   <span class="pr-ticket__row-value">Any time</span>
                 </div>
               </div>
+              <div class="bk-mini bk-live" aria-hidden="true"><span class="tag">Your FigJam board</span><div class="bk-nt bk-o more" style="left:16px;top:56px;rotate:1.5deg;--i:0"><b>1 sprint</b></div><div class="bk-nt bk-o more" style="left:132px;top:52px;rotate:-1deg;--i:1"><b>2 sprints</b></div><div class="bk-nt bk-o more" style="left:248px;top:57px;rotate:1.5deg;--i:2"><b>Other / TBD</b></div><i class="d more" style="left:36px;top:104px;--i:3"></i><i class="d more" style="left:58px;top:96px;--i:4"></i><i class="d more" style="left:64px;top:118px;--i:5"></i><i class="d more" style="left:178px;top:108px;--i:6"></i><div class="co more c1">In scope</div><div class="co more c2">Maybe</div><div class="co more c3">Out of scope</div><div class="bk-nt bk-g" style="left:16px;top:54px;rotate:-2deg;--i:0"><b>CHANGE</b>What needs to be different</div><div class="bk-nt bk-v" style="left:132px;top:48px;rotate:2deg;--i:1"><b>CONSTRAINT</b>What limits the build</div><div class="bk-nt bk-y" style="left:248px;top:56px;rotate:-1.5deg;--i:2"><b>EDGE CASE</b>What could break</div><div class="bk-nt bk-p" style="left:364px;top:50px;rotate:2deg;--i:3"><b>QUESTION</b>What we can&#8217;t answer yet</div><div class="cu cu-marcus" style="left:216px;top:128px;--i:2"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M4 3l16 7-7 2.500L10.500 20z"/></svg><span>Marcus</span></div></div>
               <p class="pr-ticket__watermark" aria-hidden="true">TW·26·PR01 · Recorded</p>
             </div>
 
@@ -918,7 +845,7 @@ html.is-portfolio [data-upsell] { display: none !important; }
           <p class="ds-eyebrow pr-eyebrow-light">Built for modern product work</p>
           <h2 id="final-heading" class="pr-heading-light">Be the designer who can prove what their work is worth.</h2>
           <p class="pr-final__sub">Watch The Builder Kickoff System™ run on an example project. Leave ready to run it with your own team.</p>
-          <a href="https://mrtylerwhite.kit.com/products/builder-kickoff-course?step=checkout" class="pr-cta-inverse pr-final__cta">Get instant access</a>
+          <span class="bk-you bk-live"><a href="https://mrtylerwhite.kit.com/products/builder-kickoff-course?step=checkout" class="pr-cta-inverse pr-final__cta">Get instant access</a><span class="cu cu-tyler" aria-hidden="true" style="--i:1"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M4 3l16 7-7 2.500L10.500 20z"/></svg><span>You</span></span></span>
           <p class="pr-meta-light">Recorded · Instant access · Watch on your schedule</p>
         </div>
       </div>
@@ -1103,7 +1030,6 @@ html.is-portfolio [data-upsell] { display: none !important; }
   <script src="/assets/js/bot-guard.js?v=d3a63a47" defer></script>
   <script src="/assets/js/builder-kickoff-expense.js?v=d71a0134" defer></script>
   <script src="/assets/js/workshop-card.js?v=072b179d" defer></script>
-  <script src="/assets/js/kanban-live.js?v=eada4039" defer></script>
 
   <!-- Page-scoped: sticky nav contrast detection -->
   <script>
@@ -1284,6 +1210,21 @@ html.is-portfolio [data-upsell] { display: none !important; }
   } finally {
     document.documentElement.classList.remove('bk-offer-pending');
   }
+})();
+</script>
+<script>
+/* Step cards and Scope Sort: play once on screen; cards replay on hover with a mouse */
+(function () {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = [].slice.call(document.querySelectorAll('.bk-card, .bk-sort, .bk-live'));
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.remove('is-wait'); e.target._t = Date.now(); } }); }, { threshold: 0.55 });
+  els.forEach(function (c) {
+    c.classList.add('is-play', 'is-wait'); io.observe(c);
+    if (matchMedia('(hover: hover)').matches) c.addEventListener('pointerenter', function () {
+      if (c.classList.contains('is-wait') || Date.now() - c._t < 3200) return;
+      c._t = Date.now(); c.classList.remove('is-play'); void c.offsetWidth; c.classList.add('is-play');
+    });
+  });
 })();
 </script>
 </body>
