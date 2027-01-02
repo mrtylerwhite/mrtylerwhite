@@ -2673,6 +2673,18 @@ body.home #page-container .hfr .rs q { gap: .5rem; margin-top: .25rem; font-size
   body.home #page-container .hfr .lab { width: 20rem; height: 11.99rem; --z0: translate(0, 4.5rem) scale(1); --z1: translate(-13.5rem, -5.25rem) scale(2.1); }
   body.home #page-container .hfr .st--v .fr { left: auto; right: 0; top: 12.25rem; width: 16.75rem; } body.home #page-container .hfr .rs .cd.x3 { display: none; } body.home #page-container .hfr .st--v .cu { left: -1.75rem; }
 }
+/* Hierarchy: section title first, case titles second */
+body.home #page-container .case-work .home-hub__title.home-hub__title--proof { font-size: var(--ds-size-h1) !important; line-height: var(--ds-leading-h1) !important; }
+body.home #page-container .hfr h3:is(h3, #_, #_ #_) { font-size: 2rem !important; line-height: 2.375rem !important; }
+@media (max-width: 860px) {
+  body.home #page-container .hfr h3:is(h3, #_, #_ #_) { font-size: 1.5rem !important; line-height: 1.875rem !important; letter-spacing: -.018em !important; }
+  body.home #page-container .hfr .d { margin-top: .625rem; font-size: 1rem; line-height: 1.5rem; } body.home #page-container .hfr .go { margin-top: 1rem; } body.home #page-container .hfr .ar { margin-top: 2rem; }
+  body.home #page-container .hfr .fr { zoom: .84; }
+  body.home #page-container .hfr .mo .pn > span { padding: 1.125rem; } body.home #page-container .hfr .wl { padding: 0 1.125rem; } body.home #page-container .hfr .wl .tb { margin: 0 -1.125rem .875rem; padding: 0 1.125rem; } body.home #page-container .hfr .wl .ok { left: 1.125rem; right: 1.125rem; bottom: 1.125rem; }
+  body.home #page-container .hfr .rs { padding: 1.125rem; } body.home #page-container .hfr .rs .tb { margin: .625rem -1.125rem 0; }
+  body.home #page-container .hfr .st--n .fr { left: .875rem; top: 5.5rem; width: 17rem; } body.home #page-container .hfr .st--n .ar { height: 28.5rem; } body.home #page-container .hfr .st--n .bk { left: 0; height: 28.5rem; }
+  body.home #page-container .hfr .st--v .fr { right: .875rem; top: 15rem; width: 17.25rem; } body.home #page-container .hfr .st--v .ar { height: 35rem; } body.home #page-container .hfr .st--v .bk { width: 33.75rem; height: 27rem; }
+}
 @media (prefers-reduced-motion: no-preference) {
 body.home #page-container .hfr .pl .ar * { animation-duration: 8s; animation-fill-mode: both; animation-timing-function: cubic-bezier(.3,.7,.2,1); } body.home #page-container .hfr .pl.wt .ar * { animation-play-state: paused !important; }
 body.home #page-container .hfr .pl .cu { animation-timing-function: cubic-bezier(.5,0,.2,1); } body.home #page-container .hfr .st--n.pl .cu { animation-name: hf-nc; } body.home #page-container .hfr .st--v.pl .cu { animation-name: hf-vc; }
