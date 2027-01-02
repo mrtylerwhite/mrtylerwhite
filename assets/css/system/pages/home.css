@@ -515,6 +515,52 @@ body.home #page-container .home-vps__lockup {
   min-width: 0;
 }
 
+/* Builder Loop motion: plays on hover with a mouse, on scroll on touch. The finished picture is the default. */
+body.home #page-container .loop-card--1.is-play .hand { animation: loop-hand-1 0.75s cubic-bezier(.22, 1, .36, 1) 0.15s both; }
+body.home #page-container .loop-card--1.is-play .rq.on { animation: loop-row 0.35s ease 0.6s both; }
+body.home #page-container .loop-card--1.is-play .rq.on .i:first-of-type { animation: loop-star 0.5s cubic-bezier(.22, 1, .36, 1) 0.85s both; }
+body.home #page-container .loop-card--1.is-play .tt { animation: loop-pop 0.45s cubic-bezier(.22, 1, .36, 1) 0.95s both; }
+body.home #page-container .loop-card--2.is-play .in.fo { animation: loop-focus 0.3s ease 0.15s both; }
+body.home #page-container .loop-card--2.is-play .ty { animation: loop-type 0.6s step-end 0.4s both; }
+body.home #page-container .loop-card--2.is-play .mn { animation: loop-rise 0.5s cubic-bezier(.22, 1, .36, 1) 1.05s both; }
+body.home #page-container .loop-card--2.is-play .mn p:nth-of-type(1) { animation: loop-in 0.35s ease 1.2s both; }
+body.home #page-container .loop-card--2.is-play .mn p:nth-of-type(2) { animation: loop-in 0.35s ease 1.3s both; }
+body.home #page-container .loop-card--2.is-play .mn p:nth-of-type(3) { animation: loop-in 0.35s ease 1.4s both; }
+body.home #page-container .loop-card--3.is-play .ck.on { animation: loop-row 0.3s ease 0.2s both; }
+body.home #page-container .loop-card--3.is-play .ck.on .bx { animation: loop-box 0.3s ease 0.35s both; }
+body.home #page-container .loop-card--3.is-play .ck.on .bx .i { animation: loop-tick 0.45s cubic-bezier(.22, 1, .36, 1) 0.4s both; }
+body.home #page-container .loop-card--3.is-play .ck.on em { animation: loop-in 0.3s ease 0.55s both; }
+body.home #page-container .loop-card--3.is-play .cm { animation: loop-bubble 0.6s cubic-bezier(.22, 1, .36, 1) 0.95s both; }
+body.home #page-container .loop-card--3.is-play .cm p { animation: loop-in 0.35s ease 1.2s both; }
+body.home #page-container .loop-card--4.is-play .a4 svg { animation: loop-draw 1.6s linear 0.15s both; }
+body.home #page-container .loop-card--4.is-play .pt { animation: loop-dot 0.4s cubic-bezier(.22, 1, .36, 1) 0.85s both; }
+body.home #page-container .loop-card--4.is-play .tip { animation: loop-tip 0.45s cubic-bezier(.22, 1, .36, 1) 0.95s both; }
+body.home #page-container .loop-card--4.is-play .cm { animation: loop-bubble 0.55s cubic-bezier(.22, 1, .36, 1) 1.3s both; }
+body.home #page-container .loop-card--5.is-play .bdg { animation: loop-pop 0.45s cubic-bezier(.22, 1, .36, 1) 1s both; }
+body.home #page-container .loop-card--5.is-play .hand { animation: loop-hand-5 0.75s cubic-bezier(.22, 1, .36, 1) 0.95s both; }
+body.home #page-container .loop-card--5.is-play .op.on { animation: loop-row 0.3s ease 1.5s both; }
+body.home #page-container .loop-card--5.is-play .op.on .rd { animation: loop-rd 0.25s ease 1.6s both; }
+body.home #page-container .loop-card--5.is-play .op.on .rd .i { animation: loop-tick 0.4s cubic-bezier(.22, 1, .36, 1) 1.6s both; }
+body.home #page-container .loop-card.is-play.is-wait .loop-card__art * { animation-play-state: paused; }
+body.home #page-container .loop-card--2 .ty { display: inline-block; overflow: hidden; vertical-align: bottom; font-weight: 400; }
+body.home #page-container .loop-card--5 .kv b { font-variant-numeric: tabular-nums; }
+body.home #page-container .home-quote { padding-top: clamp(4rem, 7vw, 5rem); }
+@keyframes loop-hand-1 { from { transform: translate(150px, 84px); } }
+@keyframes loop-hand-5 { from { transform: translate(46px, 92px); } }
+@keyframes loop-row { from { background-color: transparent; } }
+@keyframes loop-star { 0% { transform: none; } 45% { transform: scale(1.45) rotate(-14deg); } 100% { transform: none; } }
+@keyframes loop-pop { from { opacity: 0; transform: translateY(6px) scale(.9); } }
+@keyframes loop-focus { from { box-shadow: 0 0 0 1px #E4E4E7, 0 0 0 0 rgba(138, 67, 88, 0); } }
+@keyframes loop-type { 0% { max-width: 0; } 33% { max-width: .64em; } 66% { max-width: 1.28em; } 100% { max-width: 3em; } }
+@keyframes loop-rise { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+@keyframes loop-in { from { opacity: 0; } }
+@keyframes loop-box { from { border-color: #CFCFD4; background-color: #fff; } }
+@keyframes loop-rd { from { border-color: #D0D0D5; background-color: #fff; } }
+@keyframes loop-tick { from { opacity: 0; transform: scale(.3); } }
+@keyframes loop-bubble { from { opacity: 0; transform: translateY(16px) scale(.9); } }
+@keyframes loop-draw { 0% { clip-path: inset(0 100% 0 0); } 46% { clip-path: inset(0 58% 0 0); } 56% { clip-path: inset(0 58% 0 0); } 100% { clip-path: inset(0 0 0 0); } }
+@keyframes loop-dot { from { opacity: 0; transform: scale(.2); } }
+@keyframes loop-tip { from { opacity: 0; transform: translateY(-80%) scale(.92); } }
 /* Builder Loop cards: one close-up per step */
 body.home #page-container .home-vps { grid-template-columns: 1fr; gap: 2.5rem; }
 body.home #page-container .home-vps__intro { max-width: 40rem; }
@@ -642,6 +688,18 @@ body.home #page-container .loop-cta > span { font-size: 0.9375rem; line-height: 
   body.home #page-container .loop-card:nth-child(even) .loop-card__copy { padding: 1.5rem 1.5rem 1.25rem; }
   body.home #page-container .loop-cta { flex-direction: column; align-items: flex-start; gap: 0.875rem; margin-top: 1.75rem; }
 }
+/* One column: the text always comes first, then the picture */
+@media (max-width: 700px) {
+  body.home #page-container .loop-card .loop-card__copy, body.home #page-container .loop-card:nth-child(even) .loop-card__copy { order: -1; padding: 1.5rem 1.5rem 1.25rem; }
+  body.home #page-container .loop-card--1 .loop-card__art { margin-top: -1rem; }
+  body.home #page-container .loop-card--3 .loop-card__art { height: 19.75rem; }
+  body.home #page-container .a3 .win { top: 2px; padding-top: 4px; border-radius: 14px; }
+  body.home #page-container .a3::after { display: none; }
+  body.home #page-container .cm.c3 { bottom: 18px; }
+  body.home #page-container .loop-card--5 .loop-card__art { height: 18.25rem; }
+  body.home #page-container .a5 .sf { top: 2px; bottom: 44px; border-radius: 26px 0 0 26px; }
+}
+
 
 /* ── Case study proof intro ─────────────────────────────────────── */
 body.home #page-container .home-hub--proof-intro {
