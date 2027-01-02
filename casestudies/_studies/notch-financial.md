@@ -65,7 +65,11 @@ Three patterns pointed at the same gap.
 
 We had three paths, and we weighed each one against the cost to build.
 
-<!-- scene:options -->
+<div class="sx-opts">
+<div><p class="sx-on">1. Keep chasing</p><p>Leave the product as it was and keep following up on old invoices by email. Cheapest to build, and it was the friction we were trying to remove.</p></div>
+<div><p class="sx-on">2. A soft gate</p><p>Keep the portal open and lock only certain data until a customer added a payment method. Less friction up front, but the ask would be easy to skip.</p></div>
+<div class="pk"><p class="sx-on">3. A gate up front</p><p>Make the payment method the first step. The incentive was the portal itself: every invoice from every supplier in one place.</p></div>
+</div>
 
 I argued for the gate up front. Putting the ask first, with a clear reason to say yes, was the version most likely to convert.
 

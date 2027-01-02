@@ -18,7 +18,7 @@
     addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); check();
   }
   if (!scenes.length) return;
-  var states = ["s0", "s1", "s2", "s3", "s4", "s5"];
+  var states = ["s0", "s1", "s2", "s3", "s4", "s5", "s6"];
   function steps(el) { return JSON.parse(el.getAttribute("data-steps")); }
   if (!("IntersectionObserver" in window) || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
     scenes.forEach(function (el) { steps(el).forEach(function (s) { if ((s[1] === "tap" || s[1] === "add") && s[2] !== "s0") el.classList.add(s[2]); }); el.classList.add("is-still"); });
