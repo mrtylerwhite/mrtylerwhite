@@ -1,7 +1,7 @@
 ---
 order: 3
 slug: the-innovation-of-verify
-title: "A new product line to $1.1M ARR in year one"
+title: "From zero to $1.1M ARR in year one."
 seoTitle: "Verify: AI Document Review Product Design Case Study"
 description: "How I designed Verify from scratch as GlobalVision's new product line: review from days to under 10 minutes, $1.1M ARR in year one, and a 20 to 30% adoption lift on every release."
 eyebrow: "Regulated SaaS · Pharma"
@@ -19,6 +19,7 @@ cardImage: "/assets/images/case-studies/verify/cover.webp"
 cardClip: "/assets/images/case-studies/verify/verify-compare.mp4"
 cardMeta: "GlobalVision Verify · Founding product designer"
 cta: "case-study"
+theme: "scenes"
 ---
 
 <div class="cs-tldr">
@@ -78,7 +79,9 @@ From there it went to Figma prototypes and small proofs of concept, and every fe
 - **Difference Types,** tags on every flagged difference that give reviewers the context to move faster.
 - **An annotated report,** so the review ends in a document compliance can sign off on.
 
-![Creating a report: append a summary, then the annotated PDF with numbered results](/assets/images/case-studies/verify/verify-report.mp4 "<b>The hand-off.</b> Every result and comment that wasn't discarded lands on the artwork, numbered, with a summary page in front.")
+<!-- light -->
+<!-- scene:report -->
+<!-- /light -->
 
 <!-- loop:4 -->
 
@@ -88,11 +91,15 @@ Graphic inspection is a major use case. These are CPG and pharma files: packagin
 
 Our MVP was a miss because it was too manual. Reviewers dragged a box around a graphic, the tool tried to auto-match it in the other file, and then they had to click again to confirm the match. Some files had 15 or more images, so that was the same drag, check and click for every single one.
 
-![Recreation of the first version: dragging a box around each graphic on a flat pharma carton, then confirming its match on the new version, 15 times](/assets/images/case-studies/verify/verify-mvp.mp4 "<b>Version one, recreated.</b> Drag, wait for the match, click to confirm. This sample pharma carton has 15 graphics, so do it 15 times.")
+<!-- light -->
+<!-- scene:mvp -->
+<!-- /light -->
 
 The feedback was blunt: just make the software do it. So we scrapped the shipped feature and rebuilt it as fully automated matching that hands users the results directly.
 
-![Comparison results: the removed GF badge is matched and flagged on both files, then content changes are filtered by type](/assets/images/case-studies/verify/verify-compare.mp4 "<b>Rebuilt.</b> Graphics compare finds and pairs every graphic on its own. A removed badge shows on both files. Every difference gets a type, so reviewers filter straight to content changes.")
+<!-- light -->
+<!-- scene:compare -->
+<!-- /light -->
 
 Every feature after that followed three rules.
 
@@ -114,11 +121,18 @@ Measuring that was rough at first. Google Analytics was the only tracking we had
 
 ![My monitor and desk, with the Verify 2023.4 release announcement on screen: an animated speed gauge above the headline and two improvements](/assets/images/case-studies/verify/verify-release-real.mp4 "<b>The real one.</b> The Verify 2023.4 announcement, filmed off my monitor while I previewed it in Chameleon. {tall}")
 
-![An in-context tour on the Prep step points to Full Page Graphics Compare, then the Inspect button, then Difference Types on the results](/assets/images/case-studies/verify/verify-tour.mp4 "<b>In context.</b> A beacon marks the new setting. Two tips explain it when you get there, then close.")
+<!-- light -->
+<!-- scene:tour -->
+<!-- /light -->
 
 I owned the NPS tool as well as Chameleon, so a low score never just sat in a report. It opened an in-app invite: $50 for a 45-minute interview, so I could hear what wasn't working. That one invite brought in about three user interviews a week.
 
-![A customer scores Verify a 3 on the NPS survey, an in-app invite offers $50 for a 45-minute interview, and they book it](/assets/images/case-studies/verify/verify-nps.mp4 "<b>From a low score to a conversation.</b> The invite opened right after a low score, while the problem was fresh. The invite is my original design; the survey and confirmation are recreated.")
+<!-- light -->
+<!-- scene:nps -->
+<!-- /light -->
+
+<!-- dark -->
+<div class="sx-lead">
 
 ## Teach it your brand names once
 
@@ -126,17 +140,21 @@ Once comparisons worked, customers asked for two things. Check a single file wit
 
 Both shipped as one loop: an inspector flags a word, an admin approves it into a shared dictionary, and the next inspection stays clean. I rebuilt the loop as a working prototype from the original design files.
 
-![New release announcement introducing Single Document Inspections, then a file upload](/assets/images/case-studies/verify/verify-release.mp4 "<b>Launch.</b> Single File shipped the same way: an announcement on first login, straight into the new mode.")
+</div>
 
-![Prep step: spell check with dictionary selection and barcode inspection, then Inspect](/assets/images/case-studies/verify/verify-prep.mp4 "<b>Prep.</b> Turn on only the checks you need. Spell check runs against any mix of languages and custom dictionaries.")
+<!-- scene:release -->
 
-![Results list linked to highlights on the label, with barcode details and a comment](/assets/images/case-studies/verify/verify-results.mp4 "<b>Results.</b> Every card is tied to its spot on the artwork. Barcodes decode and grade in place. Comments travel into the report.")
+<!-- scene:prep -->
 
-![An inspector sends the brand word OZO to their admin for the custom dictionary](/assets/images/case-studies/verify/verify-request.mp4 "<b>Request.</b> OZO is a brand name, not a typo. One click sends it to the admin, without leaving the inspection.") ![The admin assigns OZO to a dictionary and approves the request](/assets/images/case-studies/verify/verify-approve.mp4 "<b>Approve.</b> Requests queue for the admin, who picks the dictionary and approves. The audit trail records both steps.")
+<!-- scene:results -->
 
-![Managing the OZO dictionary: search to add a word, then bulk upload a list](/assets/images/case-studies/verify/verify-dictionary.mp4 "<b>Manage.</b> Search doubles as add. Bulk upload takes a pasted list and skips duplicates.")
+<!-- scene:request -->
+<!-- scene:approve -->
 
-![Re-running the inspection with the OZO dictionary: brand words are no longer flagged](/assets/images/case-studies/verify/verify-reinspect.mp4 "<b>Re-inspect.</b> With the OZO dictionary selected, the brand words drop out. Only real errors are left.")
+<!-- scene:manage -->
+
+<!-- scene:reinspect -->
+<!-- /dark -->
 
 <!-- loop:5 -->
 

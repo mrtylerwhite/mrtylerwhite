@@ -1,7 +1,7 @@
 ---
 order: 4
 slug: keplers-prebuilt-workflows
-title: "Cutting ML project timelines from weeks to days"
+title: "ML projects cut from weeks to days."
 seoTitle: "Kepler Prebuilt Workflows: AI Product Design Case Study"
 description: "How prebuilt, guided machine learning workflows let business analysts run models without data scientists and cut project time from weeks to days."
 eyebrow: "AI/ML · No-code"

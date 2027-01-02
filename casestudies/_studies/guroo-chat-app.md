@@ -1,7 +1,7 @@
 ---
 order: 6
 slug: guroo-chat-app
-title: "Designing for connection: a safer dating app MVP"
+title: "A safer first date, designed from 30+ interviews."
 seoTitle: "Guroo Dating App: Product Design Case Study"
 description: "Research-led MVP design for Guroo, a dating app that recreates the first date inside the app so people can screen matches and feel safer before meeting."
 eyebrow: "Consumer · Early career"

@@ -2234,7 +2234,7 @@ function studyPage(study, more) {
     ogType: "article",
     noindex: false,
     jsonld,
-    extraHead: (study.sceneSet ? `  <link rel="stylesheet" href="${asset("/assets/css/case-scenes.css")}" />\n` : "") + (study.poster || study.heroImage ? `  <link rel="preload" as="image" href="${esc(study.poster || study.heroImage)}" fetchpriority="high" />\n` : ""),
+    extraHead: (study.sceneSet ? `  <link rel="stylesheet" href="${asset("/assets/css/case-scenes.css")}" />\n${study.sceneSet.css ? `  <link rel="stylesheet" href="${asset(`/assets/css/case-scenes-${study.slug}.css`)}" />\n` : ""}` : "") + (study.poster || study.heroImage ? `  <link rel="preload" as="image" href="${esc(study.poster || study.heroImage)}" fetchpriority="high" />\n` : ""),
   })}
 ${shellOpen("letters-page letter-page cs-page")}
 <main class="letter cs${study.sceneSet ? " cs--scenes" : ""}${study.layout ? ` cs--${esc(study.layout)}` : ""}" id="main-content">
@@ -2292,6 +2292,19 @@ if (fs.existsSync(STUDIES_DIR)) {
     .sort((a, b) => a.order - b.order);
   for (const study of studies) {
     if (study.theme === "scenes") study.sceneSet = await import(new URL(`./case-scenes/${study.slug}.mjs`, import.meta.url));
+  }
+  // A scene set can bring its own styles: px becomes calc(px * --u) so one variable scales the whole app.
+  for (const { slug, sceneSet } of studies) {
+    if (!sceneSet?.css) continue;
+    const src = fs.readFileSync(new URL(`./case-scenes/${sceneSet.css}`, import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const scaled = src.split("\n").map((l) => {
+      if (/^\s*$/.test(l)) return "";
+      if (/^[@}]/.test(l)) return l;
+      const at = l.indexOf("{");
+      const sel = l.slice(0, at).split(/,(?![^(]*\))/).map((x) => `#main-content ${x.trim()}`).join(", ");
+      return `${sel} ${l.slice(at).replace(/--u:[\d.]+px/g, (m) => m.replace("px", "PX")).replace(/(-?[\d.]+)px/g, "calc($1 * var(--u))").replace(/PX/g, "px")}`;
+    }).filter(Boolean).join("\n");
+    write(`assets/css/case-scenes-${slug}.css`, `/* Built from scripts/case-scenes/${sceneSet.css}. Edit that file, then npm run build:letters. */\n@font-face { font-family:"Open Sans"; src:url("/assets/fonts/open-sans/open-sans.woff2") format("woff2"); font-weight:300 800; font-display:swap; }\n${scaled}\n`);
   }
   for (const study of studies) {
     const others = studies.filter((s) => s.slug !== study.slug);

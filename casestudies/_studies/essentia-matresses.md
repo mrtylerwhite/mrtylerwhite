@@ -1,7 +1,7 @@
 ---
 order: 7
 slug: essentia-matresses
-title: "Turning a sales consultation into a guided, repeatable in-store experience"
+title: "Every store selling like the best rep."
 seoTitle: "Essentia Mattress In-Store Experience Case Study"
 description: "Designing a guided in-store touchscreen for Essentia so every mattress consultation runs like the best salesperson's, in every store."
 eyebrow: "Retail · In-store"
