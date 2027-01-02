@@ -48,6 +48,12 @@ light sections use our warm off-white, H1–H4 use our condensed caps, and our c
    letters.css and the homepage); in hand-set display lines, glue the last two words with `&nbsp;`.
    **Lockup headlines are always two balanced lines, never one:** inside a `light`/`dark` section, h1/h2 cap
    at 18ch with `text-wrap: balance` automatically. Use your own `<br>` only to choose the break point.
+**Product illustrations (Tyler, Jan 2027):** (a) every message bubble shows a persona's face, never initials: use
+   `/assets/images/personas/` (Priya PM, Marcus design, Dana engineering, Sam) or Tyler's photo. (b) No ghost UI: no skeleton
+   bars or placeholder shapes, every screen carries real copy and states. (c) Maroon surfaces are flat, or the ripple images in
+   `/assets/images/case-studies/scenes/`; no gradients. (d) Show the real tool or workflow, don't invent UI. (e) Anything about a live session uses the FigJam layer in
+   `pages/builder-kickoff-scenes.css` (signed stickies, `.cu` named cursors, dotted canvas). (f) Crop in and let screens bleed off the
+   card, like the homepage Builder Loop cards; don't centre a whole window.
 9. **Charts & illustrations (we're the ROI of design, so show the numbers):**
    - **Charts follow Apple's Health/Stocks idiom** (HIG "Charts"): summary header above the plot (kicker · big
      value + unit · range) that follows the scrubber, y-axis on the right, 4 light gridlines, the whole plot is the
