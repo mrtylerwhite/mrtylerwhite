@@ -20,7 +20,8 @@ light sections use our warm off-white, H1–H4 use our condensed caps, and our c
    `class="dark"` (burgundy `#2C0B19`). Any element can carry it (cards, figures, footers) and nesting works.
 2. **Headings:** plain `<h1>`–`<h4>` are automatically Alternate Gothic, uppercase, **one colour only**
    (no Dusk two-tone; muted spans inside headings are neutralised). Two lines are fine: `First. <br>Second.`
-   Hero headline: `<h1 class="ds-display">`. **No eyebrow labels** above headings.
+   Hero headline: `<h1 class="ds-display">`. **No eyebrow labels** above headings on new Basecoat pages. Everywhere else, every line above a headline is
+   Instrument Serif italic, sentence case, copper (one rule at the end of `assets/css/system/eyebrows.css`; never mono caps).
 3. **Everything else is Dusk 1:1:** Inter body, paragraphs `text-muted-foreground` (`md:text-lg` for intros),
    feature copy `text-lg font-medium` with a `<span class="text-foreground">Bold lead-in.</span>`,
    containers `mx-auto max-w-7xl px-6`,
