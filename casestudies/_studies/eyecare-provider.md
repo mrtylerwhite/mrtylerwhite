@@ -1,7 +1,7 @@
 ---
 order: 5
 slug: eyecare-provider
-title: "Online eyewear sales for eye care providers, without building a store"
+title: "An online store for every clinic, in three steps."
 seoTitle: "Eyelation Eye Care Provider Platform Case Study"
 description: "Designing a white-label eyewear store and CMS so independent eye care providers could sell online to their own patients, with Eyelation fulfilling every order."
 eyebrow: "E-commerce · White label"

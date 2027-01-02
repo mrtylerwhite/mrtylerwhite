@@ -1,7 +1,7 @@
 ---
 order: 0
 slug: everydayhappy
-title: "From the Facebook ad to the box on the doorstep: conversion up 20%"
+title: "20% more conversions, from ad to checkout."
 seoTitle: "EverydayHappy: E-commerce Conversion Case Study"
 description: "How I designed the ads, landing pages, cart email and packaging for a baby subscription brand, and lifted conversion 20% across every funnel and checkout."
 eyebrow: "E-commerce · Subscription"

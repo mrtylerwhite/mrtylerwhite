@@ -1,7 +1,7 @@
 ---
 order: 1
 slug: notch-financial
-title: "Cash flow, unstuck: the access rule that got customers to put a payment method on file"
+title: "30% more payment methods on file."
 seoTitle: "Notch Financial Customer Portal Case Study"
 description: "How one access rule in Notch Financial's customer portal got customers to put a payment method on file, so suppliers stopped chasing checks."
 theme: "scenes"

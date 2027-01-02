@@ -1,12 +1,11 @@
 ---
 order: 2
 slug: kepler-pipeline-builder
-title: "Months to weeks: the pipeline builder that made ML work reusable"
+title: "AI projects cut from months to weeks."
 seoTitle: "Kepler Pipeline Builder: ML Pipeline Design Case Study"
 description: "How a visual pipeline builder at Stradigi AI turned one-off ML code into reusable blocks and cut client project timelines from months to weeks."
-headline: "Every AI project was custom. The problems never were."
 eyebrow: "AI/ML · Internal tooling"
-subtitle: "Stradigi AI built machine learning for clients, one contract at a time. This is how we stopped the team from solving the same thing twice."
+subtitle: "Every AI project was custom. The problems never were. Stradigi AI built machine learning for clients, one contract at a time. This is how we stopped the team from solving the same thing twice."
 layout: "calm"
 client: "Stradigi AI"
 clientDesc: "ML agency turned product company"
