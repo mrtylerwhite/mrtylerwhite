@@ -2044,6 +2044,9 @@ registerSitemap("sitemap_index.xml");
 //   note    optional context callout (older projects, missing data)
 //   cta     case-study | builder-kickoff
 //   titleSuffix  true = append " | Tyler White" to <title> (off by default, same as letters)
+//   theme: scenes = the product redrawn as live scenes on the home page maroon. Markup lives in
+//   scripts/case-scenes/<slug>.mjs (exports scenes). In the body: <!-- dark --> ... <!-- /dark --> is a
+//   full-width maroon section, <!-- light --> the same width on the page colour, <!-- scene:name --> drops a scene in.
 const STUDIES_DIR = path.join(ROOT, "casestudies", "_studies");
 
 function parseStudy(file) {
@@ -2142,6 +2145,14 @@ function renderStudyBody(study) {
     const items = [1, 2, 3, 4, 5].filter((k) => loopLinks[k]).map((k) => `<li><a href="#${loopLinks[k]}"><span>${String(k).padStart(2, "0")}</span>${LOOP_STEPS[k - 1]}</a></li>`).join("");
     html = `<nav class="cs-loop" aria-label="How this case study runs the Builder Loop"><p class="cs-loop__label">Built with the Builder Loop</p><ol>${items}</ol></nav>\n${html}`;
   }
+  if (study.sceneSet) {
+    html = html.replace(/<!--\s*scene:([a-z-]+)\s*-->/g, (mm, name) => {
+      if (!study.sceneSet.scenes[name]) throw new Error(`${study.slug}: unknown scene "${name}"`);
+      return study.sceneSet.scenes[name].replace(/src="(\/assets\/[^"]+)"/g, (m2, u) => `src="${asset(u)}"`);
+    })
+      .replace(/<!--\s*dark\s*-->/g, '<div class="sx-zone" data-nav-theme="dark">').replace(/<!--\s*\/dark\s*-->/g, "</div>")
+      .replace(/<!--\s*light\s*-->/g, '<div class="sx-zone sx-zone--light">').replace(/<!--\s*\/light\s*-->/g, "</div>");
+  }
   // No product upsells on case studies (removed Dec 2026): the mid-read offer and the end CTA are gone.
   return html;
 }
@@ -2223,10 +2234,10 @@ function studyPage(study, more) {
     ogType: "article",
     noindex: false,
     jsonld,
-    extraHead: study.poster || study.heroImage ? `  <link rel="preload" as="image" href="${esc(study.poster || study.heroImage)}" fetchpriority="high" />\n` : "",
+    extraHead: (study.sceneSet ? `  <link rel="stylesheet" href="${asset("/assets/css/case-scenes.css")}" />\n` : "") + (study.poster || study.heroImage ? `  <link rel="preload" as="image" href="${esc(study.poster || study.heroImage)}" fetchpriority="high" />\n` : ""),
   })}
 ${shellOpen("letters-page letter-page cs-page")}
-<main class="letter cs${study.layout ? ` cs--${esc(study.layout)}` : ""}" id="main-content">
+<main class="letter cs${study.sceneSet ? " cs--scenes" : ""}${study.layout ? ` cs--${esc(study.layout)}` : ""}" id="main-content">
   <article class="letter__article">
     <header class="letter__header cs__header">
       <a class="letter__back ds-enter" href="/case-studies/" data-track-event="case_study_back_click"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>All case studies</a>
@@ -2270,7 +2281,7 @@ ${studyBodyHtml}
   });
 })();
 </script>
-${studyBodyHtml.includes("cs-chart") ? `<script src="${asset("/assets/js/letter-figures.js")}" defer></script>\n` : ""}${studyBodyHtml.includes("cs-dash") ? DASH_JS : ""}${studyBodyHtml.includes("cs-clip") ? CS_CLIP_JS : ""}${CS_CARD_JS}${studyBodyHtml.includes("cs-chat") ? CS_CHAT_JS : ""}${studyBodyHtml.includes("cs-dots") ? dotsCss([...studyBodyHtml.matchAll(/cs-dots--([a-z]+)/g)].map((m) => m[1])) + DOTS_JS : ""}${shellClose}`;
+${studyBodyHtml.includes("cs-chart") ? `<script src="${asset("/assets/js/letter-figures.js")}" defer></script>\n` : ""}${studyBodyHtml.includes("cs-dash") ? DASH_JS : ""}${studyBodyHtml.includes("cs-clip") ? CS_CLIP_JS : ""}${study.sceneSet ? `<script src="${asset("/assets/js/case-scenes.js")}" defer></script>\n` : ""}${CS_CARD_JS}${studyBodyHtml.includes("cs-chat") ? CS_CHAT_JS : ""}${studyBodyHtml.includes("cs-dots") ? dotsCss([...studyBodyHtml.matchAll(/cs-dots--([a-z]+)/g)].map((m) => m[1])) + DOTS_JS : ""}${shellClose}`;
 }
 
 if (fs.existsSync(STUDIES_DIR)) {
@@ -2279,6 +2290,9 @@ if (fs.existsSync(STUDIES_DIR)) {
     .filter((f) => f.endsWith(".md"))
     .map((f) => parseStudy(path.join(STUDIES_DIR, f)))
     .sort((a, b) => a.order - b.order);
+  for (const study of studies) {
+    if (study.theme === "scenes") study.sceneSet = await import(new URL(`./case-scenes/${study.slug}.mjs`, import.meta.url));
+  }
   for (const study of studies) {
     const others = studies.filter((s) => s.slug !== study.slug);
     const at = studies.indexOf(study);

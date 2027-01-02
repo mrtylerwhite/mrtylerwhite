@@ -4,6 +4,7 @@ slug: notch-financial
 title: "Cash flow, unstuck: the access rule that got customers to put a payment method on file"
 seoTitle: "Notch Financial Customer Portal Case Study"
 description: "How one access rule in Notch Financial's customer portal got customers to put a payment method on file, so suppliers stopped chasing checks."
+theme: "scenes"
 eyebrow: "Fintech · B2B AR/AP"
 subtitle: "Notch had automation in place, but suppliers were still getting paid late. The fix was a rule the product had never enforced."
 client: "Notch Financial"
@@ -40,9 +41,9 @@ In reality, cash flow was unpredictable.
 
 Most suppliers didn't have a card or bank account on file for their customers. So payments still depended on follow-ups, checks and manual workarounds. That wasn't only Notch: in 2022, a third of B2B payments in the US and Canada were [still made by check](https://www.jpmorgan.com/content/dam/jpm/treasury-services/documents/digital-payments-survey.pdf). The automation existed. Nothing made customers use it.
 
-Here's what that looked like from the supplier's side. Row after row with an empty payment method column, and every empty cell was an invoice someone would have to chase.
-
-![A supplier's customer list in Notch with many customers missing a payment method](/assets/images/case-studies/notch/supplier-customers-before.mp4 "<b>Before.</b> Filtering to customers with no payment method shows how much of the list still pays by check.")
+<!-- light -->
+<!-- scene:before -->
+<!-- /light -->
 
 The flows worked and the features were there. The late payments came from one thing the product allowed: **customers could see their invoices without ever putting a payment method on file.**
 
@@ -64,9 +65,7 @@ Three patterns pointed at the same gap.
 
 We had three paths, and we weighed each one against the cost to build.
 
-1. **Keep chasing.** Leave the product as it was and keep following up on old invoices by email. Cheapest to build, and it was the friction we were trying to remove.
-2. **A soft gate.** Keep the portal open and lock only certain data until a customer added a payment method. Less friction up front, but the ask would be easy to skip.
-3. **A gate up front.** Make the payment method the first step. The incentive was the portal itself: every invoice from every supplier in one place.
+<!-- scene:options -->
 
 I argued for the gate up front. Putting the ask first, with a clear reason to say yes, was the version most likely to convert.
 
@@ -86,27 +85,23 @@ Every screen followed three principles.
 <div><!-- cs-dots:library --><p class="cs-k">Set up once</p><p>One wallet across suppliers and one AutoPay toggle, so a single setup keeps paying.</p></div>
 </div>
 
+<!-- dark -->
+
+<div class="sx-lead">
+
 ## One rule, enforced at every step
 
 A white-label customer portal that suppliers send to their customers through a branded invite. Every screen was built around that one rule.
 
-**1. Branded invite.** Suppliers trigger it from their dashboard, so customers start in an onboarding flow the supplier controls. Filter to customers with no payment method, select them, send. The invite only counts customers who still need one, so nobody who's already set up gets nagged.
+</div>
 
-![Supplier dashboard with four customers selected and a Send Payment Portal Invitation action](/assets/images/case-studies/notch/bulk-portal-invite.mp4 "<b>Step 1 · Invite.</b> Select the customers with nothing on file and send them all the branded invite at once.")
-
-**2. Welcome email.** It leads with access to your invoices. The payment ask comes after the customer is already in.
-
-**3. Registration.** Adding a payment method is required to continue. A modal blocks invoice access until a card or bank account is on file, and it can't be closed.
-
-![Welcome email from the supplier, powered by Notch](/assets/images/case-studies/notch/welcome-email.mp4 "<b>Step 2 · Welcome email.</b> The email sells access to invoices, then hands off to a short sign-up.") ![Setup Your Payment Method modal blocking the bills page until a method is added](/assets/images/case-studies/notch/payment-method-required.mp4 "<b>Step 3 · The rule.</b> The setup modal can&#39;t be dismissed. A card or bank account unlocks the bills.")
-
-**4. Shared wallet.** Customers who pay several suppliers store every method in one place, so the second and third capture get easier. Paying bills from four suppliers becomes one overview and one button.
-
-![Customer wallet with a card and a bank account, the card set as default](/assets/images/case-studies/notch/shared-wallet.mp4 "<b>Step 4 · Shared wallet.</b> A bank account added through Stripe sits beside the card, and either can be the default.") ![Payment overview grouping selected bills by supplier with one total](/assets/images/case-studies/notch/payment-overview.mp4 "<b>Paying several suppliers.</b> Selected bills group by supplier, credits apply, and one button pays them all.")
-
-**5. Autopay.** Once a method is on file, suppliers turn on autopay with one toggle. The customer's preferred method is preselected. After that, invoices collect on their own.
-
-![Supplier turning on AutoPay for a customer, with the preferred card preselected](/assets/images/case-studies/notch/autopay-toggle.mp4 "<b>Step 5 · AutoPay.</b> The supplier flips one toggle. The customer&#39;s preferred method is already selected.")
+<!-- scene:invite -->
+<!-- scene:email -->
+<!-- scene:rule -->
+<!-- scene:wallet -->
+<!-- scene:pay -->
+<!-- scene:autopay -->
+<!-- /dark -->
 
 I rebuilt both sides as a working prototype: the supplier dashboard and the customer portal share one state, so an invite sent on one side lands in the inbox on the other, and a card added by the customer shows up on the supplier's list.
 
@@ -126,13 +121,13 @@ I'd put a support-ticket and complaint metric in place before launch, not after.
 
 ## Results
 
-Same customer list, after. Cards on file and AutoPay on, so new invoices collect themselves.
-
 **How we measured it.** Google Analytics was the only tracking when I joined, so I pushed for something better. Over the first two months, we tracked portal invites sent against logins and payment methods collected, and I set our target from desk research on similar strategies.
 
 The +30% is the result we reported. I was there about six months and I don't have the baseline behind it anymore, so read it as direction, not a precise measurement. Next time the baseline gets written down before anything ships.
 
-![The supplier's customer list after rollout, with payment methods and AutoPay on file](/assets/images/case-studies/notch/supplier-customers-after.mp4 "<b>After.</b> Filtered to AutoPay on: new invoices now collect without a follow-up.")
+<!-- light -->
+<!-- scene:after -->
+<!-- /light -->
 
 <!-- cs-dashboard -->
 
